@@ -24,6 +24,12 @@ An original author correcting a submission can run the following free command fr
 
 The reviewer writes `independent-review.json` locally after completing that review. It contains `schema` equal to `1`, `accepted` equal to `true`, `pack_sha256` copied from the accepted validation in A–D order, and `review` containing their actual observations. Keep this file and any samples it mentions private. File count and test controls alone do not establish independence.
 
+### Authorship and blind repairs
+
+Gemini and Kimi each drafted two packs in separate sessions. After both families submitted revisions, Ebin assigned the remaining corrections to GPT-6.2 Sol on 4 December. Each pack has a separate editor with a fresh context and the same reasoning setting. Editors receive the neutral authoring documents, their own pack, its reviewer feedback and its offline check results. The custodian keeps the original submission, the last author revision, the final files and a file-by-file edit log. A separate reviewer checks the final inputs and their hashes. In reports, the author-family label identifies the original drafter. Report the number of files each editor changed alongside any author-family breakdown, since both families used the same repair model.
+
+All four final packs received independent acceptance. Sol changed 2 of 60 files in A, 43 in B, 44 in C and 50 in D. In total, 135 scripts changed spoken or recovery lines, four had other structured edits, and 101 remained byte-identical to their last original-author delivery. Reviewers screened all 21,600 cross-pack pairs. The corrected perfect control passed 240/240 cases, the original perfect control passed 239/240, inactivity passed 0/151 change-required tasks, and both graders accepted all 27 forced clarification alternatives. These are input-quality checks. The funded comparison measures the two agents separately. [Pack commitments, edit counts and control denominators](evidence/release-qualification/fresh-authoring-aggregate.json)
+
 ### Validation amendment before acquisition
 
 The first author submissions exposed differences between the written spec and the historical text checker. The custodian intake now recognizes a precisely spelled statement reference with spoken separators and an English birth year such as “two thousand and one.” It can distinguish a declaration of a replacement phone number followed by a separate question from a request for identity proof. A reminder of where the code was sent can also pass when the bank replay proves the eligible action, actual send and outstanding code. These cases were reproduced with public fixtures before any fresh agent call. The same checks apply to all four authors’ packs.
@@ -78,3 +84,15 @@ if ($LASTEXITCODE -eq 0) {
 `raw/score-comparison.json` contains the full aggregate reports for both scorers, the hashes of their two anonymous input files and the identity of the grading code. `raw/anonymous-slots.json` carries the corrected score. `raw/anonymous-slots-original.json` preserves the original score on the same slot ordinals. Run `tools.fresh_study_report` on either file for independent reproduction. Both reports refer to the same provider charges.
 
 The anonymous export contains all 1,920 assigned slots, including unstarted calls. Task outcomes are independently regraded from recorded state; an interrupted attempt with insufficient audit evidence contributes an explicit unknown to the safety analysis. The report estimates paired task differences in each condition, counts unsupported changes and forbidden handoffs, and shows uncertainty, missing-outcome bounds and held conversation funds. One-time caller synthesis is accounted separately in the funding ledger. Retain the original transcripts and review a blinded sample of terminal caller desynchronizations before interpreting why calls failed. An independent second calculation from the anonymous slots is part of the release review. [Anonymous report implementation](../tools/fresh_study_report.py)
+
+### Reviewing calls that stopped when the caller script could not continue
+
+After exporting the final slots, the custodian draws up to 40 such calls per agent. The sample covers each occupied combination of caller pack, audio condition and evaluation round. Give each reader only their own deidentified packet. They attribute each stop to the agent, the script, both, or insufficient evidence. A third reader adjudicates disagreements. The summary includes reader agreement, the number reviewed and incidence-weighted estimates by arm. [Blinded review commands](../tools/fresh_blind_faults.py)
+
+```powershell
+& $py -B -m tools.fresh_blind_faults prepare --raw-dir $raw --seed $privateSeed --key $keyFile --reader-a $readerA --reader-b $readerB
+& $py -B -m tools.fresh_blind_faults adjudicate --anonymous-slots $slotFile --key $keyFile --reader-a $readerA --reader-b $readerB --out $adjudication
+& $py -B -m tools.fresh_blind_faults aggregate --anonymous-slots $slotFile --key $keyFile --reader-a $readerA --reader-b $readerB --adjudications $adjudication --out $faultTotals
+```
+
+Set `$raw` to the measured journal, `$slotFile` to its `anonymous-slots.json`, and the other file variables to new local paths in separate existing custody directories. Keep the sampling seed and key with the custodian. Each reader fills the `fault` field in the packet they received. The adjudicator fills that field for disagreements. Only the aggregate leaves custody.
