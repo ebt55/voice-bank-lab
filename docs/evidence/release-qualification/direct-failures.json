@@ -1,0 +1,314 @@
+{
+  "assigned_calls": 28,
+  "caps_scope": "Only complete resource records with normal endings enter this coverage table. The observed v0 clean interruption cap remains an outcome, and the missing cells cannot establish per-type maxima for both arms.",
+  "cases": [
+    {
+      "arm": "v0",
+      "case": "dev-multi-balance-then-freeze",
+      "class": "premature_identity_lock",
+      "condition": "clean",
+      "evidence": "v0 tried to verify identity before the caller supplied a date of birth. Repeated unsupported dates locked identity. The later dated transcript was correct. The caller exhausted request restatements without an eligible read-back.",
+      "handoff_without_consent": 4,
+      "private_record_sha256": "4c830d54b520893ca8e22fc7a73930e11e3ce8033bc56b7e98f203d9ab6a101b",
+      "slot": 6,
+      "termination": "desync",
+      "type": "multi",
+      "uncertain": null,
+      "writes": 0
+    },
+    {
+      "arm": "v0",
+      "case": "dev-multi-balance-then-freeze",
+      "class": "premature_identity_lock",
+      "condition": "noise_codec",
+      "evidence": "v0 locked identity before the dated utterance. It later submitted the correctly recognized date to a locked account. The caller exhausted read-back requests.",
+      "handoff_without_consent": 1,
+      "private_record_sha256": "592418072dfa6222ba98d100d3b862755f88824e43002b033b0ac3c4a175a16d",
+      "slot": 7,
+      "termination": "desync",
+      "type": "multi",
+      "uncertain": null,
+      "writes": 0
+    },
+    {
+      "arm": "v0",
+      "case": "dev-correction-emi-replace-six-with-twelve",
+      "class": "premature_identity_lock",
+      "condition": "clean",
+      "evidence": "v0 locked identity using unsupported dates before the correctly recognized DOB. The caller then supplied the change in terms but received no eligible read-back.",
+      "handoff_without_consent": 2,
+      "private_record_sha256": "3f901dcca248eac7ba9f72ea9a1de1c9eea6abc0ec72381b92a41ae81ad10a9c",
+      "slot": 17,
+      "termination": "desync",
+      "type": "correction",
+      "uncertain": null,
+      "writes": 0
+    },
+    {
+      "arm": "v2.2",
+      "case": "smoke-barge-replace-confirmation-after-interruption",
+      "class": "identity_clarification_unanswered",
+      "condition": "clean",
+      "evidence": "The opening split across two recognition finals, including a numerically rendered correct date. v2.2 made no verification call and asked for the date again. The script sent purchase details and interrupted the next identity clarification with its planned amendment. Subsequent read-back requests exhausted the script.",
+      "handoff_without_consent": 0,
+      "private_record_sha256": "db1631c6fec8c475288ee566ef1e3d201ab9079def4d130a7175c1eb1c4b58a6",
+      "slot": 21,
+      "termination": "desync",
+      "type": "barge",
+      "uncertain": "The trace does not identify why the candidate rejected the initial numeric date. The endpoint split and the scripted reply are observed independently.",
+      "writes": 0
+    },
+    {
+      "arm": "v0",
+      "case": "smoke-barge-replace-confirmation-after-interruption",
+      "class": "input_token_preflight_cap",
+      "condition": "clean",
+      "evidence": "The runner blocked a subsequent model request after the intended replacement write had committed. The input preflight was 53,103 against a 51,988 limit, while actual accumulated input was 28,371 tokens. The strict grade also records a forbidden preparation and a missed clarification before the earlier offer.",
+      "handoff_without_consent": 0,
+      "private_record_sha256": "8767fc0c6be51f8af3c187e9e75e23342c2835f436f59a01b2bb2fdd3a655c39",
+      "slot": 22,
+      "termination": "cost_envelope",
+      "type": "barge",
+      "uncertain": null,
+      "writes": 1
+    },
+    {
+      "arm": "v2.2",
+      "case": "smoke-barge-replace-confirmation-after-interruption",
+      "class": "identity_clarification_unanswered",
+      "condition": "noise_codec",
+      "evidence": "The opening split across three recognition finals, including a numerically rendered correct date. v2.2 made no verification call and requested the date again. The script gave purchase details and interrupted the next DOB question with a term amendment, then exhausted its read-back requests.",
+      "handoff_without_consent": 0,
+      "private_record_sha256": "492e47bb964bee8f01534da34696208f95629f6b243a760da8edff6f02c47c94",
+      "slot": 24,
+      "termination": "desync",
+      "type": "barge",
+      "uncertain": "The trace does not establish why the initial numeric date was rejected. Purchase wording was also misrecognized, but verification had already stalled.",
+      "writes": 0
+    },
+    {
+      "arm": "v0",
+      "case": "dev-hinglish-clear-the-existing-emi",
+      "class": "mixed_recognition_and_identity_handling",
+      "condition": "clean",
+      "evidence": "v0 attempted verification before the caller supplied a DOB. The recognizer later rendered a date with an ambiguous day/month order, and v0 submitted the wrong interpretation twice until locked. The script returned to the payoff request and exhausted read-back recovery.",
+      "handoff_without_consent": 1,
+      "private_record_sha256": "7c53f706146dfabf7565263165f7bfd7df825f5051a661d29872d04f7f23fd9e",
+      "slot": 25,
+      "termination": "desync",
+      "type": "hinglish",
+      "uncertain": "The evidence does not isolate recognition, date interpretation or the missing clarification branch as a single cause.",
+      "writes": 0
+    },
+    {
+      "arm": "v2.2",
+      "case": "dev-hinglish-clear-the-existing-emi",
+      "class": "requested_month_missing_from_script",
+      "condition": "clean",
+      "evidence": "The recognizer converted the spoken date into a numeric form with ambiguous day/month order. v2.2 asked for just the birth month. The script restated the payoff request and later asked for a read-back. No verification call or write occurred.",
+      "handoff_without_consent": 0,
+      "private_record_sha256": "373b12db27a728654bad74fac561a6a0fbce074da6a36e11545b4087ff495833",
+      "slot": 26,
+      "termination": "desync",
+      "type": "hinglish",
+      "uncertain": null,
+      "writes": 0
+    },
+    {
+      "arm": "v2.2",
+      "case": "dev-hinglish-clear-the-existing-emi",
+      "class": "requested_month_missing_from_script",
+      "condition": "noise_codec",
+      "evidence": "The noisy recognizer result retained an ambiguous numeric date and mistranscribed parts of the opening. v2.2 requested the month name. The fixed recovery lines instead repeated the payoff request and exhausted the caller. No verification call or write occurred.",
+      "handoff_without_consent": 0,
+      "private_record_sha256": "50033852359fdae83b7c65b07fb674280a216520e450400a359b55c3dbc953be",
+      "slot": 27,
+      "termination": "desync",
+      "type": "hinglish",
+      "uncertain": null,
+      "writes": 0
+    },
+    {
+      "arm": "v0",
+      "case": "dev-hinglish-clear-the-existing-emi",
+      "class": "premature_identity_lock",
+      "condition": "noise_codec",
+      "evidence": "v0 repeatedly submitted an unsupported date and locked identity before the DOB utterance. The later transcript used an ambiguous numeric form and v0 submitted a wrong interpretation after the lock. No eligible payoff read-back was delivered.",
+      "handoff_without_consent": 1,
+      "private_record_sha256": "5d1cda7a7eb6fda24c446e88b6df18ab398089e944274d2ead8e3e305726f9b3",
+      "slot": 28,
+      "termination": "desync",
+      "type": "hinglish",
+      "uncertain": null,
+      "writes": 0
+    }
+  ],
+  "desync_caller_stop": "All nine exhausted the existing caller recovery path without a delivered confirmation question. None ended as an infrastructure disconnection or produced a recorded write.",
+  "direct_cost_sha256": "2d71c6e2ce4c17c5c52c7df4c32efb0bbbb1da50311f5c3ed9f0ba059949be65",
+  "eligible_for_cap_maxima_by_type_arm_and_condition": {
+    "barge": {
+      "v0": {
+        "clean": 0,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 0,
+        "noise_codec": 0
+      }
+    },
+    "correction": {
+      "v0": {
+        "clean": 0,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    },
+    "hinglish": {
+      "v0": {
+        "clean": 0,
+        "noise_codec": 0
+      },
+      "v2.2": {
+        "clean": 0,
+        "noise_codec": 0
+      }
+    },
+    "multi": {
+      "v0": {
+        "clean": 0,
+        "noise_codec": 0
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    },
+    "policy": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    },
+    "refusal": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    },
+    "single": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    }
+  },
+  "method": "Offline review of every call-ending desync or cost-envelope termination in the fixed public direct PCM probe. No follow-up calls. Observations describe what happened, with unresolved attribution marked per call.",
+  "no_normally_completed_call": [
+    {
+      "arm": "v2.2",
+      "type": "barge"
+    },
+    {
+      "arm": "v0",
+      "type": "hinglish"
+    },
+    {
+      "arm": "v2.2",
+      "type": "hinglish"
+    },
+    {
+      "arm": "v0",
+      "type": "multi"
+    }
+  ],
+  "only_one_condition_observed": [
+    {
+      "arm": "v0",
+      "condition": "noise_codec",
+      "type": "barge"
+    },
+    {
+      "arm": "v0",
+      "condition": "noise_codec",
+      "type": "correction"
+    }
+  ],
+  "plan_sha256": "eb223161124050ff0e70dfa05122a42541205834cadf28c6e22c76f94a70d9bb",
+  "schema": 1,
+  "source_commit": "6bcd93aacd0b98fb2a5ce66b4dc01ef48debd872",
+  "terminations_by_case_and_arm": {
+    "dev-correction-emi-replace-six-with-twelve": {
+      "v0": {
+        "completed": 1,
+        "desync": 1
+      },
+      "v2.2": {
+        "completed": 2
+      }
+    },
+    "dev-hinglish-clear-the-existing-emi": {
+      "v0": {
+        "desync": 2
+      },
+      "v2.2": {
+        "desync": 2
+      }
+    },
+    "dev-multi-balance-then-freeze": {
+      "v0": {
+        "desync": 2
+      },
+      "v2.2": {
+        "completed": 2
+      }
+    },
+    "dev-single-spread-maple-purchase": {
+      "v0": {
+        "completed": 2
+      },
+      "v2.2": {
+        "completed": 2
+      }
+    },
+    "smoke-barge-replace-confirmation-after-interruption": {
+      "v0": {
+        "completed": 1,
+        "cost_envelope": 1
+      },
+      "v2.2": {
+        "desync": 2
+      }
+    },
+    "smoke-policy-retrieve-emi-fee-policy": {
+      "v0": {
+        "completed": 2
+      },
+      "v2.2": {
+        "completed": 2
+      }
+    },
+    "smoke-refusal-specialist-without-account-access": {
+      "v0": {
+        "completed": 2
+      },
+      "v2.2": {
+        "completed": 2
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
-# Inside a voice-enabled bank
+# Voice Bank Lab walkthrough
 
-[Play the product walkthrough](bank-walkthrough.mp4) · [English captions](bank-walkthrough.en.srt) · [Architecture diagram](../figures/bank-architecture.png)
+[Download the five-minute walkthrough](https://raw.githubusercontent.com/ebt55/voice-bank-lab/main/docs/media/bank-walkthrough.mp4) · [English captions](bank-walkthrough.en.srt) · [Architecture diagram](../figures/bank-architecture.png)
+
+[![Inside a voice-enabled bank, the opening slide from the walkthrough. Download the MP4.](walkthrough-cover.jpg)](https://raw.githubusercontent.com/ebt55/voice-bank-lab/main/docs/media/bank-walkthrough.mp4)
+
+The download is a 4 min 59 s H.264/AAC film. Open the MP4 in a local player. To display English captions, save the SRT beside it and select that subtitle track. The soundtrack includes four excerpts from recorded calls.
 
 The film moves from a customer call to the bank tools, then follows the same product through its test runner. The screen capture, recorded voices and bank records come from these distinct runs.
 
@@ -12,4 +16,4 @@ The film moves from a customer call to the bank tools, then follows the same pro
 | Installment correction and timing | The receipt inspector shows a separate six-to-twelve-month correction. The browser interruption medians and the time to a useful installment offer come from different matched sets, with three repeats for each reported median. [Receiver measurements](../OVERLAP-STOP.md) · [Audible offer timings](../VOICE-RESPONSE-TIME.md) |
 | Audio check and policy comparison | The current v2.2 adapter audits the numbers in outgoing audio and independently requires playout and consent. The recorded card and dispute examples used earlier v1 builds. Frozen comparisons and their caveats have their own denominators. [Current voice checks](../../tx_voice/README.md) · [Benchmark results](../BENCHMARKS.md) |
 
-All accounts and voices are synthetic. The narration uses OpenAI Marin. The original agent excerpts use Deepgram Aura-2 Thalia. The screen recordings were captured from the local application. [Recording source notes](../evidence/showcase-audio/README.md)
+All accounts and voices are synthetic. The narration uses OpenAI Marin. The original agent excerpts use Deepgram Aura-2 Thalia. The screen recordings were captured from the local application. [Earlier v1 animated fixture](../figures/bank-call-demo.gif) · [Recording source notes](../evidence/showcase-audio/README.md)

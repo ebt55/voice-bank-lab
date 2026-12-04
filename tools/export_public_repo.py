@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 import os
 from pathlib import Path
@@ -26,6 +26,11 @@ from tools import verify_frozen_archive as frozen
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_EXPORT_MANIFEST = Path("docs/evidence/public-export-manifest.json")
 PRIVATE_ACQUISITION_COMMIT = "089b3bdd2c5d767f4c7af4edc461cbd5e330928a"
+PUBLIC_CLEAN_ROOT = "71b7f58605f5566072cb4b566837538bcd72a215"
+PUBLIC_RELEASE_AUTHOR = "Voice Bank Lab Release"
+PUBLIC_SNAPSHOT_EMAIL = "release@voice-agent-battery.invalid"
+PUBLIC_SNAPSHOT_SUBJECT = "Initial clean-history public export (Option B)"
+PUBLIC_PROMOTION_SUBJECT = "Publish the reviewed Voice Bank Lab release"
 EXPECTED_SHARED_RUNTIME = frozen.SHARED
 PROVENANCE = {
     "history_commit": "f56a319d1be1371a91dbfc748c8d79899f419a3d",
@@ -57,6 +62,53 @@ def is_public_clean_export(root: Path = ROOT) -> bool:
         return False
     return subprocess.run(["git", "-C", str(root), "cat-file", "-e", PRIVATE_ACQUISITION_COMMIT + "^{commit}"],
                           capture_output=True).returncode != 0
+
+
+def promotion_message(snapshot_commit: str, snapshot_tree: str) -> str:
+    return (f"{PUBLIC_PROMOTION_SUBJECT}\n\nPublic-Snapshot-Commit: {snapshot_commit}\n"
+            f"Public-Snapshot-Tree: {snapshot_tree}")
+
+
+def snapshot_commit_id(snapshot_tree: str, timestamp: int) -> str:
+    """Compute the standalone export identity from its tree and deterministic commit metadata."""
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", snapshot_tree):
+        raise ValueError("Invalid public snapshot tree")
+    identity = f"{PUBLIC_RELEASE_AUTHOR} <{PUBLIC_SNAPSHOT_EMAIL}> {timestamp} +0000"
+    raw = (f"tree {snapshot_tree}\nauthor {identity}\ncommitter {identity}\n\n"
+           f"{PUBLIC_SNAPSHOT_SUBJECT}\n").encode()
+    digest = sha1 if len(snapshot_tree) == 40 else sha256
+    return digest(b"commit " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def validate_public_history(checkout: Path, *, clean_root: str | None = None,
+                            require_clean_root: bool = False) -> int:
+    if git(checkout, "rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise ValueError("Public verification requires complete Git history")
+    head = commit_id(checkout, "HEAD")
+    root = PUBLIC_CLEAN_ROOT if clean_root is None else clean_root
+    lines = git(checkout, "rev-list", "--parents", "--topo-order", "--all").decode().splitlines()
+    ancestry = [line.split() for line in lines]
+    if ancestry == [[head]] and (not require_clean_root or head == root):
+        return 1
+    if (not ancestry or ancestry[0][0] != head or ancestry[-1] != [root]
+            or any(child[1:] != [parent[0]] for child, parent in zip(ancestry, ancestry[1:]))):
+        raise ValueError("Expected a standalone public root or a linear chain from the approved clean root")
+
+    commits = {entry[0] for entry in ancestry}
+    with objects(checkout) as read:
+        for commit, _ in ancestry[:-1]:
+            _, raw = read(commit)
+            header, _, message = raw.partition(b"\n\n")
+            fields = header.splitlines()
+            snapshot_tree = fields[0].removeprefix(b"tree ").decode("ascii")
+            committer = next((field for field in fields if field.startswith(b"committer ")), b"")
+            stamp = re.search(rb" (\d+) \+0000$", committer)
+            if stamp is None:
+                raise ValueError("Promoted commit does not identify its independently checked snapshot tree")
+            snapshot = snapshot_commit_id(snapshot_tree, int(stamp[1]))
+            if snapshot in commits or message != promotion_message(snapshot, snapshot_tree).encode() + b"\n":
+                raise ValueError("Promoted commit does not identify its independently checked snapshot tree")
+    return len(ancestry)
 
 
 def scrub_text_payload(text: str, *, ext: str, stats: dict) -> tuple[str, bool]:
@@ -169,7 +221,7 @@ def public_document(path, raw, private):
         # These are private operations logs. Their public counterparts link to the actual reviewer entry points.
         base = "docs/" if "/" not in path else ""
         root = "../" if "/" in path else ""
-        return (f"# Public release and verification\n\nThis single-commit review copy was generated from the "
+        return (f"# Public release and verification\n\nThis review copy was generated from the "
                 f"source revision in the [release manifest]({base}evidence/public-export-manifest.json). "
                 f"The [results]({base}BENCHMARKS.md) and [verification guide]({base}VERIFICATION.md) "
                 f"describe the runnable checks and the evidence available here.\n\n"
@@ -298,11 +350,11 @@ def assemble(staged, root, source):
         if entry.mode == "100755":
             git(staged, "update-index", "--chmod=+x", "--", entry.path)
     date = str(when) + " +0000"
-    env = dict(os.environ, GIT_AUTHOR_NAME="Voice Bank Lab Release", GIT_COMMITTER_NAME="Voice Bank Lab Release",
-               GIT_AUTHOR_EMAIL="release@voice-agent-battery.invalid", GIT_COMMITTER_EMAIL="release@voice-agent-battery.invalid",
+    env = dict(os.environ, GIT_AUTHOR_NAME=PUBLIC_RELEASE_AUTHOR, GIT_COMMITTER_NAME=PUBLIC_RELEASE_AUTHOR,
+               GIT_AUTHOR_EMAIL=PUBLIC_SNAPSHOT_EMAIL, GIT_COMMITTER_EMAIL=PUBLIC_SNAPSHOT_EMAIL,
                GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
-    subprocess.run(["git", "-C", str(staged), "-c", "commit.gpgsign=false", "commit", "-q", "-m",
-                    "Initial clean-history public export (Option B)"], check=True, capture_output=True, env=env)
+    subprocess.run(["git", "-C", str(staged), "-c", "commit.gpgsign=false", "-c", "i18n.commitEncoding=UTF-8",
+                    "commit", "-q", "-m", PUBLIC_SNAPSHOT_SUBJECT], check=True, capture_output=True, env=env)
     if git(staged, "remote").strip() or git(staged, "rev-list", "--all", "--count").strip() != b"1":
         raise ValueError("A newly staged release must have one commit and zero remotes")
     if sorted(git(staged, "ls-files", "-z").decode().split("\0")[:-1]) != expected_files:
@@ -331,13 +383,17 @@ def export_clean_repo(out_dir, *, root=ROOT, force=False, source="HEAD"):
 
 def verify_clean_export(out_dir, *, source=None, source_root=ROOT):
     dest = Path(out_dir).resolve()
-    if not is_public_clean_export(dest) or git(dest, "rev-list", "--all", "--count").strip() != b"1":
-        raise ValueError("Expected exactly one public commit")
+    if not is_public_clean_export(dest):
+        raise ValueError("Expected an independent clean public export")
+    commit_count = validate_public_history(dest)
     if git(dest, "status", "--porcelain", "--untracked-files=normal").strip():
         raise ValueError("The public checkout must be unmodified")
     manifest = json.loads((dest / PUBLIC_EXPORT_MANIFEST).read_bytes())
     if source is not None and manifest["source_commit"] != commit_id(source_root, source):
         raise ValueError("The candidate was generated from a different source revision")
+    privacy_checks = check_secrets.public_report(dest)
+    if any(result["flagged"] for result in privacy_checks.values()):
+        raise ValueError("Invoking public verifier found private material: " + json.dumps(privacy_checks))
     venv = dest / ".venv"
     modules = dest / "web/node_modules"
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -416,6 +472,7 @@ def verify_clean_export(out_dir, *, source=None, source_root=ROOT):
         raise RuntimeError("Incomplete or inconsistent review gate summary")
     skipped = [g["name"] for g in groups if g["status"] == "skipped"]
     return {"verified": True, "source_commit": manifest["source_commit"], "export_commit": commit_id(dest, "HEAD"),
+            "commit_count": commit_count, "invoking_privacy_checks": privacy_checks,
             "configured_remotes": len(git(dest, "remote").splitlines()),
             "checks_passed": len(results), "checks": results, "review_group_counts": counts,
             "core_python_tests": next(g["tests_run"] for g in groups if g["name"] == "python"),

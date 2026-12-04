@@ -108,6 +108,13 @@ def report(scanned, problems):
     return {"screened": scanned, "flagged": len(problems), "classes": dict(sorted(counts.items()))}
 
 
+def public_report(root):
+    return {
+        "tracked_worktree": report(*inspect_tree(root, True)),
+        "all_git_objects": report(*inspect_objects(root)),
+    }
+
+
 def scan(strict_public=None, file_list=None, *, git_objects=False):
     import json
     if strict_public is None:

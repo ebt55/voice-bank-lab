@@ -1,5 +1,9 @@
 # Call budget
 
+## December 4 pricing check
+
+Deepgram lists Nova-3 streaming at **$0.0048/minute monolingual** and **$0.0058/minute multilingual** on pay as you go. Aura-2 is **$0.030 per 1,000 input characters**. The approved reservation table continues to reserve recognition at its historical $0.0092/minute ceiling. Use posted debits and actual usage to quote a new study. A reservation is the maximum tied up before settlement. [Deepgram pricing](https://deepgram.com/pricing) · [Reservation code](../runner/budget.py)
+
 ## Public matched-input diagnostic · 2 December 2026
 
 The owner approved up to $2.50 in existing calibration credit for 78 conversations and source preparation. The enrolled first attempts reserve $0.408186 for the model and $1.400750024 for conversation speech. Source preparation has a $0.25 allocation and the remaining $0.441063976 covers infrastructure retries. The existing per-source and calibration ceilings apply. Preserving full reservations for unconfirmed requests prevents a retry from silently reusing spent credit. The five newly rendered lines totaled 782 normalized characters after digit expansion and cost $0.011730. Pre-recognition matched all 86 requests and 458.742 processed seconds to the $0.04331306 posted debit. Conversation speech settled at $0.43181478 for 27 attempts. Terminal model charges were $0.11505820, with at most $0.00482260 outstanding for the one prior infrastructure attempt. The whole diagnostic accounts for $0.60191604 in observed charges, or $0.60673864 with the outstanding reservation. [Settled units and exact coverage](evidence/matched-input/billing.json) [Protocol and enrollment](evidence/matched-input/protocol.json)

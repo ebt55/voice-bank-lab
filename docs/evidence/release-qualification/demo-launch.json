@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "platform": "Windows",
+  "test_level": "fake-tested",
+  "scope": "Native launcher lifecycle in live mode, without a call",
+  "source_commit": "546d0b901762e3b0074c789d8cab7a789ab0ba35",
+  "launcher_fix_commit": "ded97dfef236cf95c1f831b1cb3e9a577042526a",
+  "git_tracked_dirty": true,
+  "launcher_sources_sha256_lf": {
+    "run.cmd": "057dddcbfcee67454ac4472f150309db61040603c881db75c64e07bcb61b8978",
+    "tools/launch.py": "e1c5fc3d23ba0ea901c1459bda5b3b3cd8e1fed87bed4f07f25e8a009a0fd4b7",
+    "tools/v2_live_demo.py": "f68dca4216d5b817ffdb57e0285f68551f85aeff1ea902857daffa6d0d7d77a4"
+  },
+  "frontend_build_inputs_sha256": "2c1b2af567f659ec5040976510cfbfc4c3109fde2d98b44fcfaabe48474b1c01",
+  "command": ".\\run.cmd demo-v2 --live --no-browser --port 59978 --frontend-port 59979",
+  "credential_mode": "nonsecret placeholders",
+  "loopback_host": "127.0.0.1",
+  "backend_health": {
+    "http_status": 200,
+    "mode": "live",
+    "connection_check": true,
+    "loopback_relay": true
+  },
+  "frontend": {
+    "path": "/call?source=microphone",
+    "http_status": 200,
+    "browser": "Chrome 158.0.8127.107",
+    "title": "Voice Bank Lab",
+    "source": "microphone",
+    "status": "Idle",
+    "start_call_enabled": true,
+    "check_connection_visible": true,
+    "page_errors": 0,
+    "unexpected_requests": 0,
+    "settings_http_status": 200,
+    "settings": {
+      "supported": true,
+      "loopback_relay": true
+    }
+  },
+  "call_started": false,
+  "provider_requests": 0,
+  "journal_before": {
+    "spend": 0,
+    "owner_tickets": 0,
+    "owner_windows": 0,
+    "speech_submissions": 0
+  },
+  "journal_after": {
+    "spend": 0,
+    "owner_tickets": 0,
+    "owner_windows": 0,
+    "speech_submissions": 0
+  },
+  "test_tree_stopped": true,
+  "ports_closed": true
+}

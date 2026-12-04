@@ -5,7 +5,7 @@ import Inspector from "./inspector";
 import TransactionSpans from "./transaction-spans";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Spoken transaction receipts · Bank voice lab" };
+export const metadata = { title: "Spoken transaction receipts · Voice Bank Lab" };
 
 export default async function ReceiptsPage() {
   let cases: RecordedCase[];

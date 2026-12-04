@@ -22,6 +22,8 @@ jobs:
       - run: python -m pip install -r requirements.txt soundfile==0.13.1
       - if: runner.os == 'Linux'
         run: python -m pip install -r requirements-voice.txt --constraint tools/probe/constraints-linux-webrtc.txt opentelemetry-proto==1.38.0
+      - if: runner.os == 'Windows'
+        run: python -m pip install -r tools/probe/requirements-windows.txt -r requirements-voice.txt opentelemetry-proto==1.38.0
       - name: Verify encrypted loopback audio
         if: runner.os == 'Linux'
         run: python -m unittest tests.test_voice_panel_network.LoopbackPacketLossTests
@@ -44,10 +46,7 @@ jobs:
           fi
       - if: steps.public_export.outputs.clean == 'true'
         run: python tools/check_secrets.py --strict-public
-      - if: runner.os == 'Windows'
-        run: python -m tests.ci_voice --allow-voice-skips
-      - if: runner.os == 'Linux'
-        run: python -m tests.ci_voice
+      - run: python -m tests.ci_voice
       - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
         run: python web/check_receipt_journey.py --recheck --out docs/evidence/spoken-receipts
       - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'

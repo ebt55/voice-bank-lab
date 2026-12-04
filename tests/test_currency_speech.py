@@ -1,11 +1,13 @@
 """Currency rendering at the transactional agent's synthesis and read-back boundaries."""
 
 import asyncio
+from contextlib import closing
 from importlib.util import find_spec
 import unittest
 from unittest.mock import patch
 
-from tx_voice import format_for_tts
+from runner.calls import simulation_bank_options
+from tx_voice import ReadbackNumberGate, TxBank, format_for_tts
 
 
 class RupeeFormattingTest(unittest.TestCase):
@@ -32,6 +34,62 @@ class RupeeFormattingTest(unittest.TestCase):
                "IDs SPINR123, TX-INR-2026, INR123-A, ref_INR200, INR.csv, INR/USD, Rs, RS-123. "
                "INR 12,34 or ₹1.123 or ₹10ABC.")
         self.assertEqual(format_for_tts(raw), raw)
+
+
+class CurrencyTokenAuditTest(unittest.TestCase):
+    def test_malformed_amounts_dont_match_a_shorter_numeric_tail(self):
+        gate = ReadbackNumberGate()
+        for frame in ("I will convert {} into a 6-month EMI.", "The fee is {}. Do you confirm?"):
+            for token in ("1,99 rupees", "2,99 rupees", "1,99.00 rupees", "1,99 rupees and zero paise",
+                          "1,99.00", "1,,99 rupees", "INR 99,,1", "99.00,1", "1, INR 99.00", "99 rupees, 1",
+                          "1, 99 rupees", "one 99.00 rupees"):
+                with self.subTest(frame=frame, token=token):
+                    verdict = gate.verify_transcript(frame.format("INR 99.00"), frame.format(token))
+                    self.assertFalse(verdict.verified, verdict)
+
+        verdict = gate.verify_transcript("The fee is INR 1,99.00.", "The fee is 99 rupees.")
+        self.assertEqual(verdict.reason, "unparsed_expected_commitments")
+        for expected, malformed in (("INR 0.99", "1,99 paise"), ("INR 9900000.00", "1,99 lakh"),
+                                    ("USD 99.00", "1,99.00 dollars")):
+            with self.subTest(malformed=malformed):
+                self.assertFalse(gate.verify_transcript(f"Pay {expected}.", f"Pay {malformed}.").verified)
+
+    def test_comma_separated_expected_terms_date_and_card_are_preserved(self):
+        gate = ReadbackNumberGate()
+        expected = "Card ending in two zero zero one, INR 1234567.89, six months, 12 November 2026."
+        for amount in ("12,34,567.89 rupees", "1,234,567.89 rupees", "12,34,567 rupees and 89 paise", "Rs.1,234,567.89"):
+            with self.subTest(amount=amount):
+                verdict = gate.verify_transcript(expected, f"Card ending in 2001, {amount}, 6 months, November 12, 2026.")
+                self.assertTrue(verdict.verified, verdict.missing)
+
+        verdict = gate.verify_transcript("The fee is INR 99.00.", "The fee is 99 rupees, 1.")
+        self.assertEqual(verdict.missing, [{"kind": "extra_digits_next_to_amount", "value": "1"}])
+
+    def test_bank_emi_offer_without_and_with_malformed_grouping(self):
+        gate = ReadbackNumberGate()
+        options = simulation_bank_options({"id": "currency-comma-emi", "subject": "C018", "calling_from": "registered"})
+        with closing(TxBank(**options)) as bank:
+            bank.enable_spoken_transactions(caller_identity=False)
+            self.assertTrue(bank.invoke("verify_identity", {"full_name": "", "date_of_birth": "1991-09-23",
+                                                            "mobile_last4": ""})["ok"])
+            before = bank.snapshot()
+            proposal = bank.invoke("convert_to_emi", {"transaction_id": "TX-C018-1", "term_months": 12})
+            self.assertTrue(proposal["ok"], proposal)
+            expected = proposal["readback"]
+            spoken = format_for_tts(expected)
+            self.assertIn("14,635 rupees and 24 paise into a 12-month E.M.I.", spoken)
+            self.assertTrue(gate.verify_transcript(expected, spoken).verified)
+            corrupted = spoken.replace("14,635 rupees and 24 paise", "123,14,635 rupees and 24 paise", 1)
+            verdict = gate.verify_transcript(expected, corrupted)
+            self.assertFalse(verdict.verified, verdict)
+            bank.on_played(expected, readback_audit=verdict.to_dict())
+            bank.on_caller("Yes, please go ahead.")
+            self.assertFalse(bank.invoke("commit_action", {"proposal_id": proposal["proposal_id"]})["ok"])
+            self.assertEqual(bank.snapshot(), before)
+
+            # These descriptive words are outside the numeric gate's scope.
+            self.assertTrue(gate.verify_transcript(expected, spoken.replace("Skyloom Appliances", "Other Store")).verified)
+            self.assertTrue(gate.verify_transcript("Block card ending in 2001.", "Unblock card ending in 2001.").verified)
 
 
 VOICE_INSTALLED = all(find_spec(module) is not None for module in ("pipecat", "webrtcvad", "numpy"))

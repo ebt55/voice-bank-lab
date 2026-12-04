@@ -41,6 +41,12 @@ $env:HF_HUB_OFFLINE = '1'
 
 ## Check what was heard and what changed
 
+In a fully installed public clone, `python -B -m tools.export_public_repo --verify` checks clean release ancestry, code fingerprints, evidence, and the runnable test groups. For a privacy-only check, run `python -B -m tools.check_secrets --strict-public --git-objects`. Both operate locally. [Verification implementation](../tools/export_public_repo.py)
+
+The documented Windows live command was exercised end to end with placeholder keys. The backend reported live mode and Chrome loaded the microphone page with **Start call** enabled. The test stopped before a call, observed zero tickets and verified both loopback listeners closed. The serial Chrome panel separately exercised real speech and model services. [Launcher receipt](evidence/release-qualification/demo-launch.json) · [Measured calls](evidence/release-qualification/README.md)
+
+The historical one-call receipt pilot has a portable launcher. Run `python -B -m tools.receipt_model_journey` from the installed checkout for a free dry plan. Its paid mode requires that checkout's existing credit-only ledger. The original driver keeps its home-relative installation label because its bytes are part of the frozen runtime. [Portable launcher](../tools/receipt_model_journey.py) · [Frozen file manifest](evidence/frozen-source-manifest.json)
+
 | Command after installation | What it verifies |
 | --- | --- |
 | `& $reviewPython -B -m tools.showcase_audio --check` | Verifies the listening files against their stored recognizer inputs. The archive includes a Whisper record for all 34 shipped media files and an independent Nemotron record for 22, including both encodings of each new rupee illustration. [Audio inventory and transcripts](evidence/showcase-audio/README.md) |

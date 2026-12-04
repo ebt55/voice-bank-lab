@@ -71,6 +71,7 @@ from runner.calls import (
     text_call as baseline_text_call,
 )
 from runner.cap_policy import for_type
+from runner.heldout_binding import HeldoutWorkerBinding, bind_heldout_worker
 from runner.journal import run_lock
 from runner.packaudit import inspect_folder
 from runner.paired import check_paths, parse_conditions
@@ -148,6 +149,37 @@ def v2_source_hashes(root: Path = ROOT) -> dict[str, str]:
 
 def v2_code_sha256(root: Path = ROOT) -> str:
     return plan_sha256(v2_source_hashes(root))
+
+
+def _verify_heldout_worker(binding: HeldoutWorkerBinding, *, audio: bool) -> None:
+    from tx_voice.bank_guard import TxVoiceBank
+    from tx_voice.readback_gate import ReadbackNumberGate, compare_readback_numbers
+
+    entries = [
+        (run_heldout_live, "runner/v2_eval.py", "run_heldout_live"),
+        (v2_text_call, "runner/v2_eval.py", "v2_text_call"),
+        (agent_class_for("v0").respond, "agent/v0.py", "Agent.respond"),
+        (v2_agent_class().respond, "tx_voice/adapters/bank_v2.py", "AgentV2.respond"),
+        (TxVoiceBank.invoke, "tx_voice/bank_guard.py", "_TxBankGuardMixin.invoke"),
+        (compare_readback_numbers, "tx_voice/readback_gate.py", "compare_readback_numbers"),
+    ]
+    if audio:
+        from agent.voice.battery import _sources
+        from agent.voice.core import VoicePipeline
+        from agent.voice.providers import deepgram_services
+
+        entries.extend((
+            (v2_audio_call, "runner/v2_eval.py", "v2_audio_call"),
+            (_v2_audio_call_async, "runner/v2_eval.py", "_v2_audio_call_async"),
+            (_sources, "agent/voice/battery.py", "_sources"),
+            (deepgram_services, "agent/voice/providers.py", "deepgram_services"),
+            (ReadbackNumberGate.audit_pcm_sync, "tx_voice/readback_gate.py", "ReadbackNumberGate.audit_pcm_sync"),
+            (VoicePipeline.__init__, "agent/voice/core.py", "VoicePipeline.__init__"),
+            (v2_pipeline_class().__init__, "tx_voice/pipecat_pipeline.py", "TxVoicePipeline.__init__"),
+        ))
+    binding.verify_imports()
+    for entry in entries:
+        binding.verify_entry(*entry)
 
 
 # ---------------------------------------------------------------------------
@@ -552,6 +584,9 @@ def v2_audio_call(
         raise ValueError("Speech recognition overrides are restricted to known fixture nodes")
     path = Path(noise_path) if noise_path is not None else DEFAULT_NOISE
     sources = _sources(scenario, meta, cache_dir, live, path)
+    if live and "case_wavs_sha256" in meta:
+        observed = {node: evidence["source_wav_sha256"] for node, (_, evidence) in sources.items()}
+        check(observed == meta["case_wavs_sha256"], "Held-out worker loaded different caller WAVs from the sealed plan")
     call_meta = {**meta, "origin": "synthetic" if live else "fake"}
     with provider_lease(ledger, prepaid_ticket(meta)) if live else nullcontext():
         return asyncio.run(
@@ -1897,6 +1932,7 @@ def build_heldout_aggregate(
         "profile_sha256": config.get("profile_sha256"),
         "shared_runtime_sha256": config.get("shared_runtime_sha256"),
         "v2_code_sha256": config.get("v2_code_sha256"),
+        **({"worker_runtime_sha256": config["worker_runtime_sha256"]} if "worker_runtime_sha256" in config else {}),
         "caller_audio_sha256": config.get("caller_audio_sha256"),
         "planned_calls": scenarios_planned * repeats * len(conditions) * 2,
         "terminal_calls": len(rows),
@@ -2054,11 +2090,16 @@ def run_heldout_live(
 
     check(1 <= workers <= 4, "Use one to four paid audio workers")
     check_paths({"v0": v0_root, "v2": v2_root}, (pack_path, cache_dir, output_dir))
+    binding = bind_heldout_worker(root, v2_root, noisy=bool({"noise", "noise_codec"}.intersection(conditions)))
+    uses_audio = any(condition != "text" for condition in conditions)
+    _verify_heldout_worker(binding, audio=uses_audio)
     profile = committed_profile(root)
     compatible_checkout(root, v0_root, "v0")
     v0_commit = frozen_code(v0_root, "v0", exact_head=True)
     v2_commit = _git_head(v2_root)
-    v2_hash = v2_code_sha256(v2_root)
+    v2_sources = {name: digest for name, digest in binding.sources.items()
+                  if name == "runner/v2_eval.py" or name.startswith("tx_voice/")}
+    v2_hash = plan_sha256(v2_sources)
 
     files, pack, errors = inspect_folder(pack_path)
     check(not errors, "External held-out pack validation failed")
@@ -2071,7 +2112,8 @@ def run_heldout_live(
     waveforms = sealed_wavs(pack, cache_dir)
     audio_sha = plan_sha256(waveforms)
     jobs = paired_v0_v2_jobs(pack, conditions=conditions, repeats=repeats)
-    v2_profile_sha = plan_sha256({"luna_profile_sha256": profile["profile_sha256"], "v2_code_sha256": v2_hash})
+    v2_profile_sha = plan_sha256({"luna_profile_sha256": profile["profile_sha256"], "v2_code_sha256": v2_hash,
+                                 "worker_runtime_sha256": binding.sha256})
     base_cfg = job_config(profile)
     config = {
         **base_cfg,
@@ -2081,6 +2123,7 @@ def run_heldout_live(
         "pack_sha256": pack_digest,
         "v2_code_sha256": v2_hash,
         "v2_profile_sha256": v2_profile_sha,
+        "worker_runtime_sha256": binding.sha256,
         "caller_audio_sha256": audio_sha,
         "conditions": list(conditions),
         "repeats": repeats,
@@ -2091,6 +2134,7 @@ def run_heldout_live(
         "pack_sha256": pack_digest,
         "profile_sha256": profile["profile_sha256"],
         "v2_code_sha256": v2_hash,
+        "worker_runtime_sha256": binding.sha256,
         "caller_audio_sha256": audio_sha,
         "conditions": list(conditions),
         "repeats": repeats,
@@ -2113,8 +2157,11 @@ def run_heldout_live(
         "v0_commit": v0_commit,
         "v2_commit": v2_commit,
         "v2_code_sha256": v2_hash,
+        "worker_runtime_sha256": binding.sha256,
         "shared_runtime_sha256": profile["shared_runtime_sha256"],
     }
+    binding.verify()
+    _verify_heldout_worker(binding, audio=uses_audio)
     if plan_only:
         return brief
     if expect_plan != plan_digest:
@@ -2179,6 +2226,7 @@ def run_heldout_live(
                     **assignment_fields(scenario),
                     "agent_version": ver,
                     "frozen_commit": config["frozen_commits"][ver],
+                    "worker_runtime_sha256": binding.sha256,
                     "case_wavs_sha256": waveforms[scenario["id"]],
                     "call_id": f"{run_id}-{i + 1}",
                     "condition": cond,
@@ -2190,6 +2238,8 @@ def run_heldout_live(
 
             def run_one(i: int, attempt_num: int):
                 case, cond, _ = jobs[i]
+                binding.verify()
+                _verify_heldout_worker(binding, audio=cond != "text")
                 scenario = {k: v for k, v in case.items() if k != "_version"}
                 meta = build_meta(i, attempt_num)
                 started = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
@@ -2213,7 +2263,11 @@ def run_heldout_live(
                         ledger=ledger,
                         cache_dir=cache_dir,
                         output_dir=output_dir,
+                        noise_path=binding.noise_path,
                     )
+                check(row.get("agent_version") == meta["agent_version"]
+                      and row.get("worker_runtime_sha256") == binding.sha256,
+                      "Held-out worker record has a different arm or runtime fingerprint")
                 amount = model_amount(row, set())
                 row.update(
                     llm_nusd=amount,

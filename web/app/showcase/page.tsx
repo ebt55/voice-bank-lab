@@ -2,7 +2,7 @@ import ShowcaseClient from "./ShowcaseClient";
 import { readerMarkup } from "./reader";
 
 export const metadata = {
-  title: "The voice dropped ₹1,000. The test passed. · Voice Agent Battery",
+  title: "The voice dropped ₹1,000. The test passed. · Voice Bank Lab",
   description: "Compare independently authored synthetic callers, hear normalized offers in rupees and paise, and inspect the original simulated bank outcomes.",
 };
 

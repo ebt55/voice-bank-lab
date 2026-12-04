@@ -299,7 +299,11 @@ class PublicExportTests(unittest.TestCase):
             (source / "docs").mkdir()
             (source / "docs/COST.md").write_bytes(payload)
             (source / "evidence.zip").write_bytes(_make_zip({"cost.md.gz": gzip.compress(payload, mtime=0)}))
+            executable = source / "verify.sh"
+            executable.write_bytes(b"#!/bin/sh\nexit 0\n")
+            executable.chmod(0o755)
             git(source, "add", "--all")
+            git(source, "update-index", "--chmod=+x", "verify.sh")
             git(source, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
             for tag in export_public_repo.FROZEN_TAGS:
                 git(source, "tag", tag)
@@ -316,8 +320,13 @@ class PublicExportTests(unittest.TestCase):
                 b = export_public_repo.export_clean_repo(base / "b", root=source, source=rev)
             self.assertEqual(a["export_commit"], b["export_commit"])
             self.assertEqual(a["source_commit"], rev)
+            snapshot_tree = git(base / "a", "rev-parse", "HEAD^{tree}").decode().strip()
+            stamp = int(git(base / "a", "show", "-s", "--format=%ct", "HEAD"))
+            self.assertEqual(export_public_repo.snapshot_commit_id(snapshot_tree, stamp), a["export_commit"])
             self.assertIn("First public version", (base / "a/README.md").read_text(encoding="utf-8"))
             self.assertFalse((base / "a/untracked.txt").exists())
+            self.assertTrue(git(base / "a", "ls-tree", "HEAD", "verify.sh").startswith(b"100755 blob"))
+            self.assertEqual(git(base / "a", "status", "--porcelain"), b"")
             expected = ("The account moved from [balance withheld] to [balance withheld]. "
                         f"The debit was {usd}0.77.\n").encode()
             self.assertEqual((base / "a/docs/COST.md").read_bytes(), expected)
@@ -328,7 +337,7 @@ class PublicExportTests(unittest.TestCase):
             self.assertIn("docs/evidence/chrome-misbehaving-benchmark-v22/summary.json", status)
             self.assertNotIn("Private operations notes", status)
             self.assertEqual(a["privacy_checks"]["tracked_worktree"], {
-                "screened": 8, "flagged": 0, "classes": {},
+                "screened": 9, "flagged": 0, "classes": {},
             })
             self.assertEqual(a["privacy_checks"]["all_git_objects"]["flagged"], 0)
             self.assertEqual(a["scrub_summary"]["prose_balance_readings_removed"], 2)

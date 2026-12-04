@@ -1,0 +1,61 @@
+{
+  "scope": "Superseded public browser harness qualification, before the final balanced plan. No task-effect estimate.",
+  "source_commit": "13e38eb9aee8b8956df23bb6d6508268fbe4564e",
+  "plan_sha256": "b650c8a4abe4613359f9eb2bcd4386255b63bb33b0e0234f3e3bd5f097927e87",
+  "original_plan_slots": 48,
+  "observed_browser_sessions": 2,
+  "openai_nusd": 2516100,
+  "deepgram_nusd": 25129990,
+  "slots_with_setup_files": [
+    {
+      "slot": 1,
+      "arm": "v0",
+      "case": "emi",
+      "observed": false,
+      "termination": "infrastructure",
+      "terminal_record": true,
+      "status": "no_reservation",
+      "openai_nusd": 0,
+      "deepgram_nusd": 0
+    },
+    {
+      "slot": 2,
+      "arm": "v2.2",
+      "case": "emi",
+      "observed": true,
+      "termination": "peer_disconnected",
+      "terminal_record": true,
+      "status": "settled",
+      "openai_nusd": 1771400,
+      "deepgram_nusd": 18348330
+    },
+    {
+      "slot": 3,
+      "arm": "v2.2",
+      "case": "policy",
+      "observed": true,
+      "termination": "completed",
+      "terminal_record": true,
+      "status": "settled",
+      "openai_nusd": 744700,
+      "deepgram_nusd": 6781660
+    },
+    {
+      "slot": 4,
+      "arm": "v0",
+      "case": "policy",
+      "observed": false,
+      "termination": "infrastructure",
+      "terminal_record": true,
+      "status": "no_reservation",
+      "openai_nusd": 0,
+      "deepgram_nusd": 0
+    },
+    {
+      "slot": 5,
+      "observed": false,
+      "terminal_record": false,
+      "status": "setup_only_at_stop"
+    }
+  ]
+}

@@ -126,7 +126,7 @@ function runStaticExport() {
 import "./style.css";
 
 export const metadata = {
-  title: "Voice Agent Battery · Paired policy evaluation",
+  title: "Voice Bank Lab · Paired policy evaluation",
   description:
     "Paired development and blind audio results, original recordings and simulated bank outcomes.",
 };

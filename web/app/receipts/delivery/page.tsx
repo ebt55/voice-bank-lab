@@ -4,7 +4,7 @@ import DeliveryPlayer from "./player";
 import LatencyComparison, { type LatencySummary } from "./latency-comparison";
 
 export const dynamic = "force-dynamic";
-export const metadata = {title: "Playback loss · Bank voice lab"};
+export const metadata = {title: "Playback loss · Voice Bank Lab"};
 
 type Cell = {model: string; condition: string; assigned: number; opportunity: number; passed: number;
   calls_with_sender_only_refusal: number; opportunities_without_model_commit_request: number;

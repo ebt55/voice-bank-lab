@@ -3,7 +3,7 @@ import {assetPath} from "../study-assets";
 import StudyView, {type Study, type IdentityComparison} from "./study-view";
 
 export const dynamic = "force-dynamic";
-export const metadata = {title: "Caller panel and guard comparison · Bank voice lab"};
+export const metadata = {title: "Caller panel and guard comparison · Voice Bank Lab"};
 
 async function evidence<T>(id: string, file: string): Promise<T | null> {
   const path = assetPath(id, file);

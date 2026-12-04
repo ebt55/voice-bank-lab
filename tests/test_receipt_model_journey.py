@@ -2,11 +2,34 @@
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch, sentinel
 
 
 @unittest.skipUnless(find_spec("pipecat"), "needs the voice environment")
 class BrowserModelFundingTests(unittest.TestCase):
+    def test_installed_ledger_is_portable_and_must_be_funded(self):
+        from tools import receipt_model_journey
+        from web import check_receipt_model_journey as journey
+
+        with TemporaryDirectory() as tmp, patch.object(journey, "project_ledger", return_value=sentinel.ledger) as load:
+            checkout = Path(tmp).resolve()
+            environment = {}
+            with (patch.object(journey, "ROOT", checkout),
+                  patch.object(receipt_model_journey, "os", SimpleNamespace(environ=environment)),
+                  patch.object(journey, "main", side_effect=journey.canonical_ledger)):
+                with self.assertRaisesRegex(AssertionError, "existing canonical credit-only ledger"):
+                    receipt_model_journey.main()
+                (checkout / "results/local").mkdir(parents=True)
+                (checkout / "results/.spend.sqlite").touch()
+                (checkout / "results/local/limits.json").write_text('{"credit_only": true}', encoding="utf-8")
+                self.assertIs(receipt_model_journey.main(), sentinel.ledger)
+                load.assert_called_once_with(calibration=True)
+                environment["VOICE_BATTERY_BILLING_ROOT"] = str(checkout / "other")
+                with self.assertRaisesRegex(AssertionError, "designated installed checkout"):
+                    receipt_model_journey.main()
+
     def test_uncertain_request_retains_one_ticket_and_cannot_be_relaunched(self):
         from runner.budget import Ledger, atomic_lines
         from web.check_receipt_model_journey import BATCH, CAP_NUSD, TICKET, reconcile, reserve_once, ticket_row

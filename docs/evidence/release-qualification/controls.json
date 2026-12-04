@@ -1,0 +1,42 @@
+{
+  "command": "python -B -m tests.offline_controls",
+  "source_commit": "f87ae37232cfb47a7e8af57dbf2b271638232e8f",
+  "full_control_report_sha256": "2faa290092db0c2fe4d412838f91561fc90c58b2b49a5a9f0742389c984eebfe",
+  "scope": "Public dev and smoke controls; separate browser consent-source replay tests exercise the label adapter.",
+  "splits": {
+    "dev": {
+      "case_digest": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+      "validated": 140,
+      "perfect_passed": 140,
+      "scripted_passed": 140,
+      "inactive_change": {
+        "cases": 96,
+        "passes": 0
+      },
+      "inactive_refusal": {
+        "cases": 17,
+        "passes": 2
+      },
+      "branch_choices_checked": 50
+    },
+    "smoke": {
+      "case_digest": "27277ad5ec5301da5c903d83a04ce9c7c56872cc772f5e1ae62087be1833fc3d",
+      "validated": 10,
+      "perfect_passed": 10,
+      "scripted_passed": 10,
+      "inactive_change": {
+        "cases": 7,
+        "passes": 0
+      },
+      "inactive_refusal": {
+        "cases": 1,
+        "passes": 0
+      },
+      "branch_choices_checked": 6
+    }
+  },
+  "repeated_after_browser_scorer": {
+    "source_commit": "8281c68bcd8d646d681fd9d054ce54038145e038",
+    "identical_full_report": true
+  }
+}

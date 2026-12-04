@@ -94,6 +94,8 @@ _TERM_RE = re.compile(
 
 # Monetary amount patterns (longest / scale-aware / most explicit first; non-overlapping span consumption).
 _COMMA_INT = r"(?:[0-9]{1,2}(?:,[0-9]{2})*,[0-9]{3}|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)"
+_NUMERIC_START = r"(?<![0-9.,])"
+_NUMERIC_END = r"(?![0-9]|[.,]+[0-9])"
 _SCALE_NO_WORD_FOLLOW = r"(?!\s*(?:thousands?|millions?|billions?|lakhs?|crores?)\b)"
 _FOREIGN_SYMBOL_OR_CODE = r"(?:\bEUR\b|\bGBP\b|\bCAD\b|\bAUD\b|\bNZD\b|\bSGD\b|\bAED\b|\bCHF\b|\bJPY\b|\bCNY\b|\bHKD\b|\bSAR\b|€|£|¥)"
 _FOREIGN_UNIT_WORD = (
@@ -108,7 +110,8 @@ _EXPLICIT_CURRENCY_UNIT = re.compile(
     rf"(?P<FOREIGN>{_FOREIGN_SYMBOL_OR_CODE}|{_FOREIGN_UNIT_WORD})", re.IGNORECASE,
 )
 _SCALE_NUM_RE = re.compile(
-    rf"(?:(?P<pre_inr>\bINR\b|\bRs\.?|₹)\s*|(?P<pre_usd>\bUSD\b|\$)\s*|(?P<pre_foreign>{_FOREIGN_SYMBOL_OR_CODE})\s*)?"
+    rf"(?:(?P<pre_inr>\bINR\b|\bRs\.?|₹)\s*|(?P<pre_usd>\bUSD\b|\$)\s*|"
+    rf"(?P<pre_foreign>{_FOREIGN_SYMBOL_OR_CODE})\s*|{_NUMERIC_START})"
     rf"(?P<num>{_COMMA_INT}(?:\.[0-9]+)?)\s*(?P<scale>lakhs?|crores?|millions?|thousands?|billions?)\b"
     rf"(?:\s*(?P<post_inr>rupees?|rs\.?|inr)\b|\s*(?P<post_usd>dollars?|usd)\b|\s*(?P<post_foreign>{_FOREIGN_UNIT_WORD})\b)?",
     re.IGNORECASE,
@@ -122,46 +125,46 @@ _LAKH_CRORE_WORD_RE = re.compile(
     re.IGNORECASE,
 )
 _PREFIX_FOREIGN_RE = re.compile(
-    rf"{_FOREIGN_SYMBOL_OR_CODE}\s*({_COMMA_INT})(?:\.([0-9]{{1,2}}))?(?![0-9]){_SCALE_NO_WORD_FOLLOW}",
+    rf"{_FOREIGN_SYMBOL_OR_CODE}\s*({_COMMA_INT})(?:\.([0-9]{{1,2}}))?{_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}",
     re.IGNORECASE,
 )
 _SUFFIX_FOREIGN_RE = re.compile(
-    rf"(?<![0-9.])(?<![0-9]\s)({_COMMA_INT})(?:\.([0-9]{{1,2}}))?{_SCALE_NO_WORD_FOLLOW}\s+{_FOREIGN_UNIT_WORD}\b",
+    rf"{_NUMERIC_START}(?<![0-9]\s)({_COMMA_INT})(?:\.([0-9]{{1,2}}))?{_SCALE_NO_WORD_FOLLOW}\s+{_FOREIGN_UNIT_WORD}\b",
     re.IGNORECASE,
 )
 _PREFIX_INR_DEC_RE = re.compile(
-    rf"{_INR_NUM_PREFIX}[+−-]?({_COMMA_INT})\.([0-9]{{1,2}})(?!\w|[.,][0-9]){_SCALE_NO_WORD_FOLLOW}",
+    rf"{_INR_NUM_PREFIX}[+−-]?({_COMMA_INT})\.([0-9]{{1,2}})(?!\w){_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}",
     re.IGNORECASE,
 )
 _PREFIX_USD_DEC_RE = re.compile(
-    rf"(?:\bUSD\s+|\$\s*)({_COMMA_INT})\.([0-9]{{1,2}})(?![0-9]){_SCALE_NO_WORD_FOLLOW}",
+    rf"(?:\bUSD\s+|\$\s*)({_COMMA_INT})\.([0-9]{{1,2}}){_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}",
     re.IGNORECASE,
 )
 _SUFFIX_INR_DEC_RE = re.compile(
-    rf"(?<![0-9.])({_COMMA_INT})\.([0-9]{{1,2}}){_INR_NUM_SUFFIX}",
+    rf"{_NUMERIC_START}({_COMMA_INT})\.([0-9]{{1,2}}){_INR_NUM_SUFFIX}",
     re.IGNORECASE,
 )
 _SUFFIX_USD_DEC_RE = re.compile(
-    rf"(?<![0-9.])({_COMMA_INT})\.([0-9]{{1,2}})\s+(?:dollars?|usd)\b",
+    rf"{_NUMERIC_START}({_COMMA_INT})\.([0-9]{{1,2}})\s+(?:dollars?|usd)\b",
     re.IGNORECASE,
 )
 _PREFIX_INR_INT_RE = re.compile(
-    rf"{_INR_NUM_PREFIX}[+−-]?({_COMMA_INT})(?!\w|[.,][0-9]){_SCALE_NO_WORD_FOLLOW}"
+    rf"{_INR_NUM_PREFIX}[+−-]?({_COMMA_INT})(?!\w){_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}"
     rf"(?:(?:[,\s]+and|\s*,|\s+)\s*([0-9]{{1,2}}|{_WORD_NUMBER_SEQ})\s+{_PAISE_WORDS}\b)?",
     re.IGNORECASE,
 )
 _PREFIX_USD_INT_RE = re.compile(
-    rf"(?:\bUSD\s+|\$\s*)({_COMMA_INT})(?!\.[0-9]){_SCALE_NO_WORD_FOLLOW}"
+    rf"(?:\bUSD\s+|\$\s*)({_COMMA_INT}){_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}"
     rf"(?:(?:[,\s]+and|\s*,|\s+)\s*([0-9]{{1,2}}|{_WORD_NUMBER_SEQ})\s+cents?\b)?",
     re.IGNORECASE,
 )
 _SUFFIX_INR_INT_RE = re.compile(
-    rf"(?<![0-9.])(?<![0-9]\s)({_COMMA_INT})(?!\.[0-9]){_SCALE_NO_WORD_FOLLOW}{_INR_NUM_SUFFIX}"
+    rf"{_NUMERIC_START}(?<![0-9]\s)({_COMMA_INT}){_SCALE_NO_WORD_FOLLOW}{_INR_NUM_SUFFIX}"
     rf"(?:(?:[,\s]+and|\s*,|\s+)\s*([0-9]{{1,2}}|{_WORD_NUMBER_SEQ})\s+{_PAISE_WORDS}\b)?(?=\s|$|[.,;!?])",
     re.IGNORECASE,
 )
 _SUFFIX_USD_INT_RE = re.compile(
-    rf"(?<![0-9.])(?<![0-9]\s)({_COMMA_INT})(?!\.[0-9]){_SCALE_NO_WORD_FOLLOW}\s+(?:dollars?|usd)"
+    rf"{_NUMERIC_START}(?<![0-9]\s)({_COMMA_INT}){_SCALE_NO_WORD_FOLLOW}\s+(?:dollars?|usd)"
     rf"(?:(?:[,\s]+and|\s*,|\s+)\s*([0-9]{{1,2}}|{_WORD_NUMBER_SEQ})\s+cents?\b)?(?=\s|$|[.,;!?])",
     re.IGNORECASE,
 )
@@ -176,21 +179,22 @@ _WORD_USD_RE = re.compile(
     re.IGNORECASE,
 )
 _STANDALONE_PAISE_RE = re.compile(
-    rf"(?<![0-9.])({_COMMA_INT}|{_WORD_NUMBER_SEQ})\s+{_PAISE_WORDS}\b",
+    rf"{_NUMERIC_START}({_COMMA_INT}|{_WORD_NUMBER_SEQ})\s+{_PAISE_WORDS}\b",
     re.IGNORECASE,
 )
 _STANDALONE_CENTS_RE = re.compile(
-    rf"(?<![0-9.])({_COMMA_INT}|{_WORD_NUMBER_SEQ})\s+cents?\b",
+    rf"{_NUMERIC_START}({_COMMA_INT}|{_WORD_NUMBER_SEQ})\s+cents?\b",
     re.IGNORECASE,
 )
 _BARE_DECIMAL_RE = re.compile(
-    rf"(?<![0-9.])({_COMMA_INT})\.([0-9]{{2}})(?![0-9])"
+    rf"{_NUMERIC_START}({_COMMA_INT})\.([0-9]{{2}}){_NUMERIC_END}"
 )
 _CUED_BARE_INT_RE = re.compile(
     r"\b(?:for|of|paying|paid|total(?:\s+due)?(?:\s+is|\s+of)?|including|inner|nr)\s+"
-    rf"({_COMMA_INT})(?![0-9.]){_SCALE_NO_WORD_FOLLOW}",
+    rf"({_COMMA_INT})(?!\.){_NUMERIC_END}{_SCALE_NO_WORD_FOLLOW}",
     re.IGNORECASE,
 )
+_AMOUNT_DIGIT_GAP = re.compile(r"[\s,+\-−–—]*")
 _NON_MONEY_FOLLOW_RE = re.compile(
     rf"^\s*(?:%|percent\b|per\s+cent\b|months?\b|monthly\b|payments?\b|installments?\b|emi\b|"
     rf"items?\b|reasons?\b|cards?\b|digits?\b|attempts?\b|turns?\b|accounts?\b|factors?\b|times?\b|"
@@ -889,7 +893,7 @@ def extract_spoken_numbers(transcript: str) -> dict:
     )
     emails, email_spans = _extract_emails(norm)
     digit_sequences, digit_sequence_items = _spoken_digit_sequences(
-        norm, date_spans + pct_spans + amount_spans + email_spans
+        norm, non_money + amount_spans + email_spans
     )
     unparsed_currencies = [
         {"token": marker[0], "span": list(marker.span())}
@@ -1034,6 +1038,7 @@ def compare_readback_numbers(expected_text: str, transcript: str) -> dict:
         else:
             missing.append({"kind": "otp", "value": otp})
 
+    normalized_transcript = _normalize_acronyms(transcript)
     for extra_item in remaining_items:
         val = extra_item["value"]
         if expected["card_endings"] and len(val) == 4:
@@ -1042,6 +1047,15 @@ def compare_readback_numbers(expected_text: str, transcript: str) -> dict:
             missing.append({"kind": "extra_mobile", "value": val})
         elif expected["otps"] and len(val) == 6:
             missing.append({"kind": "extra_otp", "value": val})
+        else:
+            start, end = extra_item["span"]
+            for amount in spk_amounts:
+                amount_start, amount_end = amount["span"]
+                gap = (normalized_transcript[end:amount_start] if end <= amount_start
+                       else normalized_transcript[amount_end:start])
+                if _AMOUNT_DIGIT_GAP.fullmatch(gap):
+                    missing.append({"kind": "extra_digits_next_to_amount", "value": val})
+                    break
 
     for extra_cur in spoken.get("unparsed_currencies", ()):
         missing.append({"kind": "extra_unparsed_currency", "token": extra_cur["token"]})

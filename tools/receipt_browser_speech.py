@@ -131,8 +131,12 @@ def compare_clip(pcm, templates):
     duration, bands = query
     scores = {key: round(float(np.sum(bands * other) * min(duration, length) / max(duration, length)), 4)
               for key, (length, other) in templates.items()}
-    best, second, *_ = sorted(scores, key=scores.get, reverse=True)
-    selected = best if scores[best] >= .68 and scores[best] - scores[second] >= .06 else None
+    ordered = sorted(scores, key=scores.get, reverse=True)
+    if not ordered:
+        return None, scores
+    best = ordered[0]
+    runner_up = scores[ordered[1]] if len(ordered) > 1 else 0
+    selected = best if scores[best] >= .68 and scores[best] - runner_up >= .06 else None
     return selected, scores
 
 

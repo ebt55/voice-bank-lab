@@ -1,6 +1,6 @@
 # Public release and verification
 
-This single-commit review copy was generated from the source revision in the [release manifest](evidence/public-export-manifest.json). The [results](BENCHMARKS.md) and [verification guide](VERIFICATION.md) describe the runnable checks and the evidence available here.
+This review copy was generated from the source revision in the [release manifest](evidence/public-export-manifest.json). The [results](BENCHMARKS.md) and [verification guide](VERIFICATION.md) describe the runnable checks and the evidence available here.
 
 The private provenance archive retains Git history, original acquisition journals, billing readings and historical bulk recordings.
 

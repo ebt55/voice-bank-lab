@@ -321,7 +321,7 @@ def _prewarm_whisper(tx_cfg) -> None:
 
 
 def serve_backend(args: argparse.Namespace) -> None:
-    """Start the loopback TxVoiceServer (v2.1) backend."""
+    """Start the selected v2.2 backend on loopback."""
     if args.host != LOOPBACK:
         raise ValueError("Demo server must bind strictly to loopback 127.0.0.1")
     from aiohttp import web
@@ -364,7 +364,7 @@ def serve_backend(args: argparse.Namespace) -> None:
 
 
 def launch_demo(args: argparse.Namespace) -> int:
-    """Launch loopback TxVoiceServer (v2.1) + Next.js call page with clean subprocess lifecycle."""
+    """Launch the v2.2 backend and the Next.js call page on loopback."""
     if args.host != LOOPBACK:
         raise ValueError("Demo launcher must bind strictly to loopback 127.0.0.1")
     if not args.fake:
@@ -388,6 +388,7 @@ def launch_demo(args: argparse.Namespace) -> int:
         "-m",
         "tools.v2_live_demo",
         "--serve-backend",
+        "--fake" if args.fake else "--live",
         "--host",
         LOOPBACK,
         "--port",
@@ -403,8 +404,6 @@ def launch_demo(args: argparse.Namespace) -> int:
         "--provider-api",
         args.provider_api,
     ]
-    if args.fake:
-        backend_cmd.append("--fake")
     expected_mode = "fake" if args.fake else "live"
     children: list[subprocess.Popen] = []
     interrupted = False

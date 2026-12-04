@@ -88,7 +88,7 @@ def headline(report, fonts, directory):
     def axis(value):
         return 385 + (value + 40) / 80 * (974 - 385)
 
-    label(canvas, 56, 31, "VOICE AGENT BATTERY", 19, GAIN, "bold")
+    label(canvas, 56, 31, "VOICE BANK LAB", 19, GAIN, "bold")
     label(canvas, 1224, 32, "FROZEN v1 AGAINST v0", 18, MUTED, "mono", "rt")
     canvas.line((56, 71, 1224, 71), fill=RULE, width=2)
     label(canvas, 53, 99, "The dev-set winner lost on new callers.", 60, INK, "display", width=1170)
@@ -170,7 +170,7 @@ def intervals(report, fonts, directory):
     def horizontal(y):
         figure.add_artist(Line2D([.045, .955], [y, y], transform=figure.transFigure, color=rule, linewidth=.9))
 
-    text(.045, .945, "VOICE AGENT BATTERY", 12, "bold", teal)
+    text(.045, .945, "VOICE BANK LAB", 12, "bold", teal)
     text(.955, .945, "FROZEN EVALUATION  /  PAIRED BY CALLER", 10, "mono", muted, "right")
     horizontal(.913)
     text(.045, .850, "How the candidates fared on independently written calls", 26, "display", width=.91)
@@ -236,7 +236,7 @@ def confirmation_path(fonts, directory):
         draw.line((x, start, x, end - 7), fill=MUTED, width=3)
         draw.polygon([(x - 6, end - 9), (x + 6, end - 9), (x, end)], fill=MUTED)
 
-    text(52, 29, "VOICE AGENT BATTERY", 18, "bold", GAIN)
+    text(52, 29, "VOICE BANK LAB", 18, "bold", GAIN)
     text(52, 75, "Before the bank changes a record", 52, "display")
     text(54, 146, "A live voice call with voice activity detection and the withdrawal window enabled.", 23, color=MUTED)
     card((52, 207, 1228, 313))
