@@ -131,17 +131,7 @@ def matched_usage(report):
             {key: round(val) for key, val in totals.items()}}
 
 
-def direct_estimate(report, existing_caps):
-    """Reweight one matched direct-PCM pair per type/condition. The provider settles the entire window."""
-    rows = report["calls"]
-    cells = {(r["type"], r["condition"], r["arm"]) for r in rows}
-    expected = {(kind, condition, arm) for kind in PACK_COUNTS for condition in CONDITIONS for arm in ARMS}
-    if cells != expected or len(rows) != len(expected):
-        raise ValueError("Direct calibration needs one assigned observation in every type, condition and arm")
-    dispositions = {}
-    for arm in ARMS:
-        observations = [row for row in rows if row["arm"] == arm]
-        dispositions[arm] = dict(Counter(row["termination"] for row in observations))
+def _resource_limits(rows, existing_caps, *, all_preflights=False):
     fields = {"input_tokens": "input_tokens", "output_tokens": "output_tokens", "request_output": "max_request_output_tokens",
               "audio_seconds": "nova_rounded_seconds", "wall_seconds": "wall_seconds", "input_preflight": "input_token_preflight",
               "aura_chars": "aura_submitted_chars", "generated_chars": "generated_agent_chars"}
@@ -161,12 +151,20 @@ def direct_estimate(report, existing_caps):
             preflight = maxima.pop("input_preflight")
             maxima["agent_chars"] = max(maxima.pop("aura_chars"), maxima.pop("generated_chars"))
             proposal = {k: max(existing_caps[kind][k], ceil(2 * v)) for k, v in maxima.items()}
+            if all_preflights:
+                preflight = max([preflight] + [r["input_token_preflight"] for r in rows if r["type"] == kind
+                                and type(r.get("input_token_preflight")) is int])
             proposal["input_tokens"] = max(proposal["input_tokens"], ceil(preflight))
         limit_table[kind] = {"normally_completed_and_metered": observed,
                              "common_reservation_floor": None if pool else proposal,
                              "pooled_arms": pool, "provisional_caps": proposal}
-    result = {"assigned": len(rows), "terminations": dispositions, "direct_only_cap_review": limit_table,
-              "expected_study_usage": None}
+    result = {"direct_only_cap_review": limit_table}
+    if all_preflights:
+        coverage = Counter((r["type"], r["arm"], r["condition"]) for r in all_eligible)
+        result["normally_completed_by_condition"] = {
+            kind: {arm: {condition: coverage[kind, arm, condition] for condition in CONDITIONS} for arm in ARMS}
+            for kind in PACK_COUNTS
+        }
     if all(entry["provisional_caps"] for entry in limit_table.values()):
         from runner.budget import Caps, ceiling
         blocks = []
@@ -176,6 +174,41 @@ def direct_estimate(report, existing_caps):
         result["provisional_first_attempt_nusd"] = {
             "all_1920_openai": 2 * sum(a for a, b in blocks), "all_1920_deepgram": 2 * sum(b for a, b in blocks),
             "maximum_148_call_wave_combined": sum(sorted((a + b for a, b in blocks), reverse=True)[:37])}
+    return result
+
+
+def public_sizing(reports):
+    """Size the common limits across distinct matched cohorts, including denied input preflights."""
+    if not reports or len({r["plan_sha256"] for r in reports}) != len(reports):
+        raise ValueError("Choose distinct public qualification cohorts")
+    rows = []
+    for report in reports:
+        if (report["mode"] != "live_direct_pcm" or report["arm_identities"] != reports[0]["arm_identities"]
+                or report["type_caps_sha256"] != reports[0]["type_caps_sha256"]):
+            raise ValueError("Size from the same direct transport, two policies and installed cap table")
+        assignments = Counter((r["case"], r["type"], r.get("repeat", 1), r["condition"], r["arm"]) for r in report["calls"])
+        expected = {(case, kind, repeat, condition, arm) for case, kind, repeat, _, _ in assignments
+                    for condition in CONDITIONS for arm in ARMS}
+        if not expected or set(assignments) != expected or set(assignments.values()) != {1}:
+            raise ValueError("An enrolled public case or repeat lacks matched arms and conditions")
+        if any(kind not in PACK_COUNTS for _, kind, _, _, _ in assignments):
+            raise ValueError("Unknown task type in sizing inputs")
+        rows.extend(report["calls"])
+    caps = read(EVIDENCE / "paired-luna-sizing-review/review.json")["sizing_policy"]["caps_by_type"]
+    return {"assignments": len(rows), "cohorts": [r["plan_sha256"] for r in reports],
+            **_resource_limits(rows, caps, all_preflights=True)}
+
+
+def direct_estimate(report, existing_caps):
+    """Reweight one matched direct-PCM pair per type/condition. The provider settles the entire window."""
+    rows = report["calls"]
+    cells = {(r["type"], r["condition"], r["arm"]) for r in rows}
+    expected = {(kind, condition, arm) for kind in PACK_COUNTS for condition in CONDITIONS for arm in ARMS}
+    if cells != expected or len(rows) != len(expected):
+        raise ValueError("Direct calibration needs one assigned observation in every type, condition and arm")
+    dispositions = {arm: dict(Counter(r["termination"] for r in rows if r["arm"] == arm)) for arm in ARMS}
+    result = {"assigned": len(rows), "terminations": dispositions, "expected_study_usage": None,
+              **_resource_limits(rows, existing_caps)}
     posted = report.get("deepgram_posted_nusd")
     if (report.get("billing") != "posted" or type(posted) is not int or posted <= 0
             or not all(r.get("speech_meter_complete") is True and all(type(r.get(k)) is int and r[k] >= 0
@@ -248,5 +281,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser-summary", type=Path, help="Scrubbed, session-bound public calibration report")
     parser.add_argument("--direct-summary", type=Path, help="Public seven-type paired audio calibration and posted cohort debit")
+    parser.add_argument("--sizing-summaries", type=Path, nargs="+", help="Combine matched public cohorts for cap sizing only")
     args = parser.parse_args()
-    print(json.dumps(build(args.browser_summary, args.direct_summary), indent=2))
+    output = build(args.browser_summary, args.direct_summary)
+    if args.sizing_summaries:
+        output["combined_public_sizing"] = public_sizing([read(path) for path in args.sizing_summaries])
+    print(json.dumps(output, indent=2))

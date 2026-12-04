@@ -87,3 +87,17 @@ class FreshStudyDesignTests(unittest.TestCase):
         self.assertEqual(report["assigned"], 28)
         self.assertAlmostEqual(report["current_voice_forecast_usd"]["total"], 37.806952)
         self.assertEqual(report["proposed_readiness_screen"]["thresholds_exceeded"], ["v0:desync"])
+
+    def test_common_sizing_keeps_denied_preflights_and_requires_complete_distinct_cohorts(self):
+        root = design.EVIDENCE / "release-qualification"
+        old = design.read(root / "direct-cost.json")
+        new = design.read(root / "birthday-cost.json")
+        self.assertGreaterEqual(design.public_sizing([old])["direct_only_cap_review"]["barge"]["provisional_caps"]["input_tokens"],
+                                53103)
+        proposal = design.public_sizing([old, new])
+        self.assertEqual(proposal["assignments"], 56)
+        self.assertEqual(proposal["normally_completed_by_condition"]["hinglish"]["v0"], {"clean": 0, "noise_codec": 0})
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            design.public_sizing([old, old])
+        with self.assertRaisesRegex(ValueError, "matched"):
+            design.public_sizing([old, {**new, "calls": new["calls"][:-1]}])

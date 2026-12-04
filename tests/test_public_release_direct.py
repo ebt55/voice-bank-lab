@@ -49,6 +49,25 @@ class PublicDirectSizingTest(unittest.TestCase):
         finally:
             candidate.write_bytes(original)
 
+    def test_rehearsal_reuses_the_exact_original_wavs_and_seals_four_new_lines(self):
+        with TemporaryDirectory() as tmp, patch.object(direct, "synthesize", wraps=fixture_speech) as tts:
+            destination = Path(tmp)
+            with patch.object(direct.recovery, "ORIGINAL_AUDIO_MANIFEST", self.plan["source_manifest_sha256"]):
+                direct.prepare(destination, self.scripts, reuse=self.inputs)
+                self.assertEqual(tts.call_count, 4)
+                revised = direct.plan("release-qualification-birthday-fixture", destination, self.scripts, clarifications=True)
+                self.assertEqual(revised["caller_profile"], direct.recovery.PROFILE)
+                for before, after in zip(self.plan["slots"], revised["slots"], strict=True):
+                    old = before["case_wavs_sha256"]
+                    self.assertEqual(old, {k: after["case_wavs_sha256"][k] for k in old})
+                    self.assertEqual(before["caps"], after["caps"])
+                with self.assertRaisesRegex(ValueError, "roster differs"):
+                    direct.plan(revised["batch"], destination, self.scripts)
+                new = destination / "dev-hinglish-clear-the-existing-emi" / "birth_month.wav"
+                new.write_bytes(new.read_bytes()[:-4])
+                with self.assertRaisesRegex(ValueError, "input bytes differ"):
+                    direct.plan(revised["batch"], destination, self.scripts, clarifications=True)
+
     def test_public_policy_executes_both_real_arms_with_fake_providers(self):
         slots = [s for s in self.plan["slots"] if s["type"] == "policy"]
         outcomes = []

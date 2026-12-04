@@ -2,6 +2,8 @@
 
 ## December 4 pricing check
 
+The complete seven-type caller rehearsal projects **$39.45** for 1,920 fresh assignments, including agent speech, recognition, model decisions and one-time caller synthesis. The two separate Hinglish panels contribute to sizing and have their own bills. All 60 new public calls settled for **$1.28118352** inside the existing $5 public qualification allowance. Ebin approved the common per-type caps and a fresh **$60 prepaid all-in limit conditional on independent four-pack validation and a successful restart**. Caller synthesis, held reservations and infrastructure retries all consume that allowance. The frozen historical runs retain their original cap table. [Recorded approval](evidence/release-qualification/fresh-study-funding-approval.json) · [Measured costs](evidence/release-qualification/birthday-rehearsal.md#cost-and-readiness-decision)
+
 Deepgram lists Nova-3 streaming at **$0.0048/minute monolingual** and **$0.0058/minute multilingual** on pay as you go. Aura-2 is **$0.030 per 1,000 input characters**. The approved reservation table continues to reserve recognition at its historical $0.0092/minute ceiling. Use posted debits and actual usage to quote a new study. A reservation is the maximum tied up before settlement. [Deepgram pricing](https://deepgram.com/pricing) · [Reservation code](../runner/budget.py)
 
 ## Public matched-input diagnostic · 2 December 2026

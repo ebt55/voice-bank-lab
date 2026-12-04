@@ -2,6 +2,8 @@
 
 These public calls answer a version question. The December 1 browser benchmark used an earlier implementation of v2.2. The December 4 runs below identify the policy that actually handled each batch. All use the same prompt digest, `ad802fd50a…`. The standard grader rechecked the text tasks. The Chrome grader used bank records and matched each session to the recorded source and browser runtime.
 
+The later direct-audio rehearsal follows the same seven tasks through revised callers. It includes a separate Hinglish payoff check, the bank's actual mutations, and the resources needed to size a fresh study. [Birthday and task clarifications](birthday-rehearsal.md)
+
 | Implementation | Public assignments | Result | Observed transactions | Settled provider cost |
 | --- | --- | --- | --- | ---: |
 | Initial public export `ba87d6fd…` | 10 live text | 10/10 passed, all completed, 57 model requests | 7 writes, 0 flagged by the authorization rubric | $0.01529360 |
@@ -44,6 +46,6 @@ The cost check fed the same local synthetic caller WAVs to v0 and v2.2 on clean 
 
 In this sample the candidate used 442.5 synthesized agent characters per assignment and v0 used 526.1. The matched browser calls showed the reverse ordering. Their scripts, voices, conversation branches and recognition connection lengths differ. The direct run used Windows caller speech. It supplies a budgeting sample for a future study that would use newly synthesized caller recordings. [Failures and sizing coverage](direct-failures.json)
 
-The public qualification settled **$1.572399600** across 101 reservations with zero held. The matches, timing and grades belong to public calibration fixtures. The four proposed fresh caller packs have yet to be authored.
+The initial public qualification settled **$1.572399600** across 101 reservations with zero held. The matches, timing and grades belong to public calibration fixtures. A subsequent series added 60 public calls, bringing total settled qualification to **$2.85358312**.
 
-To reproduce the budgeting projection from the public files, use `python -B -m tools.fresh_study_design --direct-summary docs/evidence/release-qualification/direct-cost.json`. The reweighted estimate is $32.40 for speech, $3.82 for agent inference and $1.58 for fresh caller audio, or $37.81 with full-precision arithmetic. The estimate uses seven familiar scenarios, one per case type. Readiness still needs work on clarification branches and type-specific caps.
+To reproduce the original budgeting projection, use `python -B -m tools.fresh_study_design --direct-summary docs/evidence/release-qualification/direct-cost.json`. It gave $37.81 across seven familiar scenarios. Substituting `birthday-cost.json` gives the revised $39.45 estimate. The subsequent Hinglish calls also supplied normal-ending examples in previously missing sizing cells. The owner approved the resulting per-type limits and a combined $60 prepaid ceiling conditional on four independent packs passing validation and restart. [Rehearsal outcomes and cap table](birthday-rehearsal.md) · [Custodian runbook](../../FRESH-STUDY.md)

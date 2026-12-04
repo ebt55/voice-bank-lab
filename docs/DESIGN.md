@@ -1,5 +1,9 @@
 # Architecture decision record · 19 November 2026 IST
 
+## Fresh caller comparison · 4 December 2026
+
+Four separate author sessions supply 60 new scenarios each. Every scenario gets two repeats per agent in clean and noise-plus-codec audio. Both arms use the same recorded caller voice per turn, task-specific caps and grading contract. This second comparison addresses prior exposure to the original 60 callers. Public rehearsals inform whether callers can answer questions and how much to reserve. Their scores stay separate from the new comparison. The enrolled 145-file voice worker has its own digest, independent of the operator that validates inputs, reserves funds and settles bills. [Study operation](FRESH-STUDY.md) · [Public rehearsal](evidence/release-qualification/birthday-rehearsal.md) · [Enrolled worker](evidence/release-qualification/fresh-worker-enrollment.json)
+
 ## Matched public input diagnostic · 2 December 2026
 
 To separate caller selection from input mode in a small follow-up, the two frozen policies receive each of the same 13 public scripts as authored text, a transcript obtained once from the clean recording, and a fresh live direct-audio interaction. Assignment order and source identities were committed before acquisition. The two policies share each node's recording, recognizer transcript, tool contract and scenario cap. A batch transcript and a live streaming transcript can differ. Each policy runs only once per case and condition on familiar callers. The report records database grades, early endings and the first different tool or caller branch. [Protocol](evidence/matched-input/protocol.json) · [Assignment order](evidence/matched-input/assignments.json)

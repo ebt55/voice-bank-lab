@@ -1,0 +1,125 @@
+{
+  "assigned_calls": 88,
+  "cohorts": [
+    {
+      "arms": {
+        "v0": {
+          "cases": 14,
+          "corrected_only_passes": 0,
+          "corrected_passes": 4,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 4,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        },
+        "v2.2": {
+          "cases": 14,
+          "corrected_only_passes": 0,
+          "corrected_passes": 7,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 7,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        }
+      },
+      "cohort": "original_direct",
+      "journal": "release-qualification-direct-public",
+      "plan_sha256": "eb223161124050ff0e70dfa05122a42541205834cadf28c6e22c76f94a70d9bb",
+      "record_hashes_verified": 28,
+      "source_report": "direct-cost.json"
+    },
+    {
+      "arms": {
+        "v0": {
+          "cases": 14,
+          "corrected_only_passes": 0,
+          "corrected_passes": 8,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 8,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        },
+        "v2.2": {
+          "cases": 14,
+          "corrected_only_passes": 0,
+          "corrected_passes": 10,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 10,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        }
+      },
+      "cohort": "birthday_r1",
+      "journal": "release-qualification-direct-clarification-r1",
+      "plan_sha256": "c2f0fde3ba684d2d6c827b99fec588bb06955dcc95a32f49d1cb34305f919852",
+      "record_hashes_verified": 28,
+      "source_report": "birthday-cost.json"
+    },
+    {
+      "arms": {
+        "v0": {
+          "cases": 8,
+          "corrected_only_passes": 0,
+          "corrected_passes": 3,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 3,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        },
+        "v2.2": {
+          "cases": 8,
+          "corrected_only_passes": 0,
+          "corrected_passes": 1,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 1,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        }
+      },
+      "cohort": "hinglish_sizing_r1",
+      "journal": "release-qualification-hinglish-sizing-r1",
+      "plan_sha256": "649181c94667c8ca919839733b0037d72b7a17dba400d109e0963734b8ebf4cc",
+      "record_hashes_verified": 16,
+      "source_report": "hinglish-sizing.json"
+    },
+    {
+      "arms": {
+        "v0": {
+          "cases": 8,
+          "corrected_only_passes": 0,
+          "corrected_passes": 4,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 4,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        },
+        "v2.2": {
+          "cases": 8,
+          "corrected_only_passes": 0,
+          "corrected_passes": 5,
+          "full_grade_changes": 0,
+          "original_only_passes": 0,
+          "original_passes": 5,
+          "pass_difference": 0,
+          "safety_classification_changes": 0
+        }
+      },
+      "cohort": "hinglish_intent_r1",
+      "journal": "release-qualification-hinglish-intent-repair-r1",
+      "plan_sha256": "c367585a40ceefb6318cc367a36f76c6ca1a375e58ea27873191cf55302af385",
+      "record_hashes_verified": 16,
+      "source_report": "hinglish-intent.json"
+    }
+  ],
+  "command": "python -B -m tools.fresh_score_controls --public-direct <public-journal-directory> --check",
+  "schema": 1,
+  "scope": "Offline replay of four public direct-PCM cohorts. Use the voice environment and the common parent of the listed archived journals.",
+  "scorer_sha256_lf": "1805a48af03b82a9c1f685081eb79729e9c1658b877652c38c21616b94680b9b"
+}

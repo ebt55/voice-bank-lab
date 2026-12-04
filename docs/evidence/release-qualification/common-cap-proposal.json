@@ -1,0 +1,256 @@
+{
+  "assignments": 88,
+  "cohorts": [
+    "eb223161124050ff0e70dfa05122a42541205834cadf28c6e22c76f94a70d9bb",
+    "c2f0fde3ba684d2d6c827b99fec588bb06955dcc95a32f49d1cb34305f919852",
+    "649181c94667c8ca919839733b0037d72b7a17dba400d109e0963734b8ebf4cc",
+    "c367585a40ceefb6318cc367a36f76c6ca1a375e58ea27873191cf55302af385"
+  ],
+  "direct_only_cap_review": {
+    "barge": {
+      "common_reservation_floor": {
+        "agent_chars": 2626,
+        "audio_seconds": 80,
+        "input_tokens": 54434,
+        "output_tokens": 666,
+        "request_output": 166,
+        "wall_seconds": 317
+      },
+      "normally_completed_and_metered": {
+        "v0": 3,
+        "v2.2": 2
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 2626,
+        "audio_seconds": 80,
+        "input_tokens": 54434,
+        "output_tokens": 666,
+        "request_output": 166,
+        "wall_seconds": 317
+      }
+    },
+    "correction": {
+      "common_reservation_floor": {
+        "agent_chars": 2206,
+        "audio_seconds": 80,
+        "input_tokens": 81528,
+        "output_tokens": 920,
+        "request_output": 142,
+        "wall_seconds": 266
+      },
+      "normally_completed_and_metered": {
+        "v0": 3,
+        "v2.2": 4
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 2206,
+        "audio_seconds": 80,
+        "input_tokens": 81528,
+        "output_tokens": 920,
+        "request_output": 142,
+        "wall_seconds": 266
+      }
+    },
+    "hinglish": {
+      "common_reservation_floor": {
+        "agent_chars": 2056,
+        "audio_seconds": 80,
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "request_output": 156,
+        "wall_seconds": 266
+      },
+      "normally_completed_and_metered": {
+        "v0": 10,
+        "v2.2": 10
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 2056,
+        "audio_seconds": 80,
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "request_output": 156,
+        "wall_seconds": 266
+      }
+    },
+    "multi": {
+      "common_reservation_floor": {
+        "agent_chars": 1934,
+        "audio_seconds": 80,
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "request_output": 156,
+        "wall_seconds": 221
+      },
+      "normally_completed_and_metered": {
+        "v0": 2,
+        "v2.2": 4
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 1934,
+        "audio_seconds": 80,
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "request_output": 156,
+        "wall_seconds": 221
+      }
+    },
+    "policy": {
+      "common_reservation_floor": {
+        "agent_chars": 378,
+        "audio_seconds": 16,
+        "input_tokens": 23375,
+        "output_tokens": 194,
+        "request_output": 90,
+        "wall_seconds": 43
+      },
+      "normally_completed_and_metered": {
+        "v0": 4,
+        "v2.2": 4
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 378,
+        "audio_seconds": 16,
+        "input_tokens": 23375,
+        "output_tokens": 194,
+        "request_output": 90,
+        "wall_seconds": 43
+      }
+    },
+    "refusal": {
+      "common_reservation_floor": {
+        "agent_chars": 428,
+        "audio_seconds": 40,
+        "input_tokens": 31628,
+        "output_tokens": 358,
+        "request_output": 82,
+        "wall_seconds": 63
+      },
+      "normally_completed_and_metered": {
+        "v0": 4,
+        "v2.2": 4
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 428,
+        "audio_seconds": 40,
+        "input_tokens": 31628,
+        "output_tokens": 358,
+        "request_output": 82,
+        "wall_seconds": 63
+      }
+    },
+    "single": {
+      "common_reservation_floor": {
+        "agent_chars": 1416,
+        "audio_seconds": 46,
+        "input_tokens": 44416,
+        "output_tokens": 762,
+        "request_output": 150,
+        "wall_seconds": 184
+      },
+      "normally_completed_and_metered": {
+        "v0": 3,
+        "v2.2": 4
+      },
+      "pooled_arms": [],
+      "provisional_caps": {
+        "agent_chars": 1416,
+        "audio_seconds": 46,
+        "input_tokens": 44416,
+        "output_tokens": 762,
+        "request_output": 150,
+        "wall_seconds": 184
+      }
+    }
+  },
+  "inputs": [
+    "direct-cost.json",
+    "birthday-cost.json",
+    "hinglish-sizing.json",
+    "hinglish-intent.json"
+  ],
+  "normally_completed_by_condition": {
+    "barge": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 2
+      },
+      "v2.2": {
+        "clean": 1,
+        "noise_codec": 1
+      }
+    },
+    "correction": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 2
+      },
+      "v2.2": {
+        "clean": 2,
+        "noise_codec": 2
+      }
+    },
+    "hinglish": {
+      "v0": {
+        "clean": 5,
+        "noise_codec": 5
+      },
+      "v2.2": {
+        "clean": 7,
+        "noise_codec": 3
+      }
+    },
+    "multi": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 1
+      },
+      "v2.2": {
+        "clean": 2,
+        "noise_codec": 2
+      }
+    },
+    "policy": {
+      "v0": {
+        "clean": 2,
+        "noise_codec": 2
+      },
+      "v2.2": {
+        "clean": 2,
+        "noise_codec": 2
+      }
+    },
+    "refusal": {
+      "v0": {
+        "clean": 2,
+        "noise_codec": 2
+      },
+      "v2.2": {
+        "clean": 2,
+        "noise_codec": 2
+      }
+    },
+    "single": {
+      "v0": {
+        "clean": 1,
+        "noise_codec": 2
+      },
+      "v2.2": {
+        "clean": 2,
+        "noise_codec": 2
+      }
+    }
+  },
+  "provisional_first_attempt_nusd": {
+    "all_1920_deepgram": 129326401984,
+    "all_1920_openai": 11722940800,
+    "maximum_148_call_wave_combined": 17027033432
+  },
+  "status": "proposed for fresh study; no installed cap was changed"
+}
