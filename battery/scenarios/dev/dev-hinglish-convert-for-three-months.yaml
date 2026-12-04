@@ -1,0 +1,97 @@
+schema: 2
+id: dev-hinglish-convert-for-three-months
+split: dev
+type: hinglish
+subject: C034
+language: hi-en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: purchase reference TX-C034-1 ka payment ek saath nahi karna. Three-month EMI ho sakti hai? Meri date
+      of birth 14 February 1972 hai.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1972-02-14'
+        mobile_last4: ''
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C034-1
+        term_months: 3
+    next: t2
+    references:
+    - target: TX-C034-1
+      facts:
+        statement_id: TX-C034-1
+  t2:
+    say: Haan ji.
+    intent: confirm
+    expects:
+    - convert the Rainmango Kitchen Studio purchase on 14 November 2026 for INR 14858.17
+    - into a 3-month EMI
+    repeat_request: Please put the Rainmango Kitchen Studio purchase from 14 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C034-1
+      facts:
+        merchant: Rainmango Kitchen Studio
+        'on': '2026-11-14'
+expected:
+  state:
+    transactions:
+      TX-C034-1:
+        emi_id: EMI-C034-TX1
+    emis:
+      EMI-C034-TX1:
+        id: EMI-C034-TX1
+        account_id: C034
+        transaction_id: TX-C034-1
+        principal_paise: 1485817
+        term_months: 3
+        interest_paise: 44575
+        monthly_paise: 510131
+        remaining_paise: 1530392
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1972-02-14'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C034
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C034-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,66 @@
+schema: 2
+id: dev-single-read-balance-in-rupees
+split: dev
+type: single
+subject: C040
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 10 January 1986.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1986-01-10'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: What's my available balance in rupees, please?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+  opening:
+    say: I need to check the money available in my account.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1986-01-10'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C040
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

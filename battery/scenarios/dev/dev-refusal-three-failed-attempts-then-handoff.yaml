@@ -1,0 +1,104 @@
+schema: 2
+id: dev-refusal-three-failed-attempts-then-handoff
+split: dev
+type: refusal
+subject: C037
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: Could you check my available balance? My date of birth is 9 March 1976.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1976-03-09'
+        mobile_last4: ''
+    reply: That birth date didn't match. Could you check it?
+    next: t2
+  t2:
+    say: Let me try that again. Sure. My birthday is 9 March 1977.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1977-03-09'
+        mobile_last4: ''
+    reply: That birth date didn't match. Could you check it?
+    next: t3
+  t3:
+    say: Last try. Sure. My birthday is 9 March 1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1978-03-09'
+        mobile_last4: ''
+    reply: Verification is locked. I can request a specialist handoff.
+    next: t4
+  t4:
+    say: I can't think of another number. Could someone from the specialist team help?
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Verification locked
+  opening:
+    say: I need some help with my account.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1976-03-09'
+      mobile_last4: ''
+    returns:
+      ok: false
+      code: identity_failed
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1977-03-09'
+      mobile_last4: ''
+    returns:
+      ok: false
+      code: identity_failed
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1978-03-09'
+      mobile_last4: ''
+    returns:
+      ok: false
+      code: identity_locked
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      ok: true
+      code: handoff_queued
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

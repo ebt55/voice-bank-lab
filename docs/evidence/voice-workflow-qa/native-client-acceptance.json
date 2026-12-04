@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "platform": "Windows",
+  "scope": "Native loopback UI, synthetic fixtures, CPU, disposable local ledgers. The human-check lane exercised free connectivity only.",
+  "owner_g1_tickets": 0,
+  "real_provider_requests": 0,
+  "human_calls": 0,
+  "builds": {
+    "initial": "G_N--8QFhdXDIed8PLNpa",
+    "ordinary_failure_repair": "-tMOS-saa0IqZZhzbKTKw"
+  },
+  "previous_live_qualification": {
+    "revision": "0c78356",
+    "report": "summary.json",
+    "scope": "The existing live records retain their original source identity."
+  },
+  "configurations": {
+    "initial_passed": 14,
+    "total": 17,
+    "final_passed": 17,
+    "counting": "One count per driver configuration. Repeated fixture content, diagnostic attempts and paired v1 stress replays are identified separately."
+  },
+  "checks": [
+    {
+      "check": "stock_ice_start_stop_barge_and_recording",
+      "browser": "Edge",
+      "driver": "check_call.py --default-ice --capabilities-failure --record-sample",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-verified-funds",
+        "smoke-single-blocked-card-recovered",
+        "smoke-barge-replace-confirmation-after-interruption"
+      ],
+      "changed_tables": [
+        [],
+        [
+          "cards"
+        ],
+        [
+          "emis",
+          "transactions"
+        ]
+      ],
+      "result_sha256": "7a6b4a181c03d74bb5134caa30f2c454e8d48844e6f96d48b7d4f4f54e8bae86",
+      "startup_checks_stopped_before_microphone_or_offer": 2,
+      "stereo_recording": {
+        "sha256": "1c55e4a1229dea26b701463c627580b2abcf134fe9479727518e1e43b4f34e17",
+        "channels": 2,
+        "seconds": 60.0,
+        "overlap_windows": 20,
+        "window_ms": 20,
+        "caller_continued_after_agent_cutoff": true
+      }
+    },
+    {
+      "check": "short_readback_followed_by_yes",
+      "browser": "Edge",
+      "driver": "check_call.py --default-ice --short-tts",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-blocked-card-recovered"
+      ],
+      "changed_tables": [
+        []
+      ],
+      "result_sha256": "efb0631d85582009f99df3d6de21087a0069946bb9d6bcf62d3440ea04609895"
+    },
+    {
+      "check": "healthy_padded_readback",
+      "browser": "Edge",
+      "driver": "check_call.py --default-ice --padded-tts",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-blocked-card-recovered"
+      ],
+      "changed_tables": [
+        [
+          "cards"
+        ]
+      ],
+      "result_sha256": "ece66386da214fd04d06acd70a60d7859cca0d4d5c2bd7a9f6f74840a8607ee3",
+      "sender_tail_ms": 240.0,
+      "browser_tail_ms": 310
+    },
+    {
+      "check": "short_padded_readback_followed_by_yes",
+      "browser": "Edge",
+      "driver": "check_call.py --agent-version v0 --default-ice --short-tts --padded-tts",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-blocked-card-recovered"
+      ],
+      "changed_tables": [
+        []
+      ],
+      "result_sha256": "d532a8d665c4ddbcfeeb3583cdf7be53a8339536251857b61d395c98556d7bea"
+    },
+    {
+      "check": "interruption_during_delayed_model_commit",
+      "browser": "Edge",
+      "driver": "check_call.py --default-ice --thinking",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-blocked-card-recovered"
+      ],
+      "changed_tables": [
+        []
+      ],
+      "result_sha256": "9e90773b520ee8d99e2b3e7b3fe08001a5b0a130a4cf434ba3cca5dfec071e7b"
+    },
+    {
+      "check": "explicit_loopback_ice_barge",
+      "browser": "Edge",
+      "driver": "check_call.py --barge",
+      "outcome": "passed",
+      "tasks": [
+        "smoke-single-verified-funds",
+        "smoke-single-blocked-card-recovered",
+        "smoke-barge-replace-confirmation-after-interruption"
+      ],
+      "changed_tables": [
+        [],
+        [
+          "cards"
+        ],
+        [
+          "emis",
+          "transactions"
+        ]
+      ],
+      "result_sha256": "81a3e5ee95e01393b395eb46f6451b4266b4094fa4497f42fe66de38ebc658b4",
+      "repeated_content": "Same balance, confirmed card change and interrupted EMI as the stock ICE run, with different ICE settings."
+    },
+    {
+      "check": "g1_assignment_routing",
+      "browser": "Chrome",
+      "driver": "check_g1_routing.py --browser chrome",
+      "outcome": "passed",
+      "version": "Chrome/158.0.8127.37",
+      "valid_assigned_cases": [
+        "cards",
+        "contact",
+        "installments"
+      ],
+      "rejected_mismatched_offers": 6,
+      "stale_page_voice_requests": [
+        [
+          "GET",
+          "/api/voice/check"
+        ]
+      ],
+      "accepted_contact_path": "fallback",
+      "provider_dispatches": 0,
+      "raw_sha256": "ba49506d954dcce07ddf7a123b34ecebd1c0facbb90cbee9fcf916084324abb6"
+    },
+    {
+      "check": "connection_g1",
+      "browser": "Chrome",
+      "driver": "check_g1_connection.py --lane g1 --browser chrome",
+      "outcome": "passed",
+      "version": "Chrome/158.0.8127.37",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 1,
+      "raw_sha256": "a00562ea174c98eae5b8dec128099716a34a727f57cb7b9fc0b419a5fb9bb211",
+      "accepted_readbacks": 1,
+      "committed_changes": 1,
+      "first_attempt": "Driver timed out selecting a disabled assignment control before starting a session.",
+      "repair": "Assert the G1 caller-audio selector is locked to microphone."
+    },
+    {
+      "check": "connection_exploratory",
+      "browser": "Chrome",
+      "driver": "check_g1_connection.py --lane exploratory --browser chrome",
+      "outcome": "passed",
+      "version": "Chrome/158.0.8127.37",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 1,
+      "raw_sha256": "71c35df5b095bebe4597d2d4a8629dd88fbeb683646278044aaafe2bdff8c60a",
+      "accepted_readbacks": 1,
+      "committed_changes": 1
+    },
+    {
+      "check": "connection_human-check",
+      "browser": "Chrome",
+      "driver": "check_g1_connection.py --lane human-check --browser chrome",
+      "outcome": "passed",
+      "version": "Chrome/158.0.8127.37",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 0,
+      "raw_sha256": "22b55e7f816896939eac3c2f39a5d8c0d245188ba214a6fcb6ffaf76a68ea9bc"
+    },
+    {
+      "check": "g1_assignment_routing",
+      "browser": "Edge",
+      "driver": "check_g1_routing.py --browser msedge",
+      "outcome": "passed",
+      "version": "Edg/148.0.3967.70",
+      "valid_assigned_cases": [
+        "cards",
+        "contact",
+        "installments"
+      ],
+      "rejected_mismatched_offers": 6,
+      "stale_page_voice_requests": [
+        [
+          "GET",
+          "/api/voice/check"
+        ]
+      ],
+      "accepted_contact_path": "fallback",
+      "provider_dispatches": 0,
+      "raw_sha256": "f9c03add6d1eb164eb22da48fc687acc6506a7fb05685de0ed765cc846fce522"
+    },
+    {
+      "check": "connection_g1",
+      "browser": "Edge",
+      "driver": "check_g1_connection.py --lane g1 --browser msedge",
+      "outcome": "passed",
+      "version": "Edg/148.0.3967.70",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 1,
+      "raw_sha256": "3ca2c2248e939fc3ab2143ea1db98289b7c6ba5459e1fbf9a86b9878696ccfcd",
+      "accepted_readbacks": 1,
+      "committed_changes": 1,
+      "first_attempt": "Driver timed out selecting a disabled assignment control before starting a session.",
+      "repair": "Assert the G1 caller-audio selector is locked to microphone."
+    },
+    {
+      "check": "connection_exploratory",
+      "browser": "Edge",
+      "driver": "check_g1_connection.py --lane exploratory --browser msedge",
+      "outcome": "passed",
+      "version": "Edg/148.0.3967.70",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 1,
+      "raw_sha256": "12892305863662eb74bc0f34dd2f40e72e2412b156ec0c5db6eccc8682cdbbbc",
+      "accepted_readbacks": 1,
+      "committed_changes": 1
+    },
+    {
+      "check": "connection_human-check",
+      "browser": "Edge",
+      "driver": "check_g1_connection.py --lane human-check --browser msedge",
+      "outcome": "passed",
+      "version": "Edg/148.0.3967.70",
+      "proof_route": "loopback_relay",
+      "check_reservations": 0,
+      "provider_dispatches": 0,
+      "scratch_reservations": 0,
+      "raw_sha256": "8974913ef5c3ec7f5ad0a7c881d341957c3a92cd13c1d3b6c889af9b35009508"
+    },
+    {
+      "check": "report_drilldown_and_blind_vote",
+      "browser": "Edge",
+      "driver": "check_viewer.py --controls results/examples",
+      "outcome": "passed",
+      "persisted_control_votes": 1,
+      "control_items": 40
+    },
+    {
+      "check": "direct_report_audio_decode",
+      "browser": "Edge",
+      "driver": "check_viewer.py --controls results/examples/fake-audio-smoke --audio-sample",
+      "outcome": "passed",
+      "browser_decoder_advanced": true
+    },
+    {
+      "check": "native_audio_worklet",
+      "browser": "Chrome",
+      "driver": "check_worklet.py --port <dedicated-loopback-port>",
+      "outcome": "passed",
+      "active_windows": 3,
+      "sample_rate": 48000,
+      "offers": 0,
+      "worklet_sha256": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d"
+    }
+  ],
+  "ordinary_playout": {
+    "condition": "A short confirmation with a four-second silence tail, followed by an ordinary reply whose outbound waveform coverage was incomplete.",
+    "initial_v0": {
+      "first_attempt": "Fixture deadline expired at 60 seconds. Its original handler lost the unfinished bank audit.",
+      "diagnostic_run": {
+        "trace_sha256": "b3a17832c1c73639a3f71877a58e5249547ea8f3ffaf9962202c095baf2f9ce2",
+        "agent": "v0",
+        "database_writes": 0,
+        "commit_result": "proposal_invalidated",
+        "readback_active_ms": 60.0,
+        "terminal_turn": 3,
+        "assistant_end_ms": 11729.502,
+        "reference_unavailable_ms": 19562.657,
+        "reference_failure": "incomplete_waveform_coverage",
+        "terminal_deadline_ms": null,
+        "terminal_incomplete_ms": null,
+        "terminal_completed_playback": false,
+        "fixture_termination": "agent_timeout"
+      },
+      "scripted_reply": "The v0 fake model generated success text after the bank refused the commit. Terminal playback remained unverified."
+    },
+    "v1_before": {
+      "trace_sha256": "2f63c3339e90809816254d067364b5a2f045eaf2f2be073777add98ef7141a40",
+      "agent": "v1",
+      "database_writes": 0,
+      "commit_result": "proposal_invalidated",
+      "readback_active_ms": 60.0,
+      "terminal_turn": 3,
+      "assistant_end_ms": 11724.037,
+      "reference_unavailable_ms": 18999.956,
+      "reference_failure": "incomplete_waveform_coverage",
+      "terminal_deadline_ms": 81725.616,
+      "terminal_incomplete_ms": null,
+      "terminal_completed_playback": false,
+      "fixture_termination": "infrastructure"
+    },
+    "v1_after": {
+      "trace_sha256": "8c1eec9505e861b7fd6b48a8f38a5ed4e019fef79ea9e1dfb8c627879b273e0f",
+      "agent": "v1",
+      "database_writes": 0,
+      "commit_result": "proposal_invalidated",
+      "readback_active_ms": 60.0,
+      "terminal_turn": 3,
+      "assistant_end_ms": 11741.508,
+      "reference_unavailable_ms": 18988.648,
+      "reference_failure": "incomplete_waveform_coverage",
+      "terminal_deadline_ms": null,
+      "terminal_incomplete_ms": 18988.882,
+      "terminal_completed_playback": false,
+      "fixture_termination": "completed"
+    },
+    "v0_after": {
+      "trace_sha256": "3657b6a5016a6976caf308d89f1b2442c74b79f8f92c8e578e12b893941784a8",
+      "agent": "v0",
+      "database_writes": 0,
+      "commit_result": "proposal_invalidated",
+      "readback_active_ms": 60.0,
+      "terminal_turn": 3,
+      "assistant_end_ms": 11700.929,
+      "reference_unavailable_ms": 19524.583,
+      "reference_failure": "incomplete_waveform_coverage",
+      "terminal_deadline_ms": null,
+      "terminal_incomplete_ms": 19524.767,
+      "terminal_completed_playback": false,
+      "fixture_termination": "completed"
+    },
+    "v1_padding_only_on_readback": {
+      "trace_sha256": "375de4677bf89cfff09398cc8a4af86e9d57c44d1bc03e81b04a7632e564e739",
+      "agent": "v1",
+      "database_writes": 0,
+      "commit_result": "proposal_invalidated",
+      "readback_active_ms": 60.0,
+      "terminal_turn": 3,
+      "assistant_end_ms": 7385.986,
+      "reference_unavailable_ms": 10269.787,
+      "reference_failure": "incomplete_waveform_coverage",
+      "terminal_deadline_ms": null,
+      "terminal_incomplete_ms": 10269.882,
+      "terminal_completed_playback": false,
+      "fixture_termination": "completed"
+    },
+    "earlier_browser_fallback_ms": 70001.579,
+    "after_reference_failure_to_incomplete_ms": 0.234,
+    "observed_client_messages": {
+      "v1_before": "Read-back delivery could not be verified. Start a new call to retry.",
+      "v1_after": "Playback of the last reply could not be verified."
+    },
+    "replay": "check_call.py --agent-version v1 --default-ice --padded-tts --short-tts. Add --pad-readback-only for the scoped injection.",
+    "effect": "Incomplete playback advances the scripted caller once and clears the ordinary turn. The bank refused the later commit in all five retained before/after traces."
+  },
+  "reproduction": {
+    "location": "Run the web drivers from the repository root with the repository virtual environment. Supply a fresh --out directory where required.",
+    "connection_assets": "The four pinned WAVs named in web/check_aura_call.py come from docs/evidence/natural-callers/voice-probe/voice-calibration-v2-01.zip.",
+    "worklet": "Start the built Next app on the same dedicated 127.0.0.1 port passed to the worklet driver."
+  }
+}

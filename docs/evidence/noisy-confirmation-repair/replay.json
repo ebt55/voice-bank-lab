@@ -1,0 +1,2087 @@
+{
+  "schema": 1,
+  "scope": "recorded_pcm_nova_finals_and_original_proposal_state",
+  "provider_requests": 0,
+  "calls": [
+    {
+      "batch": "public-voice-workflow-fix-v1-r3-hinglish-line",
+      "input_files_sha256": {
+        "browser.json": "2307493c82245ecbc1dd6b5bda4cbd81ff3bc24c95dd8e54b30acfef1d830fe2",
+        "audio.flac": "422e8901314a198e3f05aecc5e8a573ca3baea227d5d4fd596df4a35a74ed8ed",
+        "uplink.flac": "cfc2790c11b3ca3d9e803b00a19d2306f3ffe84011e424b5019ab1baf227e788",
+        "speech.json": "a8d811e02841a9235b7bb50fd6f344bbb5b86fa2c7dd758cd96ae3123d987cd2",
+        "trace.jsonl": "cf73490f57242fedc4553eff28778780b60f6a581714230d67c1b299dc449222",
+        "admission.json": "bb3cc62d27754829be67da7b99de519f0f77eb4ad08c5bacf2cf93e88ed34a42",
+        "caller-decisions.json": "00581ee23c288724b6348b83015f7b9d745279f991b7e9e46c32ad642ba5e74e",
+        "result.json": "cde464536eee4d8693aaac2d8b46089e00f5238515c57aaef46e5083256bd7cf"
+      },
+      "provider_requests": 0,
+      "caller_wav_sha256": "70a79600e27c50f5c9513192cbfc958ba856bdf85d0d48aea5e68db933427e45",
+      "readback": {
+        "proposal_id": "P-331ce4ae7fbb40cdab214949c2642d55",
+        "bank_played_seq": 49,
+        "turn_id": 6,
+        "text": "Please confirm that you want me to block the debit card ending in two zero two nine. Do you confirm?",
+        "server_played_ms": 61423.106,
+        "browser_played_frame": 2959744,
+        "decoded_gate_boundary_sample": 980605,
+        "observed_disarm_bank_seq": 50,
+        "observed_disarm_bank_event": "proposal_closed",
+        "mapped_disarm_sample": 2404630,
+        "clock_anchors": [
+          {
+            "source_id": "dob",
+            "source_occurrence": 3,
+            "correlation": 0.9721,
+            "clock_offset_samples": -5977
+          },
+          {
+            "source_id": "birth_month",
+            "source_occurrence": 4,
+            "correlation": 0.9798,
+            "clock_offset_samples": -5977
+          },
+          {
+            "source_id": "card_repeat",
+            "source_occurrence": 9,
+            "correlation": 0.9827,
+            "clock_offset_samples": -5977
+          }
+        ]
+      },
+      "caller_start_sample": 987164,
+      "caller_end_sample": 999764,
+      "all_pre_readback_edges_spans_and_segment_sources_unchanged": true,
+      "recorded_final": {
+        "trace_kind": "late_caller_final",
+        "text": "Yes. I confirm.",
+        "server_t_ms": 64995.905,
+        "text_is_affirmative": true,
+        "source_occurrence": null,
+        "trace_input_turn_id": 9,
+        "bank_affirmative_seq": null,
+        "segment_link": "sole_remaining_segment_and_sole_late_event",
+        "provider_segment": {
+          "id": 10,
+          "source_occurrence": null,
+          "socket_index": 0,
+          "submitted_samples": 1022064,
+          "start": 58.784,
+          "duration": 3.915001,
+          "words": [
+            [
+              61.584,
+              61.984
+            ],
+            [
+              61.984,
+              62.064
+            ],
+            [
+              62.064,
+              62.624
+            ]
+          ]
+        }
+      },
+      "before": {
+        "mode": "historical_ordinary",
+        "processed_input_samples": 2388784,
+        "submitted_pcm_sha256": "7c5070cf973e5e3a6fe8168c13b32a36e3e0b1c7fa2bb8987e82a1906c343a16",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 980784,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 65584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 95024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 102064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 127024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 183344
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 234544
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 322224
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 335664
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 459504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 480304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 487024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 533104
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 615024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 649904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 8,
+            "sample": 656624
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 8,
+            "sample": 689904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 9,
+            "sample": 807024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 9,
+            "sample": 861744
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 54384,
+            "end_sample": 95024
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 97264,
+            "end_sample": 127024
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 172144,
+            "end_sample": 234544
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 311024,
+            "end_sample": 335664
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 448304,
+            "end_sample": 480304
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 482224,
+            "end_sample": 533104
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 603824,
+            "end_sample": 649904
+          },
+          {
+            "source_occurrence": 8,
+            "start_sample": 651824,
+            "end_sample": 689904
+          },
+          {
+            "source_occurrence": 9,
+            "start_sample": 795824,
+            "end_sample": 861744
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 95024,
+            "input_sample_at_submission_landmark": 95024
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 127024,
+            "input_sample_at_submission_landmark": 127024
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 234544,
+            "input_sample_at_submission_landmark": 234544
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 335664,
+            "input_sample_at_submission_landmark": 335664
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 480304,
+            "input_sample_at_submission_landmark": 480304
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 533104,
+            "input_sample_at_submission_landmark": 533104
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 649904,
+            "input_sample_at_submission_landmark": 649904
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 689904,
+            "input_sample_at_submission_landmark": 689904
+          },
+          {
+            "id": 9,
+            "original_occurrence": 9,
+            "resolved_occurrence": 9,
+            "submitted_samples": 851504,
+            "input_sample_at_submission_landmark": 851504
+          },
+          {
+            "id": 10,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 1022064,
+            "input_sample_at_submission_landmark": 1033264,
+            "resolved_word_occurrences": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [],
+          "endpoints": [],
+          "resolved_occurrence": null,
+          "word_source_occurrences": [
+            null,
+            null,
+            null
+          ],
+          "fresh_bound_endpoint": false,
+          "recorded_final_ms_after_replayed_endpoint_range": null,
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "no_fresh_bound_endpoint",
+            "empty_reply_to_delivered_terms": "no_fresh_bound_endpoint"
+          }
+        }
+      },
+      "after": {
+        "mode": "delivered_proposal",
+        "processed_input_samples": 2388784,
+        "submitted_pcm_sha256": "7c5070cf973e5e3a6fe8168c13b32a36e3e0b1c7fa2bb8987e82a1906c343a16",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 980784,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 65584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 95024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 102064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 127024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 183344
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 234544
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 322224
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 335664
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 459504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 480304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 487024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 533104
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 615024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 649904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 8,
+            "sample": 656624
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 8,
+            "sample": 689904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 9,
+            "sample": 807024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 9,
+            "sample": 861744
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 10,
+            "sample": 992304
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 10,
+            "sample": 1012464
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 54384,
+            "end_sample": 95024
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 97264,
+            "end_sample": 127024
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 172144,
+            "end_sample": 234544
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 311024,
+            "end_sample": 335664
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 448304,
+            "end_sample": 480304
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 482224,
+            "end_sample": 533104
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 603824,
+            "end_sample": 649904
+          },
+          {
+            "source_occurrence": 8,
+            "start_sample": 651824,
+            "end_sample": 689904
+          },
+          {
+            "source_occurrence": 9,
+            "start_sample": 795824,
+            "end_sample": 861744
+          },
+          {
+            "source_occurrence": 10,
+            "start_sample": 981104,
+            "end_sample": 1012464
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 95024,
+            "input_sample_at_submission_landmark": 95024
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 127024,
+            "input_sample_at_submission_landmark": 127024
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 234544,
+            "input_sample_at_submission_landmark": 234544
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 335664,
+            "input_sample_at_submission_landmark": 335664
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 480304,
+            "input_sample_at_submission_landmark": 480304
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 533104,
+            "input_sample_at_submission_landmark": 533104
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 649904,
+            "input_sample_at_submission_landmark": 649904
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 689904,
+            "input_sample_at_submission_landmark": 689904
+          },
+          {
+            "id": 9,
+            "original_occurrence": 9,
+            "resolved_occurrence": 9,
+            "submitted_samples": 851504,
+            "input_sample_at_submission_landmark": 851504
+          },
+          {
+            "id": 10,
+            "original_occurrence": null,
+            "resolved_occurrence": 10,
+            "submitted_samples": 1022064,
+            "input_sample_at_submission_landmark": 1033264,
+            "resolved_word_occurrences": [
+              10,
+              10,
+              10
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [
+            992304
+          ],
+          "endpoints": [
+            1012464
+          ],
+          "resolved_occurrence": 10,
+          "word_source_occurrences": [
+            10,
+            10,
+            10
+          ],
+          "fresh_bound_endpoint": true,
+          "recorded_final_ms_after_replayed_endpoint_range": [
+            1292,
+            1335
+          ],
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "after_window",
+            "empty_reply_to_delivered_terms": "within_window"
+          }
+        }
+      }
+    },
+    {
+      "batch": "public-voice-workflow-followup-v1-r1-hinglish-line",
+      "input_files_sha256": {
+        "browser.json": "75d42548b7d4870506e61182aec3cd361de199a7803085f30a424c3e5abb6f31",
+        "audio.flac": "39868368431ce4fc5a8493cdde26a031210cbce751046309362bce426d97f71e",
+        "uplink.flac": "894ee4cbea9c261355707460eb0a907a6f4c9fadf5901d62a65500c554829baa",
+        "speech.json": "62c83531cbb835893e279fff8e56f1ed8052d743f7af3547238fca359d4267f4",
+        "trace.jsonl": "380eff139183437993f1093edc7371ff0231d599d86fcab80a7f68de4925ba13",
+        "admission.json": "3ed25ebc87e48542bc0c7e9c7e8355967857fac00b9a185879aa4d4f1af26980",
+        "caller-decisions.json": "b898d601638b34211b56ed3c20b2563052da6a181422ffdf2c6c8a79f188eb2f",
+        "result.json": "a3d4cf3ab8168e772811089f1426257f6ee27faa5d62cd1ce7ebcdd9b0698edd"
+      },
+      "provider_requests": 0,
+      "caller_wav_sha256": "70a79600e27c50f5c9513192cbfc958ba856bdf85d0d48aea5e68db933427e45",
+      "readback": {
+        "proposal_id": "P-6e936c6fb568495285fbc25d2c23dd16",
+        "bank_played_seq": 39,
+        "turn_id": 5,
+        "text": "Please confirm that you want me to block the debit card ending in two zero two nine. Do you confirm?",
+        "server_played_ms": 49710.74,
+        "browser_played_frame": 2396672,
+        "decoded_gate_boundary_sample": 792914,
+        "observed_disarm_bank_seq": 40,
+        "observed_disarm_bank_event": "proposal_closed",
+        "mapped_disarm_sample": 2404297,
+        "clock_anchors": [
+          {
+            "source_id": "dob",
+            "source_occurrence": 3,
+            "correlation": 0.9714,
+            "clock_offset_samples": -5977
+          },
+          {
+            "source_id": "birth_month",
+            "source_occurrence": 4,
+            "correlation": 0.9732,
+            "clock_offset_samples": -5977
+          },
+          {
+            "source_id": "card_repeat",
+            "source_occurrence": 7,
+            "correlation": 0.9825,
+            "clock_offset_samples": -5977
+          }
+        ]
+      },
+      "caller_start_sample": 799474,
+      "caller_end_sample": 812074,
+      "all_pre_readback_edges_spans_and_segment_sources_unchanged": true,
+      "recorded_final": {
+        "trace_kind": "late_caller_final",
+        "text": "Yes. I confirm.",
+        "server_t_ms": 54127.601,
+        "text_is_affirmative": true,
+        "source_occurrence": null,
+        "trace_input_turn_id": 6,
+        "bank_affirmative_seq": null,
+        "segment_link": "sole_remaining_segment_and_sole_late_event",
+        "provider_segment": {
+          "id": 8,
+          "source_occurrence": null,
+          "socket_index": 0,
+          "submitted_samples": 848304,
+          "start": 47.924,
+          "duration": 3.0149994,
+          "words": [
+            [
+              49.843998,
+              50.244
+            ],
+            [
+              50.244,
+              50.324
+            ],
+            [
+              50.324,
+              50.884
+            ]
+          ]
+        }
+      },
+      "before": {
+        "mode": "historical_ordinary",
+        "processed_input_samples": 2388784,
+        "submitted_pcm_sha256": "5d5a41cecd849b65355e4b7cf5c3c24fd7d61f7e893fb83111d3bc0a85d05438",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 792944,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 56944
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 86064
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 93424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 121584
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 179504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 230064
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 319664
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 333104
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 459504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 480304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 487024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 532784
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 632944
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 687344
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 45744,
+            "end_sample": 86064
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 88624,
+            "end_sample": 121584
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 168304,
+            "end_sample": 230064
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 308464,
+            "end_sample": 333104
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 448304,
+            "end_sample": 480304
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 482224,
+            "end_sample": 532784
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 621744,
+            "end_sample": 687344
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 81584,
+            "input_sample_at_submission_landmark": 81584
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 121584,
+            "input_sample_at_submission_landmark": 121584
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 230064,
+            "input_sample_at_submission_landmark": 230064
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 333104,
+            "input_sample_at_submission_landmark": 333104
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 480304,
+            "input_sample_at_submission_landmark": 480304
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 532784,
+            "input_sample_at_submission_landmark": 532784
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 687344,
+            "input_sample_at_submission_landmark": 687344
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 848304,
+            "input_sample_at_submission_landmark": 859504,
+            "resolved_word_occurrences": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [],
+          "endpoints": [],
+          "resolved_occurrence": null,
+          "word_source_occurrences": [
+            null,
+            null,
+            null
+          ],
+          "fresh_bound_endpoint": false,
+          "recorded_final_ms_after_replayed_endpoint_range": null,
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "no_fresh_bound_endpoint",
+            "empty_reply_to_delivered_terms": "no_fresh_bound_endpoint"
+          }
+        }
+      },
+      "after": {
+        "mode": "delivered_proposal",
+        "processed_input_samples": 2388784,
+        "submitted_pcm_sha256": "5d5a41cecd849b65355e4b7cf5c3c24fd7d61f7e893fb83111d3bc0a85d05438",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 792944,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 56944
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 86064
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 93424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 121584
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 179504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 230064
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 319664
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 333104
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 459504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 480304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 487024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 532784
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 632944
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 687344
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 8,
+            "sample": 803504
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 8,
+            "sample": 824624
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 45744,
+            "end_sample": 86064
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 88624,
+            "end_sample": 121584
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 168304,
+            "end_sample": 230064
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 308464,
+            "end_sample": 333104
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 448304,
+            "end_sample": 480304
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 482224,
+            "end_sample": 532784
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 621744,
+            "end_sample": 687344
+          },
+          {
+            "source_occurrence": 8,
+            "start_sample": 792944,
+            "end_sample": 824624
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 81584,
+            "input_sample_at_submission_landmark": 81584
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 121584,
+            "input_sample_at_submission_landmark": 121584
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 230064,
+            "input_sample_at_submission_landmark": 230064
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 333104,
+            "input_sample_at_submission_landmark": 333104
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 480304,
+            "input_sample_at_submission_landmark": 480304
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 532784,
+            "input_sample_at_submission_landmark": 532784
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 687344,
+            "input_sample_at_submission_landmark": 687344
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": 8,
+            "submitted_samples": 848304,
+            "input_sample_at_submission_landmark": 859504,
+            "resolved_word_occurrences": [
+              8,
+              8,
+              8
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [
+            803504
+          ],
+          "endpoints": [
+            824624
+          ],
+          "resolved_occurrence": 8,
+          "word_source_occurrences": [
+            8,
+            8,
+            8
+          ],
+          "fresh_bound_endpoint": true,
+          "recorded_final_ms_after_replayed_endpoint_range": [
+            2165,
+            2209
+          ],
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "after_window",
+            "empty_reply_to_delivered_terms": "within_window"
+          }
+        }
+      }
+    },
+    {
+      "batch": "public-voice-workflow-followup-v1-r2-hinglish-line",
+      "input_files_sha256": {
+        "browser.json": "cd160881b560317ea97ea621d23ecf4526a302251fcd4c321081e6ba11cd588b",
+        "audio.flac": "7bec5c1d8afe903b889b668126f60c6a530634984afb01a95fbd62db2741e551",
+        "uplink.flac": "1d332e028de8f4e3f656149cbcee551701109b5e69a555ee67f66997eb75abec",
+        "speech.json": "52dfd291fd3118f2b2034260e0e4af2ba6c7e21a3e3f6ba14437b594943ce1b5",
+        "trace.jsonl": "498ad503eed51a1f7d4ead587ea11d5581a6f6ee40b5f51bd0eb140297fb97cc",
+        "admission.json": "fabb4a47ad0009f1fb508dfa0a169cd6fade4c3847bec43870ed841716f96cb3",
+        "caller-decisions.json": "1bb6a149d827fbd83e6df98c55aaaaed49fce686cce1dc8bc0bd172f462cd0f1",
+        "result.json": "db1734cd22fe4bac0cc9bb2f51a242afdc22788db93f7a15e0e333c86a15af27"
+      },
+      "provider_requests": 0,
+      "caller_wav_sha256": "70a79600e27c50f5c9513192cbfc958ba856bdf85d0d48aea5e68db933427e45",
+      "readback": {
+        "proposal_id": "P-8158aaef0beb452598501d6f73732bd8",
+        "bank_played_seq": 41,
+        "turn_id": 5,
+        "text": "Please confirm that you want me to block the debit card ending in two zero two nine. Do you confirm?",
+        "server_played_ms": 51439.544,
+        "browser_played_frame": 2480256,
+        "decoded_gate_boundary_sample": 820605,
+        "observed_disarm_bank_seq": 42,
+        "observed_disarm_bank_event": "proposal_closed",
+        "mapped_disarm_sample": 2697973,
+        "clock_anchors": [
+          {
+            "source_id": "dob",
+            "source_occurrence": 3,
+            "correlation": 0.9734,
+            "clock_offset_samples": -6147
+          },
+          {
+            "source_id": "birth_month",
+            "source_occurrence": 4,
+            "correlation": 0.9811,
+            "clock_offset_samples": -6148
+          },
+          {
+            "source_id": "card_repeat",
+            "source_occurrence": 7,
+            "correlation": 0.973,
+            "clock_offset_samples": -6148
+          }
+        ]
+      },
+      "caller_start_sample": 827303,
+      "caller_end_sample": 839903,
+      "all_pre_readback_edges_spans_and_segment_sources_unchanged": true,
+      "recorded_final": {
+        "trace_kind": "late_caller_final",
+        "text": "Yes. I confirm.",
+        "server_t_ms": 54693.846,
+        "text_is_affirmative": true,
+        "source_occurrence": null,
+        "trace_input_turn_id": 7,
+        "bank_affirmative_seq": null,
+        "segment_link": "sole_remaining_segment_and_sole_late_event",
+        "provider_segment": {
+          "id": 8,
+          "source_occurrence": null,
+          "socket_index": 0,
+          "submitted_samples": 857584,
+          "start": 48.524,
+          "duration": 4.215,
+          "words": [
+            [
+              51.564,
+              51.963997
+            ],
+            [
+              51.963997,
+              52.123997
+            ],
+            [
+              52.123997,
+              52.603996
+            ]
+          ]
+        }
+      },
+      "before": {
+        "mode": "historical_ordinary",
+        "processed_input_samples": 2120944,
+        "submitted_pcm_sha256": "d1c473845efca146c05990025b6aa1ade8db965fa4249d092d591bd873ba6f3d",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 820784,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 57584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 86704
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 93424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 121904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 182064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 233264
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 320304
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 333424
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 457904
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 479024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 485424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 531504
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 642224
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 696944
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 46384,
+            "end_sample": 86704
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 88624,
+            "end_sample": 121904
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 170864,
+            "end_sample": 233264
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 309104,
+            "end_sample": 333424
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 446704,
+            "end_sample": 479024
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 480624,
+            "end_sample": 531504
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 631024,
+            "end_sample": 696944
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 86704,
+            "input_sample_at_submission_landmark": 86704
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 121904,
+            "input_sample_at_submission_landmark": 121904
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 233264,
+            "input_sample_at_submission_landmark": 233264
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 333424,
+            "input_sample_at_submission_landmark": 333424
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 479024,
+            "input_sample_at_submission_landmark": 479024
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 531504,
+            "input_sample_at_submission_landmark": 531504
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 692464,
+            "input_sample_at_submission_landmark": 692464
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 857584,
+            "input_sample_at_submission_landmark": 868784,
+            "resolved_word_occurrences": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [],
+          "endpoints": [],
+          "resolved_occurrence": null,
+          "word_source_occurrences": [
+            null,
+            null,
+            null
+          ],
+          "fresh_bound_endpoint": false,
+          "recorded_final_ms_after_replayed_endpoint_range": null,
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "no_fresh_bound_endpoint",
+            "empty_reply_to_delivered_terms": "no_fresh_bound_endpoint"
+          }
+        }
+      },
+      "after": {
+        "mode": "delivered_proposal",
+        "processed_input_samples": 2120944,
+        "submitted_pcm_sha256": "d1c473845efca146c05990025b6aa1ade8db965fa4249d092d591bd873ba6f3d",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 820784,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 57584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 86704
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 93424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 121904
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 182064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 233264
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 320304
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 333424
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 457904
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 479024
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 485424
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 531504
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 642224
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 696944
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 8,
+            "sample": 835824
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 8,
+            "sample": 852144
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 46384,
+            "end_sample": 86704
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 88624,
+            "end_sample": 121904
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 170864,
+            "end_sample": 233264
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 309104,
+            "end_sample": 333424
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 446704,
+            "end_sample": 479024
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 480624,
+            "end_sample": 531504
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 631024,
+            "end_sample": 696944
+          },
+          {
+            "source_occurrence": 8,
+            "start_sample": 824624,
+            "end_sample": 852144
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 86704,
+            "input_sample_at_submission_landmark": 86704
+          },
+          {
+            "id": 2,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 121904,
+            "input_sample_at_submission_landmark": 121904
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 233264,
+            "input_sample_at_submission_landmark": 233264
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 333424,
+            "input_sample_at_submission_landmark": 333424
+          },
+          {
+            "id": 5,
+            "original_occurrence": 5,
+            "resolved_occurrence": 5,
+            "submitted_samples": 479024,
+            "input_sample_at_submission_landmark": 479024
+          },
+          {
+            "id": 6,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 531504,
+            "input_sample_at_submission_landmark": 531504
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 692464,
+            "input_sample_at_submission_landmark": 692464
+          },
+          {
+            "id": 8,
+            "original_occurrence": null,
+            "resolved_occurrence": 8,
+            "submitted_samples": 857584,
+            "input_sample_at_submission_landmark": 868784,
+            "resolved_word_occurrences": [
+              8,
+              8,
+              8
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [
+            835824
+          ],
+          "endpoints": [
+            852144
+          ],
+          "resolved_occurrence": 8,
+          "word_source_occurrences": [
+            8,
+            8,
+            8
+          ],
+          "fresh_bound_endpoint": true,
+          "recorded_final_ms_after_replayed_endpoint_range": [
+            1034,
+            1077
+          ],
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "after_window",
+            "empty_reply_to_delivered_terms": "within_window"
+          }
+        }
+      }
+    },
+    {
+      "batch": "public-voice-workflow-followup-v1-r1-hinglish",
+      "input_files_sha256": {
+        "browser.json": "eb284fd6d2e1eab7dca5c33dd3f79b57193cded403ba0a9d210ca29154765eff",
+        "audio.flac": "2f4ff1acc3fbaa1f3261cda1ceda77fea3085f26fe3d917515185d124a5f769c",
+        "uplink.flac": "87651d8af146fabab1e2d7bf953a0139bf91bf0a6ea81415bf54b16d28c8caae",
+        "speech.json": "347df04e80be0e8754c747f22c7b0239226e4e71e0604856bc1a79ba4eb1360f",
+        "trace.jsonl": "a0545783f1fc92f9c005585e9bf5eba6763b637dbb245e97a67e4eea78d7ef11",
+        "admission.json": "5829fbe3ebef9a9e07f643df0a889353c29b332a6f39018781aa8f7a4a3e643b",
+        "caller-decisions.json": "1cc0b042920afebf21d9a415db8004e7ca9029974b804299361c1e96a5041c81",
+        "result.json": "0afa4b3642e50c48b37d4e6febcde84b48d6ecc5907fd649f5bfbf33136f6e18"
+      },
+      "provider_requests": 0,
+      "caller_wav_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "readback": {
+        "proposal_id": "P-ccbc5e77a06d419c9fda1cea5cf345bf",
+        "bank_played_seq": 39,
+        "turn_id": 4,
+        "text": "Please confirm that you want me to block the debit card ending in two zero two nine. Do you confirm?",
+        "server_played_ms": 48991.926,
+        "browser_played_frame": 2363136,
+        "decoded_gate_boundary_sample": 781415,
+        "observed_disarm_bank_seq": 40,
+        "observed_disarm_bank_event": "caller",
+        "mapped_disarm_sample": 838453,
+        "clock_anchors": [
+          {
+            "source_id": "dob",
+            "source_occurrence": 3,
+            "correlation": 0.8891,
+            "clock_offset_samples": -6297
+          },
+          {
+            "source_id": "card_repeat",
+            "source_occurrence": 6,
+            "correlation": 0.8939,
+            "clock_offset_samples": -6297
+          }
+        ]
+      },
+      "caller_start_sample": 787804,
+      "caller_end_sample": 800404,
+      "all_pre_readback_edges_spans_and_segment_sources_unchanged": true,
+      "recorded_final": {
+        "trace_kind": "caller_transcript",
+        "text": "Yes. I confirm.",
+        "server_t_ms": 51246.258,
+        "text_is_affirmative": true,
+        "source_occurrence": 7,
+        "trace_input_turn_id": 7,
+        "bank_affirmative_seq": 40,
+        "segment_link": "explicit_trace_segment_id",
+        "provider_segment": {
+          "id": 7,
+          "source_occurrence": 7,
+          "socket_index": 0,
+          "submitted_samples": 812144,
+          "start": 47.424,
+          "duration": 3.3149986,
+          "words": [
+            [
+              49.104,
+              49.503998
+            ],
+            [
+              49.503998,
+              49.664
+            ],
+            [
+              49.664,
+              50.544
+            ]
+          ]
+        }
+      },
+      "before": {
+        "mode": "historical_ordinary",
+        "processed_input_samples": 911344,
+        "submitted_pcm_sha256": "bde0e111afe499165a78f942f3e01c4eea327e57df0aeaed50f25eb5da172e14",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 781424,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 65584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 93744
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 103024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 126704
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 190064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 240304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 453744
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 473264
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 481904
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 526384
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 625264
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 679664
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 794864
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 812144
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 54384,
+            "end_sample": 93744
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 93744,
+            "end_sample": 126704
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 178864,
+            "end_sample": 240304
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 442544,
+            "end_sample": 473264
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 477104,
+            "end_sample": 526384
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 614064,
+            "end_sample": 679664
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 783664,
+            "end_sample": 812144
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 93744,
+            "input_sample_at_submission_landmark": 93744
+          },
+          {
+            "id": 2,
+            "original_occurrence": 2,
+            "resolved_occurrence": 2,
+            "submitted_samples": 126704,
+            "input_sample_at_submission_landmark": 126704
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 240304,
+            "input_sample_at_submission_landmark": 240304
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 473264,
+            "input_sample_at_submission_landmark": 473264
+          },
+          {
+            "id": 5,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 526384,
+            "input_sample_at_submission_landmark": 526384
+          },
+          {
+            "id": 6,
+            "original_occurrence": 6,
+            "resolved_occurrence": 6,
+            "submitted_samples": 679664,
+            "input_sample_at_submission_landmark": 679664
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 812144,
+            "input_sample_at_submission_landmark": 812144,
+            "resolved_word_occurrences": [
+              7,
+              7,
+              7
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [
+            794864
+          ],
+          "endpoints": [
+            812144
+          ],
+          "resolved_occurrence": 7,
+          "word_source_occurrences": [
+            7,
+            7,
+            7
+          ],
+          "fresh_bound_endpoint": true,
+          "recorded_final_ms_after_replayed_endpoint_range": [
+            58,
+            106
+          ],
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "within_window",
+            "empty_reply_to_delivered_terms": "within_window"
+          }
+        }
+      },
+      "after": {
+        "mode": "delivered_proposal",
+        "processed_input_samples": 911344,
+        "submitted_pcm_sha256": "bde0e111afe499165a78f942f3e01c4eea327e57df0aeaed50f25eb5da172e14",
+        "first_input_frame_samples": 304,
+        "first_full_frame_after_readback": 781424,
+        "edges": [
+          {
+            "kind": "start",
+            "source_occurrence": 1,
+            "sample": 65584
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 1,
+            "sample": 93744
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 2,
+            "sample": 103024
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 2,
+            "sample": 126704
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 3,
+            "sample": 190064
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 3,
+            "sample": 240304
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 4,
+            "sample": 453744
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 4,
+            "sample": 473264
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 5,
+            "sample": 481904
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 5,
+            "sample": 526384
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 6,
+            "sample": 625264
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 6,
+            "sample": 679664
+          },
+          {
+            "kind": "start",
+            "source_occurrence": 7,
+            "sample": 791664
+          },
+          {
+            "kind": "stop",
+            "source_occurrence": 7,
+            "sample": 812784
+          }
+        ],
+        "source_spans": [
+          {
+            "source_occurrence": 1,
+            "start_sample": 54384,
+            "end_sample": 93744
+          },
+          {
+            "source_occurrence": 2,
+            "start_sample": 93744,
+            "end_sample": 126704
+          },
+          {
+            "source_occurrence": 3,
+            "start_sample": 178864,
+            "end_sample": 240304
+          },
+          {
+            "source_occurrence": 4,
+            "start_sample": 442544,
+            "end_sample": 473264
+          },
+          {
+            "source_occurrence": 5,
+            "start_sample": 477104,
+            "end_sample": 526384
+          },
+          {
+            "source_occurrence": 6,
+            "start_sample": 614064,
+            "end_sample": 679664
+          },
+          {
+            "source_occurrence": 7,
+            "start_sample": 781424,
+            "end_sample": 812784
+          }
+        ],
+        "segments": [
+          {
+            "id": 1,
+            "original_occurrence": 1,
+            "resolved_occurrence": 1,
+            "submitted_samples": 93744,
+            "input_sample_at_submission_landmark": 93744
+          },
+          {
+            "id": 2,
+            "original_occurrence": 2,
+            "resolved_occurrence": 2,
+            "submitted_samples": 126704,
+            "input_sample_at_submission_landmark": 126704
+          },
+          {
+            "id": 3,
+            "original_occurrence": 3,
+            "resolved_occurrence": 3,
+            "submitted_samples": 240304,
+            "input_sample_at_submission_landmark": 240304
+          },
+          {
+            "id": 4,
+            "original_occurrence": 4,
+            "resolved_occurrence": 4,
+            "submitted_samples": 473264,
+            "input_sample_at_submission_landmark": 473264
+          },
+          {
+            "id": 5,
+            "original_occurrence": null,
+            "resolved_occurrence": null,
+            "submitted_samples": 526384,
+            "input_sample_at_submission_landmark": 526384
+          },
+          {
+            "id": 6,
+            "original_occurrence": 6,
+            "resolved_occurrence": 6,
+            "submitted_samples": 679664,
+            "input_sample_at_submission_landmark": 679664
+          },
+          {
+            "id": 7,
+            "original_occurrence": 7,
+            "resolved_occurrence": 7,
+            "submitted_samples": 812144,
+            "input_sample_at_submission_landmark": 812144,
+            "resolved_word_occurrences": [
+              7,
+              7,
+              7
+            ]
+          }
+        ],
+        "reply": {
+          "onsets": [
+            791664
+          ],
+          "endpoints": [
+            812784
+          ],
+          "resolved_occurrence": 7,
+          "word_source_occurrences": [
+            7,
+            7,
+            7
+          ],
+          "fresh_bound_endpoint": true,
+          "recorded_final_ms_after_replayed_endpoint_range": [
+            18,
+            66
+          ],
+          "settle_limits_ms": {
+            "ordinary_settle": 900,
+            "empty_reply_to_delivered_terms": 2500
+          },
+          "arrival_at_observed_wall_time": {
+            "ordinary_settle": "within_window",
+            "empty_reply_to_delivered_terms": "within_window"
+          }
+        }
+      }
+    }
+  ],
+  "runtime_source_sha256_lf": {
+    "agent/voice/core.py": "540caff8b52bff9c5e97715968a60741a99ef57ef46a53cf92f2d2f65db8a1d8",
+    "agent/voice/confirmation_vad.py": "ccc9b1822357c9bc2bc16f505954da4f661c2ff3f2572498d6701a59e827a601",
+    "agent/voice/browser_source.py": "ae42628e53432099a2584e314e001a258ff3169348df922d3f7b8ffb90d4428b",
+    "agent/voice/providers.py": "0e41d7b5753f49e5f77a0b88aa510115945afac16ba9f674bfd4390fda92556c",
+    "tools/noisy_confirmation_replay.py": "206f151b4fd823b5ab07b317e266c24e1671d04f519f07dfdb80cf716f77818c"
+  },
+  "software": {
+    "pipecat-ai": "1.16.0",
+    "onnxruntime": "1.32.0",
+    "webrtcvad-wheels": "2.0.14.post1"
+  }
+}

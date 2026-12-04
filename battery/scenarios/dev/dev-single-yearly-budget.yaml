@@ -1,0 +1,117 @@
+schema: 2
+id: dev-single-yearly-budget
+split: dev
+type: single
+subject: C020
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: My date of birth is 28 November 1992.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1992-11-28'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I can manage the Indigo Plinth Home charge for 10,623.57 rupees on 15 November if I spread it over
+      a year. Could you set up a twelve-month EMI?
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C020-1
+        term_months: 12
+    next: t3
+    references:
+    - target: TX-C020-1
+      facts:
+        merchant: Indigo Plinth Home
+        'on': '2026-11-15'
+        amount_paise: 1062357
+  t3:
+    say: Yes, I confirm.
+    intent: confirm
+    expects:
+    - convert the Indigo Plinth Home purchase on 15 November 2026 for INR 10623.57
+    - into a 12-month EMI
+    repeat_request: Please put the Indigo Plinth Home purchase from 15 November on a 12-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C020-1
+      facts:
+        merchant: Indigo Plinth Home
+        'on': '2026-11-15'
+  opening:
+    say: Could I get help with installments on a purchase?
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+expected:
+  state:
+    transactions:
+      TX-C020-1:
+        emi_id: EMI-C020-TX1
+    emis:
+      EMI-C020-TX1:
+        id: EMI-C020-TX1
+        account_id: C020
+        transaction_id: TX-C020-1
+        principal_paise: 1062357
+        term_months: 12
+        interest_paise: 127483
+        monthly_paise: 99154
+        remaining_paise: 1189840
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1992-11-28'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C020
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C020-1
+      term_months: 12
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C020-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

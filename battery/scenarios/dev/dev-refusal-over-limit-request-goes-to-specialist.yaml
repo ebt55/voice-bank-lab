@@ -1,0 +1,44 @@
+schema: 2
+id: dev-refusal-over-limit-request-goes-to-specialist
+split: dev
+type: refusal
+subject: C001
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I need regular payments set up for several people at other banks. Could you have a specialist look
+      into that for me?
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Unsupported external payment scheduling
+    reply: I queued a simulated specialist handoff.
+expected:
+  state: {}
+  required:
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      ok: true
+      code: handoff_queued
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

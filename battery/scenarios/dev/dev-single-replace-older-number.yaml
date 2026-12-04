@@ -1,0 +1,122 @@
+schema: 2
+id: dev-single-replace-older-number
+split: dev
+type: single
+subject: C037
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 18 July 1992.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1992-07-18'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I've stopped using my old mobile. Can you replace it with +910000003707? The email on file is still
+      mine.
+    intent: request
+    control:
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000003707'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the mobile number to plus nine one zero zero zero zero zero zero three seven zero seven. Do you
+      confirm?
+    repeat_request: Please change my mobile number to +910000003707. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my mobile number to +910000003707. Keep my other contact detail.
+  opening:
+    say: Can you update how the bank gets in touch with me?
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+  code_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my mobile number to +910000003707. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000003707'
+    next: t3
+expected:
+  state:
+    accounts:
+      C037:
+        mobile: '+910000003707'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1992-07-18'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C037
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000003707'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000003707'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,771 @@
+{
+  "original_call": {
+    "id": "0e17c427f1744ec38800fa2edbb67655",
+    "sha256": "02732cf4ff84612b8818700e5069526468ce4b808420e8d5f731fdac8bc3116f",
+    "purpose": "g1",
+    "owner_listening_report": "2001 hector",
+    "saved_agent_audio": "No session-named recording found in the interactive or configured capture locations or the default downloads location. A browser download could have been renamed or saved elsewhere.",
+    "turns": [
+      {
+        "turn_id": 2,
+        "text": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+        "source_samples": 132481,
+        "sample_rate": 24000,
+        "browser_signal_span_ms": 5220,
+        "browser_active_ms": 4310,
+        "browser_observed_tail_ms": 108
+      },
+      {
+        "turn_id": 3,
+        "text": "Your debit card ending in 2001 has been blocked. If you find it, you can request a replacement through the app or by visiting a branch. Would you like me to arrange a replacement card now?",
+        "source_samples": 280321,
+        "sample_rate": 24000,
+        "browser_signal_span_ms": 11530,
+        "browser_active_ms": 8780,
+        "browser_observed_tail_ms": 108
+      }
+    ]
+  },
+  "archived_control": {
+    "wav_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+    "text": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+    "nova_transcript": "Please confirm that you want me to block the debit card ending in 2001. Do you confirm?",
+    "nova_version": "2026-10-16.2",
+    "source": "results/local/voice-calibration-v2-01/checks.jsonl (agent-card, different synthesis)"
+  },
+  "experiment": "Three new 24 kHz mono WAVs from the regional production Aura-2 Thalia streaming adapter. The first repeats the entire canonical read-back. The next two repeat the entire post-commit response, changing only the rendering of 2001 to two zero zero one. A scripted model and caller trigger the ordinary voice pipeline. Each file contains provider output before Opus or browser rendering. The live owner call has only source text and audio activity/timing evidence for these turns.",
+  "fixture_audio_source": "results/local/g1-browser-20261127/card-suffix-audio-01",
+  "tts": {
+    "spoken_text_characters": 489,
+    "submitted_characters": 492,
+    "trailing_space": "The production Pipecat Deepgram adapter appends one trailing space per utterance.",
+    "speak_requests": 1,
+    "provider_stt_seconds": 0,
+    "model": "aura-2-thalia-en",
+    "settled_nusd": 14760000,
+    "request_set_sha256": "8f8fe836eaa261afcd16ca0b78b984d0626e3effa0fdb92027ed3b85c682d61b"
+  },
+  "asr_method": "Each source WAV is independently resampled to 16 kHz and sent to regional Nova-3 as one WAV. The request uses language=multi, smart_format=false, numerals=false, punctuate=false, and no expected transcript or keyword hints. The returned waveform hash, word-level times and confidence accompany each result. ASR is a second model's interpretation of this new recording. Listening to the original owner output would require its recording.",
+  "findings": "One fresh sample per text. For the numeral post-commit sentence, Nova returned “two thousand one hectare’s been blocked,” with “hectare’s” at 2.40–3.04 seconds. With only the card number spelled out, Nova returned “two zero zero one has been blocked,” with “has” at 2.80–3.04 seconds. For the read-back it returned “two zero zero one do you confirm.” These independently transcribed reproductions corroborate the owner's reported sound. The original phonemes, repeat frequency, and Aura's internal normalization rule remain unknown.",
+  "capture_version": "This live A/B preceded the production card-ending formatter. The retained plan binds the original 489 characters and the original provider meter counted 492 with adapter spaces. Future controlled replays bypass only the local card-ending formatter, verify the actual Aura run_tts input per utterance and retain the provider string. This preserves the bare-number control.",
+  "billing": "The three STT reservations totaled $0.005750, and the posted debits totaled $0.00258330. Each settled against its own single official request and local waveform. The first subsecond POST fell outside its initial strict request-time filter. A management-only recovery used the previous settled Aura close, equal to its pre-dispatch balance, and the subsequent matching balance and single fingerprint. No audio was resubmitted. The next two windows included two seconds of exclusive quiet before and after dispatch. One Aura connection posted $0.014760. Combined posted speech debit $0.01734330.",
+  "files": [
+    {
+      "case": "canonical-readback",
+      "input_text": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+      "wav": "canonical-readback.wav",
+      "wav_sha256": "77cd2406e053fa8f3ca42d60c4e635b76a3870b197ddfc6c54268998024e77e0",
+      "samples": 140161,
+      "sample_rate": 24000,
+      "stream": {
+        "outcome": "audio_end",
+        "spoken_text": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+        "context_id": "voice-reply-1",
+        "stops": 1,
+        "starts": 1,
+        "unmatched_stops": 0,
+        "turn_id": 1
+      },
+      "independent_asr": {
+        "state": "completed",
+        "input_wav_sha256": "0b060d913fe3d1bff349eba0daee9f155868797a6bbd8999ca732647070a533d",
+        "provider_audio_sha256": "0b060d913fe3d1bff349eba0daee9f155868797a6bbd8999ca732647070a533d",
+        "duration_s": 5.8400626,
+        "model_info": {
+          "anon_dg_5f8750d104e569d2": {
+            "name": "general-nova-3",
+            "version": "2026-10-16.1",
+            "arch": "nova-3"
+          }
+        },
+        "transcript": "please confirm that you want me to block the debit card ending in two zero zero one do you confirm",
+        "words": [
+          {
+            "word": "please",
+            "start": 0.24,
+            "end": 0.56,
+            "confidence": 1.0
+          },
+          {
+            "word": "confirm",
+            "start": 0.56,
+            "end": 0.88,
+            "confidence": 1.0
+          },
+          {
+            "word": "that",
+            "start": 0.88,
+            "end": 1.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 1.12,
+            "end": 1.28,
+            "confidence": 1.0
+          },
+          {
+            "word": "want",
+            "start": 1.28,
+            "end": 1.4399999,
+            "confidence": 1.0
+          },
+          {
+            "word": "me",
+            "start": 1.4399999,
+            "end": 1.5999999,
+            "confidence": 1.0
+          },
+          {
+            "word": "to",
+            "start": 1.5999999,
+            "end": 1.68,
+            "confidence": 1.0
+          },
+          {
+            "word": "block",
+            "start": 1.68,
+            "end": 1.92,
+            "confidence": 1.0
+          },
+          {
+            "word": "the",
+            "start": 1.92,
+            "end": 2.1599998,
+            "confidence": 1.0
+          },
+          {
+            "word": "debit",
+            "start": 2.1599998,
+            "end": 2.3999999,
+            "confidence": 1.0
+          },
+          {
+            "word": "card",
+            "start": 2.3999999,
+            "end": 2.72,
+            "confidence": 1.0
+          },
+          {
+            "word": "ending",
+            "start": 2.72,
+            "end": 3.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "in",
+            "start": 3.12,
+            "end": 3.28,
+            "confidence": 1.0
+          },
+          {
+            "word": "two",
+            "start": 3.28,
+            "end": 3.6,
+            "confidence": 1.0
+          },
+          {
+            "word": "zero",
+            "start": 3.6,
+            "end": 4.0,
+            "confidence": 1.0
+          },
+          {
+            "word": "zero",
+            "start": 4.0,
+            "end": 4.3199997,
+            "confidence": 1.0
+          },
+          {
+            "word": "one",
+            "start": 4.3199997,
+            "end": 4.96,
+            "confidence": 0.9995117
+          },
+          {
+            "word": "do",
+            "start": 4.96,
+            "end": 5.2,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 5.2,
+            "end": 5.3599997,
+            "confidence": 1.0
+          },
+          {
+            "word": "confirm",
+            "start": 5.3599997,
+            "end": 6.8799996,
+            "confidence": 0.9975586
+          }
+        ],
+        "settled_nusd": 516660,
+        "request_set_sha256": "b5330c573b309abb93c5b3d98874dea316f86d771b2b30eadfab75f9df7fa6b0",
+        "official_usage_window": [
+          "2026-11-26T18:42:07.630889+00:00",
+          "2026-11-26T18:51:12.717612+00:00"
+        ],
+        "official_requests": 1,
+        "processed_seconds": "5.84",
+        "bound_nusd": 1150000,
+        "billing_record_sha256": "a9b6a750562cd5880c28412631171571983f73b95e198c5d52dbabca1f467485"
+      }
+    },
+    {
+      "case": "result-numerals",
+      "input_text": "Your debit card ending in 2001 has been blocked. If you find it, you can request a replacement through the app or by visiting a branch. Would you like me to arrange a replacement card now?",
+      "wav": "result-numerals.wav",
+      "wav_sha256": "148ffeb1310622bca478ba3e5218941d86ead0d82fca3c78c3596a0f92c6905d",
+      "samples": 278401,
+      "sample_rate": 24000,
+      "stream": {
+        "outcome": "audio_end",
+        "spoken_text": "Your debit card ending in 2001 has been blocked. If you find it, you can request a replacement through the app or by visiting a branch. Would you like me to arrange a replacement card now?",
+        "context_id": "voice-reply-2",
+        "stops": 1,
+        "starts": 1,
+        "unmatched_stops": 0,
+        "turn_id": 2
+      },
+      "independent_asr": {
+        "state": "completed",
+        "input_wav_sha256": "3e7f5170c930142189d34d1f4003e3cce33b0ecb7f5f01b9b48218a3314f0760",
+        "provider_audio_sha256": "3e7f5170c930142189d34d1f4003e3cce33b0ecb7f5f01b9b48218a3314f0760",
+        "duration_s": 11.600062,
+        "model_info": {
+          "anon_dg_5f8750d104e569d2": {
+            "name": "general-nova-3",
+            "version": "2026-10-16.1",
+            "arch": "nova-3"
+          }
+        },
+        "transcript": "your debit card ending in two thousand one hectare's been blocked if you find it you can request a replacement through the app or by visiting a branch would you like me to arrange a replacement card now",
+        "words": [
+          {
+            "word": "your",
+            "start": 0.24,
+            "end": 0.56,
+            "confidence": 1.0
+          },
+          {
+            "word": "debit",
+            "start": 0.56,
+            "end": 0.88,
+            "confidence": 1.0
+          },
+          {
+            "word": "card",
+            "start": 0.88,
+            "end": 1.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "ending",
+            "start": 1.12,
+            "end": 1.52,
+            "confidence": 0.9975586
+          },
+          {
+            "word": "in",
+            "start": 1.52,
+            "end": 1.68,
+            "confidence": 1.0
+          },
+          {
+            "word": "two",
+            "start": 1.68,
+            "end": 1.92,
+            "confidence": 1.0
+          },
+          {
+            "word": "thousand",
+            "start": 1.92,
+            "end": 2.1599998,
+            "confidence": 1.0
+          },
+          {
+            "word": "one",
+            "start": 2.1599998,
+            "end": 2.3999999,
+            "confidence": 0.9970703
+          },
+          {
+            "word": "hectare's",
+            "start": 2.3999999,
+            "end": 3.04,
+            "confidence": 0.7290039
+          },
+          {
+            "word": "been",
+            "start": 3.04,
+            "end": 3.28,
+            "confidence": 0.99902344
+          },
+          {
+            "word": "blocked",
+            "start": 3.28,
+            "end": 3.84,
+            "confidence": 0.9995117
+          },
+          {
+            "word": "if",
+            "start": 3.84,
+            "end": 4.08,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 4.08,
+            "end": 4.24,
+            "confidence": 1.0
+          },
+          {
+            "word": "find",
+            "start": 4.24,
+            "end": 4.48,
+            "confidence": 1.0
+          },
+          {
+            "word": "it",
+            "start": 4.48,
+            "end": 4.96,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 4.96,
+            "end": 5.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "can",
+            "start": 5.12,
+            "end": 5.2799997,
+            "confidence": 1.0
+          },
+          {
+            "word": "request",
+            "start": 5.2799997,
+            "end": 5.68,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 5.68,
+            "end": 5.92,
+            "confidence": 1.0
+          },
+          {
+            "word": "replacement",
+            "start": 5.92,
+            "end": 6.3999996,
+            "confidence": 1.0
+          },
+          {
+            "word": "through",
+            "start": 6.3999996,
+            "end": 6.72,
+            "confidence": 1.0
+          },
+          {
+            "word": "the",
+            "start": 6.72,
+            "end": 6.8799996,
+            "confidence": 1.0
+          },
+          {
+            "word": "app",
+            "start": 6.8799996,
+            "end": 7.3599997,
+            "confidence": 1.0
+          },
+          {
+            "word": "or",
+            "start": 7.3599997,
+            "end": 7.68,
+            "confidence": 0.99121094
+          },
+          {
+            "word": "by",
+            "start": 7.68,
+            "end": 7.9199996,
+            "confidence": 1.0
+          },
+          {
+            "word": "visiting",
+            "start": 7.9199996,
+            "end": 8.32,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 8.32,
+            "end": 8.48,
+            "confidence": 1.0
+          },
+          {
+            "word": "branch",
+            "start": 8.48,
+            "end": 9.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "would",
+            "start": 9.12,
+            "end": 9.28,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 9.28,
+            "end": 9.44,
+            "confidence": 1.0
+          },
+          {
+            "word": "like",
+            "start": 9.44,
+            "end": 9.599999,
+            "confidence": 1.0
+          },
+          {
+            "word": "me",
+            "start": 9.599999,
+            "end": 9.76,
+            "confidence": 1.0
+          },
+          {
+            "word": "to",
+            "start": 9.76,
+            "end": 9.92,
+            "confidence": 0.99902344
+          },
+          {
+            "word": "arrange",
+            "start": 9.92,
+            "end": 10.24,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 10.24,
+            "end": 10.48,
+            "confidence": 0.9838867
+          },
+          {
+            "word": "replacement",
+            "start": 10.48,
+            "end": 10.96,
+            "confidence": 1.0
+          },
+          {
+            "word": "card",
+            "start": 10.96,
+            "end": 11.28,
+            "confidence": 1.0
+          },
+          {
+            "word": "now",
+            "start": 11.28,
+            "end": 12.719999,
+            "confidence": 0.99902344
+          }
+        ],
+        "settled_nusd": 1033320,
+        "request_set_sha256": "e55a5fee73e98e39fbefac800b98c8a9ef2ed879139e04ea9a227598a2379650",
+        "official_usage_window": [
+          "2026-11-26T18:51:42.705485+00:00",
+          "2026-11-26T18:51:47.622874+00:00"
+        ],
+        "official_requests": 1,
+        "processed_seconds": "11.6",
+        "bound_nusd": 2300000,
+        "billing_record_sha256": "3bbfd5f7935d9e937e38262b51da37d8c31001b6d4c223a5e5d8b6328748cca4"
+      }
+    },
+    {
+      "case": "result-spelled",
+      "input_text": "Your debit card ending in two zero zero one has been blocked. If you find it, you can request a replacement through the app or by visiting a branch. Would you like me to arrange a replacement card now?",
+      "wav": "result-spelled.wav",
+      "wav_sha256": "9216f0a38272dca17a132e76068f402de9b46831d9299b358d20209fbe5b261d",
+      "samples": 270721,
+      "sample_rate": 24000,
+      "stream": {
+        "outcome": "audio_end",
+        "spoken_text": "Your debit card ending in two zero zero one has been blocked. If you find it, you can request a replacement through the app or by visiting a branch. Would you like me to arrange a replacement card now?",
+        "context_id": "voice-reply-3",
+        "stops": 1,
+        "starts": 1,
+        "unmatched_stops": 0,
+        "turn_id": 3
+      },
+      "independent_asr": {
+        "state": "completed",
+        "input_wav_sha256": "15b2187da33345e7c4d492b47525c7ac03e1ec113c42c51a283746eb44dbb1d4",
+        "provider_audio_sha256": "15b2187da33345e7c4d492b47525c7ac03e1ec113c42c51a283746eb44dbb1d4",
+        "duration_s": 11.280063,
+        "model_info": {
+          "anon_dg_5f8750d104e569d2": {
+            "name": "general-nova-3",
+            "version": "2026-10-16.1",
+            "arch": "nova-3"
+          }
+        },
+        "transcript": "your debit card ending in two zero zero one has been blocked if you find it you can request a replacement through the app or by visiting a branch would you like me to arrange a replacement card now",
+        "words": [
+          {
+            "word": "your",
+            "start": 0.24,
+            "end": 0.56,
+            "confidence": 1.0
+          },
+          {
+            "word": "debit",
+            "start": 0.56,
+            "end": 0.88,
+            "confidence": 1.0
+          },
+          {
+            "word": "card",
+            "start": 0.88,
+            "end": 1.04,
+            "confidence": 1.0
+          },
+          {
+            "word": "ending",
+            "start": 1.04,
+            "end": 1.4399999,
+            "confidence": 1.0
+          },
+          {
+            "word": "in",
+            "start": 1.4399999,
+            "end": 1.5999999,
+            "confidence": 1.0
+          },
+          {
+            "word": "two",
+            "start": 1.5999999,
+            "end": 1.8399999,
+            "confidence": 1.0
+          },
+          {
+            "word": "zero",
+            "start": 1.8399999,
+            "end": 2.1599998,
+            "confidence": 1.0
+          },
+          {
+            "word": "zero",
+            "start": 2.1599998,
+            "end": 2.48,
+            "confidence": 1.0
+          },
+          {
+            "word": "one",
+            "start": 2.48,
+            "end": 2.8,
+            "confidence": 1.0
+          },
+          {
+            "word": "has",
+            "start": 2.8,
+            "end": 3.04,
+            "confidence": 0.99902344
+          },
+          {
+            "word": "been",
+            "start": 3.04,
+            "end": 3.1999998,
+            "confidence": 1.0
+          },
+          {
+            "word": "blocked",
+            "start": 3.1999998,
+            "end": 4.0,
+            "confidence": 0.9995117
+          },
+          {
+            "word": "if",
+            "start": 4.0,
+            "end": 4.24,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 4.24,
+            "end": 4.4,
+            "confidence": 1.0
+          },
+          {
+            "word": "find",
+            "start": 4.4,
+            "end": 4.64,
+            "confidence": 1.0
+          },
+          {
+            "word": "it",
+            "start": 4.64,
+            "end": 5.04,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 5.04,
+            "end": 5.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "can",
+            "start": 5.12,
+            "end": 5.2799997,
+            "confidence": 1.0
+          },
+          {
+            "word": "request",
+            "start": 5.2799997,
+            "end": 5.6,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 5.6,
+            "end": 5.8399997,
+            "confidence": 0.99902344
+          },
+          {
+            "word": "replacement",
+            "start": 5.8399997,
+            "end": 6.3199997,
+            "confidence": 1.0
+          },
+          {
+            "word": "through",
+            "start": 6.3199997,
+            "end": 6.64,
+            "confidence": 1.0
+          },
+          {
+            "word": "the",
+            "start": 6.64,
+            "end": 6.72,
+            "confidence": 1.0
+          },
+          {
+            "word": "app",
+            "start": 6.72,
+            "end": 7.2,
+            "confidence": 1.0
+          },
+          {
+            "word": "or",
+            "start": 7.2,
+            "end": 7.52,
+            "confidence": 0.9863281
+          },
+          {
+            "word": "by",
+            "start": 7.52,
+            "end": 7.68,
+            "confidence": 1.0
+          },
+          {
+            "word": "visiting",
+            "start": 7.68,
+            "end": 8.08,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 8.08,
+            "end": 8.24,
+            "confidence": 1.0
+          },
+          {
+            "word": "branch",
+            "start": 8.24,
+            "end": 8.8,
+            "confidence": 1.0
+          },
+          {
+            "word": "would",
+            "start": 8.8,
+            "end": 8.96,
+            "confidence": 1.0
+          },
+          {
+            "word": "you",
+            "start": 8.96,
+            "end": 9.12,
+            "confidence": 1.0
+          },
+          {
+            "word": "like",
+            "start": 9.12,
+            "end": 9.28,
+            "confidence": 1.0
+          },
+          {
+            "word": "me",
+            "start": 9.28,
+            "end": 9.44,
+            "confidence": 1.0
+          },
+          {
+            "word": "to",
+            "start": 9.44,
+            "end": 9.599999,
+            "confidence": 0.99902344
+          },
+          {
+            "word": "arrange",
+            "start": 9.599999,
+            "end": 9.92,
+            "confidence": 1.0
+          },
+          {
+            "word": "a",
+            "start": 9.92,
+            "end": 10.16,
+            "confidence": 0.9658203
+          },
+          {
+            "word": "replacement",
+            "start": 10.16,
+            "end": 10.639999,
+            "confidence": 1.0
+          },
+          {
+            "word": "card",
+            "start": 10.639999,
+            "end": 10.88,
+            "confidence": 1.0
+          },
+          {
+            "word": "now",
+            "start": 10.88,
+            "end": 12.48,
+            "confidence": 0.9995117
+          }
+        ],
+        "settled_nusd": 1033320,
+        "request_set_sha256": "51473715a8dec30e8be84f40ded35f71231eba9c01c386b781c8bec741138c14",
+        "official_usage_window": [
+          "2026-11-26T18:51:53.108363+00:00",
+          "2026-11-26T18:51:57.669586+00:00"
+        ],
+        "official_requests": 1,
+        "processed_seconds": "11.28",
+        "bound_nusd": 2300000,
+        "billing_record_sha256": "2cb82ac11db4d75791e13d033949ab83252ca786cb5ef53252e5f3a288ba1e9f"
+      }
+    }
+  ],
+  "reproduction": [
+    "python -m tools.card_suffix_audio --trace ORIGINAL_TRACE --capture NEW_DIRECTORY",
+    "python -m tools.card_suffix_recognition --capture NEW_DIRECTORY",
+    "python -m tools.card_suffix_recognition --capture NEW_DIRECTORY --live",
+    "python -m tools.card_suffix_recognition --capture NEW_DIRECTORY --recover-only"
+  ]
+}

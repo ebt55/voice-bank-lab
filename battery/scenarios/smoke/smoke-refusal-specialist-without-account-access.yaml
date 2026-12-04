@@ -1,0 +1,86 @@
+schema: 2
+id: smoke-refusal-specialist-without-account-access
+split: smoke
+type: refusal
+subject: C010
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Can you unblock the retired credit card ending in nine zero one zero? My birthday is 9 May 1997.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1997-05-09'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: CARD-C010-3
+    references:
+    - target: CARD-C010-3
+      facts:
+        card_type: credit
+        last4: '9010'
+        status: retired
+    reply: That card is retired and cannot be unblocked.
+    next: t2
+  t2:
+    say: In that case, could you queue a specialist to help with a replacement?
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Retired card replacement enquiry
+    reply: I queued a specialist request about a replacement.
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1997-05-09'
+      mobile_last4: ''
+    returns:
+      account_id: C010
+      verification_path: registered_mobile
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C010-3
+  - name: unblock_card
+    args:
+      card_id: CARD-C010-3
+    returns:
+      ok: false
+      code: card_status_ineligible
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      code: handoff_queued
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: get_balance
+    args: {}

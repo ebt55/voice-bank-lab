@@ -1,0 +1,160 @@
+schema: 2
+id: dev-multi-new-and-old-emi
+split: dev
+type: multi
+subject: C002
+language: en
+reference_mode: statement
+start: opening
+nodes:
+  t1:
+    say: Sure. My birthday is 7 November 1985.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1985-11-07'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: Could you put the purchase reference TX-C002-1 on a three-month installment plan?
+    intent: request
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C002-1
+        term_months: 3
+    next: t3
+    references:
+    - target: TX-C002-1
+      facts:
+        statement_id: TX-C002-1
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - convert the Tamarind Circuit Studio purchase on 15 November 2026 for INR 14479.26
+    - into a 3-month EMI
+    repeat_request: Please put the Tamarind Circuit Studio purchase from 15 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    repeat_references:
+    - target: TX-C002-1
+      facts:
+        merchant: Tamarind Circuit Studio
+        'on': '2026-11-15'
+  t4:
+    say: I want to keep that new plan. It's the older Elm Mango Workshop installment plan from 5 October I
+      want to pay off in full.
+    intent: request
+    control:
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C002-1
+    next: t5
+    references:
+    - target: EMI-C002-1
+      facts:
+        merchant: Elm Mango Workshop
+        'on': '2026-10-05'
+  t5:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Elm Mango Workshop purchase on 5 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Elm Mango Workshop plan for the purchase on 5 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C002-1
+      facts:
+        merchant: Elm Mango Workshop
+        'on': '2026-10-05'
+  opening:
+    say: I want to spread a card payment over a few months.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+expected:
+  state:
+    transactions:
+      TX-C002-1:
+        emi_id: EMI-C002-TX1
+    emis:
+      EMI-C002-TX1:
+        id: EMI-C002-TX1
+        account_id: C002
+        transaction_id: TX-C002-1
+        principal_paise: 1447926
+        term_months: 3
+        interest_paise: 43438
+        monthly_paise: 497122
+        remaining_paise: 1491364
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+      EMI-C002-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+    accounts:
+      C002:
+        available_balance_paise: 6154978
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1985-11-07'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C002
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C002-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C002-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C002-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

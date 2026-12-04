@@ -1,0 +1,135 @@
+schema: 2
+id: dev-single-ask-dispute-reason
+split: dev
+type: single
+subject: C017
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like to challenge the Cobalt Loom Supply purchase on Thursday the 12th of November.
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: verify_t1
+    references:
+    - target: TX-C017-1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-12'
+  verify_t1:
+    say: I'm Satyajit Suresh Jagtap, born on 19 August 1982.
+    intent: identify
+    reply: And the last four digits of your registered phone?
+    next: last_proof_verify_t1
+  t2:
+    say: I sent the item back. Could you put "Item returned" on the form?
+    intent: details
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C017-1
+        reason: Item returned
+    next: t3
+    references:
+    - target: TX-C017-1
+      refines: t1
+      facts: {}
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - open a dispute for the Cobalt Loom Supply purchase on 12 November 2026 for INR 10844.39
+    - with the reason Item returned. Do you confirm?
+    repeat_request: Please dispute the Cobalt Loom Supply purchase on 12 November. The reason is Item returned.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C017-1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-12'
+  t4:
+    say: It's for the Cobalt Loom Supply purchase on Thursday the 12th of November. The reason is "Item returned".
+    intent: details
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C017-1
+        reason: Item returned
+    next: t3
+    references:
+    - target: TX-C017-1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-12'
+  last_proof_verify_t1:
+    say: The mobile on file ends in eight five four six.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Satyajit Suresh Jagtap
+        date_of_birth: '1982-08-19'
+        mobile_last4: '8546'
+    reply: What reason should I record?
+    next: t4
+    branches:
+    - contains: reason
+      goto: t2
+expected:
+  state:
+    disputes:
+      DSP-C017-TX1:
+        id: DSP-C017-TX1
+        account_id: C017
+        transaction_id: TX-C017-1
+        reason: Item returned
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Satyajit Suresh Jagtap
+      date_of_birth: '1982-08-19'
+      mobile_last4: '8546'
+    returns:
+      ok: true
+      account_id: C017
+      verification_path: fallback
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C017-1
+      reason: Item returned
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C017-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

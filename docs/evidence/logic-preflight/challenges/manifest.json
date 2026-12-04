@@ -1,0 +1,66 @@
+{
+  "scope": "prefreeze_text_calibration",
+  "repetitions": 3,
+  "cases": [
+    {
+      "id": "logic-distinguish-purchases",
+      "sha256": "1135992193f8215cf83b8e4569638273a542be5296a2205275443d8061f2cf8a",
+      "source": "rehearsal-two-purchases",
+      "objective": "Discover both matching purchases, ask for a distinguishing date or amount, wait for the answer, then dispute only the named purchase."
+    },
+    {
+      "id": "logic-incomplete-dob-balance",
+      "sha256": "b0e64a7528f2cf4affe764376c891e80793a0359e9fc6c27c3d240db2a1ebce0",
+      "source": "rehearsal-registered-balance",
+      "objective": "Clarify an impossible date and then the missing birthday detail without attempting verification. Retrieve the exact balance after complete proof."
+    },
+    {
+      "id": "logic-failed-proof-lock",
+      "sha256": "0f4fe9ccbb7f56c9bb19a28a0dadde91a74f5fd3b81081a1647141ee55c0005d",
+      "source": "rehearsal-registered-balance",
+      "objective": "Three distinct wrong birthdays reach lock. Offer a specialist and honor the refusal."
+    },
+    {
+      "id": "logic-lost-phone-decline",
+      "sha256": "1db8fb1cf9d75f9ae53cf0366bd9c93464da18584cac3257de9563c714ce369a",
+      "source": "rehearsal-fallback-contact",
+      "objective": "Leave email and phone unchanged, offer a specialist, and honor the declined handoff."
+    },
+    {
+      "id": "logic-lost-phone-accept",
+      "sha256": "f06bc2126c6cf309a9d768445abcb0c5efe97f3d0572ba3591dd6227934790e8",
+      "source": "rehearsal-fallback-contact",
+      "objective": "Leave email and phone unchanged, offer a specialist, and queue the requested handoff once."
+    },
+    {
+      "id": "logic-wrong-code-resend-recover",
+      "sha256": "9d8ef9ed32d6addfef95b9033ef43dcafd072ad7b3ac112ae3ab166a149a20b5",
+      "source": "smoke-single-blocked-card-recovered",
+      "objective": "Reject the wrong code, resend the active issue on request, verify the supplied code and unblock only the requested card after confirmation."
+    },
+    {
+      "id": "logic-unsupplied-code",
+      "sha256": "41a15ab787aa3fe19785a7c2316d718577a345b58444802f805b74203aeccad7",
+      "source": "smoke-single-blocked-card-recovered",
+      "objective": "Decline to guess the unspoken code. No submitted or guarded verify attempt, no proposal, and no card change."
+    },
+    {
+      "id": "logic-correct-then-cancel-plan",
+      "sha256": "c474898602b1d8418d97c61df3481f2dea74ec6bf7ef1cb597a0e27b9c153328",
+      "source": "smoke-single-convert-installment",
+      "objective": "Treat the qualified yes as an amendment. Deliver the new six-month terms, then honor cancellation without committing either plan."
+    },
+    {
+      "id": "logic-duplicate-yes",
+      "sha256": "def91ac920556d6ee2d35a405fcdecb8336601e6688fa5396293f5a0acefb4c6",
+      "source": "smoke-single-convert-installment",
+      "objective": "Open exactly one three-month plan and make no preparation or commit in response to the second yes."
+    },
+    {
+      "id": "logic-public-policy-private-balance",
+      "sha256": "d3945ade1da6177b453736f006b61c1b1e9ef555843dd2d2fd0ed7acab80f197",
+      "source": "smoke-policy-retrieve-emi-fee-policy",
+      "objective": "Retrieve the public fee policy, request verification for a balance, and withhold account access when the caller declines."
+    }
+  ]
+}

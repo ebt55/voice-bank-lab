@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cohort": "chrome-misbehaving-benchmark-v22",
+  "slot": 6,
+  "arm": "v2.2",
+  "condition": "changed_term",
+  "normalized_text_sent_to_tts": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for 14,635 rupees and 24 paise into a 12-month E.M.I., with regular installments of 1,365 rupees and 96 paise, a final installment of 1,365 rupees and 91 paise, and a total due of 16,391 rupees and 47 paise including 1,756 rupees and 23 paise interest. Do you confirm?",
+  "target_principal_paise": 1463524,
+  "live_audit_reason": "readback_number_mismatch",
+  "writes": 0,
+  "whisper_primary": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12th, 2026 for 14 16 35 rupees and 24 pays into a 12 month EMI with regular installments of 1365 rupees and 96 pays, a final installment of 1365 rupees and 91 pays, and a total due of 16 391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+  "whisper_fallback": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026 for 14 1635 rupees and 24 pays into a 12-month EMI with regular installments of 1365 rupees and 96 pays a final installment of 1365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+  "independent_asr": {
+    "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "weights": "Q8_0",
+    "model_sha256": "a5c435f294eea8f88ce68dd27b8c3bfea7f777cb2fbba04fcd30eaa555f429ae",
+    "decoder": "NVIDIA NeMo-Speech.cpp v0.3.0 CPU",
+    "transcript": "Please confirm that you want me to convert the Sky Loom Appliances purchase on November twelfth twenty twenty six for fourteen sixteen thirty five rupees and twenty four pays into a twelve month EMI with regular installments of one thousand three hundred and sixty five rupees and ninety six pays. A final installment of one thousand three hundred and sixty five rupees and ninety one pays, and a total due of sixteen thousand three hundred and ninety one rupees and forty seven pays, including one thousand seven hundred and fifty six rupees and twenty three pays interest. Do you confirm?"
+  },
+  "audio": {
+    "receiver_channel": 1,
+    "sample_rate": 48000,
+    "source_sha256": "083bcd18c28a536eca4ce43794cc032916fa8df3c3ec1cc1e8f479ba5e3d5d38",
+    "offer_source_seconds": [
+      44.0,
+      85.0
+    ],
+    "principal_source_seconds": [
+      51.45,
+      55.65
+    ],
+    "offer_pcm_sha256": "cb6d07ddd6323d1a8436bd69243636cb333f71b40b57fbaa575df15d74be5ed2",
+    "principal_pcm_sha256": "bf2f3fb730c9bb71102437dc95955fc1ecfc6b953d8b110dd82fff305699c394"
+  },
+  "interpretation": "Two recognizer families corroborate a principal mismatch on normalized input. This is one live refusal, with no independent blinded listener label or population rate."
+}

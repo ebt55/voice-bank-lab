@@ -1,0 +1,133 @@
+schema: 2
+id: dev-single-email-with-plus
+split: dev
+type: single
+subject: C036
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like to use a separate inbox for alerts. The email is name+alerts36@example.invalid, with a plus
+      sign. Please leave my phone number alone.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+  t2:
+    say: It's 29 February 1980.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1980-02-29'
+        mobile_last4: ''
+    - name: update_contact
+      args:
+        email: name+alerts36@example.invalid
+        mobile: ''
+    - name: send_otp
+      args: {}
+    next: misread_code
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to n a m e plus a l e r t s three six at e x a m p l e dot i n v a l i d. Do
+      you confirm?
+    repeat_request: Please change my email to name+alerts36@example.invalid. Keep my other contact detail.
+      My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to name+alerts36@example.invalid. Keep my other contact detail.
+  code_t2:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to name+alerts36@example.invalid. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: name+alerts36@example.invalid
+        mobile: ''
+    next: t3
+  misread_code:
+    say: Let me read that. {{wrong_otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to name+alerts36@example.invalid. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{wrong_otp_1}}'
+    reply: That code didn't match. Please check the last digit.
+    next: code_t2
+expected:
+  state:
+    accounts:
+      C036:
+        email: name+alerts36@example.invalid
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1980-02-29'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C036
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: name+alerts36@example.invalid
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: name+alerts36@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  - name: verify_otp
+    args:
+      code: '{{wrong_otp_1}}'
+    returns:
+      ok: false
+      code: otp_failed
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

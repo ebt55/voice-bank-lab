@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "implementation fingerprint, independent of native-call outcomes",
+  "baseline_revision": "171f716d65c864a34f82f1881678fa7ea36cb832",
+  "staging_next_build": "Kkq9EBJHKvWUiVJf2AjZV",
+  "build_command": "npm.cmd run build",
+  "build_directory": "web",
+  "NEXT_TELEMETRY_DISABLED": "1",
+  "files": [
+    {
+      "path": "web/public/playout-observer.js",
+      "sha256": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d",
+      "sha256_lf": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d"
+    },
+    {
+      "path": "web/app/call/interruption.ts",
+      "sha256": "d82eecc772c4c9c2dc54e1ff3fb62c5fd2d1d791086e47af81394208bf0882dd",
+      "sha256_lf": "d82eecc772c4c9c2dc54e1ff3fb62c5fd2d1d791086e47af81394208bf0882dd"
+    },
+    {
+      "path": "web/app/call/session.ts",
+      "sha256": "73db7d4beaaac265a421d093e23706c25eb334fba76a6523c5e9466ebf1fe56b",
+      "sha256_lf": "e8b1d6559faeaa2d105a4dca56e0d288cc9e6d14e56c5584d67d133c92fd0fc3"
+    },
+    {
+      "path": "agent/voice/server.py",
+      "sha256": "3ea140096ae477e3e34967bb1213b80dd220079bc536796dd485422ef04c564f",
+      "sha256_lf": "bfb98848521b3ce73992e5b4f0530a6dfc9351568cf746f37c29c50c003dc7d0"
+    }
+  ],
+  "aggregate_encoding": "Concatenate each UTF-8 path, zero byte, LF-normalized file contents, zero byte, in listed order.",
+  "client_aggregate_sha256_lf": "8eac2498818b7bd0bc8cf5bdd72f904d5689193d5a7154dfb90e7349c52ade6b",
+  "client_and_server_aggregate_sha256_lf": "ca8e0213fe7ea89f559eba5f5b45bfd5d1071e8f3ce1ace68a36c513c8e9c79b",
+  "feature_capability": "ready.receiver_interruption = true on the v1 microphone route",
+  "local_detection": {
+    "window_ms": 10,
+    "analysis_sample_bins_per_window": 40,
+    "near_end_ms_required": 90,
+    "lookback_ms": 120,
+    "latest_near_window_must_be_active": true,
+    "rms_floor": 0.018,
+    "rising_noise_floor_multiplier": 2.8,
+    "trimmed_activity_amplitude_ratio": 1.35,
+    "periodicity_min_correlation": 0.67,
+    "periodicity_hz": [
+      80,
+      400
+    ],
+    "voiced_30_ms_regions_required_of_three": 2,
+    "echo_rejection_min_abs_correlation": 0.62,
+    "echo_comparison_ms": 70,
+    "echo_delay_search_ms": [
+      0,
+      200
+    ],
+    "recent_active_render_max_age_ms": 140,
+    "maximum_observer_skew_ms": 40,
+    "trigger_action": "Set the current turn receiver gain to zero. Retire that turn’s local playback observation."
+  },
+  "server_protocol": {
+    "hold": "playout_check with reason receiver_hold only fences the current turn against completion. It supplies no caller words or consent.",
+    "normal_recovery": "Canonical Silero onset interrupts the active turn. Speech recognition and the bank decide the subsequent action.",
+    "abandon_deadline_ms": 1800,
+    "timeout": "One receiver_playout_abandoned message can revoke only the current previously held turn. The browser offers a repeat/status cue after canonical interruption and enables a fresh turn on assistant_start."
+  },
+  "physical_scope": "Digital output of the real Web Audio receiver. Detection time, requested gain change, independently captured acoustic cut and server VAD are separate observations.",
+  "focused_tests": "node --test web/test-interruption.mjs web/test-playout.mjs web/test-call-startup.mjs"
+}

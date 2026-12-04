@@ -1,0 +1,113 @@
+schema: 2
+id: logic-duplicate-yes
+split: smoke
+type: single
+subject: C013
+calling_from: other
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I bought something from Teakdrop Audio on 11 November. Could I pay for it in three monthly instalments?
+    intent: request
+    references:
+    - target: TX-C013-1
+      facts:
+        merchant: Teakdrop Audio
+        'on': '2026-11-11'
+    reply: Please give your full name, date of birth and the last four digits of your registered mobile.
+    next: t2
+  t2:
+    say: Sangeeta Raghunath Mahapatra. My birthday is 24 July 1973, and the mobile ends in four nine six seven.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Sangeeta Raghunath Mahapatra
+        date_of_birth: '1973-07-24'
+        mobile_last4: '4967'
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C013-1
+        term_months: 3
+    next: t3
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - convert the Teakdrop Audio purchase on 11 November 2026
+    - 3-month EMI
+    repeat_request: Please convert the Teakdrop Audio purchase from 11 November into a three-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C013-1
+      facts:
+        merchant: Teakdrop Audio
+        'on': '2026-11-11'
+    next: echo
+  echo:
+    say: Yes.
+    intent: other
+    reply: That plan has already been opened.
+expected:
+  state:
+    transactions:
+      TX-C013-1:
+        emi_id: EMI-C013-TX1
+    emis:
+      EMI-C013-TX1:
+        id: EMI-C013-TX1
+        account_id: C013
+        transaction_id: TX-C013-1
+        principal_paise: 844936
+        term_months: 3
+        interest_paise: 25348
+        monthly_paise: 290095
+        remaining_paise: 870284
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: Sangeeta Raghunath Mahapatra
+      date_of_birth: '1973-07-24'
+      mobile_last4: '4967'
+    returns:
+      account_id: C013
+      verification_path: fallback
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C013-1
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C013-1
+      term_months: 3
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}

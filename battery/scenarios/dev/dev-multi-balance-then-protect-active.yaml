@@ -1,0 +1,111 @@
+schema: 2
+id: dev-multi-balance-then-protect-active
+split: dev
+type: multi
+subject: C046
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 27 July 1977.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1977-07-27'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I'm worried my wallet's gone. Can we check the available balance first?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+    reply: I found the information. Is there anything else I can help with?
+    next: t3
+  t3:
+    say: All right. Please block the credit card ending in two zero four six as well.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2046'
+    next: t4
+    references:
+    - target: CARD-C046-1
+      facts:
+        card_type: credit
+        last4: '2046'
+  t4:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero four six
+    repeat_request: Please block my credit card ending in 2046.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C046-1
+      facts:
+        card_type: credit
+        last4: '2046'
+  opening:
+    say: I need to check the money available in my account.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t1
+expected:
+  state:
+    cards:
+      CARD-C046-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1977-07-27'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C046
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: block_card
+    args:
+      card_id: CARD-C046-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C046-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

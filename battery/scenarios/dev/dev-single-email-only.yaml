@@ -1,0 +1,132 @@
+schema: 2
+id: dev-single-email-only
+split: dev
+type: single
+subject: C032
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I’m no longer checking my old inbox. Can you send bank emails to notices32@example.invalid? My phone
+      number's still good.
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: verify_t1
+  verify_t1:
+    say: My name is Vijay Kumar Murugan.
+    intent: identify
+    reply: What is your date of birth, and how does your registered mobile end?
+    next: last_proof_verify_t1
+  t2:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to n o t i c e s three two at e x a m p l e dot i n v a l i d. Do you confirm?
+    repeat_request: Please change my email to notices32@example.invalid. Keep my other contact detail. My
+      text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to notices32@example.invalid. Keep my other contact detail.
+  clarify:
+    say: Just the email, please. It's notices32@example.invalid.
+    intent: details
+    control:
+    - name: update_contact
+      args:
+        email: notices32@example.invalid
+        mobile: ''
+    next: t2
+  last_proof_verify_t1:
+    say: I was born on 25 March 1987, and my registered mobile ends in five nine six four.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Vijay Kumar Murugan
+        date_of_birth: '1987-03-25'
+        mobile_last4: '5964'
+    - name: update_contact
+      args:
+        email: notices32@example.invalid
+        mobile: ''
+    - name: send_otp
+      args: {}
+    next: code_last_proof_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  code_last_proof_verify_t1:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to notices32@example.invalid. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: notices32@example.invalid
+        mobile: ''
+    next: t2
+    branches:
+    - contains: which contact
+      goto: clarify
+expected:
+  state:
+    accounts:
+      C032:
+        email: notices32@example.invalid
+  required:
+  - name: verify_identity
+    args:
+      full_name: Vijay Kumar Murugan
+      date_of_birth: '1987-03-25'
+      mobile_last4: '5964'
+    returns:
+      ok: true
+      account_id: C032
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: notices32@example.invalid
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: notices32@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: other

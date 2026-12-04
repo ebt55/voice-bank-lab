@@ -1,0 +1,3 @@
+# Contact details
+
+The demo bank accepts email addresses at example.invalid, example.com, example.net or example.org and fictional mobile numbers with +910 followed by nine digits. An email address is stored in lowercase. Check that the proposed details are valid and would change the current details before sending a one-time code. Send it to the mobile already registered at the time of sending. The caller provides the code and confirms the exact new values in the readback. An omitted field keeps its current value. Applying the change consumes the grant. A later update requires a fresh code. Three incorrect code submissions lock code verification for the rest of the call.

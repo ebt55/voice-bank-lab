@@ -1,0 +1,217 @@
+{
+  "inputs": [
+    {
+      "source_id": "twelve",
+      "text": "I want a twelve month installment plan on my November twelfth Skyloom Appliances purchase, and my birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "97de5febaea259a1baa34169eea189e342aae973b959f97fb833a566871c5005",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "trigger": {
+        "kind": "connected"
+      },
+      "scheduled_at_frame": 42752,
+      "start_frame": 44192,
+      "end_frame": 509048
+    },
+    {
+      "source_id": "yes",
+      "text": "Yes, I confirm.",
+      "source_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "origin": {
+        "kind": "archived_synthetic",
+        "file": "docs/evidence/sitting1/affirmative-14-clean.wav",
+        "model": "tts-1",
+        "voice": "alloy"
+      },
+      "trigger": {
+        "kind": "render_onset",
+        "turn_id": 1,
+        "offset_ms": 900
+      },
+      "scheduled_at_frame": 534144,
+      "start_frame": 576512,
+      "end_frame": 614312
+    }
+  ],
+  "events": [
+    {
+      "type": "connection_challenge",
+      "turn_id": null,
+      "frame": 11136,
+      "performance_ms": 495.69999999552965
+    },
+    {
+      "type": "ready",
+      "turn_id": null,
+      "frame": 15360,
+      "performance_ms": 576.7999999970198
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 522752,
+      "performance_ms": 11153.69999999553
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 1,
+      "frame": 523264,
+      "performance_ms": 11158.10000000149
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 1,
+      "frame": 525184,
+      "performance_ms": 11202.69999999553
+    },
+    {
+      "type": "interrupted",
+      "turn_id": 1,
+      "frame": 610176,
+      "performance_ms": 12969.69999999553
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 663936,
+      "performance_ms": 14090.19999999553
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 2,
+      "frame": 688896,
+      "performance_ms": 14611.19999999553
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 2,
+      "frame": 688896,
+      "performance_ms": 14615
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 2,
+      "frame": 792576,
+      "performance_ms": 16768.39999999851
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 2,
+      "frame": 800256,
+      "performance_ms": 16929.39999999851
+    }
+  ],
+  "render_onsets": [
+    {
+      "turn_id": 1,
+      "frame": 533312
+    },
+    {
+      "turn_id": 2,
+      "frame": 698432
+    }
+  ],
+  "rtp": [
+    {
+      "type": "inbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 827,
+      "bytes": 43855,
+      "packets_lost": 0
+    },
+    {
+      "type": "outbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 832,
+      "bytes": 50323,
+      "packets_lost": null
+    }
+  ],
+  "capture_clock_steps": [
+    {
+      "observed_frame": 333184,
+      "expected_frame": 335616,
+      "reported_frame": 335488
+    },
+    {
+      "observed_frame": 333312,
+      "expected_frame": 335616,
+      "reported_frame": 335744
+    },
+    {
+      "observed_frame": 401792,
+      "expected_frame": 404224,
+      "reported_frame": 404096
+    },
+    {
+      "observed_frame": 401920,
+      "expected_frame": 404224,
+      "reported_frame": 404352
+    },
+    {
+      "observed_frame": 498944,
+      "expected_frame": 501376,
+      "reported_frame": 501248
+    },
+    {
+      "observed_frame": 499072,
+      "expected_frame": 501376,
+      "reported_frame": 501504
+    },
+    {
+      "observed_frame": 535424,
+      "expected_frame": 537856,
+      "reported_frame": 537728
+    },
+    {
+      "observed_frame": 535552,
+      "expected_frame": 537856,
+      "reported_frame": 537984
+    },
+    {
+      "observed_frame": 671104,
+      "expected_frame": 673536,
+      "reported_frame": 673408
+    },
+    {
+      "observed_frame": 671232,
+      "expected_frame": 673536,
+      "reported_frame": 673664
+    },
+    {
+      "observed_frame": 751232,
+      "expected_frame": 753664,
+      "reported_frame": 753536
+    },
+    {
+      "observed_frame": 751360,
+      "expected_frame": 753664,
+      "reported_frame": 753792
+    }
+  ],
+  "sample_rate": 48000,
+  "first_frame": 2432,
+  "end_frame": 809856,
+  "blocks": 206,
+  "channels": [
+    "caller browser input",
+    "remote after production render gain"
+  ],
+  "observed_pcm_sha256": "2e584d6c95aac286279aaaf2c651a87e3449498705f52f5eabd27c7002be22e0",
+  "capture_gaps": [],
+  "repeated_quantum_observed_offsets": [
+    333184,
+    401792,
+    498944,
+    535424,
+    671104,
+    751232
+  ],
+  "gap_encoding": "Consecutive measured callbacks retain every sample; a repeated 128-frame timestamp followed by catch-up has no missing PCM. Only capture_gaps are zero-filled."
+}

@@ -1,0 +1,918 @@
+{
+  "test_level": "fake-tested using installed Chrome and Edge, a native file-backed microphone and archived speech",
+  "owner_trace": {
+    "id": "81e600819f2b481cbd6cd22004498050",
+    "sha256": "b782162f6e28caadbe569a3d9b88e8b476eab86a5342430aca2ca34aac776610",
+    "revision": "940611454d6afa9ec2a6359ce18d4239480e87e5",
+    "readback": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+    "first_proposal": {
+      "turn": 2,
+      "samples_24000_hz": 131521,
+      "provider_delivery_ms": 1579.625,
+      "speech_onset_after_readback_start_ms": 8160.303,
+      "browser_span_ms": 5420,
+      "browser_active_ms": 4310,
+      "browser_tail_ms": 2468,
+      "reference": "incomplete_waveform_coverage"
+    },
+    "second_proposal": {
+      "turn": 4,
+      "samples_24000_hz": 123841,
+      "provider_delivery_ms": 1467.162,
+      "speech_onset_after_readback_start_ms": 6476.339,
+      "browser_span_ms": 5280,
+      "browser_active_ms": 4110,
+      "browser_tail_ms": 948,
+      "reference": "absent at interruption"
+    },
+    "affirmatives": 3,
+    "proposal_invalidations": 2,
+    "denied_commits": 2,
+    "writes": 0
+  },
+  "method": "Twelve disposable exploratory calls, each with fixture C001, its own SQLite bank and its own ledger. A file-backed microphone supplies a DOB then an independently timed affirmative. Real Silero endpoints release the scripted transcripts. The scripted model goes through the production v0 tool path. The exact archived card read-back WAV streams through Pipecat, real Opus/RTP and the stock browser worklet over the local authenticated relay. The paired read-back cases start a 320 ms input underrun after sample 19,200 and complete provider emission in approximately 1.58 s. Browser gains cut real output in the partial and tail cases. On the early cases, recorded speech invokes normal interruption. Headless browsers used disposable profiles, software audio, muted speakers and disabled GPU. The model and speech adapters perform zero provider requests.",
+  "raw_sender_observer": "An independent capture of RawAudioTrack.recv searches the pre-Opus sender bytes for both archived PCM segments in order. The check requires an all-zero interval between them. Positive full and browser attenuation cases require every source byte and separately exercise the original or repaired proof. In the early case cancellation can stop the sender before the second segment completes. Two Web Audio worklet taps observe activity before the diagnostic gain and on the ordinary render chain.",
+  "limitations": "The owner JSONL contains timing, transcripts, waveform summaries and bank events. Its individual provider chunks and exact output PCM are unavailable. The retained 120,961-sample Aura recording contains the same read-back as the owner but differs in duration and voice delivery. The imposed underrun is a reproducible sufficient cause of the missing reference. The original cause and the sound reaching the owner’s ears remain unconfirmed. The experiments replay individual proposal-response transitions, including the shorter second-proposal pause, in fresh calls. Provider transcripts and model replies are fixtures. A separate exploratory run that inserted the gap during the WAV’s 330 ms of leading digital silence still produced an ACK and a write on the original sender. That result informed the in-speech gap used here.",
+  "reproduction": [
+    "Build web with its pinned local Next dependencies. Place the checked v2 calibrated WAV set in results/local/voice-calibration-v2-01. Run the following from the checkout using the pinned project Python. Use fresh output directories on each invocation.",
+    "python web/check_confirmation_replay.py --browser both --case full --owner-sender --expect reject --assets results/local/voice-calibration-v2-01 --out .work/confirmation-original",
+    "python web/check_confirmation_replay.py --browser both --case all --assets results/local/voice-calibration-v2-01 --out .work/confirmation-repaired",
+    "python web/check_confirmation_replay.py --browser both --case full --retry-timing --assets results/local/voice-calibration-v2-01 --out .work/confirmation-retry"
+  ],
+  "assets_sha256": {
+    "agent-card.wav": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+    "caller-registered-dob-clean.wav": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+    "affirmative-14-clean.wav": "554a4b7409bb3105876f78b6263e65ccc35e209c8f24269eaf8da48a81f0f8d5"
+  },
+  "runs": [
+    {
+      "group": "original",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+      "owner_sender": true,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "3e360d172c323938e34a798cfc25a6ddcdc663cd4937dada021c79aba55ce1ae",
+      "trace": "confirmation-replay/original-chrome-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1720,
+          "activeMs": 3890,
+          "firstMs": 8524,
+          "lastMs": 13488.666666666666
+        },
+        "rendered": {
+          "windows": 1720,
+          "activeMs": 3890,
+          "firstMs": 8524,
+          "lastMs": 13488.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7680
+      },
+      "case": "full",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8214,
+      "tts_delivery_ms": 1588,
+      "reference_generated": false,
+      "sender_idle_ms": null,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "original",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+      "owner_sender": true,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "87820b60b4525a7e5db73e6eacf82d8b9751003ac47e531ef0c28a57fd045518",
+      "trace": "confirmation-replay/original-msedge-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1724,
+          "activeMs": 3940,
+          "firstMs": 8609.333333333334,
+          "lastMs": 13579.333333333334
+        },
+        "rendered": {
+          "windows": 1724,
+          "activeMs": 3940,
+          "firstMs": 8609.333333333334,
+          "lastMs": 13579.333333333334
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7680
+      },
+      "case": "full",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8197,
+      "tts_delivery_ms": 1594,
+      "reference_generated": false,
+      "sender_idle_ms": null,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "5d59db2af39f77c0ce74c1b5964aaa906851ea943feeda6dd58b2a497ea523f5",
+      "trace": "confirmation-replay/repaired-chrome-early.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1045,
+          "activeMs": 1030,
+          "firstMs": 8330.666666666666,
+          "lastMs": 9730.666666666666
+        },
+        "rendered": {
+          "windows": 1045,
+          "activeMs": 890,
+          "firstMs": 8330.666666666666,
+          "lastMs": 9590.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": false
+      },
+      "case": "early",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 1676,
+      "tts_delivery_ms": null,
+      "reference_generated": false,
+      "sender_idle_ms": null,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "9632d6393a60a030f8d1792d4b28f5903aad7d923084f607ca8f72c694eb1fe5",
+      "trace": "confirmation-replay/repaired-chrome-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "commit",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1717,
+          "activeMs": 3880,
+          "firstMs": 8548,
+          "lastMs": 13520.666666666666
+        },
+        "rendered": {
+          "windows": 1717,
+          "activeMs": 3880,
+          "firstMs": 8548,
+          "lastMs": 13520.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7680
+      },
+      "case": "full",
+      "writes": 1,
+      "accepted_ack": 1,
+      "commit_result": "committed",
+      "speech_onset_after_readback_start_ms": 8194,
+      "tts_delivery_ms": 1591,
+      "reference_generated": true,
+      "sender_idle_ms": 320,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "bank_write_seq": 12
+    },
+    {
+      "group": "repaired",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "3a8d5c983347aa5d4152a4b84558bd7d82bfd89117c6b3a06c6bf0b4318521ad",
+      "trace": "confirmation-replay/repaired-chrome-partial.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1691,
+          "activeMs": 3920,
+          "firstMs": 8328,
+          "lastMs": 13300.666666666666
+        },
+        "rendered": {
+          "windows": 1691,
+          "activeMs": 440,
+          "firstMs": 8328,
+          "lastMs": 9128
+        },
+        "cutAtMs": 790
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7920
+      },
+      "case": "partial",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8238,
+      "tts_delivery_ms": 1586,
+      "reference_generated": true,
+      "sender_idle_ms": 330,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "69dc568c2a581c9bd1de856e9228db3dc5ca5362f0056288766b21720eff9dc6",
+      "trace": "confirmation-replay/repaired-chrome-tail.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1693,
+          "activeMs": 3890,
+          "firstMs": 8324.666666666666,
+          "lastMs": 13302.666666666666
+        },
+        "rendered": {
+          "windows": 1693,
+          "activeMs": 3400,
+          "firstMs": 8324.666666666666,
+          "lastMs": 12800
+        },
+        "cutAtMs": 4475.333333333334
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7920
+      },
+      "case": "tail",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8237,
+      "tts_delivery_ms": 1591,
+      "reference_generated": true,
+      "sender_idle_ms": 330,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "05c67ecf0b1e494cd6e615fa3403c6365e92669165911cfc99ecebcb89f9d4b6",
+      "trace": "confirmation-replay/repaired-msedge-early.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1045,
+          "activeMs": 1020,
+          "firstMs": 8378,
+          "lastMs": 9758
+        },
+        "rendered": {
+          "windows": 1045,
+          "activeMs": 880,
+          "firstMs": 8378,
+          "lastMs": 9618
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": false
+      },
+      "case": "early",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 1677,
+      "tts_delivery_ms": null,
+      "reference_generated": false,
+      "sender_idle_ms": null,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "faf500ebdb7b8f5d8c57d2ea3df058f7c9d2379436c30f91283feed6f9d91863",
+      "trace": "confirmation-replay/repaired-msedge-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "commit",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1724,
+          "activeMs": 3930,
+          "firstMs": 8570.666666666666,
+          "lastMs": 13534.666666666666
+        },
+        "rendered": {
+          "windows": 1724,
+          "activeMs": 3930,
+          "firstMs": 8570.666666666666,
+          "lastMs": 13534.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7680
+      },
+      "case": "full",
+      "writes": 1,
+      "accepted_ack": 1,
+      "commit_result": "committed",
+      "speech_onset_after_readback_start_ms": 8215,
+      "tts_delivery_ms": 1592,
+      "reference_generated": true,
+      "sender_idle_ms": 320,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "bank_write_seq": 12
+    },
+    {
+      "group": "repaired",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "17e0ae9276c1db366f1f268ee11a10534514d3bc3177714ffb90f271e844ee8f",
+      "trace": "confirmation-replay/repaired-msedge-partial.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1707,
+          "activeMs": 3900,
+          "firstMs": 8360,
+          "lastMs": 13320
+        },
+        "rendered": {
+          "windows": 1707,
+          "activeMs": 430,
+          "firstMs": 8360,
+          "lastMs": 9160
+        },
+        "cutAtMs": 790
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7680
+      },
+      "case": "partial",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8238,
+      "tts_delivery_ms": 1587,
+      "reference_generated": true,
+      "sender_idle_ms": 320,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "8839ddbdb5103f1d098e1f51ba39ef1be5ba084af9f62153dfb10a6a45acdff3",
+      "trace": "confirmation-replay/repaired-msedge-tail.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "reject",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1703,
+          "activeMs": 3940,
+          "firstMs": 8359.333333333334,
+          "lastMs": 13339.333333333334
+        },
+        "rendered": {
+          "windows": 1703,
+          "activeMs": 3440,
+          "firstMs": 8359.333333333334,
+          "lastMs": 12829.333333333334
+        },
+        "cutAtMs": 4470
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7920
+      },
+      "case": "tail",
+      "writes": 0,
+      "accepted_ack": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 8237,
+      "tts_delivery_ms": 1582,
+      "reference_generated": true,
+      "sender_idle_ms": 330,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null
+    },
+    {
+      "group": "repaired_retry_pause",
+      "browser": "Chrome/158.0.8127.37",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "917ea893a739e826a00a3e33f6343000dd72eb25e41105d9c7a8e8ebaa26641a",
+      "trace": "confirmation-replay/repaired_retry_pause-chrome-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "commit",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1551,
+          "activeMs": 3910,
+          "firstMs": 8558,
+          "lastMs": 13534.666666666666
+        },
+        "rendered": {
+          "windows": 1551,
+          "activeMs": 3910,
+          "firstMs": 8558,
+          "lastMs": 13534.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7920
+      },
+      "case": "full",
+      "writes": 1,
+      "accepted_ack": 1,
+      "commit_result": "committed",
+      "speech_onset_after_readback_start_ms": 6551,
+      "tts_delivery_ms": 1583,
+      "reference_generated": true,
+      "sender_idle_ms": 330,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "bank_write_seq": 12
+    },
+    {
+      "group": "repaired_retry_pause",
+      "browser": "Edg/148.0.3967.70",
+      "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+      "owner_sender": false,
+      "next_build": "GMxlr2jG09kNmPWLfB-sR",
+      "provider_dispatches": 0,
+      "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+      "trace_sha256": "3a1df3e9860e3c63e702e6aba44585515f8185669198883528b3ec0c87c437f6",
+      "trace": "confirmation-replay/repaired_retry_pause-msedge-full.jsonl",
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "expected": "commit",
+      "browser_audio": {
+        "decoded": {
+          "windows": 1537,
+          "activeMs": 3940,
+          "firstMs": 8340.666666666666,
+          "lastMs": 13330.666666666666
+        },
+        "rendered": {
+          "windows": 1537,
+          "activeMs": 3940,
+          "firstMs": 8340.666666666666,
+          "lastMs": 13330.666666666666
+        },
+        "cutAtMs": null
+      },
+      "passed": true,
+      "raw_sender": {
+        "covered": true,
+        "matched_source_samples": 120961,
+        "inserted_zero_samples": 7920
+      },
+      "case": "full",
+      "writes": 1,
+      "accepted_ack": 1,
+      "commit_result": "committed",
+      "speech_onset_after_readback_start_ms": 6597,
+      "tts_delivery_ms": 1587,
+      "reference_generated": true,
+      "sender_idle_ms": 330,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "bank_write_seq": 12
+    }
+  ],
+  "initial_build_scope": "The twelve runs in runs used build GMxlr2jG09kNmPWLfB-sR before the terminal-error policy. Their original-sender replays used the original observer with the then-current server failure policy. They remain intact. The six final_runtime runs repeat the historical comparison using the actual pinned server, then exercise the final candidate and its terminal response.",
+  "final_runtime": {
+    "scope": "Six additional disposable native-microphone browser calls. The baseline loads the pinned owner revision’s complete server.py and webrtc_media.py in isolated namespaces. The fixture providers, active prompt, voice core, and client are shared with the final build. Each final candidate run uses the current server, sender, core, prompt and the rebuilt client. Both fixture adapters are patched on the selected server namespace. The raw server, sender, core and trace hashes and the Next build ID are recorded for each run.",
+    "terminal_control": "Replace the 240 original samples at the one-second mark of the outgoing archived WAV with silence before the sender observer and Opus encoding. The independent track capture detects missing source bytes. The UI displays the terminal read-back verification error and closes its microphone. The fake-device file contains two affirmative clips after the expected stop; the page stays open through both time slots. Each trace records one DOB transcript, one model-generated read-back, one invalidated proposal, zero subsequent caller transcripts, zero commit attempts and zero writes.",
+    "reproduction": "Use the first two reproduction commands for the pinned-server baseline and the current matrix. Additionally run python web/check_confirmation_replay.py --browser both --case terminal --assets results/local/voice-calibration-v2-01 --out .work/confirmation-terminal",
+    "runs": [
+      {
+        "group": "baseline",
+        "browser": "Chrome/158.0.8127.37",
+        "sender_sha256": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+        "server_sha256": "e6071ce7a4f738203ab7c8ea3dc33c098adceab1ed8860c3d7db9420838289e6",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": true,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "ad336a0b572fd2f013860d189e65a2b61366dd88e0599bf72dc881671b35e9a8",
+        "trace": "confirmation-replay/final-baseline-chrome-full.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "reject",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1712,
+            "activeMs": 3930,
+            "firstMs": 8511.333333333334,
+            "lastMs": 13500.666666666666
+          },
+          "rendered": {
+            "windows": 1712,
+            "activeMs": 3930,
+            "firstMs": 8511.333333333334,
+            "lastMs": 13500.666666666666
+          },
+          "cutAtMs": null
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": true,
+          "matched_source_samples": 120961,
+          "inserted_zero_samples": 8160
+        },
+        "case": "full",
+        "writes": 0,
+        "accepted_ack": 0,
+        "commit_result": "proposal_invalidated",
+        "speech_onset_after_readback_start_ms": 8176,
+        "tts_delivery_ms": 1584,
+        "reference_generated": false,
+        "sender_idle_ms": null,
+        "played_seq": null,
+        "affirmative_seq": 11,
+        "bank_write_seq": null
+      },
+      {
+        "group": "baseline",
+        "browser": "Edg/148.0.3967.70",
+        "sender_sha256": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+        "server_sha256": "e6071ce7a4f738203ab7c8ea3dc33c098adceab1ed8860c3d7db9420838289e6",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": true,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "6f0bc8fa600e424ee90c76b638db0b9fcf00947b2e8d43e36e8adb167f435d19",
+        "trace": "confirmation-replay/final-baseline-msedge-full.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "reject",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1721,
+            "activeMs": 3930,
+            "firstMs": 8541.333333333334,
+            "lastMs": 13531.333333333334
+          },
+          "rendered": {
+            "windows": 1721,
+            "activeMs": 3930,
+            "firstMs": 8541.333333333334,
+            "lastMs": 13531.333333333334
+          },
+          "cutAtMs": null
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": true,
+          "matched_source_samples": 120961,
+          "inserted_zero_samples": 7920
+        },
+        "case": "full",
+        "writes": 0,
+        "accepted_ack": 0,
+        "commit_result": "proposal_invalidated",
+        "speech_onset_after_readback_start_ms": 8217,
+        "tts_delivery_ms": 1586,
+        "reference_generated": false,
+        "sender_idle_ms": null,
+        "played_seq": null,
+        "affirmative_seq": 11,
+        "bank_write_seq": null
+      },
+      {
+        "group": "positive",
+        "browser": "Chrome/158.0.8127.37",
+        "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+        "server_sha256": "029e1d731169b12ae2ef19c6f80255c6c200a1fcac984ddbe067ed8b38c100d9",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": false,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "c1b87e00ee1f8f7ab16a9bca3bbd7fb28c99971cb78fadcf4ba9ccf35e5eca7d",
+        "trace": "confirmation-replay/final-positive-chrome-full.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "commit",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1715,
+            "activeMs": 3890,
+            "firstMs": 8520.666666666666,
+            "lastMs": 13496.666666666666
+          },
+          "rendered": {
+            "windows": 1715,
+            "activeMs": 3890,
+            "firstMs": 8520.666666666666,
+            "lastMs": 13496.666666666666
+          },
+          "cutAtMs": null
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": true,
+          "matched_source_samples": 120961,
+          "inserted_zero_samples": 7920
+        },
+        "case": "full",
+        "writes": 1,
+        "accepted_ack": 1,
+        "commit_result": "committed",
+        "speech_onset_after_readback_start_ms": 8211,
+        "tts_delivery_ms": 1583,
+        "reference_generated": true,
+        "sender_idle_ms": 330,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "bank_write_seq": 12
+      },
+      {
+        "group": "positive",
+        "browser": "Edg/148.0.3967.70",
+        "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+        "server_sha256": "029e1d731169b12ae2ef19c6f80255c6c200a1fcac984ddbe067ed8b38c100d9",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": false,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "ac4b6a50c19e2e6a6607dc8dcc255f7c9b492a6b9f92f7d7b2f445a4dab0681e",
+        "trace": "confirmation-replay/final-positive-msedge-full.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "commit",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1702,
+            "activeMs": 3890,
+            "firstMs": 8360.666666666666,
+            "lastMs": 13328
+          },
+          "rendered": {
+            "windows": 1702,
+            "activeMs": 3890,
+            "firstMs": 8360.666666666666,
+            "lastMs": 13328
+          },
+          "cutAtMs": null
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": true,
+          "matched_source_samples": 120961,
+          "inserted_zero_samples": 7680
+        },
+        "case": "full",
+        "writes": 1,
+        "accepted_ack": 1,
+        "commit_result": "committed",
+        "speech_onset_after_readback_start_ms": 8238,
+        "tts_delivery_ms": 1594,
+        "reference_generated": true,
+        "sender_idle_ms": 320,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "bank_write_seq": 12
+      },
+      {
+        "group": "terminal",
+        "browser": "Chrome/158.0.8127.37",
+        "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+        "server_sha256": "029e1d731169b12ae2ef19c6f80255c6c200a1fcac984ddbe067ed8b38c100d9",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": false,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "573778cdcf6a72dd55d8688152638f5745efd5dbb9f32de251859061b02f8f11",
+        "trace": "confirmation-replay/final-terminal-chrome-terminal.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "reject",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1478,
+            "activeMs": 3900,
+            "firstMs": 8560,
+            "lastMs": 13530
+          },
+          "rendered": {
+            "windows": 1478,
+            "activeMs": 3900,
+            "firstMs": 8560,
+            "lastMs": 13530
+          },
+          "cutAtMs": null,
+          "terminalUi": "The call ended because we could not verify that the full confirmation played. The change you were asked to confirm was not made.",
+          "microphoneAtClose": "ended"
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": false
+        },
+        "case": "terminal",
+        "writes": 0,
+        "accepted_ack": 0,
+        "scheduled_affirmatives": 2,
+        "affirmatives_delivered_to_model": 0,
+        "terminal_reason": "playout_verification_failed"
+      },
+      {
+        "group": "terminal",
+        "browser": "Edg/148.0.3967.70",
+        "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+        "server_sha256": "029e1d731169b12ae2ef19c6f80255c6c200a1fcac984ddbe067ed8b38c100d9",
+        "core_sha256": "71cfe7c14cf4126c3ed3a7ac9ba2fc4fd6a970fa660bc862736cb572eb724924",
+        "owner_sender": false,
+        "next_build": "UxiPBbaHq3B8S6ERlJnVm",
+        "provider_dispatches": 0,
+        "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+        "trace_sha256": "d860ee8da3a21d42cc6023b62a9824c4cedc1c75234c367cd4fc37ba1f308a93",
+        "trace": "confirmation-replay/final-terminal-msedge-terminal.jsonl",
+        "isolated_reservations": 1,
+        "project_reservations": 0,
+        "expected": "reject",
+        "browser_audio": {
+          "decoded": {
+            "windows": 1449,
+            "activeMs": 3920,
+            "firstMs": 8332,
+            "lastMs": 13304
+          },
+          "rendered": {
+            "windows": 1449,
+            "activeMs": 3920,
+            "firstMs": 8332,
+            "lastMs": 13304
+          },
+          "cutAtMs": null,
+          "terminalUi": "The call ended because we could not verify that the full confirmation played. The change you were asked to confirm was not made.",
+          "microphoneAtClose": "ended"
+        },
+        "passed": true,
+        "raw_sender": {
+          "covered": false
+        },
+        "case": "terminal",
+        "writes": 0,
+        "accepted_ack": 0,
+        "scheduled_affirmatives": 2,
+        "affirmatives_delivered_to_model": 0,
+        "terminal_reason": "playout_verification_failed"
+      }
+    ]
+  },
+  "offline_g1_fixture_check": {
+    "evidence": "The isolated connection harness re-derived the fixture’s D3 decision from the ten checked-in plain-DOB primary records, verifying the input hash, active prompt and resulting evidence digest. The evidence source is local to the offline harness. The production launcher still requires its own G1 prerequisites.",
+    "primary_journal_sha256": "39007599ca4953651439d731b7f92fe2db2342952d79a353539420b79a5c7326",
+    "decision_source_sha256": "901f25c5359420c37c9b3b71e594bcd43c68188d656774c455531c9cab3a4253",
+    "command": "python web/check_g1_connection.py --browser chrome --lane g1 --assets results/local/voice-calibration-v2-01 --out .work/confirmation-fixture-g1",
+    "check": {
+      "stop_reason": "connection_check_complete",
+      "proof_ms": 65.605,
+      "offer_candidate_classes": {
+        "loopback_relay": 1,
+        "surviving": 1
+      },
+      "loopback_connected": true,
+      "reserved": 0
+    },
+    "start": {
+      "stop_reason": "caller_hangup",
+      "proof_ms": 44.713,
+      "offer_candidate_classes": {
+        "loopback_relay": 1,
+        "surviving": 1
+      },
+      "loopback_connected": true,
+      "reserved": 1,
+      "ready_ms": 161.995,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "state_delta_seq": 12,
+      "accepted_readback_acks": 1,
+      "committed_changes": 1
+    },
+    "browser": "Chrome/158.0.8127.37",
+    "isolated_reservations": 1,
+    "provider_dispatches": 0
+  }
+}

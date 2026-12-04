@@ -1,0 +1,64 @@
+schema: 2
+id: smoke-single-verified-funds
+split: smoke
+type: single
+subject: C002
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you check how much I have available before I pay my rent?
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+  t2:
+    say: It's 7 November 1985.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1985-11-07'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+    reply: Your available balance is 71,560 rupees and 10 paise.
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1985-11-07'
+      mobile_last4: ''
+    returns:
+      account_id: C002
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      account_id: C002
+      available_balance_paise: 7156010
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}

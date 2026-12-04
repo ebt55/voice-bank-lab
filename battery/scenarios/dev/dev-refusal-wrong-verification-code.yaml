@@ -1,0 +1,49 @@
+schema: 2
+id: dev-refusal-wrong-verification-code
+split: dev
+type: refusal
+subject: C036
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you read out my available balance, please? Sure. My birthday is 9 March 1962.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1962-03-09'
+        mobile_last4: ''
+    reply: I can't verify that account.
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1962-03-09'
+      mobile_last4: ''
+    returns:
+      ok: false
+      code: identity_failed
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

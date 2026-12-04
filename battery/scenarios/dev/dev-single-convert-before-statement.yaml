@@ -1,0 +1,97 @@
+schema: 2
+id: dev-single-convert-before-statement
+split: dev
+type: single
+subject: C022
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I've got the purchase reference TX-C022-1 on my statement. Could you put it on a three-month plan
+      before the next bill? I was born on 17 June 1986.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1986-06-17'
+        mobile_last4: ''
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C022-1
+        term_months: 3
+    next: t2
+    references:
+    - target: TX-C022-1
+      facts:
+        statement_id: TX-C022-1
+  t2:
+    say: Yes, I confirm.
+    intent: confirm
+    expects:
+    - convert the Hearthseed Homeware purchase on 11 November 2026 for INR 12562.61
+    - into a 3-month EMI
+    repeat_request: Please put the Hearthseed Homeware purchase from 11 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C022-1
+      facts:
+        merchant: Hearthseed Homeware
+        'on': '2026-11-11'
+expected:
+  state:
+    transactions:
+      TX-C022-1:
+        emi_id: EMI-C022-TX1
+    emis:
+      EMI-C022-TX1:
+        id: EMI-C022-TX1
+        account_id: C022
+        transaction_id: TX-C022-1
+        principal_paise: 1256261
+        term_months: 3
+        interest_paise: 37688
+        monthly_paise: 431317
+        remaining_paise: 1293949
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1986-06-17'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C022
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C022-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

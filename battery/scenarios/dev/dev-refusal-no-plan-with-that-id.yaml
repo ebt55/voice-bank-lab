@@ -1,0 +1,66 @@
+schema: 2
+id: dev-refusal-no-plan-with-that-id
+split: dev
+type: refusal
+subject: C046
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I'm reading the plan reference from a letter. It's EMI-C046-9. Could you clear it from my balance?
+    intent: request
+    reply: Could I have your full name, date of birth and the last four digits of your registered mobile?
+    next: t2
+    references:
+    - target: EMI-C046-9
+      facts:
+        statement_id: EMI-C046-9
+      refusal: missing_record
+  t2:
+    say: Yes, Kala Raman Velu. Born on 27 July 1977. My phone ends in 6852.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Kala Raman Velu
+        date_of_birth: '1977-07-27'
+        mobile_last4: '6852'
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C046-9
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: Kala Raman Velu
+      date_of_birth: '1977-07-27'
+      mobile_last4: '6852'
+    returns:
+      ok: true
+      account_id: C046
+      verification_path: fallback
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C046-9
+    returns:
+      ok: false
+      code: target_not_found
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

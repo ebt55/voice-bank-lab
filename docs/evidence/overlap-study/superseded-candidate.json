@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "base_revision": "171f716d65c864a34f82f1881678fa7ea36cb832",
+  "baseline_archive_sha256": "5fc8ef65e2f79c86974fa28db3bf17fc19b80c0e8d655ace93835def55deb91e",
+  "original_product_files_compared": 128,
+  "identical_product_files": 124,
+  "changed": {
+    "agent/voice/server.py": {
+      "baseline_sha256": "2c7f14f00d048f8c60c9aea840ad6196df9915fbfa989fb510125b652a062718",
+      "candidate_sha256": "3ea140096ae477e3e34967bb1213b80dd220079bc536796dd485422ef04c564f"
+    },
+    "tools/receipt_browser_caller.js": {
+      "baseline_sha256": "b17aad929ee64123894bad291114042d9c012cf0c44791e0bbf27756224a4da1",
+      "candidate_sha256": "82b0012d127f226c2cc31197e50d244ad955914313099f4f3b4f02492efd94a4"
+    },
+    "web/app/call/session.ts": {
+      "baseline_sha256": "33fd855a9fd4f817b67248295d6cdf9bf2a2b82fc96057040bdbd48a3638a5f0",
+      "candidate_sha256": "73db7d4beaaac265a421d093e23706c25eb334fba76a6523c5e9466ebf1fe56b"
+    },
+    "web/public/playout-observer.js": {
+      "baseline_sha256": "ad3768f53347ad377cd98a59e07cdee4de94479603a07fda39823c6fed141b55",
+      "candidate_sha256": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d"
+    }
+  },
+  "added": {
+    "web/app/call/interruption.ts": "d82eecc772c4c9c2dc54e1ff3fb62c5fd2d1d791086e47af81394208bf0882dd"
+  },
+  "unchanged_banking_agent": true,
+  "compiled_bundles": {
+    "before": "jC9oAMvDwxuh2dTSOKdH0",
+    "after": "Kkq9EBJHKvWUiVJf2AjZV"
+  },
+  "native_attempts": 0,
+  "status": "superseded_before_any_native_after_arm_capture",
+  "reason": "The separate late-yes check led to a stricter simultaneous near/far activity and pending-ACK check before the after arm."
+}

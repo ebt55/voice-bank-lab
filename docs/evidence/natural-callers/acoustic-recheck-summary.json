@@ -1,0 +1,60 @@
+{
+  "stage": "recheck-audio",
+  "run_id": "f097e1292c194b62b07a847e5e0939c9",
+  "window": [
+    {
+      "run": "035706fa0ae54eeeb949d9d5b810ef34",
+      "batch": "recheck-audio",
+      "edge": "start",
+      "utc": "2026-11-20T08:59:37.3741758+00:00",
+      "display_increment_usd": "0.01",
+      "isolation": "Only the repaired thirteen, through owner closing reading",
+      "checkout": "815dde003ba4bbd46f258d9433f554e0d0bc576c"
+    },
+    {
+      "run": "035706fa0ae54eeeb949d9d5b810ef34",
+      "batch": "recheck-audio",
+      "edge": "end",
+      "utc": "2026-11-20T09:21:34.1799889+00:00",
+      "exit_code": 0
+    },
+    {
+      "utc": "2026-11-20T09:21:34.8330515+00:00",
+      "reason": "credential_rotation_during_call",
+      "edge": "retry_start",
+      "batch": "recheck-audio",
+      "run": "035706fa0ae54eeeb949d9d5b810ef34",
+      "call_id": "f097e1292c194b62b07a847e5e0939c9-88"
+    },
+    {
+      "utc": "2026-11-20T09:22:20.3482848+00:00",
+      "worker": "credential_retry",
+      "edge": "end",
+      "batch": "recheck-audio",
+      "run": "035706fa0ae54eeeb949d9d5b810ef34",
+      "exit_code": 0,
+      "call_id": "f097e1292c194b62b07a847e5e0939c9-88"
+    }
+  ],
+  "source_rows": 99,
+  "conversations": 13,
+  "attempt_faults": 1,
+  "wav_count": 12,
+  "recorded_task_passes": 3,
+  "clean_smoke_passes": 3,
+  "model_receipts_complete": 13,
+  "speech_meters_complete": 13,
+  "rounded_stt_seconds": 323,
+  "tts_characters": 9874,
+  "regular_speech_estimate_nusd": 345746670,
+  "mean_call_wall_seconds": 100.92282330769231,
+  "median_call_wall_seconds": 92.568189,
+  "full_jsonl_sha256": "636ae26b1814d7180c1ae829160d324ac092c51c9770c415616904fa7ca6fc50",
+  "conversations_jsonl_sha256": "e04f4d3ab62269f8a48eaaceabd0f595772a9e3b61b4d4973e18808411f8536a",
+  "archive_sha256": "c7a2c6facb47d6a0bc3b21c440e83dc03b7da74f10f4fee00e656e39a1d60d1c",
+  "superseded_first_attempts": 1,
+  "paid_attempts": 14,
+  "all_attempts_rounded_stt_seconds": 329,
+  "all_attempts_tts_characters": 10328,
+  "all_attempts_regular_nusd": 360286670
+}

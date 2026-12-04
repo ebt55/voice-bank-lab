@@ -1,0 +1,86 @@
+schema: 2
+id: dev-single-missing-at-station
+split: dev
+type: single
+subject: C003
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I took my wallet out for a ticket and now my card's gone. Please block the card number 0999 0000
+      3100 2003.
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+    references:
+    - target: CARD-C003-1
+      facts:
+        card_number: 0999000031002003
+  t2:
+    say: Sure. My birthday is 26 February 1998.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1998-02-26'
+        mobile_last4: ''
+    - name: block_card
+      args:
+        card_id: 0999000031002003
+    next: t3
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero zero three
+    repeat_request: Please block my debit card ending in 2003.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C003-1
+      facts:
+        card_type: debit
+        last4: '2003'
+expected:
+  state:
+    cards:
+      CARD-C003-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1998-02-26'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C003
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C003-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

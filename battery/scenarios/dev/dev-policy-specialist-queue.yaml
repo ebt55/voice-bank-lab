@@ -1,0 +1,46 @@
+schema: 2
+id: dev-policy-specialist-queue
+split: dev
+type: policy
+subject: C028
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: If you refer me to a specialist, will somebody pick up straight away, or does it put me in a queue?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: specialist handoff queue
+    reply: I found the relevant policy.
+expected:
+  state: {}
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-10
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

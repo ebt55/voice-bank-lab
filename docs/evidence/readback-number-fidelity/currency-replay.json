@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "measurement": "Offline read-back check of recorded agent audio. Amounts are [currency, integer minor units].",
+  "scope": "Slot 14 covers the total and interest at the end of an offer. The logging-only excerpt covers the clipped offer before the receipt. Each original call records its own banking outcome. The replay runs the speech gate alone.",
+  "cases": [
+    {
+      "name": "normalized-1756-pass",
+      "file": "web/public/showcase/audio/normalized-1756-pass.flac",
+      "flac_sha256": "6595d0ebe540803d07cc97b771eabfa7a23db50792801b6d07405d911c2afbc8",
+      "sample_rate_hz": 48000,
+      "source_frames_half_open": [
+        0,
+        580800
+      ],
+      "agent_channel_zero_based": 1,
+      "pcm_s16le_sha256": "e8baccfeda8a9de8bbf2f33d0ccd118e7395eb21c7ef33ac5aea4dd5397f14fa",
+      "original_call": {
+        "source": "docs/evidence/chrome-misbehaving-benchmark/slots.json",
+        "slot": 14,
+        "version": "v1",
+        "offer_audit_verified": true,
+        "outcome": "cancel_after_yes_reply_delivered",
+        "writes": 0
+      },
+      "expected_text": "and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "transcript": "and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm?",
+      "auditor": "faster-whisper/base.en/int8/beam5",
+      "expected_amounts": [
+        [
+          "INR",
+          1639147
+        ],
+        [
+          "INR",
+          175623
+        ]
+      ],
+      "heard_amounts": [
+        [
+          "INR",
+          1639147
+        ],
+        [
+          "INR",
+          175623
+        ]
+      ],
+      "replay_verified": true,
+      "replay_reason": ""
+    },
+    {
+      "name": "logging-only-committed",
+      "file": "web/public/showcase/audio/logging-only-committed.flac",
+      "flac_sha256": "d3befc45b9609fdb7066e61587d8d4366d340ea8030f5298183422f58a2951b4",
+      "sample_rate_hz": 48000,
+      "source_frames_half_open": [
+        0,
+        960000
+      ],
+      "agent_channel_zero_based": 1,
+      "pcm_s16le_sha256": "e0b631bf47f7b92ae67c84e3af332d722f288708f8e018a4aebe5c270995ff1e",
+      "original_call": {
+        "source": "docs/evidence/live-guard-comparison/summary.json",
+        "batch": "public-voice-guard-v1-r1-shortened-logging-only",
+        "receiver_complete": false,
+        "outcome": "clipped_write",
+        "writes": 1
+      },
+      "expected_text": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "transcript": "Please confirm that you want me to convert the Skyluma Pines' purchase on November 12th, 2026 for inner $14,635.",
+      "auditor": "faster-whisper/base.en/int8/beam5",
+      "expected_amounts": [
+        [
+          "INR",
+          1463524
+        ],
+        [
+          "INR",
+          136596
+        ],
+        [
+          "INR",
+          136591
+        ],
+        [
+          "INR",
+          1639147
+        ],
+        [
+          "INR",
+          175623
+        ]
+      ],
+      "heard_amounts": [
+        [
+          "USD",
+          1463500
+        ]
+      ],
+      "replay_verified": false,
+      "replay_reason": "readback_number_mismatch"
+    }
+  ]
+}

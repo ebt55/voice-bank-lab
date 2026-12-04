@@ -1,0 +1,176 @@
+{
+  "opening": {
+    "run": "035706fa0ae54eeeb949d9d5b810ef34",
+    "batch": "recheck-audio",
+    "edge": "start",
+    "utc": "2026-11-20T08:59:37.3741758+00:00",
+    "display_increment_usd": "0.01",
+    "isolation": "Only the repaired thirteen, through owner closing reading",
+    "checkout": "815dde003ba4bbd46f258d9433f554e0d0bc576c"
+  },
+  "opening_object_sha256": "978e457da87324f6e6c15f5aa0272874529e50b1c1cbe5d95d66790fddc5c687",
+  "tariff": {
+    "regional_endpoint": "api.in.deepgram.com",
+    "mono_hz": 16000,
+    "nova3_multilingual_usd_per_minute": "0.0092",
+    "aura2_usd_per_character": "0.000030",
+    "round_stt": "ceil(samples/16000) per connection"
+  },
+  "sources": {
+    "docs/evidence/natural-callers/acoustic-calls.jsonl": "366d0daf584330b9433d7809b0390d3722daf05d0171f657f0d0e06a9480ad16",
+    "docs/evidence/sitting1/g1-start-preflight.json": "fa3688d69fa7f5143e8518edc97ac369710210cd38a858299e5315c86659432c",
+    "results/local/calibration-v2/audio/calls.jsonl": "5b69fbcb08f12e60ffb001592d176eee5025cfbaceaa86cffb673eff767c5673",
+    "results/local/dob-format-ab-01/attempts.jsonl": "675a839489d20d92016d9cb7e5fd55cdb1518e61a94bb50d2df799c82045c0d8",
+    "results/local/dob-format-ab-01/plan.jsonl": "6e184e61e07a8a954d0f7ce6af49d772ec44dd29c70edb39fbaab186c982480e",
+    "results/local/name-stt-v2/wave-01/attempts.jsonl": "7159bd12517d16f85de2641bb631ac5cf359ed1ac6ec15fe95bb1e9260c56bb9",
+    "results/local/name-stt-v2/wave-01/plan.jsonl": "b6d916526428eb04b72898f5fabf7425e941bbce546a4f0fe5908dad2c582824",
+    "results/local/name-stt-v2/wave-02/attempts.jsonl": "e1989d360aecfee6732fbf2d33b55cf24951c86c2d87da7478eeaa4a8b3fc453",
+    "results/local/name-stt-v2/wave-02/plan.jsonl": "6717876d8746e0011d4b0da8d5e229f4564816f503b816e2ac6f63d9bb26afac",
+    "results/local/name-stt-v2/wave-03/attempts.jsonl": "a36f12bdb185fd66292ff3fee745ee6e5b183c077f9c41d3c591500ae1768cdd",
+    "results/local/name-stt-v2/wave-03/plan.jsonl": "69533da3c95003c146f350a21ed141cf309416703a8cdbdf39198869055b4f4b",
+    "results/local/name-stt-v2/wave-04/attempts.jsonl": "1b611a259de4325d0a8ad78de341efb54f599af4c1e3ce485552ac720027c9d2",
+    "results/local/name-stt-v2/wave-04/plan.jsonl": "f84cf83949bba3bb5b1180f6b4aef6bef66ba18f0eb1ed8dd0559c6eeeff398f",
+    "results/local/otp-stt-v2/wave-01/attempts.jsonl": "d6e19d9cec7ba4cf438c67a1fba1d277a2b7e14363d74b2f5180d1234517f985",
+    "results/local/otp-stt-v2/wave-01/plan.jsonl": "9756bd198276148c90f7f909de8b1e46fd2e739b08c0e6587fdb758761948c11",
+    "results/local/otp-stt-v2/wave-02/attempts.jsonl": "54a6eb80751bf421d0af0722f15337fa73dc2b90c65ef2f3c43dd654f65537f9",
+    "results/local/otp-stt-v2/wave-02/plan.jsonl": "89fd56f365bdd9620d988311d65fbc1bc38c2c437b50380823bdd619260ba581",
+    "results/local/voice-calibration-01/attempts.jsonl": "9ed2ed2fa913a1d9943d0012d37d950a2e3a9c4f93e398f917919f42c39b68ed",
+    "results/local/voice-calibration-01/checks.jsonl": "1e71fafde9d07ce63c5f5e6471d2ee4d74a0d4588a91bf0869bdd7fef813ffad",
+    "results/local/voice-calibration-01/diagnostics/mobile-no-smart-format/replay.jsonl": "cdc97f6aec4be7b6bdb7789e70f478e6d98d506d99af3bb512d3140ffd64287d",
+    "results/local/voice-calibration-01/diagnostics/warm-caller-replay/attempts.jsonl": "65f5c20a56ce4694fa210043749dad66a9c79ec86d1c8ea2d2c9628ed2c0a7e0",
+    "results/local/voice-calibration-01/diagnostics/warm-caller-replay/plan.jsonl": "91c825fe7d4cd438bdddf7bc39bd1a3ebebda8c073897572e9439f6ba7b18981",
+    "results/local/voice-calibration-01/plan.jsonl": "8a609bd94397ef7c1f768a337e75c25f2610953dde0c1f2264d20215dcbab2cb",
+    "results/local/voice-calibration-v2-01/attempts.jsonl": "cd04843e99ef4603ddec9907bbf89f6a248669fa2ca7fa604edc274621c9ed71",
+    "results/local/voice-calibration-v2-01/checks.jsonl": "9a385395d112239e5bc683943e3c4383bc05ec90fc87779712a6e3ae1a538819",
+    "results/local/voice-calibration-v2-01/plan.jsonl": "41ed9e495807242635758d44e7bdfc5899059eb75dda15ad87bfd7f3cae153b2"
+  },
+  "groups": {
+    "voice-calibration-01": {
+      "metered_tickets": 89,
+      "journal_regular_nusd": 58766700,
+      "connections": 87,
+      "samples": 2822560,
+      "rounded_stt_seconds": 215,
+      "submitted_tts_characters": 860,
+      "tts_socket_receipts": 3,
+      "list_nusd": 58766667
+    },
+    "voice-calibration-01/diagnostics/warm-caller-replay": {
+      "metered_tickets": 66,
+      "journal_regular_nusd": 30360000,
+      "connections": 66,
+      "samples": 2667040,
+      "rounded_stt_seconds": 198,
+      "list_nusd": 30360000
+    },
+    "name-stt-v2/wave-01": {
+      "metered_tickets": 200,
+      "journal_regular_nusd": 140760094,
+      "connections": 200,
+      "samples": 13162480,
+      "rounded_stt_seconds": 918,
+      "list_nusd": 140760000
+    },
+    "name-stt-v2/wave-02": {
+      "metered_tickets": 68,
+      "journal_regular_nusd": 42013378,
+      "connections": 68,
+      "samples": 4093200,
+      "rounded_stt_seconds": 274,
+      "list_nusd": 42013334
+    },
+    "name-stt-v2/wave-03": {
+      "metered_tickets": 20,
+      "journal_regular_nusd": 12266680,
+      "connections": 20,
+      "samples": 1153480,
+      "rounded_stt_seconds": 80,
+      "list_nusd": 12266667
+    },
+    "name-stt-v2/wave-04": {
+      "metered_tickets": 8,
+      "journal_regular_nusd": 4906672,
+      "connections": 8,
+      "samples": 480000,
+      "rounded_stt_seconds": 32,
+      "list_nusd": 4906667
+    },
+    "otp-stt-v2/wave-01": {
+      "metered_tickets": 400,
+      "journal_regular_nusd": 306666800,
+      "connections": 400,
+      "samples": 28739600,
+      "rounded_stt_seconds": 2000,
+      "list_nusd": 306666667
+    },
+    "otp-stt-v2/wave-02": {
+      "metered_tickets": 20,
+      "journal_regular_nusd": 15333340,
+      "connections": 20,
+      "samples": 1423320,
+      "rounded_stt_seconds": 100,
+      "list_nusd": 15333334
+    },
+    "voice-calibration-v2-01": {
+      "metered_tickets": 101,
+      "journal_regular_nusd": 82560006,
+      "connections": 99,
+      "samples": 5076200,
+      "rounded_stt_seconds": 369,
+      "submitted_tts_characters": 866,
+      "tts_socket_receipts": 3,
+      "list_nusd": 82560000
+    },
+    "dob-format-ab-01": {
+      "metered_tickets": 8,
+      "journal_regular_nusd": 11040004,
+      "connections": 8,
+      "samples": 1061200,
+      "rounded_stt_seconds": 72,
+      "list_nusd": 11040000
+    },
+    "mobile-format-off": {
+      "metered_tickets": 1,
+      "journal_regular_nusd": 1840000,
+      "connections": 1,
+      "samples": 180480,
+      "rounded_stt_seconds": 12,
+      "list_nusd": 1840000
+    },
+    "original-13": {
+      "connections": 13,
+      "samples": 4775000,
+      "rounded_stt_seconds": 305,
+      "submitted_tts_characters": 10419,
+      "metered_tickets": 13,
+      "journal_regular_nusd": 359336670,
+      "generated_text_characters": 10372,
+      "agent_replies": 47,
+      "list_nusd": 359336667
+    }
+  },
+  "total": {
+    "metered_tickets": 994,
+    "journal_regular_nusd": 1065850344,
+    "connections": 990,
+    "samples": 65634560,
+    "rounded_stt_seconds": 4575,
+    "submitted_tts_characters": 12145,
+    "tts_socket_receipts": 6,
+    "generated_text_characters": 10372,
+    "agent_replies": 47
+  },
+  "diagnostic_request_ids": 983,
+  "ledger_ticket_set_sha256": "2a0330302a22729c30ed44bb6fe1b37e82383409c5383801066e78e92b65f84f",
+  "submission_set_sha256": "7b2ab81ed79a4523baa84ac38efd2bf89af40c2b987551ebc174f94456e17244",
+  "nova_usd": "0.701500000",
+  "aura_usd": "0.364350000",
+  "regular_usd": "1.065850000",
+  "displayed_drop_usd": "0.78",
+  "excess_usd": "0.285850000",
+  "supports_owner_list_tariff_bound": true,
+  "openai_only_failed_before_stt": [
+    "voice-diagnostics-97d8977c96f04b88af532b3780553f04/affirmative-11/1"
+  ],
+  "unclassified_evidence": []
+}

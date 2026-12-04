@@ -1,0 +1,193 @@
+{
+  "command": ".\\.probe-venv\\Scripts\\python.exe -m tools.replay_receiver_candidates --out .work/receiver-candidate-reproduction-final",
+  "python": "3.13.12",
+  "node": "v22.19.0",
+  "sequential_cpu_replay": true,
+  "native_browser_calls": 0,
+  "provider_dispatches": 0,
+  "row_replay": {
+    "development": {
+      "rows": 160,
+      "sha256": "f5c505232741331f3618e63793e4039bf9e150276e991fa5a930e8a27f291519",
+      "fresh_replay_byte_identical": true,
+      "post_erratum_development_byte_identical": true
+    },
+    "residual-development": {
+      "rows": 160,
+      "sha256": "3d18c87d0beaa99eabdda3a4a4a8c3cb951e20c5c05afc6d747b6e51ed9014a2",
+      "fresh_replay_byte_identical": true,
+      "post_erratum_development_byte_identical": true
+    },
+    "coupled-development": {
+      "rows": 160,
+      "sha256": "2efa66cdb7755fadddfd2495d0fa5ffe9b442e521df3331ea32089ef479bea87",
+      "fresh_replay_byte_identical": true,
+      "post_erratum_development_byte_identical": true
+    },
+    "reserved-scored": {
+      "rows": 120,
+      "sha256": "94c8b3c92e0b98dcb23eeaa7ae362b3604b6cfd1aed80860c7f7158d848bcf8a",
+      "fresh_replay_byte_identical": true
+    },
+    "residual-reserved": {
+      "rows": 144,
+      "sha256": "c6b5f920ae0ec2c44f627704bd8af95b444cd2893a56c6de4360fda994257469",
+      "fresh_replay_byte_identical": true
+    },
+    "coupled-reserved": {
+      "rows": 144,
+      "sha256": "5912ea65c750a433d5b901ee0220a9a52f5ca004d2d9d4f37d292becf523a768",
+      "fresh_replay_byte_identical": true
+    }
+  },
+  "released_detector_sha256_lf": {
+    "web/public/playout-observer.js": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d",
+    "web/app/call/interruption.ts": "28f88440754d83cad888f1068a7830f126e820ef92a5e6a128f45ad865b091d3"
+  },
+  "original_panel_rows_sha256": "7b00fd230afe1fcb43074d5d18cb031c106ab329b8240900385e2567c5c36241",
+  "preflight_archive_sha256": "aec412a4a3a823c5849b913dbcdb525398b40941eb846247712e2e0304cfaab0",
+  "reserved_remote_wav_sha256": "d95b21907a91b654ddc1a2e5d44d3a98299479a6773f39b57fd9b84906391efb",
+  "development_shared_pcm_and_release_matches": 160,
+  "reserved_shared_pcm_and_release_matches": 120,
+  "cohorts": {
+    "development": {
+      "trials": 160,
+      "unique_near_streams": 134,
+      "ever_had_overlap": 64,
+      "methods": {
+        "release": {
+          "supported": 60,
+          "missed": 4,
+          "unsupported_on_zero_overlap": 2,
+          "unsupported_on_overlap_trial": 0
+        },
+        "residual": {
+          "supported": 64,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 19,
+          "unsupported_on_overlap_trial": 0
+        },
+        "coupled": {
+          "supported": 64,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 0,
+          "unsupported_on_overlap_trial": 0
+        },
+        "posterior": {
+          "supported": 64,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 22,
+          "unsupported_on_overlap_trial": 0
+        },
+        "agreement": {
+          "supported": 64,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 22,
+          "unsupported_on_overlap_trial": 0
+        }
+      },
+      "paired_coupled_minus_release_ms": {
+        "n": 60,
+        "minimum": -220,
+        "median": 0.0,
+        "maximum": 190
+      },
+      "final_missed_trials": [],
+      "final_unsupported_trials": []
+    },
+    "reserved_five_schedules": {
+      "trials": 120,
+      "unique_near_streams": 99,
+      "ever_had_overlap": 48,
+      "methods": {
+        "release": {
+          "supported": 48,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 6,
+          "unsupported_on_overlap_trial": 0
+        },
+        "residual": {
+          "supported": 42,
+          "missed": 6,
+          "unsupported_on_zero_overlap": 11,
+          "unsupported_on_overlap_trial": 0
+        },
+        "coupled": {
+          "supported": 42,
+          "missed": 6,
+          "unsupported_on_zero_overlap": 1,
+          "unsupported_on_overlap_trial": 0
+        },
+        "posterior": {
+          "supported": 42,
+          "missed": 6,
+          "unsupported_on_zero_overlap": 10,
+          "unsupported_on_overlap_trial": 0
+        }
+      },
+      "paired_coupled_minus_release_ms": {
+        "n": 42,
+        "minimum": -140,
+        "median": 0.0,
+        "maximum": 160
+      },
+      "final_missed_trials": [
+        "affirmative-02/noise_codec/natural_pause",
+        "affirmative-04/noise_codec/voiced",
+        "affirmative-04/noise_codec/natural_pause",
+        "affirmative-10/noise_codec/voiced",
+        "affirmative-10/noise_codec/natural_pause",
+        "affirmative-12/noise_codec/voiced"
+      ],
+      "final_unsupported_trials": [
+        "affirmative-12/noise_codec/echo_only"
+      ]
+    },
+    "reserved_speech_plus_echo": {
+      "trials": 24,
+      "unique_near_streams": 24,
+      "ever_had_overlap": 24,
+      "methods": {
+        "release": {
+          "supported": 23,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 0,
+          "unsupported_on_overlap_trial": 1
+        },
+        "residual": {
+          "supported": 14,
+          "missed": 0,
+          "unsupported_on_zero_overlap": 0,
+          "unsupported_on_overlap_trial": 10
+        },
+        "coupled": {
+          "supported": 13,
+          "missed": 10,
+          "unsupported_on_zero_overlap": 0,
+          "unsupported_on_overlap_trial": 1
+        }
+      },
+      "paired_coupled_minus_release_ms": {
+        "n": 13,
+        "minimum": 0,
+        "median": 0,
+        "maximum": 0
+      },
+      "final_missed_trials": [
+        "affirmative-02/clean/speech_plus_echo",
+        "affirmative-02/noise/speech_plus_echo",
+        "affirmative-02/codec/speech_plus_echo",
+        "affirmative-04/noise/speech_plus_echo",
+        "affirmative-06/clean/speech_plus_echo",
+        "affirmative-06/noise/speech_plus_echo",
+        "affirmative-10/noise/speech_plus_echo",
+        "affirmative-12/clean/speech_plus_echo",
+        "affirmative-12/noise/speech_plus_echo",
+        "affirmative-17/noise/speech_plus_echo"
+      ],
+      "final_unsupported_trials": [
+        "affirmative-12/noise_codec/speech_plus_echo"
+      ]
+    }
+  }
+}

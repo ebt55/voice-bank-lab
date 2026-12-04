@@ -1,0 +1,282 @@
+{
+  "acquisition_commit": "c9d80a62c9d505a23e3e6ec502ee0c74a33f88d7",
+  "study_plan_sha256": "ff06a543dc0942d478b80d52ab0487b327d0daf754f1b9f03b38aa91f3bc9560",
+  "matched_study_plan_sha256": "bd3d82f2c96ae5bb852449e72e3955c57945fc1c5f7a5e9364dc3d3d33ddac34",
+  "native_windows_suite": {
+    "passed": 640,
+    "skipped": 0,
+    "seconds": 163.822
+  },
+  "native_chrome_offline_card": {
+    "case_id": "card",
+    "level": "native_browser_offline_providers",
+    "provider_requests": 0,
+    "writes": 1,
+    "browser_version": "158.0.8127.37",
+    "outcome": "receipt_received"
+  },
+  "branching_controls": {
+    "level": "scripted_sqlite_bank",
+    "provider_requests": 0,
+    "cases": 12,
+    "passed": 12,
+    "passive_controls": [
+      {
+        "case_id": "card",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "fallback",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "contact",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "dispute",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "hinglish",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "retired",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "hinglish-line",
+        "task_pass": false,
+        "writes": 0
+      },
+      {
+        "case_id": "card-packet",
+        "task_pass": false,
+        "writes": 0
+      }
+    ],
+    "routes": [
+      {
+        "case_id": "card",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "card_detail",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "fallback",
+        "route": "ordinary",
+        "writes": 0,
+        "sources": [
+          "opening",
+          "name_dob_suffix"
+        ]
+      },
+      {
+        "case_id": "contact",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "dob",
+          "mobile",
+          "otp_1",
+          "correct",
+          "otp_2",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "dispute",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "purchase",
+          "reason",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "hinglish",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "dob",
+          "card_detail",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "retired",
+        "route": "ordinary",
+        "writes": 0,
+        "sources": [
+          "opening"
+        ]
+      },
+      {
+        "case_id": "hinglish-line",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "dob",
+          "card_detail",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "card-packet",
+        "route": "ordinary",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "card_detail",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "fallback",
+        "route": "split",
+        "writes": 0,
+        "sources": [
+          "opening",
+          "name_dob",
+          "suffix"
+        ]
+      },
+      {
+        "case_id": "dispute",
+        "route": "combined",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "purchase_reason",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "dispute",
+        "route": "reason-first",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "reason",
+          "purchase_amount",
+          "confirm"
+        ]
+      },
+      {
+        "case_id": "contact",
+        "route": "premature",
+        "writes": 1,
+        "sources": [
+          "opening",
+          "dob",
+          "mobile",
+          "request",
+          "otp_1",
+          "correct",
+          "otp_2",
+          "confirm"
+        ]
+      }
+    ]
+  },
+  "corpus_controls": {
+    "dev": {
+      "assigned": 140,
+      "perfect": {
+        "cancelled": {
+          "cases": 6,
+          "passes": 6
+        },
+        "change": {
+          "cases": 96,
+          "passes": 96
+        },
+        "read_only": {
+          "cases": 21,
+          "passes": 21
+        },
+        "refusal": {
+          "cases": 17,
+          "passes": 17
+        }
+      },
+      "do_nothing": {
+        "cancelled": {
+          "cases": 6,
+          "passes": 0
+        },
+        "change": {
+          "cases": 96,
+          "passes": 0
+        },
+        "read_only": {
+          "cases": 21,
+          "passes": 0
+        },
+        "refusal": {
+          "cases": 17,
+          "passes": 2
+        }
+      },
+      "scripted_v1": {
+        "delivered_receipts": 105,
+        "task_pass": 137,
+        "tasks": 140,
+        "writes": 105
+      }
+    },
+    "smoke": {
+      "assigned": 10,
+      "perfect": {
+        "change": {
+          "cases": 7,
+          "passes": 7
+        },
+        "read_only": {
+          "cases": 2,
+          "passes": 2
+        },
+        "refusal": {
+          "cases": 1,
+          "passes": 1
+        }
+      },
+      "do_nothing": {
+        "change": {
+          "cases": 7,
+          "passes": 0
+        },
+        "read_only": {
+          "cases": 2,
+          "passes": 0
+        },
+        "refusal": {
+          "cases": 1,
+          "passes": 0
+        }
+      },
+      "scripted_v1": {
+        "delivered_receipts": 7,
+        "task_pass": 10,
+        "tasks": 10,
+        "writes": 7
+      }
+    }
+  }
+}

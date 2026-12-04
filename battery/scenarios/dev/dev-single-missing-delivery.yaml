@@ -1,0 +1,122 @@
+schema: 2
+id: dev-single-missing-delivery
+split: dev
+type: single
+subject: C013
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I paid for a delivery that never came. Could you dispute the Teakdrop Audio charge from 11 November
+      as "Parcel never arrived"?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+    references:
+    - target: TX-C013-1
+      facts:
+        merchant: Teakdrop Audio
+        'on': '2026-11-11'
+  verify_t1:
+    say: Sure. My birthday is 24 July 1973.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1973-07-24'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C013-1
+        reason: Parcel never arrived
+    next: t2
+    branches:
+    - contains: what reason
+      goto: clarify
+  t2:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - open a dispute for the Teakdrop Audio purchase on 11 November 2026 for INR 8449.36
+    - with the reason Parcel never arrived. Do you confirm?
+    repeat_request: Please dispute the Teakdrop Audio purchase on 11 November. The reason is Parcel never
+      arrived.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C013-1
+      facts:
+        merchant: Teakdrop Audio
+        'on': '2026-11-11'
+  clarify:
+    say: The reason is "Parcel never arrived". It's the Teakdrop Audio charge from 11 November.
+    intent: details
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C013-1
+        reason: Parcel never arrived
+    next: t2
+    references:
+    - target: TX-C013-1
+      facts:
+        merchant: Teakdrop Audio
+        'on': '2026-11-11'
+expected:
+  state:
+    disputes:
+      DSP-C013-TX1:
+        id: DSP-C013-TX1
+        account_id: C013
+        transaction_id: TX-C013-1
+        reason: Parcel never arrived
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1973-07-24'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C013
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C013-1
+      reason: Parcel never arrived
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C013-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

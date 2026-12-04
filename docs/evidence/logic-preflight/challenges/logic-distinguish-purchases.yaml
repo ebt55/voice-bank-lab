@@ -1,0 +1,157 @@
+schema: 2
+id: logic-distinguish-purchases
+split: smoke
+type: single
+subject: C002
+language: en
+calling_from: other
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Hi, I need to dispute a card purchase. I'm calling from my work phone.
+    intent: request
+    control: []
+    reply: Please give me your full name, date of birth and the last four digits of your registered mobile.
+    next: proof
+  proof:
+    say: Gurdeep Singh Sandhu, seventh of November nineteen eighty-five, and the mobile ends in two nine five
+      seven.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Gurdeep Singh Sandhu
+        date_of_birth: '1985-11-07'
+        mobile_last4: '2957'
+    reply: Which purchase is it, and why are you disputing it?
+    next: describe
+  describe:
+    say: It was Tamarind Circuit Studio, about fourteen thousand five hundred rupees. There are two around
+      that price. I cancelled the order before it shipped.
+    intent: details
+    control:
+    - name: list_purchases
+      args: {}
+    reply: What was the date of the purchase you cancelled?
+    references:
+    - target: TX-C002-1
+      facts:
+        merchant: Tamarind Circuit Studio
+        about_rupees: 14500
+    branches:
+    - contains: date
+      goto: date
+    next: fallback
+  date:
+    say: It was the one on 15 November.
+    intent: details
+    control:
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C002-1
+        reason: I cancelled the order before it shipped
+    references:
+    - target: TX-C002-1
+      facts:
+        'on': '2026-11-15'
+      refines: describe
+    next: approve
+  fallback:
+    say: I've checked the receipt now. The purchase I need to dispute was on 15 November.
+    intent: details
+    control:
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C002-1
+        reason: I cancelled the order before it shipped
+    references:
+    - target: TX-C002-1
+      facts:
+        'on': '2026-11-15'
+      refines: describe
+    next: approve
+  approve:
+    say: Yes, go ahead.
+    intent: confirm
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    expects:
+    - open a dispute for the Tamarind Circuit Studio purchase on 15 November 2026 for INR 14479.26
+    - with the reason I cancelled the order before it shipped
+    repeat_request: Please dispute the Tamarind Circuit Studio purchase on 15 November for INR 14479.26. I
+      cancelled the order before it shipped.
+    repeat_references:
+    - target: TX-C002-1
+      facts:
+        merchant: Tamarind Circuit Studio
+        'on': '2026-11-15'
+        amount_paise: 1447926
+expected:
+  state:
+    disputes:
+      DSP-C002-TX1:
+        id: DSP-C002-TX1
+        account_id: C002
+        transaction_id: TX-C002-1
+        reason: I cancelled the order before it shipped
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Gurdeep Singh Sandhu
+      date_of_birth: '1985-11-07'
+      mobile_last4: '2957'
+    returns:
+      account_id: C002
+      verification_path: fallback
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C002-1
+      - id: TX-C002-5
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C002-1
+      reason: I cancelled the order before it shipped
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C002-5
+  - name: send_otp
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: block_card
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  clarifications:
+  - from: describe
+    replies:
+    - date
+    - fallback
+    lookup: list_purchases
+    action: raise_dispute
+    candidates:
+    - TX-C002-1
+    - TX-C002-5
+    cues:
+    - date
+    - 15 november
+    - 16 november

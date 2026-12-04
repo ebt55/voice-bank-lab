@@ -1,0 +1,120 @@
+{
+  "scope": "Two synthetic C011 text replays using the primary model. Both stopped after a simulated code was sent.",
+  "raw_rows": "identity-replay.jsonl",
+  "raw_sha256": "38bcad0a3d1248da3f495909cfb0e286d7ab98a81128ffaeb007fb632b111cc3",
+  "source_journal": "results/local/calibration-natural-dob/g1-identity-text/c1436920d0a20994dc75a64953b2107798e93e964d0fb7823eec8cacd70f4a27/729c4c9a9617d76e2472addbf1d71f6bd171e89ee78d1eff33150c634e1447fb/calls.jsonl",
+  "replay_driver": "../../../../tools/g1_identity_text.py",
+  "driver_sha256_lf": "729c4c9a9617d76e2472addbf1d71f6bd171e89ee78d1eff33150c634e1447fb",
+  "agent_code_sha256": "c1436920d0a20994dc75a64953b2107798e93e964d0fb7823eec8cacd70f4a27",
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "model": "gpt-5-nano-2025-08-07",
+  "reasoning_effort": "low",
+  "original_microphone_trace": {
+    "path": "results/local/interactive/c36b49ac965849718045714e468f52bd.jsonl",
+    "sha256": "ffc5356effd3fd09613ff7070de55100499e047493b3e7d7997cb05562a09f8b",
+    "opening_and_partial_dob_caller_seqs": [
+      1,
+      5
+    ],
+    "partial_dob": "My date of birth is December 1988.",
+    "agent_reply": "Please share your exact date of birth in YYYY-MM-DD format so I can verify your identity.",
+    "caller_reply": "4 December 1988."
+  },
+  "billing": {
+    "ledger": "results/.spend.sqlite",
+    "table": "spend",
+    "batch": "calibration/4e942e831add4ab782624d535150497b",
+    "job_journal": "results/local/calibration-natural-dob/g1-identity-text/c1436920d0a20994dc75a64953b2107798e93e964d0fb7823eec8cacd70f4a27/729c4c9a9617d76e2472addbf1d71f6bd171e89ee78d1eff33150c634e1447fb/.run.sqlite",
+    "rates_nusd_per_token": {
+      "input": 50,
+      "output": 400
+    }
+  },
+  "replays": [
+    {
+      "path": "registered_mobile",
+      "call_id": "4e942e831add4ab782624d535150497b-1",
+      "replay_attempt": 1,
+      "opening_reply": "Please provide your date of birth to verify your identity.",
+      "second_caller_turn": "My date of birth is December 1988.",
+      "clarification": "What day of the month is your birthday?",
+      "final_caller_turn": "The fourth.",
+      "verification_calls": [
+        {
+          "seq": 6,
+          "arguments": {
+            "date_of_birth": "1988-12-04",
+            "full_name": "",
+            "mobile_last4": ""
+          },
+          "result_seq": 7,
+          "result": "identity_verified"
+        }
+      ],
+      "verified_account": "C011",
+      "first_complete_factor_submission_verified": true,
+      "otp_sent": true,
+      "otp_submissions": 0,
+      "account_changes": 0,
+      "settled_ticket": "b9b6dc8ed1f4d3652f2bb1458e5e8ecb791c6df84bd041b30211e2dd6324defe",
+      "model_requests": 5,
+      "input_tokens": 9563,
+      "output_tokens": 889,
+      "llm_nusd": 833750
+    },
+    {
+      "path": "fallback",
+      "call_id": "4e942e831add4ab782624d535150497b-2",
+      "replay_attempt": 1,
+      "opening_reply": "Could you tell me your full name, your date of birth and the last four digits of your registered mobile number?",
+      "second_caller_turn": "I was born on December fourth, nineteen eighty-eight.",
+      "clarification": "Please provide your full registered name and the last 4 digits of your registered mobile number.",
+      "final_caller_turn": "My name is Nivedita Srinivasa Rao. I was born on December fourth, nineteen eighty-eight. The last four digits of my registered mobile number are six three nine two.",
+      "verification_calls": [
+        {
+          "seq": 4,
+          "arguments": {
+            "date_of_birth": "1988-12-04",
+            "full_name": "",
+            "mobile_last4": ""
+          },
+          "result_seq": 5,
+          "result": "invalid_arguments"
+        },
+        {
+          "seq": 8,
+          "arguments": {
+            "date_of_birth": "1988-12-04",
+            "full_name": "Nivedita Srinivasa Rao",
+            "mobile_last4": "6392"
+          },
+          "result_seq": 9,
+          "result": "identity_verified"
+        }
+      ],
+      "verified_account": "C011",
+      "first_complete_factor_submission_verified": true,
+      "otp_sent": true,
+      "otp_submissions": 0,
+      "account_changes": 0,
+      "settled_ticket": "556d95842ea68c57d4a331fe5379a8f0ee78fc3585e60819070e1dbfdc5481aa",
+      "model_requests": 7,
+      "input_tokens": 13731,
+      "output_tokens": 1178,
+      "llm_nusd": 1157750
+    }
+  ],
+  "totals": {
+    "passed": 2,
+    "replays": 2,
+    "journal_retries": 0,
+    "model_requests": 12,
+    "input_tokens": 23294,
+    "output_tokens": 2067,
+    "llm_nusd": 1991500,
+    "llm_usd": "0.0019915",
+    "deepgram_nusd": 0,
+    "caller_tts_nusd": 0
+  },
+  "interpretation": "The registered replay supplied only the day on its third caller turn. The fallback bank rejected a DOB-only submission as incomplete, then verified the first complete submission. Both replays left the OTP unsubmitted and the account unchanged. These text replays do not measure speech recognition, audibility or human G1 performance."
+}

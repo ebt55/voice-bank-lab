@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "unit": "paired scenario, three repeats per arm",
+  "dev_text": {
+    "scenarios": 140,
+    "complete_scenarios": 136,
+    "passed": [
+      245,
+      379
+    ],
+    "graded": [
+      415,
+      416
+    ],
+    "scenario_delta_pp": 32.59803921568628
+  },
+  "blind_audio": {
+    "v1": {
+      "clean": {
+        "scenarios": 60,
+        "assigned_per_arm": 180,
+        "passed": [
+          81,
+          45
+        ],
+        "completed": [
+          128,
+          80
+        ],
+        "desync": [
+          39,
+          77
+        ],
+        "delta_pp": -20.0,
+        "ci_low_pp": -33.33,
+        "ci_high_pp": -6.67,
+        "paired_t_holm_p": 0.00429179804672317,
+        "signflip_p": 0.005586853250861168,
+        "completion_component_pp": -15.9375,
+        "pass_given_complete_component_pp": -4.0625,
+        "signflip_holm_p": 0.005586853250861168
+      },
+      "noise_codec": {
+        "scenarios": 60,
+        "assigned_per_arm": 180,
+        "passed": [
+          65,
+          23
+        ],
+        "completed": [
+          103,
+          60
+        ],
+        "desync": [
+          49,
+          86
+        ],
+        "delta_pp": -23.333333333333332,
+        "ci_low_pp": -34.44,
+        "ci_high_pp": -12.78,
+        "paired_t_holm_p": 0.00021483530831810352,
+        "signflip_p": 0.00013188645243644714,
+        "completion_component_pp": -12.11645990650845,
+        "pass_given_complete_component_pp": -11.216873426824883,
+        "signflip_holm_p": 0.0002637729048728943
+      }
+    },
+    "v2": {
+      "clean": {
+        "scenarios": 60,
+        "assigned_per_arm": 180,
+        "passed": [
+          82,
+          96
+        ],
+        "completed": [
+          126,
+          130
+        ],
+        "desync": [
+          43,
+          40
+        ],
+        "delta_pp": 7.777777777777778,
+        "ci_low_pp": -1.11,
+        "ci_high_pp": 16.669999999999998,
+        "paired_t_holm_p": 0.14117923677829752,
+        "signflip_p": 0.11554527282714844,
+        "completion_component_pp": 1.5436168769502103,
+        "pass_given_complete_component_pp": 6.234160900827567,
+        "signflip_holm_p": 0.18301773071289062
+      },
+      "noise_codec": {
+        "scenarios": 60,
+        "assigned_per_arm": 180,
+        "passed": [
+          64,
+          79
+        ],
+        "completed": [
+          98,
+          103
+        ],
+        "desync": [
+          54,
+          50
+        ],
+        "delta_pp": 8.333333333333334,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 17.22,
+        "paired_t_holm_p": 0.14117923677829752,
+        "signflip_p": 0.09150886535644531,
+        "completion_component_pp": 1.9722937718776832,
+        "pass_given_complete_component_pp": 6.36103956145565,
+        "signflip_holm_p": 0.18301773071289062
+      }
+    }
+  },
+  "method": "Two-sided exact sign flips of the paired scenario differences, Holm correction within wave. The original code uses the paired t-test and a scenario bootstrap interval. Completion and conditional-pass components are a symmetric arithmetic decomposition, not a causal attribution."
+}

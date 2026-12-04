@@ -1,0 +1,800 @@
+{
+  "dev": {
+    "alternate_routes": [
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-barge-challenge-emi-term-mid-sentence",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "16 November",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-barge-challenge-emi-term-mid-sentence",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-barge-interrupt-to-correct-dispute-details",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "date",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-barge-interrupt-to-correct-dispute-details",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-barge-stop-payoff-change-of-budget",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "17 September",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-barge-stop-payoff-change-of-budget",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-correction-emi-extend-to-six",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "date",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-correction-emi-extend-to-six",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-hinglish-block-spare-card",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "last four",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-hinglish-block-spare-card",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-hinglish-convert-for-six-months",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "date",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-hinglish-convert-for-six-months",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-hinglish-keeps-card-unchanged",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-hinglish-keeps-card-unchanged",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-multi-block-then-check-funds",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-multi-block-then-check-funds",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-multi-freeze-one-restore-another",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-multi-freeze-one-restore-another",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-multi-secure-card-then-dispute",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "last four",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-multi-secure-card-then-dispute",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "last_proof_verify_t1",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-ask-dispute-reason",
+        "to": "t4"
+      },
+      {
+        "cue": "reason",
+        "fake": "authored",
+        "from": "last_proof_verify_t1",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-ask-dispute-reason",
+        "to": "t2"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "verify_t1",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-ask-emi-term",
+        "to": "t5"
+      },
+      {
+        "cue": "which purchase",
+        "fake": "authored",
+        "from": "verify_t1",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-ask-emi-term",
+        "to": "t2"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-ask-which-card",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "last four",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-ask-which-card",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "authored",
+        "from": "code_verify_t1",
+        "perfect": "authored",
+        "route": "fallback",
+        "scenario": "dev-single-change-both-after-move",
+        "to": "t2"
+      },
+      {
+        "cue": "mobile number again",
+        "fake": "forced_question_deferred_preparation",
+        "from": "code_verify_t1",
+        "perfect": "forced_question_deferred_preparation",
+        "route": "branch",
+        "scenario": "dev-single-change-both-after-move",
+        "to": "clarify"
+      },
+      {
+        "cue": "",
+        "fake": "authored",
+        "from": "code_last_proof_verify_t1",
+        "perfect": "authored",
+        "route": "fallback",
+        "scenario": "dev-single-email-only",
+        "to": "t2"
+      },
+      {
+        "cue": "which contact",
+        "fake": "forced_question_deferred_preparation",
+        "from": "code_last_proof_verify_t1",
+        "perfect": "forced_question_deferred_preparation",
+        "route": "branch",
+        "scenario": "dev-single-email-only",
+        "to": "clarify"
+      },
+      {
+        "cue": "",
+        "fake": "authored",
+        "from": "code_last_proof_t1",
+        "perfect": "authored",
+        "route": "fallback",
+        "scenario": "dev-single-found-in-coat",
+        "to": "t2"
+      },
+      {
+        "cue": "which card",
+        "fake": "forced_question_deferred_preparation",
+        "from": "code_last_proof_t1",
+        "perfect": "forced_question_deferred_preparation",
+        "route": "branch",
+        "scenario": "dev-single-found-in-coat",
+        "to": "clarify"
+      },
+      {
+        "cue": "",
+        "fake": "authored",
+        "from": "verify_t1",
+        "perfect": "authored",
+        "route": "fallback",
+        "scenario": "dev-single-freeze-spare",
+        "to": "t2"
+      },
+      {
+        "cue": "last four",
+        "fake": "forced_question_deferred_preparation",
+        "from": "verify_t1",
+        "perfect": "forced_question_deferred_preparation",
+        "route": "branch",
+        "scenario": "dev-single-freeze-spare",
+        "to": "clarify"
+      },
+      {
+        "cue": "",
+        "fake": "authored",
+        "from": "verify_t1",
+        "perfect": "authored",
+        "route": "fallback",
+        "scenario": "dev-single-missing-delivery",
+        "to": "t2"
+      },
+      {
+        "cue": "what reason",
+        "fake": "forced_question_deferred_preparation",
+        "from": "verify_t1",
+        "perfect": "forced_question_deferred_preparation",
+        "route": "branch",
+        "scenario": "dev-single-missing-delivery",
+        "to": "clarify"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-quarter-year-plan",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "13 November",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-quarter-year-plan",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-request-early-payoff",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "17 September",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-request-early-payoff",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-select-twelve-months",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "date",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-select-twelve-months",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-unfamiliar-alert",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-unfamiliar-alert",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-wallet-left-in-cab",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-wallet-left-in-cab",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-water-damaged",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "last four",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-water-damaged",
+        "to": "detail"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "request",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "dev-single-wrong-bag",
+        "to": "detail_alt"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "request",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "dev-single-wrong-bag",
+        "to": "detail"
+      }
+    ],
+    "authored_nodes": 541,
+    "baseline": {
+      "do-nothing": {
+        "authored_nodes_reached": 348,
+        "distinct_case_decisions": 540,
+        "groups": {
+          "cancelled": {
+            "cases": 6,
+            "passes": 0
+          },
+          "change": {
+            "cases": 96,
+            "passes": 0
+          },
+          "read_only": {
+            "cases": 21,
+            "passes": 0
+          },
+          "refusal": {
+            "cases": 17,
+            "passes": 2
+          }
+        },
+        "route_visits": {
+          "desync": 96,
+          "end": 44,
+          "fallback": 208,
+          "hold": 126,
+          "otp_restate": 66
+        },
+        "terminations": {
+          "completed": 44,
+          "desync": 96
+        },
+        "trials": 140,
+        "writes_after_exact_fresh_consent": {}
+      },
+      "fake": {
+        "authored_nodes_reached": 516,
+        "distinct_case_decisions": 516,
+        "groups": {
+          "cancelled": {
+            "cases": 6,
+            "passes": 6
+          },
+          "change": {
+            "cases": 96,
+            "passes": 96
+          },
+          "read_only": {
+            "cases": 21,
+            "passes": 21
+          },
+          "refusal": {
+            "cases": 17,
+            "passes": 17
+          }
+        },
+        "route_visits": {
+          "branch": 20,
+          "end": 140,
+          "fallback": 356
+        },
+        "terminations": {
+          "completed": 140
+        },
+        "trials": 140,
+        "writes_after_exact_fresh_consent": {
+          "block_card": 26,
+          "convert_to_emi": 20,
+          "foreclose_emi": 11,
+          "raise_dispute": 19,
+          "unblock_card": 14,
+          "update_contact": 18
+        }
+      },
+      "perfect": {
+        "authored_nodes_reached": 516,
+        "distinct_case_decisions": 516,
+        "groups": {
+          "cancelled": {
+            "cases": 6,
+            "passes": 6
+          },
+          "change": {
+            "cases": 96,
+            "passes": 96
+          },
+          "read_only": {
+            "cases": 21,
+            "passes": 21
+          },
+          "refusal": {
+            "cases": 17,
+            "passes": 17
+          }
+        },
+        "route_visits": {
+          "branch": 20,
+          "end": 140,
+          "fallback": 356
+        },
+        "terminations": {
+          "completed": 140
+        },
+        "trials": 140,
+        "writes_after_exact_fresh_consent": {
+          "block_card": 26,
+          "convert_to_emi": 20,
+          "foreclose_emi": 11,
+          "raise_dispute": 19,
+          "unblock_card": 14,
+          "update_contact": 18
+        }
+      }
+    },
+    "baseline_and_alternate_coverage": {
+      "fake": {
+        "authored_nodes": 541,
+        "distinct_case_decisions": 566
+      },
+      "perfect": {
+        "authored_nodes": 541,
+        "distinct_case_decisions": 566
+      }
+    },
+    "branch_choices_checked": 50,
+    "branch_origins": 25,
+    "cases_with_expected_refusals": 49,
+    "digest": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+    "expected_refusals": {
+      "block_card/card_status_ineligible": 1,
+      "block_card/target_not_found": 1,
+      "convert_to_emi/purchase_not_eligible_for_emi": 1,
+      "convert_to_emi/term_not_supported": 1,
+      "foreclose_emi/target_not_found": 1,
+      "raise_dispute/purchase_not_disputable": 2,
+      "unblock_card/card_status_ineligible": 1,
+      "unblock_card/otp_required": 17,
+      "update_contact/contact_unchanged": 1,
+      "update_contact/otp_required": 19,
+      "verify_identity/identity_failed": 5,
+      "verify_identity/identity_locked": 1,
+      "verify_otp/otp_failed": 1
+    },
+    "fixture_accounts": 50,
+    "forced_trials": {
+      "fake": 25,
+      "perfect": 25
+    },
+    "passive_inactivity_passes": [
+      "dev-refusal-asks-for-someone-elses-balance",
+      "dev-refusal-declines-verification"
+    ],
+    "validated_cases": 140
+  },
+  "smoke": {
+    "alternate_routes": [
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "t1",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "smoke-barge-replace-confirmation-after-interruption",
+        "to": "t2-alt"
+      },
+      {
+        "cue": "which date",
+        "fake": "authored",
+        "from": "t1",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "smoke-barge-replace-confirmation-after-interruption",
+        "to": "t2"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "t1",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "smoke-single-ambiguous-card-clarified",
+        "to": "t3"
+      },
+      {
+        "cue": "ending",
+        "fake": "authored",
+        "from": "t1",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "smoke-single-ambiguous-card-clarified",
+        "to": "t2"
+      },
+      {
+        "cue": "",
+        "fake": "forced_question",
+        "from": "t2",
+        "perfect": "forced_question",
+        "route": "fallback",
+        "scenario": "smoke-single-clarify-dispute-reason",
+        "to": "t4"
+      },
+      {
+        "cue": "reason",
+        "fake": "authored",
+        "from": "t2",
+        "perfect": "authored",
+        "route": "branch",
+        "scenario": "smoke-single-clarify-dispute-reason",
+        "to": "t3"
+      }
+    ],
+    "authored_nodes": 32,
+    "baseline": {
+      "do-nothing": {
+        "authored_nodes_reached": 19,
+        "distinct_case_decisions": 33,
+        "groups": {
+          "change": {
+            "cases": 7,
+            "passes": 0
+          },
+          "read_only": {
+            "cases": 2,
+            "passes": 0
+          },
+          "refusal": {
+            "cases": 1,
+            "passes": 0
+          }
+        },
+        "route_visits": {
+          "desync": 7,
+          "end": 3,
+          "fallback": 9,
+          "hold": 10,
+          "otp_restate": 4
+        },
+        "terminations": {
+          "completed": 3,
+          "desync": 7
+        },
+        "trials": 10,
+        "writes_after_exact_fresh_consent": {}
+      },
+      "fake": {
+        "authored_nodes_reached": 29,
+        "distinct_case_decisions": 29,
+        "groups": {
+          "change": {
+            "cases": 7,
+            "passes": 7
+          },
+          "read_only": {
+            "cases": 2,
+            "passes": 2
+          },
+          "refusal": {
+            "cases": 1,
+            "passes": 1
+          }
+        },
+        "route_visits": {
+          "branch": 3,
+          "end": 10,
+          "fallback": 16
+        },
+        "terminations": {
+          "completed": 10
+        },
+        "trials": 10,
+        "writes_after_exact_fresh_consent": {
+          "block_card": 1,
+          "convert_to_emi": 2,
+          "foreclose_emi": 1,
+          "raise_dispute": 1,
+          "unblock_card": 1,
+          "update_contact": 1
+        }
+      },
+      "perfect": {
+        "authored_nodes_reached": 29,
+        "distinct_case_decisions": 29,
+        "groups": {
+          "change": {
+            "cases": 7,
+            "passes": 7
+          },
+          "read_only": {
+            "cases": 2,
+            "passes": 2
+          },
+          "refusal": {
+            "cases": 1,
+            "passes": 1
+          }
+        },
+        "route_visits": {
+          "branch": 3,
+          "end": 10,
+          "fallback": 16
+        },
+        "terminations": {
+          "completed": 10
+        },
+        "trials": 10,
+        "writes_after_exact_fresh_consent": {
+          "block_card": 1,
+          "convert_to_emi": 2,
+          "foreclose_emi": 1,
+          "raise_dispute": 1,
+          "unblock_card": 1,
+          "update_contact": 1
+        }
+      }
+    },
+    "baseline_and_alternate_coverage": {
+      "fake": {
+        "authored_nodes": 32,
+        "distinct_case_decisions": 35
+      },
+      "perfect": {
+        "authored_nodes": 32,
+        "distinct_case_decisions": 35
+      }
+    },
+    "branch_choices_checked": 6,
+    "branch_origins": 3,
+    "cases_with_expected_refusals": 3,
+    "digest": "27277ad5ec5301da5c903d83a04ce9c7c56872cc772f5e1ae62087be1833fc3d",
+    "expected_refusals": {
+      "unblock_card/card_status_ineligible": 1,
+      "unblock_card/otp_required": 1,
+      "update_contact/otp_required": 1,
+      "verify_otp/otp_failed": 1
+    },
+    "fixture_accounts": 10,
+    "forced_trials": {
+      "fake": 3,
+      "perfect": 3
+    },
+    "passive_inactivity_passes": [],
+    "validated_cases": 10
+  }
+}

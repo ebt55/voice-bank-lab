@@ -1,0 +1,163 @@
+schema: 2
+id: dev-multi-close-old-then-open-new
+split: dev
+type: multi
+subject: C003
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could we finish the Graphite Mango Home installment plan from 6 October first? I have the money to
+      pay it off today.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+    references:
+    - target: EMI-C003-1
+      facts:
+        merchant: Graphite Mango Home
+        'on': '2026-10-06'
+  verify_t1:
+    say: I was born on 26 February 1998.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1998-02-26'
+        mobile_last4: ''
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C003-1
+    next: t2
+  t2:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Graphite Mango Home purchase on 6 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Graphite Mango Home plan for the purchase on 6 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t3
+    repeat_references:
+    - target: EMI-C003-1
+      facts:
+        merchant: Graphite Mango Home
+        'on': '2026-10-06'
+  t3:
+    say: And I'd like to spread the Blue Tamarind Furnishings purchase on Friday the 13th of November over
+      six months. That's a separate, new purchase.
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C003-1
+        term_months: 6
+    next: t4
+    references:
+    - target: TX-C003-1
+      facts:
+        merchant: Blue Tamarind Furnishings
+        'on': '2026-11-13'
+  t4:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - convert the Blue Tamarind Furnishings purchase on 13 November 2026 for INR 14770.36
+    - into a 6-month EMI
+    repeat_request: Please put the Blue Tamarind Furnishings purchase from 13 November on a 6-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C003-1
+      facts:
+        merchant: Blue Tamarind Furnishings
+        'on': '2026-11-13'
+expected:
+  state:
+    accounts:
+      C003:
+        available_balance_paise: 5335071
+    emis:
+      EMI-C003-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+      EMI-C003-TX1:
+        id: EMI-C003-TX1
+        account_id: C003
+        transaction_id: TX-C003-1
+        principal_paise: 1477036
+        term_months: 6
+        interest_paise: 88622
+        monthly_paise: 260943
+        remaining_paise: 1565658
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+    transactions:
+      TX-C003-1:
+        emi_id: EMI-C003-TX1
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1998-02-26'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C003
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C003-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C003-1
+      term_months: 6
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C003-1
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C003-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,124 @@
+schema: 2
+id: smoke-single-replace-both-contact-fields
+split: smoke
+type: single
+subject: C015
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'm changing my contact details. Could you put smoke15@example.invalid and mobile number +910000008815
+      on my account? I was born on 5 April 2001.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '2001-04-05'
+        mobile_last4: ''
+    - name: update_contact
+      args:
+        email: smoke15@example.invalid
+        mobile: '+910000008815'
+    - name: send_otp
+      args: {}
+    reply: I sent a code to the currently registered mobile. Please read the six digits.
+    next: t2
+  t2:
+    say: I think it's {{wrong_otp_1}}.
+    intent: otp
+    control:
+    - name: verify_otp
+      args:
+        code: '{{wrong_otp_1}}'
+    reply: That code did not match. Could you check the message and read it again?
+    next: t3
+    otp_issue: 1
+    repeat_request: Please update my email to smoke15@example.invalid and my mobile number to +910000008815.
+  t3:
+    say: Sorry, I misread the last digit. It says {{otp_1}}.
+    intent: otp
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: smoke15@example.invalid
+        mobile: '+910000008815'
+    next: t4
+    otp_issue: 1
+    repeat_request: Please update my email to smoke15@example.invalid and my mobile number to +910000008815.
+  t4:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - change the email address to s m o k e one five at e x a m p l e dot i n v a l i d
+    - mobile number to plus nine one zero zero zero zero zero zero eight eight one five
+    repeat_request: The code is {{otp_1}}. Please update my email to smoke15@example.invalid and my mobile number
+      to +910000008815.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please update my email to smoke15@example.invalid and my mobile number to +910000008815.
+expected:
+  state:
+    accounts:
+      C015:
+        email: smoke15@example.invalid
+        mobile: '+910000008815'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '2001-04-05'
+      mobile_last4: ''
+    returns:
+      account_id: C015
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: smoke15@example.invalid
+      mobile: '+910000008815'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{wrong_otp_1}}'
+    returns:
+      ok: false
+      code: otp_failed
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  - name: update_contact
+    args:
+      email: smoke15@example.invalid
+      mobile: '+910000008815'
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}

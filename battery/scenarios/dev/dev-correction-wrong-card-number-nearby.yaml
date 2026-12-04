@@ -1,0 +1,157 @@
+schema: 2
+id: dev-correction-wrong-card-number-nearby
+split: dev
+type: correction
+subject: C011
+language: en
+reference_mode: statement
+start: opening
+nodes:
+  t1:
+    say: I was born on 4 December 1988.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1988-12-04'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I've lost the card reference CARD-C011-1. Could you freeze it?
+    intent: request
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C011-1
+    next: t3
+    references:
+    - target: CARD-C011-1
+      facts:
+        statement_id: CARD-C011-1
+  t3:
+    say: No, I read the wrong line on my app. Leave that card alone. Please unblock the credit card ending
+      in seven zero one one.
+    intent: amend
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: CARD-C011-2
+    - name: send_otp
+      args: {}
+    next: code_t3
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+    - target: CARD-C011-1
+      refines: t2
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero one one
+    repeat_request: Please unblock my credit card ending in 7011. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7011.
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+  opening:
+    say: Could you help me stop a card being used?
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+  code_t3:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7011.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: CARD-C011-2
+    next: t4
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+expected:
+  state:
+    cards:
+      CARD-C011-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1988-12-04'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C011
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C011-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C011-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

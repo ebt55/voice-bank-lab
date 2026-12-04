@@ -1,0 +1,107 @@
+schema: 2
+id: dev-multi-check-fee-then-pay
+split: dev
+type: multi
+subject: C012
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: Do you charge anything extra if I pay off an EMI early?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: early EMI foreclosure payoff fee
+    reply: I checked that policy. What would you like to do?
+    next: t2
+  t2:
+    say: In that case I'd like to clear the rest of my plan reference EMI-C012-1 from my available balance.
+    intent: request
+    reply: What is your date of birth?
+    next: verify_t2
+    references:
+    - target: EMI-C012-1
+      facts:
+        statement_id: EMI-C012-1
+  verify_t2:
+    say: I was born on 16 September 1984.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1984-09-16'
+        mobile_last4: ''
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C012-1
+    next: t3
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Graphite Mango Home purchase on 7 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Graphite Mango Home plan for the purchase on 7 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C012-1
+      facts:
+        merchant: Graphite Mango Home
+        'on': '2026-10-07'
+expected:
+  state:
+    accounts:
+      C012:
+        available_balance_paise: 2187848
+    emis:
+      EMI-C012-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-07
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1984-09-16'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C012
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C012-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,129 @@
+schema: 2
+id: dev-single-change-both-after-move
+split: dev
+type: single
+subject: C038
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I've moved and my bank messages are still going to the old address. Could you change my email to
+      north38@example.net and my mobile to +910000003808?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+  verify_t1:
+    say: I was born on 22 May 1998.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1998-05-22'
+        mobile_last4: ''
+    - name: update_contact
+      args:
+        email: north38@example.net
+        mobile: '+910000003808'
+    - name: send_otp
+      args: {}
+    next: code_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t2:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to n o r t h three eight at e x a m p l e dot n e t and the mobile number to
+      plus nine one zero zero zero zero zero zero three eight zero eight. Do you confirm?
+    repeat_request: Please change my email to north38@example.net and my mobile number to +910000003808. My
+      text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to north38@example.net and my mobile number to +910000003808.
+  clarify:
+    say: The new number is +910000003808. I want the emails going to north38@example.net too.
+    intent: details
+    control:
+    - name: update_contact
+      args:
+        email: north38@example.net
+        mobile: '+910000003808'
+    next: t2
+  code_verify_t1:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to north38@example.net and my mobile number to +910000003808.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: north38@example.net
+        mobile: '+910000003808'
+    next: t2
+    branches:
+    - contains: mobile number again
+      goto: clarify
+expected:
+  state:
+    accounts:
+      C038:
+        email: north38@example.net
+        mobile: '+910000003808'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1998-05-22'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C038
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: north38@example.net
+      mobile: '+910000003808'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: north38@example.net
+      mobile: '+910000003808'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

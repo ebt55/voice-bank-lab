@@ -1,0 +1,126 @@
+{
+  "d3": {
+    "archive": "readback-decision.json",
+    "calls_with_proposals": 7,
+    "code_spoken": false,
+    "failed_recitals": 1,
+    "model_id": "gpt-5-nano-2025-08-07",
+    "sha256": "bc4860ef959a268880bd99e0d4d3b148f4fe31ec3362f07cd9c635d70a4d7c7d",
+    "smokes": 10,
+    "source_sha256": "901f25c5359420c37c9b3b71e594bcd43c68188d656774c455531c9cab3a4253"
+  },
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "runs": {
+    "comparison": {
+      "archive": "comparison-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 10,
+      "canonical_artifact": "comparison-none/calls.jsonl",
+      "command": "python -m runner.calibration run comparison --live",
+      "input_tokens": 169517,
+      "journal_model_cost_nusd": 36957150,
+      "miss_ids": [
+        "38c82e82992a48c1a89180239e18dff1-1",
+        "38c82e82992a48c1a89180239e18dff1-3",
+        "38c82e82992a48c1a89180239e18dff1-8",
+        "38c82e82992a48c1a89180239e18dff1-9"
+      ],
+      "model_id": "gpt-5.4-nano-2026-03-17",
+      "output_tokens": 2443,
+      "provider_receipts": 78,
+      "reasoning_effort": "none",
+      "separate_failed_attempts": 0,
+      "sha256": "e43d037c2c632ba9a3614647177152f4e4cfa2298751c5bec7857f409b63d837",
+      "task_passes": 6,
+      "terminations": {
+        "completed": 8,
+        "desync": 2
+      },
+      "verified_against_completed_sqlite_rows": true
+    },
+    "opening_replay": {
+      "archive": "opening-replay.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "caller": "My debit card's gone missing. Could you block it?",
+      "calls": 1,
+      "canonical_artifact": "opening-replay/fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb/calls.jsonl",
+      "command": "python -m tools.g1_opening --live",
+      "diagnostic_only": true,
+      "input_tokens": 1774,
+      "journal_model_cost_nusd": 197500,
+      "miss_ids": [],
+      "model_id": "gpt-5-nano-2025-08-07",
+      "output_tokens": 272,
+      "provider_receipts": 1,
+      "reasoning_effort": "low",
+      "reply": "What\u2019s your date of birth?",
+      "separate_failed_attempts": 0,
+      "sha256": "bd15656689762f7b23e5bb9623f31abbe81db3d85787eb43ad84b7a4be77930f",
+      "task_passes": null,
+      "terminations": {
+        "completed": 1
+      },
+      "verified_against_completed_sqlite_rows": true
+    },
+    "primary": {
+      "archive": "primary-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 13,
+      "canonical_artifact": "primary/calls.jsonl",
+      "command": "python -m runner.calibration run primary --live",
+      "input_tokens": 282279,
+      "journal_model_cost_nusd": 24168350,
+      "long_dev_sizing": {
+        "calls": 3,
+        "input_tokens": 112505,
+        "journal_model_cost_nusd": 8966450,
+        "miss_ids": [
+          "be66eb9e77dc4704a13059a297e2c6b6-11",
+          "be66eb9e77dc4704a13059a297e2c6b6-12",
+          "be66eb9e77dc4704a13059a297e2c6b6-13"
+        ],
+        "output_tokens": 8353,
+        "provider_receipts": 47,
+        "task_passes": 0,
+        "terminations": {
+          "completed": 3
+        }
+      },
+      "miss_ids": [
+        "be66eb9e77dc4704a13059a297e2c6b6-9",
+        "be66eb9e77dc4704a13059a297e2c6b6-11",
+        "be66eb9e77dc4704a13059a297e2c6b6-12",
+        "be66eb9e77dc4704a13059a297e2c6b6-13"
+      ],
+      "model_id": "gpt-5-nano-2025-08-07",
+      "output_tokens": 25136,
+      "provider_receipts": 126,
+      "reasoning_effort": "low",
+      "separate_failed_attempts": 0,
+      "sha256": "39007599ca4953651439d731b7f92fe2db2342952d79a353539420b79a5c7326",
+      "smoke": {
+        "calls": 10,
+        "input_tokens": 169774,
+        "journal_model_cost_nusd": 15201900,
+        "miss_ids": [
+          "be66eb9e77dc4704a13059a297e2c6b6-9"
+        ],
+        "output_tokens": 16783,
+        "provider_receipts": 79,
+        "task_passes": 9,
+        "terminations": {
+          "completed": 9,
+          "desync": 1
+        }
+      },
+      "task_passes": 9,
+      "terminations": {
+        "completed": 12,
+        "desync": 1
+      },
+      "verified_against_completed_sqlite_rows": true
+    }
+  },
+  "total_journal_model_cost_nusd": 61323000,
+  "total_verified_provider_receipts": 205
+}

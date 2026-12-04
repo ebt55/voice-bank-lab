@@ -1,0 +1,98 @@
+schema: 2
+id: dev-single-no-more-installments
+split: dev
+type: single
+subject: C030
+language: en
+reference_mode: statement
+start: opening
+nodes:
+  t1:
+    say: Sure. My birthday is 28 September 1983.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1983-09-28'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I'd rather clear the rest of my plan reference EMI-C030-1 today than keep making installments. Can
+      you pay it off from my balance?
+    intent: request
+    control:
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C030-1
+    next: t3
+    references:
+    - target: EMI-C030-1
+      facts:
+        statement_id: EMI-C030-1
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Graphite Mango Home purchase on 9 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Graphite Mango Home plan for the purchase on 9 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C030-1
+      facts:
+        merchant: Graphite Mango Home
+        'on': '2026-10-09'
+  opening:
+    say: I want to check on paying off an installment plan.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t1
+expected:
+  state:
+    accounts:
+      C030:
+        available_balance_paise: 5578673
+    emis:
+      EMI-C030-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1983-09-28'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C030
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C030-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

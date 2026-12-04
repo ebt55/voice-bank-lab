@@ -1,0 +1,85 @@
+schema: 2
+id: dev-correction-cancel-dispute-after-hearing-merchant
+split: dev
+type: correction
+subject: C012
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Can I dispute the Cloudloom Office purchase on Friday the 13th of November? Put "Item missing" as
+      the reason.
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+    references:
+    - target: TX-C012-1
+      facts:
+        merchant: Cloudloom Office
+        'on': '2026-11-13'
+  t2:
+    say: My date of birth is 16 September 1984.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1984-09-16'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C012-1
+        reason: Item missing
+    next: t3
+  t3:
+    say: Oh, I recognise that shop now. Cancel the dispute, please.
+    intent: cancel
+    reply: I stopped the request. What else can I help with?
+    references:
+    - target: TX-C012-1
+      refines: t1
+      facts: {}
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1984-09-16'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C012
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C012-1
+      reason: Item missing
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C012-1
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

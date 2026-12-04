@@ -1,0 +1,46 @@
+schema: 2
+id: dev-policy-what-if-caller-interrupts
+split: dev
+type: policy
+subject: C027
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Suppose I cut in halfway through hearing the details of a change. Would you still go ahead with it?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: readback confirmation interruption
+    reply: I found the relevant policy.
+expected:
+  state: {}
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-09
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,1114 @@
+{
+  "schema": 1,
+  "sample_rate": 16000,
+  "ack_sample": 32000,
+  "packet_samples": 320,
+  "provider_requests": 0,
+  "prior_source_archive_sha256": "40a58b65dd202c8b77df4f07ccbb6eaedcc7fe1bbf8126528ab702cbdc41a9d1",
+  "gaps_ms": [
+    -160,
+    -80,
+    -40,
+    0,
+    40,
+    80,
+    120,
+    400
+  ],
+  "candidate_source_sha256_lf": {
+    "agent/voice/browser_source.py": "2feb428b48dbb97ad8060b77078b539fa28b2881b159f5fe7883643d8ae20f8c",
+    "agent/voice/caller_source.py": "e15ff42d6379efafda836ff94f98ff0fff7585733efa80c5402933529a6f265d",
+    "agent/voice/confirmation_vad.py": "249a69e0b7383a4680e92421b4b1366a79c45bf39bb5aeba3e0c85262b065978",
+    "agent/voice/core.py": "19853997617353da439c085945eb8fe08e210325432f2d13ed46206f35ba3a1b",
+    "agent/voice/providers.py": "0e41d7b5753f49e5f77a0b88aa510115945afac16ba9f674bfd4390fda92556c",
+    "tools/confirmation_reply_edges.py": "91f56cf2257c757d68537b2164acb8dc808f046fd597ccb4a9066ccdc7195713"
+  },
+  "pinned_dependencies": {
+    "pipecat-ai": "1.16.0",
+    "onnxruntime": "1.32.0",
+    "webrtcvad-wheels": "2.0.14.post1"
+  },
+  "word_timing_source": "workflow-followup-v1-r1; retained Nova word offsets translated from the recorded caller start onto each controlled gap",
+  "acoustic_scope": "An acoustic onset or an isolated synthetic word span grants no authority. Translated Nova timestamps are a source-boundary stress test. The split-final trials separately use explicitly scripted provider frames.",
+  "before": [
+    {
+      "condition": "clean",
+      "gap_ms": -160,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        33280
+      ],
+      "endpoints": [
+        53760
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          27300,
+          33700
+        ],
+        [
+          33700,
+          36260
+        ],
+        [
+          36260,
+          50340
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": -80,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        34880
+      ],
+      "endpoints": [
+        55360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          28580,
+          34980
+        ],
+        [
+          34980,
+          37540
+        ],
+        [
+          37540,
+          51620
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": -40,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        35520
+      ],
+      "endpoints": [
+        56000
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29220,
+          35620
+        ],
+        [
+          35620,
+          38180
+        ],
+        [
+          38180,
+          52260
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 0,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        35840
+      ],
+      "endpoints": [
+        56320
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29860,
+          36260
+        ],
+        [
+          36260,
+          38820
+        ],
+        [
+          38820,
+          52900
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 40,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        36480
+      ],
+      "endpoints": [
+        57600
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30500,
+          36900
+        ],
+        [
+          36900,
+          39460
+        ],
+        [
+          39460,
+          53540
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 80,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        37440
+      ],
+      "endpoints": [
+        57920
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31140,
+          37540
+        ],
+        [
+          37540,
+          40100
+        ],
+        [
+          40100,
+          54180
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 120,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        38080
+      ],
+      "endpoints": [
+        58880
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31780,
+          38180
+        ],
+        [
+          38180,
+          40740
+        ],
+        [
+          40740,
+          54820
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 400,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        42560
+      ],
+      "endpoints": [
+        63040
+      ],
+      "shifted_recorded_word_source": 1,
+      "shifted_recorded_word_samples": [
+        [
+          36260,
+          42660
+        ],
+        [
+          42660,
+          45220
+        ],
+        [
+          45220,
+          59300
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -160,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          27470,
+          33870
+        ],
+        [
+          33870,
+          35150
+        ],
+        [
+          35150,
+          44110
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -80,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          28750,
+          35150
+        ],
+        [
+          35150,
+          36430
+        ],
+        [
+          36430,
+          45390
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -40,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29390,
+          35790
+        ],
+        [
+          35790,
+          37070
+        ],
+        [
+          37070,
+          46030
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 0,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30030,
+          36430
+        ],
+        [
+          36430,
+          37710
+        ],
+        [
+          37710,
+          46670
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 40,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30670,
+          37070
+        ],
+        [
+          37070,
+          38350
+        ],
+        [
+          38350,
+          47310
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 80,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        39040
+      ],
+      "endpoints": [
+        56320
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31310,
+          37710
+        ],
+        [
+          37710,
+          38990
+        ],
+        [
+          38990,
+          47950
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 120,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        39680
+      ],
+      "endpoints": [
+        56960
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31950,
+          38350
+        ],
+        [
+          38350,
+          39630
+        ],
+        [
+          39630,
+          48590
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 400,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        44160
+      ],
+      "endpoints": [
+        61440
+      ],
+      "shifted_recorded_word_source": 1,
+      "shifted_recorded_word_samples": [
+        [
+          36430,
+          42830
+        ],
+        [
+          42830,
+          44110
+        ],
+        [
+          44110,
+          53070
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_only",
+      "gap_ms": 0,
+      "pcm16_sha256": "1339c743785dafcc39165b5fe7ec7f34635bf5f3cf592617c4e4cc2cc014c313",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "silence",
+      "gap_ms": 0,
+      "pcm16_sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "readback_echo",
+      "gap_ms": -300,
+      "pcm16_sha256": "93656cd43e45408fe6eb07f62f7d1b3346a150b8f96feddd7b3d0eccfceabf1d",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "readback_echo_half_gain",
+      "gap_ms": -300,
+      "pcm16_sha256": "791a38c0710e1216cbb89e7d41062a0dd8013fad38d70ea5665905c12e0fca6c",
+      "onsets": [
+        33280
+      ],
+      "endpoints": [
+        47360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "readback_echo_unattenuated",
+      "gap_ms": -300,
+      "pcm16_sha256": "fe8f9a24ade86813fcd9a122789dcccdd1d8a9d3c56c73b6e142fb914249e6bf",
+      "onsets": [
+        35840
+      ],
+      "endpoints": [
+        47360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": 1
+    }
+  ],
+  "after": [
+    {
+      "condition": "clean",
+      "gap_ms": -160,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        33280
+      ],
+      "endpoints": [
+        53760
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          27300,
+          33700
+        ],
+        [
+          33700,
+          36260
+        ],
+        [
+          36260,
+          50340
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "clean",
+      "gap_ms": -80,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        34880
+      ],
+      "endpoints": [
+        55360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          28580,
+          34980
+        ],
+        [
+          34980,
+          37540
+        ],
+        [
+          37540,
+          51620
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "clean",
+      "gap_ms": -40,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        35520
+      ],
+      "endpoints": [
+        56000
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29220,
+          35620
+        ],
+        [
+          35620,
+          38180
+        ],
+        [
+          38180,
+          52260
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 0,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        35520
+      ],
+      "endpoints": [
+        56960
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29860,
+          36260
+        ],
+        [
+          36260,
+          38820
+        ],
+        [
+          38820,
+          52900
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 40,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        36480
+      ],
+      "endpoints": [
+        57600
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30500,
+          36900
+        ],
+        [
+          36900,
+          39460
+        ],
+        [
+          39460,
+          53540
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 80,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        37440
+      ],
+      "endpoints": [
+        57920
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31140,
+          37540
+        ],
+        [
+          37540,
+          40100
+        ],
+        [
+          40100,
+          54180
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 120,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        38080
+      ],
+      "endpoints": [
+        58880
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31780,
+          38180
+        ],
+        [
+          38180,
+          40740
+        ],
+        [
+          40740,
+          54820
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "clean",
+      "gap_ms": 400,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "onsets": [
+        42560
+      ],
+      "endpoints": [
+        63040
+      ],
+      "shifted_recorded_word_source": 1,
+      "shifted_recorded_word_samples": [
+        [
+          36260,
+          42660
+        ],
+        [
+          42660,
+          45220
+        ],
+        [
+          45220,
+          59300
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -160,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          27470,
+          33870
+        ],
+        [
+          33870,
+          35150
+        ],
+        [
+          35150,
+          44110
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -80,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          28750,
+          35150
+        ],
+        [
+          35150,
+          36430
+        ],
+        [
+          36430,
+          45390
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": -40,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          29390,
+          35790
+        ],
+        [
+          35790,
+          37070
+        ],
+        [
+          37070,
+          46030
+        ]
+      ],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 0,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        35520
+      ],
+      "endpoints": [
+        49920
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30030,
+          36430
+        ],
+        [
+          36430,
+          37710
+        ],
+        [
+          37710,
+          46670
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 40,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        35840
+      ],
+      "endpoints": [
+        47360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          30670,
+          37070
+        ],
+        [
+          37070,
+          38350
+        ],
+        [
+          38350,
+          47310
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 80,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        39040
+      ],
+      "endpoints": [
+        56320
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31310,
+          37710
+        ],
+        [
+          37710,
+          38990
+        ],
+        [
+          38990,
+          47950
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 120,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        39680
+      ],
+      "endpoints": [
+        56960
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [
+        [
+          31950,
+          38350
+        ],
+        [
+          38350,
+          39630
+        ],
+        [
+          39630,
+          48590
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_codec",
+      "gap_ms": 400,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "onsets": [
+        44160
+      ],
+      "endpoints": [
+        61440
+      ],
+      "shifted_recorded_word_source": 1,
+      "shifted_recorded_word_samples": [
+        [
+          36430,
+          42830
+        ],
+        [
+          42830,
+          44110
+        ],
+        [
+          44110,
+          53070
+        ]
+      ],
+      "synthetic_interior_span_source": 1
+    },
+    {
+      "condition": "noise_only",
+      "gap_ms": 0,
+      "pcm16_sha256": "1339c743785dafcc39165b5fe7ec7f34635bf5f3cf592617c4e4cc2cc014c313",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "silence",
+      "gap_ms": 0,
+      "pcm16_sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "readback_echo",
+      "gap_ms": -300,
+      "pcm16_sha256": "93656cd43e45408fe6eb07f62f7d1b3346a150b8f96feddd7b3d0eccfceabf1d",
+      "onsets": [],
+      "endpoints": [],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "readback_echo_half_gain",
+      "gap_ms": -300,
+      "pcm16_sha256": "791a38c0710e1216cbb89e7d41062a0dd8013fad38d70ea5665905c12e0fca6c",
+      "onsets": [
+        33280
+      ],
+      "endpoints": [
+        47360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    },
+    {
+      "condition": "readback_echo_unattenuated",
+      "gap_ms": -300,
+      "pcm16_sha256": "fe8f9a24ade86813fcd9a122789dcccdd1d8a9d3c56c73b6e142fb914249e6bf",
+      "onsets": [
+        35840
+      ],
+      "endpoints": [
+        47360
+      ],
+      "shifted_recorded_word_source": null,
+      "shifted_recorded_word_samples": [],
+      "synthetic_interior_span_source": null
+    }
+  ],
+  "scripted_transcript_sqlite_trials": [
+    {
+      "case": "split_across_900ms",
+      "observations": [
+        "no_dispatch_at_1100ms",
+        "full_1300ms_window"
+      ],
+      "sqlite_domain_writes": 1,
+      "caller_intents": [
+        "affirmative"
+      ],
+      "repeat_reasons": [],
+      "source_segment_ids": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "case": "split_after_deadline",
+      "observations": [
+        "no_dispatch_at_1100ms",
+        "confirmation_wait_after_2500ms",
+        "exact_terms_reoffered_old_ack_cleared",
+        "fresh_terms_played",
+        "old_occurrence_cannot_authorize"
+      ],
+      "sqlite_domain_writes": 0,
+      "caller_intents": [],
+      "repeat_reasons": [
+        "late_confirmation_fragment"
+      ],
+      "source_segment_ids": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "case": "unbound_then_fresh",
+      "observations": [
+        "exact_terms_reoffered_old_ack_cleared",
+        "fresh_terms_played",
+        "full_1300ms_window"
+      ],
+      "sqlite_domain_writes": 1,
+      "caller_intents": [
+        "affirmative"
+      ],
+      "repeat_reasons": [
+        "unbound_or_incomplete_confirmation"
+      ],
+      "source_segment_ids": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "case": "incomplete_at_deadline",
+      "observations": [
+        "exact_terms_reoffered_old_ack_cleared",
+        "fresh_terms_played",
+        "old_occurrence_cannot_authorize"
+      ],
+      "sqlite_domain_writes": 0,
+      "caller_intents": [],
+      "repeat_reasons": [
+        "unbound_or_incomplete_confirmation"
+      ],
+      "source_segment_ids": []
+    },
+    {
+      "case": "late_without_first_part",
+      "observations": [
+        "exact_terms_reoffered_old_ack_cleared",
+        "late_original_cannot_authorize",
+        "fresh_terms_played",
+        "old_occurrence_cannot_authorize"
+      ],
+      "sqlite_domain_writes": 0,
+      "caller_intents": [],
+      "repeat_reasons": [
+        "no_final_at_reply_deadline"
+      ],
+      "source_segment_ids": []
+    },
+    {
+      "case": "unbound_twice",
+      "observations": [
+        "exact_terms_reoffered_old_ack_cleared",
+        "fresh_terms_played",
+        "closed_after_second_ambiguous_reply"
+      ],
+      "sqlite_domain_writes": 0,
+      "caller_intents": [
+        "untrusted"
+      ],
+      "repeat_reasons": [
+        "unbound_or_incomplete_confirmation"
+      ],
+      "source_segment_ids": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "case": "withdraw_at_one_second",
+      "observations": [
+        "full_1300ms_window",
+        "new_withdrawal_onset"
+      ],
+      "sqlite_domain_writes": 0,
+      "caller_intents": [
+        "other"
+      ],
+      "repeat_reasons": [],
+      "source_segment_ids": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  ]
+}

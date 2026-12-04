@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baseline_revision": "171f716d65c864a34f82f1881678fa7ea36cb832",
+  "baseline_next_build": "jC9oAMvDwxuh2dTSOKdH0",
+  "arms": ["before", "after"],
+  "browsers": ["chrome", "msedge"],
+  "per_browser_per_arm": {"corrected": 3, "ordinary": 1, "nuisance": 1},
+  "unit": "one completed or attempted native headless call on this Windows machine",
+  "fixed_inputs": "C018 Skyloom 12 November public fixture; CPU System.Speech request and correction; archived synthetic affirmative; closed-set clip transcriber after real Silero endpoints; scripted model decisions; real WebRTC, browser, application and SQLite bank",
+  "corrected_offset_ms_after_first_measured_old_render": 15500,
+  "ordinary_and_nuisance_affirmative": "same frozen affirmative 1.05 s after private full sender reference, ordinary bank gate decides",
+  "nuisance": {
+    "origin": "CPU-generated deterministic nonspeech; neither event has transcript text",
+    "tap": {"offset_ms_after_first_render": 2050, "duration_ms": 40, "peak_full_scale": 0.35, "description": "decaying 620 Hz impact"},
+    "fan": {"offset_ms_after_first_render": 5050, "duration_ms": 550, "rms_full_scale": 0.018, "frequency_range_hz": [120, 900], "generator_seed": 171716},
+    "transcriber_boundary": "a real VAD onset opens a 2 second decoded-PCM lookback in this control, excluding earlier nonspeech from the known-clip comparison"
+  },
+  "metric": {
+    "clock": "one losslessly preserved browser AudioContext stereo sample clock, caller left and post-gain remote right",
+    "window_ms": 10,
+    "window_anchor": "scheduled correction source frame, including its actual leading quiet",
+    "onset": "start of first 3 consecutive 10 ms left-channel RMS windows >= 0.012",
+    "old_end": "end of last 10 ms right-channel RMS window >= 0.004 before replacement assistant_start",
+    "duration": "old_end minus onset, reported at 10 ms resolution",
+    "genuine_overlap": "the right channel is active in the caller onset window and simultaneous activity is observed",
+    "natural_pause": "the first sustained caller window has no active old render; report separately",
+    "missing": "a true unobserved sample interval overlapping the measurement excludes it from the timing summary; retain the attempt",
+    "paired_reporting": "per browser/repetition elapsed values and differences, median/range only for eligible samples, independent transaction and control outcomes"
+  },
+  "success_and_cost": "Real sink measurements, full bank readback before a fresh affirmative, one correct twelve-month write and completed receipt. Controls additionally require no receiver hold or interrupted output. Record every failed and incomplete attempt. Zero provider or human calls."
+}

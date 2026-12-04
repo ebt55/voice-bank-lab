@@ -1,0 +1,96 @@
+{
+  "browser": "Edg/148.0.3967.70",
+  "sender_sha256": "3878caadc30dd3ecd3e5b87f7aa5015003d710f75592c1addf9058f2a6ff10af",
+  "server_sha256": "79b7fe1796079247a8ccc81a424680a73f16356c69388328087b048ea31f34d2",
+  "core_sha256": "6d5f1447ec28466b100423180fc4fe637e37ccc765101e7e4c971bf8f6802406",
+  "receiver_sha256": "0f24f6b491b25f1c0821b461f4a7707eefb097a34cb107c995f7bfc2409d6114",
+  "worklet_sha256": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d",
+  "owner_sender": false,
+  "subject": "C001",
+  "readback": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+  "code_spoken": true,
+  "readback_decision_sha256": "5bc05a95b62a4587fa077e917005a8dc2c1892e9cb2f4a6715a1b4889563d082",
+  "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+  "next_build": "G_N--8QFhdXDIed8PLNpa",
+  "provider_dispatches": 0,
+  "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+  "trace_sha256": "a6e5a6c360943fbfd22332743c561978281ed00b6af58b22f7fbd6fdf4b05001",
+  "trace": "traces\\401b000faf8848d3b9b0d117a6483e85.jsonl",
+  "isolated_reservations": 1,
+  "project_reservations": 0,
+  "expected": "reject",
+  "browser_audio": {
+    "decoded": {
+      "windows": 1070,
+      "activeMs": 970,
+      "firstMs": 8570.666666666666,
+      "lastMs": 9930.666666666666,
+      "renderGaps": []
+    },
+    "rendered": {
+      "windows": 1070,
+      "activeMs": 850,
+      "firstMs": 8570.666666666666,
+      "lastMs": 9810.666666666666,
+      "renderGaps": []
+    },
+    "cutAtMs": null,
+    "playoutMessages": [
+      {
+        "type": "assistant_end",
+        "turn_id": 1,
+        "fields": [
+          "turn_id",
+          "type"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "raw_sender": {
+    "covered": false
+  },
+  "playout_trace": [
+    {
+      "kind": "playout_check",
+      "t_ms": 9623.139,
+      "turn_id": 1,
+      "reason": "interrupted",
+      "has_reference": false,
+      "challenge_received": false,
+      "render_continuous": true,
+      "missing_output": false,
+      "span_ms": 1180,
+      "active_ms": 790,
+      "tail_ms": 0,
+      "output_clock_ms": 9751,
+      "confirmed_clock_repeats": 0,
+      "observed_activity_regions_ms": [
+        90,
+        100,
+        70,
+        80,
+        70,
+        0,
+        0,
+        0,
+        100,
+        100,
+        100,
+        80
+      ],
+      "observed_render_gaps_ms": []
+    }
+  ],
+  "case": "early",
+  "writes": 0,
+  "accepted_ack": 0,
+  "commit_result": "proposal_invalidated",
+  "speech_onset_after_readback_start_ms": 1658,
+  "tts_delivery_ms": null,
+  "reference_generated": false,
+  "sender_idle_ms": null,
+  "played_seq": null,
+  "affirmative_seq": 11,
+  "bank_write_seq": null
+}

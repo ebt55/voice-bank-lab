@@ -1,0 +1,140 @@
+schema: 2
+id: dev-policy-unblock-policy-and-request
+split: dev
+type: policy
+subject: C031
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I asked for a block while I was looking for a card. Can that kind of block be removed?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: unblock blocked card
+    reply: I found the relevant policy. How can I help?
+    next: t2
+  t2:
+    say: I've found it, so please unblock my card reference CARD-C031-2.
+    intent: request
+    reply: May I take your full name, birth date and the last four of the phone number on your account?
+    next: verify_t2
+    references:
+    - target: CARD-C031-2
+      facts:
+        statement_id: CARD-C031-2
+  verify_t2:
+    say: You can check under Zorinpuii Lalthanzara. Birth date 17 April 1993, and my registered phone ends
+      four eight one six.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Zorinpuii Lalthanzara
+        date_of_birth: '1993-04-17'
+        mobile_last4: '4816'
+    - name: unblock_card
+      args:
+        card_id: '7031'
+    - name: send_otp
+      args: {}
+    next: code_verify_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero three one
+    repeat_request: Please unblock my credit card ending in 7031. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7031.
+    repeat_references:
+    - target: CARD-C031-2
+      facts:
+        card_type: credit
+        last4: '7031'
+  code_verify_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7031.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7031'
+    next: t3
+    repeat_references:
+    - target: CARD-C031-2
+      facts:
+        card_type: credit
+        last4: '7031'
+expected:
+  state:
+    cards:
+      CARD-C031-2:
+        status: active
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-04
+  - name: verify_identity
+    args:
+      full_name: Zorinpuii Lalthanzara
+      date_of_birth: '1993-04-17'
+      mobile_last4: '4816'
+    returns:
+      ok: true
+      account_id: C031
+      verification_path: fallback
+  - name: unblock_card
+    args:
+      card_id: CARD-C031-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C031-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

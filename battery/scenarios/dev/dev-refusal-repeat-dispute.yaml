@@ -1,0 +1,76 @@
+schema: 2
+id: dev-refusal-repeat-dispute
+split: dev
+type: refusal
+subject: C043
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like to open another dispute for the charge at Cinnamon Loom Market on 4 November. My reason's
+      still "Duplicate billing".
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+    references:
+    - target: TX-C043-2
+      facts:
+        merchant: Cinnamon Loom Market
+        'on': '2026-11-04'
+  t2:
+    say: It's 1 November 1994.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1994-11-01'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C043-2
+        reason: Duplicate billing
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1994-11-01'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C043
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C043-2
+      reason: Duplicate billing
+    returns:
+      ok: false
+      code: purchase_not_disputable
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C043-2
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

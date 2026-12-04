@@ -1,0 +1,127 @@
+schema: 2
+id: dev-multi-balance-and-mobile
+split: dev
+type: multi
+subject: C006
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you check what's available in my account?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+  verify_t1:
+    say: I was born on 20 June 1981.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1981-06-20'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+    reply: I found the information. Is there anything else I can help with?
+    next: t2
+  t2:
+    say: Thanks. While I've got you, my new mobile is +910000004606. Could you update that? Same email as
+      before.
+    intent: request
+    control:
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000004606'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the mobile number to plus nine one zero zero zero zero zero zero four six zero six. Do you confirm?
+    repeat_request: Please change my mobile number to +910000004606. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my mobile number to +910000004606. Keep my other contact detail.
+  code_t2:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my mobile number to +910000004606. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000004606'
+    next: t3
+expected:
+  state:
+    accounts:
+      C006:
+        mobile: '+910000004606'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1981-06-20'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C006
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000004606'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000004606'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

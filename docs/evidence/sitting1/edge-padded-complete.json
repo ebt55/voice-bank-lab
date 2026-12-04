@@ -1,0 +1,58 @@
+[
+  {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 2,
+    "db_diff": {
+      "cards": {
+        "CARD-C011-2": {
+          "before": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "blocked"
+          },
+          "after": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "active"
+          }
+        }
+      }
+    },
+    "required_tool": "commit_action",
+    "short_stream_injected": false,
+    "thinking_interruption_injected": false,
+    "padded_playout": {
+      "stream": {
+        "kind": "tts_stream",
+        "t_ms": 1727.983,
+        "turn_id": 1,
+        "context_id": "voice-reply-1",
+        "starts": 1,
+        "stops": 1,
+        "samples": 73920,
+        "sample_rate": 24000,
+        "source_signal": {
+          "first_sample": 9600,
+          "last_sample": 68160,
+          "active_samples": 58560
+        },
+        "reason": null,
+        "pipeline_t_ms": 1727.846
+      },
+      "ack": {
+        "kind": "playout_ack",
+        "t_ms": 4945.209,
+        "turn_id": 1,
+        "observed_audio_ms": 2700,
+        "observed_signal_span_ms": 2453,
+        "active_audio_ms": 2453,
+        "observed_tail_ms": 247,
+        "client_audio_ms": 1261
+      },
+      "source_tail_ms": 240.0
+    }
+  }
+]

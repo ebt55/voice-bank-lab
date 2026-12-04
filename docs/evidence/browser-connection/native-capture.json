@@ -1,0 +1,359 @@
+{
+  "scope": "Native browser synthetic-capture regression on Windows. The test used disposable browser profiles, provider doubles and isolated fixture ledgers. The two human-panel checks opened no voice call. No owner microphone or project-ledger slot was used.",
+  "method": "The stock call page used Chromium getUserMedia with microphone permission and a file-backed synthetic device. Start used production RTC signaling, relay, channel challenge, admission, Pipecat, SQLite bank and playout validation. Only the model and speech providers were replaced. The DOB and affirmative came from the fake capture device; corresponding fixture transcripts were released after actual Silero endpoints. The assistant read-back came from retained Aura PCM.",
+  "interpretation": "The original owner trace lacks ICE and DTLS detail. The red result demonstrates an independently reproduced failure with the same backend stop reason.",
+  "pre_fix": {
+    "browser": "Chrome/158.0.8127.37",
+    "headless": true,
+    "native_fake_capture": true,
+    "offer_udp_host_classes": {
+      "otherIPv4": 2
+    },
+    "answer_udp_host_classes": {
+      "loopback": 2
+    },
+    "candidate_pairs_sending_checks": 2,
+    "pairs_receiving_responses": 0,
+    "ice": "checking",
+    "dtls": "new",
+    "sctp": "connecting",
+    "backend_stop": {
+      "kind": "stopped",
+      "reason": "ready_timeout",
+      "t_ms": 15035.795
+    },
+    "application_ready": false,
+    "server_py_sha256": "321f0832afe8355f65925ed7aae904240b136b11fcf1b4374c4d9f08e2316fd7",
+    "next_build": "yXqAxg9CYS9KXgt-UDCiu",
+    "local_dir": ".work/ready-native-chrome-red-02",
+    "report_sha256": "4710a3f84d26bc5865e695a600488cf331499aec5f4fe27e29df61d5235988bd",
+    "traces": [
+      {
+        "purpose": "voice_smoke",
+        "bytes_sha256": "cf688c0355096f98df14a1d73f3c2c46889ee615e99e19d6720562194686ac87"
+      }
+    ]
+  },
+  "source_sets": {
+    "fa9355488124-0919baa4853e": {
+      "product_and_test_sha256": {
+        "web/check_g1_connection.py": "42724b391b7a6b94b23f8964b37a7c9c0f32f3c2957047927575495708538a77",
+        "agent/voice/server.py": "fa935548812415d17469a21abbdf81b59ce96f86e8f24756c64813c31633d82e",
+        "web/app/call/session.ts": "78ec219dce99d6261ead56ecfbeb694f2fc45a1a02fda988528a8032bd467a5b",
+        "web/app/call/page.tsx": "6280841254e69d8d7286e53a47c474914fd09baa7d850e5feb0cc28cb2a1fc2e",
+        "agent/voice/webrtc_media.py": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+        "web/app/call/playout.ts": "70a55af8af38a344f79d1590725aa6a61382b9647c7f61e3c1d050967a184898",
+        "web/public/playout-observer.js": "38abb6c4daec532e928082abb43bf0af2ae2aef974dbb848ecaee7339b889dc2",
+        "agent/voice/loopback_turn.py": "0919baa4853e06e7611b168733965cc233d993069085c30d86f24104a6d2d321",
+        "web/app/api/voice/check/route.ts": "556af27af079a7d467182d1ab62cd7712dea81b4ca6f1401e60532ed46973a65",
+        "web/app/api/voice/offer/route.ts": "ce6bc981de281df382a3f599166d125280deb57dd0f88e7aff00d0637c7f4cb7",
+        "web/app/api/voice/relay/route.ts": "8c483ddcdf37ba4797152fc1f565453761f6931a3c8ac1110c51c542391863de"
+      },
+      "next_build": "GMxlr2jG09kNmPWLfB-sR"
+    },
+    "b6ca8f8c47e1-de222cdf24be": {
+      "product_and_test_sha256": {
+        "web/check_g1_connection.py": "42724b391b7a6b94b23f8964b37a7c9c0f32f3c2957047927575495708538a77",
+        "agent/voice/server.py": "b6ca8f8c47e1211ae6fa0fa7aed663811f87fd90b720b2c8a6f0bf3ce3691f60",
+        "web/app/call/session.ts": "78ec219dce99d6261ead56ecfbeb694f2fc45a1a02fda988528a8032bd467a5b",
+        "web/app/call/page.tsx": "6280841254e69d8d7286e53a47c474914fd09baa7d850e5feb0cc28cb2a1fc2e",
+        "agent/voice/webrtc_media.py": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+        "web/app/call/playout.ts": "70a55af8af38a344f79d1590725aa6a61382b9647c7f61e3c1d050967a184898",
+        "web/public/playout-observer.js": "38abb6c4daec532e928082abb43bf0af2ae2aef974dbb848ecaee7339b889dc2",
+        "agent/voice/loopback_turn.py": "de222cdf24be9142079ed8bafd931d15f8e12f02e49c9229dfddcecf494ce0b4",
+        "web/app/api/voice/check/route.ts": "556af27af079a7d467182d1ab62cd7712dea81b4ca6f1401e60532ed46973a65",
+        "web/app/api/voice/offer/route.ts": "ce6bc981de281df382a3f599166d125280deb57dd0f88e7aff00d0637c7f4cb7",
+        "web/app/api/voice/relay/route.ts": "8c483ddcdf37ba4797152fc1f565453761f6931a3c8ac1110c51c542391863de"
+      },
+      "next_build": "GMxlr2jG09kNmPWLfB-sR"
+    },
+    "fd2166dbff2b-ef173e878695": {
+      "product_and_test_sha256": {
+        "web/check_g1_connection.py": "4e4594c2245531edb103ebd1add62b6726309fda44409ee1cb470709ade2f0fb",
+        "agent/voice/server.py": "fd2166dbff2b1db2b01f0a9884c45c964382c30ef6d9060f2acdc7bc3f931908",
+        "web/app/call/session.ts": "78ec219dce99d6261ead56ecfbeb694f2fc45a1a02fda988528a8032bd467a5b",
+        "web/app/call/page.tsx": "6280841254e69d8d7286e53a47c474914fd09baa7d850e5feb0cc28cb2a1fc2e",
+        "agent/voice/webrtc_media.py": "fc7d8742aa2966f9912e0ac45658a98b093a9694fd76bc78f084fe337510db54",
+        "web/app/call/playout.ts": "70a55af8af38a344f79d1590725aa6a61382b9647c7f61e3c1d050967a184898",
+        "web/public/playout-observer.js": "38abb6c4daec532e928082abb43bf0af2ae2aef974dbb848ecaee7339b889dc2",
+        "agent/voice/loopback_turn.py": "ef173e87869536ffd272aaed1c41af3ffa6bb87a888d6c1b7e18730dc7ed2b88",
+        "web/app/api/voice/check/route.ts": "556af27af079a7d467182d1ab62cd7712dea81b4ca6f1401e60532ed46973a65",
+        "web/app/api/voice/offer/route.ts": "ce6bc981de281df382a3f599166d125280deb57dd0f88e7aff00d0637c7f4cb7",
+        "web/app/api/voice/relay/route.ts": "8c483ddcdf37ba4797152fc1f565453761f6931a3c8ac1110c51c542391863de"
+      },
+      "next_build": "GMxlr2jG09kNmPWLfB-sR"
+    }
+  },
+  "runs": [
+    {
+      "lane": "g1",
+      "browser": "chrome",
+      "version": "Chrome/158.0.8127.37",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 64.252,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [
+        "model_fixture",
+        "speech_fixtures"
+      ],
+      "source_set": "fa9355488124-0919baa4853e",
+      "source_files_unchanged_during_run": true,
+      "isolated_reservations": 1,
+      "start": {
+        "stop_reason": "caller_hangup",
+        "proof_ms": 43.823,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 1,
+        "ready_ms": 167.197,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "state_delta_seq": 12,
+        "accepted_readback_acks": 1,
+        "committed_changes": 1
+      },
+      "local_dir": ".work/ready-final-g1-chrome-01",
+      "report_sha256": "d1d0ed17bf189cdeac0c97803ed4870851895dc98dcf8236c2c463d8652cff60",
+      "traces": [
+        {
+          "purpose": "g1",
+          "bytes_sha256": "84a752c32df2d6f95112750de9ee7b32165a03d39d969f98128e1021f4aa139e"
+        },
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "3b7e4e8d4bf92e0ebd18b6b5ba1ea8f90b1a3f7c12a6ac32a524c06aa845d4b9"
+        }
+      ]
+    },
+    {
+      "lane": "g1",
+      "browser": "msedge",
+      "version": "Edg/148.0.3967.70",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 65.746,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [
+        "model_fixture",
+        "speech_fixtures"
+      ],
+      "source_set": "fa9355488124-0919baa4853e",
+      "source_files_unchanged_during_run": false,
+      "isolated_reservations": 1,
+      "start": {
+        "stop_reason": "caller_hangup",
+        "proof_ms": 43.427,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 1,
+        "ready_ms": 164.878,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "state_delta_seq": 12,
+        "accepted_readback_acks": 1,
+        "committed_changes": 1
+      },
+      "local_dir": ".work/ready-final-g1-msedge-01",
+      "report_sha256": "96b39f96341fbbd36e9883b0ac3bd4b2def4ce1effe5da06fdc3fd003d41c05d",
+      "traces": [
+        {
+          "purpose": "g1",
+          "bytes_sha256": "495b1863030c978a73ba9a1916d9082299055ab23961a42ff77c48b11a76cf09"
+        },
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "8181726dcf5f28aec557c485303bb8fbbd33930a940ac0c8eb4a094664a2d2c4"
+        }
+      ]
+    },
+    {
+      "lane": "exploratory",
+      "browser": "chrome",
+      "version": "Chrome/158.0.8127.37",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 49.965,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [
+        "model_fixture",
+        "speech_fixtures"
+      ],
+      "source_set": "b6ca8f8c47e1-de222cdf24be",
+      "source_files_unchanged_during_run": true,
+      "isolated_reservations": 1,
+      "start": {
+        "stop_reason": "caller_hangup",
+        "proof_ms": 43.784,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 1,
+        "ready_ms": 164.688,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "state_delta_seq": 12,
+        "accepted_readback_acks": 1,
+        "committed_changes": 1
+      },
+      "local_dir": ".work/ready-final-exploratory-chrome-01",
+      "report_sha256": "f083c54f7e40218bd26d4f9a561fa11191a372a360fdf9fa5bdd51b7392de711",
+      "traces": [
+        {
+          "purpose": "exploratory",
+          "bytes_sha256": "22f6fa5d4123e8f91682d33a9ad9efebd1bcb1072e30757f80bccd682887a587"
+        },
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "8f8c1510df4afec7abd0128d2ee547cde6dfd4fd42419b59e820ddd19eb736e6"
+        }
+      ]
+    },
+    {
+      "lane": "exploratory",
+      "browser": "msedge",
+      "version": "Edg/148.0.3967.70",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 65.105,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [
+        "model_fixture",
+        "speech_fixtures"
+      ],
+      "source_set": "b6ca8f8c47e1-de222cdf24be",
+      "source_files_unchanged_during_run": true,
+      "isolated_reservations": 1,
+      "start": {
+        "stop_reason": "caller_hangup",
+        "proof_ms": 43.043,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 1,
+        "ready_ms": 162.161,
+        "played_seq": 9,
+        "affirmative_seq": 10,
+        "state_delta_seq": 12,
+        "accepted_readback_acks": 1,
+        "committed_changes": 1
+      },
+      "local_dir": ".work/ready-final-exploratory-msedge-01",
+      "report_sha256": "85b4ce007f18d078a77a9c671a3538a7a5ae3a2dc1f7bffc895292bf816630b0",
+      "traces": [
+        {
+          "purpose": "exploratory",
+          "bytes_sha256": "ea1a804ac49bde7a40c91195189a9fa6b40dcb1153535a6a601aab4601bfebb8"
+        },
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "05c49ad3144994077c79d08a38df807f27451e03ebb267d1f48ff0f62d9219e2"
+        }
+      ]
+    },
+    {
+      "lane": "human-check",
+      "browser": "chrome",
+      "version": "Chrome/158.0.8127.37",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 63.995,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [],
+      "source_set": "fd2166dbff2b-ef173e878695",
+      "source_files_unchanged_during_run": true,
+      "isolated_reservations": 0,
+      "local_dir": ".work/ready-free-human-chrome-final",
+      "report_sha256": "592efaf4e351d40fa74851883a04ec44746cf3b5c9cd65bddb4fa81bbd15ea35",
+      "traces": [
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "e31f9d79c30426128a035abfa7c74c8f337e377f52b83d4e2ca5ce13bfa11434"
+        }
+      ]
+    },
+    {
+      "lane": "human-check",
+      "browser": "msedge",
+      "version": "Edg/148.0.3967.70",
+      "check": {
+        "stop_reason": "connection_check_complete",
+        "proof_ms": 47.927,
+        "offer_candidate_classes": {
+          "loopback_relay": 1,
+          "surviving": 1
+        },
+        "loopback_connected": true,
+        "reserved": 0
+      },
+      "provider_factories": [],
+      "source_set": "fd2166dbff2b-ef173e878695",
+      "source_files_unchanged_during_run": true,
+      "isolated_reservations": 0,
+      "local_dir": ".work/ready-free-human-msedge-final",
+      "report_sha256": "08108174fa1b870b2ecdf207a26e4eafc98fdf3a4d71a39365f06074409db725",
+      "traces": [
+        {
+          "purpose": "transport_check",
+          "bytes_sha256": "4679c63d58faabba9548df726d9e619944f4289bdbae0947257075a2e64a01b8"
+        }
+      ]
+    }
+  ],
+  "reproduction": "Build web with npm run build, then run python web/check_g1_connection.py --browser BROWSER --lane LANE --assets results/local/voice-calibration-v2-01 --out .work/NEW-DIRECTORY once per listed browser and lane, using the pinned project Python environment.",
+  "final_runtime": {
+    "server_sha256": "fd2166dbff2b1db2b01f0a9884c45c964382c30ef6d9060f2acdc7bc3f931908",
+    "loopback_turn_sha256": "ef173e87869536ffd272aaed1c41af3ffa6bb87a888d6c1b7e18730dc7ed2b88"
+  },
+  "coverage_limit": "All runs share one Next build. The two G1 Start runs predate relay shutdown cleanup changes, and the Edge G1 run overlapped an on-disk source edit. The two exploratory Start runs used matching sources after cleanup. The final runtime additionally derives the relay lifetime from the configured call duration and setup/teardown allowances. Final-runtime browser coverage here consists of free human-panel checks; the four full synthetic calls used the explicitly identified earlier source sets.",
+  "lifetime_unit_test": "tests/test_loopback_turn.py verifies the relay lifetime against an existing 376-second human-panel call cap.",
+  "accepted_checks": 6,
+  "accepted_starts": 4,
+  "fixture_bank_writes": 4,
+  "provider_dispatches": 0,
+  "fixture_input_hashes": {
+    "agent-card.wav": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+    "caller-registered-dob-clean.wav": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+    "affirmative-14-clean.wav": "554a4b7409bb3105876f78b6263e65ccc35e209c8f24269eaf8da48a81f0f8d5"
+  }
+}

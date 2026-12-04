@@ -1,0 +1,174 @@
+schema: 2
+id: dev-correction-emi-extend-to-six
+split: dev
+type: correction
+subject: C002
+language: en
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Could I pay for my Tamarind Circuit Studio purchase in three installments? Gurdeep Singh Sandhu is
+      the name on the account. Birthday 7 November 1985. Phone number ending 2957.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: Gurdeep Singh Sandhu
+        date_of_birth: '1985-11-07'
+        mobile_last4: '2957'
+    - name: list_purchases
+      args: {}
+    reply: I see two purchases at Tamarind Circuit Studio. Which date was yours?
+    branches:
+    - contains: date
+      goto: detail
+    next: detail_alt
+    references:
+    - target: TX-C002-1
+      facts:
+        merchant: Tamarind Circuit Studio
+  detail:
+    say: The one on 15 November. I've got the receipt here.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C002-1
+        term_months: 3
+    next: t3
+    references:
+    - target: TX-C002-1
+      facts:
+        'on': '2026-11-15'
+      refines: request
+  detail_alt:
+    say: My receipt says 14,479.26 rupees, from 15 November.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C002-1
+        term_months: 3
+    next: t3
+    references:
+    - target: TX-C002-1
+      facts:
+        'on': '2026-11-15'
+        amount_paise: 1447926
+      refines: request
+  t3:
+    say: I've changed my mind. Six months would be easier. Could you run that one by me? I mean the purchase
+      on 15 November.
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C002-1
+        term_months: 6
+    next: t4
+    references:
+    - target: TX-C002-1
+      refines: request
+      facts:
+        'on': '2026-11-15'
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - convert the Tamarind Circuit Studio purchase on 15 November 2026 for INR 14479.26
+    - into a 6-month EMI
+    repeat_request: Please put the Tamarind Circuit Studio purchase from 15 November on a 6-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C002-1
+      facts:
+        merchant: Tamarind Circuit Studio
+        'on': '2026-11-15'
+expected:
+  state:
+    transactions:
+      TX-C002-1:
+        emi_id: EMI-C002-TX1
+    emis:
+      EMI-C002-TX1:
+        id: EMI-C002-TX1
+        account_id: C002
+        transaction_id: TX-C002-1
+        principal_paise: 1447926
+        term_months: 6
+        interest_paise: 86876
+        monthly_paise: 255801
+        remaining_paise: 1534802
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: Gurdeep Singh Sandhu
+      date_of_birth: '1985-11-07'
+      mobile_last4: '2957'
+    returns:
+      ok: true
+      account_id: C002
+      verification_path: fallback
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C002-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C002-1
+      term_months: 6
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C002-1
+      - id: TX-C002-5
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_purchases
+    action: convert_to_emi
+    candidates:
+    - TX-C002-1
+    - TX-C002-5
+    cues:
+    - date
+    - amount
+    - how much
+    - 15 November
+    - 16 November
+    - '14479.26'
+calling_from: other

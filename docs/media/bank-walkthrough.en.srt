@@ -1,0 +1,423 @@
+1
+00:00:00,480 --> 00:00:03,377
+You can call this bank from a browser.
+
+2
+00:00:03,380 --> 00:00:06,457
+It can block a lost card, open a purchase
+dispute,
+
+3
+00:00:06,460 --> 00:00:09,097
+or work out an installment plan.
+
+4
+00:00:09,100 --> 00:00:12,857
+Behind the conversation is a working mock
+bank.
+
+5
+00:00:12,860 --> 00:00:16,537
+Alongside it is a test system that can call
+in, interrupt,
+
+6
+00:00:16,540 --> 00:00:20,217
+change its mind, and check what the bank
+actually did.
+
+7
+00:00:20,220 --> 00:00:21,422
+The two were built together.
+
+8
+00:00:22,770 --> 00:00:24,767
+Start at the call page.
+
+9
+00:00:24,770 --> 00:00:27,587
+The simulated phone line tells the bank
+whether a call comes
+
+10
+00:00:27,590 --> 00:00:29,347
+from a registered number.
+
+11
+00:00:29,350 --> 00:00:33,107
+On that line, the customer can verify with
+a date of birth.
+
+12
+00:00:33,110 --> 00:00:36,467
+On another line, they also need their full
+name and the last
+
+13
+00:00:36,470 --> 00:00:38,907
+four digits of their registered mobile.
+
+14
+00:00:38,910 --> 00:00:42,492
+The mock bank has 50 fictional customers,
+each with their own records.
+
+15
+00:00:43,630 --> 00:00:47,087
+Here is a recorded call with a synthetic
+customer.
+
+16
+00:00:47,090 --> 00:00:51,587
+They want to block a credit card, but their
+account has two that fit.
+
+17
+00:00:51,590 --> 00:00:53,432
+Listen to the question the agent asks.
+
+18
+00:00:54,500 --> 00:00:55,837
+Which card did you mean?
+
+19
+00:00:55,840 --> 00:00:57,322
+What are its four ending digits?
+
+20
+00:00:58,563 --> 00:01:02,800
+The caller picks the one ending in nine
+zero three two.
+
+21
+00:01:02,803 --> 00:01:05,260
+They hear the terms and confirm.
+
+22
+00:01:05,263 --> 00:01:09,660
+An independent copy of the database shows
+that only that card was blocked.
+
+23
+00:01:09,663 --> 00:01:12,925
+Then the caller finds it in a jacket and
+asks to unblock it.
+
+24
+00:01:13,833 --> 00:01:16,970
+I've sent a six-digit code to your
+registered mobile.
+
+25
+00:01:16,973 --> 00:01:18,235
+What code did you receive?
+
+26
+00:01:19,297 --> 00:01:22,354
+The code appears on the simulated phone.
+
+27
+00:01:22,357 --> 00:01:24,854
+The caller reads it, the bank checks it,
+
+28
+00:01:24,857 --> 00:01:28,494
+and the agent asks for fresh permission to
+unblock the card.
+
+29
+00:01:28,497 --> 00:01:29,739
+Here is the recorded receipt.
+
+30
+00:01:30,767 --> 00:01:33,689
+Your credit card ending in nine zero three
+two is now active.
+
+31
+00:01:34,730 --> 00:01:36,847
+Cards are one part of the service.
+
+32
+00:01:36,850 --> 00:01:40,107
+A customer can check a balance, change
+contact details,
+
+33
+00:01:40,110 --> 00:01:42,987
+ask about policy, or request a specialist.
+
+34
+00:01:42,990 --> 00:01:47,247
+For a purchase dispute they can describe
+the shop and date in their own words.
+
+35
+00:01:47,250 --> 00:01:50,347
+In this call, two purchases came from the
+same merchant.
+
+36
+00:01:50,350 --> 00:01:52,947
+The customer identified the one on the
+thirteenth of November
+
+37
+00:01:52,950 --> 00:01:54,912
+and said the package never arrived.
+
+38
+00:01:56,000 --> 00:01:58,997
+Your dispute for the Skyloom Appliances
+purchase on
+
+39
+00:01:59,000 --> 00:02:04,397
+13 November 2026 for 14,485 rupees and
+
+40
+00:02:04,400 --> 00:02:06,402
+24 paise is open for review.
+
+41
+00:02:07,497 --> 00:02:09,734
+Follow a sentence through the system.
+
+42
+00:02:09,737 --> 00:02:13,534
+The browser streams audio to a local
+Pipecat server.
+
+43
+00:02:13,537 --> 00:02:15,834
+Nova turns speech into text.
+
+44
+00:02:15,837 --> 00:02:19,594
+The language model can ask a question or
+call a bank tool.
+
+45
+00:02:19,597 --> 00:02:23,094
+The bank checks the account and decides
+what is eligible.
+
+46
+00:02:23,097 --> 00:02:25,554
+Aura turns the answer back into speech.
+
+47
+00:02:25,557 --> 00:02:27,539
+The browser reports when playback finishes.
+
+48
+00:02:28,830 --> 00:02:31,027
+The bank writes the offer first.
+
+49
+00:02:31,030 --> 00:02:33,987
+In the current voice system, a separate
+recognizer checks
+
+50
+00:02:33,990 --> 00:02:36,387
+the numbers in the outgoing audio.
+
+51
+00:02:36,390 --> 00:02:40,487
+The bank waits for the whole offer to play
+and for a fresh yes.
+
+52
+00:02:40,490 --> 00:02:43,467
+An interruption or a withdrawal can stop
+it.
+
+53
+00:02:43,470 --> 00:02:46,527
+The account change and its receipt are
+written together.
+
+54
+00:02:46,530 --> 00:02:49,687
+The earlier card call used this receipt
+mechanism.
+
+55
+00:02:49,690 --> 00:02:52,932
+You can see both changes even though the
+card ended up active again.
+
+56
+00:02:53,930 --> 00:02:58,527
+The test suite has 140 development
+scenarios.
+
+57
+00:02:58,530 --> 00:03:00,887
+60 more were written independently.
+
+58
+00:03:00,890 --> 00:03:05,347
+These cover simple requests, multiple
+requests, policy questions,
+
+59
+00:03:05,350 --> 00:03:08,287
+refusals, corrections, interruptions,
+
+60
+00:03:08,290 --> 00:03:11,187
+and callers mixing Hindi and English.
+
+61
+00:03:11,190 --> 00:03:14,487
+A scripted caller can answer a clarifying
+question.
+
+62
+00:03:14,490 --> 00:03:17,307
+It reads a phone code only when the bank
+has sent one,
+
+63
+00:03:17,310 --> 00:03:20,612
+and confirms only after the expected offer
+has played.
+
+64
+00:03:21,730 --> 00:03:24,587
+Each run starts with its own bank database.
+
+65
+00:03:24,590 --> 00:03:27,827
+The runner can send text, inject recorded
+caller audio,
+
+66
+00:03:27,830 --> 00:03:29,907
+or drive an actual browser.
+
+67
+00:03:29,910 --> 00:03:33,107
+Clean speech, background noise and a
+telephone codec exercise
+
+68
+00:03:33,110 --> 00:03:35,107
+different parts of the system.
+
+69
+00:03:35,110 --> 00:03:37,307
+The grader checks the entire bank state,
+
+70
+00:03:37,310 --> 00:03:40,527
+the tool calls and the consent behind each
+change.
+
+71
+00:03:40,530 --> 00:03:45,187
+A perfect scripted agent passed all 140
+development scenarios.
+
+72
+00:03:45,190 --> 00:03:48,792
+Doing nothing passed zero of the 96 that
+required a change.
+
+73
+00:03:49,997 --> 00:03:52,794
+The browser recorder puts the caller and
+the returning voice
+
+74
+00:03:52,797 --> 00:03:55,594
+on separate channels of one clock.
+
+75
+00:03:55,597 --> 00:03:58,414
+That lets you measure things a transcript
+misses.
+
+76
+00:03:58,417 --> 00:04:01,614
+In three matched Chrome repetitions of one
+correction,
+
+77
+00:04:01,617 --> 00:04:06,274
+the old voice kept speaking for a median of
+1.27 seconds.
+
+78
+00:04:06,277 --> 00:04:10,874
+After the browser could mute it locally,
+that fell to 90 milliseconds.
+
+79
+00:04:10,877 --> 00:04:14,814
+A separate three-call installment test
+measured 2.75
+
+80
+00:04:14,817 --> 00:04:16,957
+seconds to the first audible offer.
+
+81
+00:04:17,697 --> 00:04:22,274
+Those recordings also exposed a loan whose
+database terms were correct,
+
+82
+00:04:22,277 --> 00:04:26,034
+even though the voice dropped a thousand
+rupees in interest.
+
+83
+00:04:26,037 --> 00:04:28,234
+The original grade passed.
+
+84
+00:04:28,237 --> 00:04:32,814
+Replaying that audio against a fresh bank
+turned it into a regression check.
+
+85
+00:04:32,817 --> 00:04:35,154
+And on 60 unfamiliar callers,
+
+86
+00:04:35,157 --> 00:04:40,354
+the policy that won on familiar text lost
+on clean and noisy audio.
+
+87
+00:04:40,357 --> 00:04:41,679
+Completion limits mattered, too.
+
+88
+00:04:42,697 --> 00:04:45,254
+You can try the browser demo locally,
+
+89
+00:04:45,257 --> 00:04:47,834
+follow a card from request to receipt,
+
+90
+00:04:47,837 --> 00:04:51,274
+or replay a test and inspect the account
+yourself.
+
+91
+00:04:51,277 --> 00:04:53,574
+That is Voice Agent Battery.
+
+92
+00:04:53,577 --> 00:04:57,234
+A working simulated bank, a voice agent
+that operates it,
+
+93
+00:04:57,237 --> 00:04:59,359
+and a way to check every step of a call.

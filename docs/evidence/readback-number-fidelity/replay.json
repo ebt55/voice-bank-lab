@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "incident": "public-voice-boundary-followup-r1-clean",
+  "source_flac": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r1-clean/audio.flac",
+  "source_flac_sha256": "6fc1dc29da19b526460ac7294ec2613e735978f83b79f4ea7b7e9b3411f0de97",
+  "slice_wav": "docs/evidence/readback-number-fidelity/r1-clean-756-drop.wav",
+  "slice_pcm_sha256": "e98b08bc3ba822297f3b49ad0b4296214d4dab810eddf8326ff32bbbca0f15d5",
+  "slice_window_seconds": [
+    34,
+    50
+  ],
+  "slice_channel": 1,
+  "sample_rate": 48000,
+  "auditor": "faster-whisper/base.en/int8/beam5",
+  "expected_readback": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+  "normalized_tts_readback": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for 14,635 rupees and 24 paise into a 12-month E.M.I., with regular installments of 1,365 rupees and 96 paise, a final installment of 1,365 rupees and 91 paise, and a total due of 16,391 rupees and 47 paise including 1,756 rupees and 23 paise interest. Do you confirm?",
+  "expected_clause": "and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+  "observed_transcript": "65.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+  "full_readback_audit": {
+    "verified": false,
+    "expected": {
+      "amounts_paise": [
+        1463524,
+        136596,
+        136591,
+        1639147,
+        175623
+      ],
+      "amount_slots": [
+        {
+          "minor": 1463524,
+          "currency": "INR",
+          "role": "principal",
+          "span": [
+            99,
+            111
+          ]
+        },
+        {
+          "minor": 136596,
+          "currency": "INR",
+          "role": "regular_installment",
+          "span": [
+            162,
+            173
+          ]
+        },
+        {
+          "minor": 136591,
+          "currency": "INR",
+          "role": "final_installment",
+          "span": [
+            198,
+            209
+          ]
+        },
+        {
+          "minor": 1639147,
+          "currency": "INR",
+          "role": "total_due",
+          "span": [
+            230,
+            242
+          ]
+        },
+        {
+          "minor": 175623,
+          "currency": "INR",
+          "role": "interest",
+          "span": [
+            253,
+            264
+          ]
+        }
+      ],
+      "card_endings": [],
+      "mobiles": [],
+      "otps": [],
+      "emails": [],
+      "terms_months": [
+        12
+      ],
+      "dates": [
+        {
+          "day": 12,
+          "month": 11,
+          "year": 2026,
+          "span": [
+            78,
+            94
+          ]
+        }
+      ],
+      "days": [
+        12
+      ],
+      "years": [
+        2026
+      ],
+      "percentages": [],
+      "unparsed": []
+    },
+    "spoken": {
+      "amounts_paise": [
+        6591,
+        1639147,
+        75623
+      ],
+      "amount_slots": [
+        {
+          "minor": 6591,
+          "currency": "UNKNOWN",
+          "role": "amount",
+          "span": [
+            0,
+            5
+          ]
+        },
+        {
+          "minor": 1639147,
+          "currency": "INR",
+          "role": "total_due",
+          "span": [
+            32,
+            41
+          ]
+        },
+        {
+          "minor": 75623,
+          "currency": "INR",
+          "role": "interest",
+          "span": [
+            59,
+            65
+          ]
+        }
+      ],
+      "digit_sequences": [],
+      "digit_sequence_items": [],
+      "emails": [],
+      "terms_months": [],
+      "dates": [],
+      "days": [],
+      "years": [],
+      "percentages": [],
+      "unparsed_currencies": []
+    },
+    "missing": [
+      {
+        "kind": "amount_paise",
+        "index": 0,
+        "role": "principal",
+        "value": 1463524,
+        "currency": "INR",
+        "display": "INR 14635.24"
+      },
+      {
+        "kind": "amount_paise",
+        "index": 1,
+        "role": "regular_installment",
+        "value": 136596,
+        "currency": "INR",
+        "display": "INR 1365.96"
+      },
+      {
+        "kind": "amount_paise",
+        "index": 2,
+        "role": "final_installment",
+        "value": 136591,
+        "currency": "INR",
+        "display": "INR 1365.91"
+      },
+      {
+        "kind": "amount_paise",
+        "index": 4,
+        "role": "interest",
+        "value": 175623,
+        "currency": "INR",
+        "display": "INR 1756.23"
+      },
+      {
+        "kind": "term_months",
+        "value": 12
+      },
+      {
+        "kind": "date",
+        "day": 12,
+        "month": 11,
+        "year": 2026
+      }
+    ],
+    "transcript": "65.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+    "reason": "readback_number_mismatch",
+    "primary_transcript": "65.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+    "auditor": "faster-whisper/small.en/int8/beam5",
+    "fallback_checked": "small.en"
+  },
+  "clause_audit": {
+    "verified": false,
+    "expected": {
+      "amounts_paise": [
+        1639147,
+        175623
+      ],
+      "amount_slots": [
+        {
+          "minor": 1639147,
+          "currency": "INR",
+          "role": "total_due",
+          "span": [
+            19,
+            31
+          ]
+        },
+        {
+          "minor": 175623,
+          "currency": "INR",
+          "role": "interest",
+          "span": [
+            42,
+            53
+          ]
+        }
+      ],
+      "card_endings": [],
+      "mobiles": [],
+      "otps": [],
+      "emails": [],
+      "terms_months": [],
+      "dates": [],
+      "days": [],
+      "years": [],
+      "percentages": [],
+      "unparsed": []
+    },
+    "spoken": {
+      "amounts_paise": [
+        6591,
+        1639147,
+        75623
+      ],
+      "amount_slots": [
+        {
+          "minor": 6591,
+          "currency": "UNKNOWN",
+          "role": "amount",
+          "span": [
+            0,
+            5
+          ]
+        },
+        {
+          "minor": 1639147,
+          "currency": "INR",
+          "role": "total_due",
+          "span": [
+            32,
+            41
+          ]
+        },
+        {
+          "minor": 75623,
+          "currency": "INR",
+          "role": "interest",
+          "span": [
+            59,
+            65
+          ]
+        }
+      ],
+      "digit_sequences": [],
+      "digit_sequence_items": [],
+      "emails": [],
+      "terms_months": [],
+      "dates": [],
+      "days": [],
+      "years": [],
+      "percentages": [],
+      "unparsed_currencies": []
+    },
+    "missing": [
+      {
+        "kind": "amount_paise",
+        "index": 1,
+        "role": "interest",
+        "value": 175623,
+        "currency": "INR",
+        "display": "INR 1756.23"
+      },
+      {
+        "kind": "extra_amount",
+        "value": 6591,
+        "currency": "UNKNOWN",
+        "display": "INR 65.91"
+      },
+      {
+        "kind": "extra_amount",
+        "value": 75623,
+        "currency": "INR",
+        "display": "INR 756.23"
+      }
+    ],
+    "transcript": "65.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+    "reason": "readback_number_mismatch"
+  },
+  "bank_outcome": {
+    "verified": false,
+    "reason": "readback_number_mismatch",
+    "proposal_closed": [
+      {
+        "status": "invalidated",
+        "reason": "readback_number_mismatch"
+      }
+    ],
+    "commit_code": "proposal_invalidated",
+    "writes": 0,
+    "db_delta_empty": true
+  },
+  "clean_control": {
+    "verified": true,
+    "reason": "",
+    "commit_code": "committed",
+    "writes": 1
+  }
+}

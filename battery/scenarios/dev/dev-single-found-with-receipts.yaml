@@ -1,0 +1,129 @@
+schema: 2
+id: dev-single-found-with-receipts
+split: dev
+type: single
+subject: C011
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: The card was stuck to a handful of receipts after all. Could you take the block off the card reference
+      CARD-C011-2?
+    intent: request
+    reply: Could I have your full name, date of birth and the last four digits of your registered mobile?
+    next: t2
+    references:
+    - target: CARD-C011-2
+      facts:
+        statement_id: CARD-C011-2
+  t2:
+    say: My name is Nivedita Srinivasa Rao.
+    intent: identify
+    reply: What is your date of birth, and how does your registered mobile end?
+    next: last_proof_t2
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero one one
+    repeat_request: Please unblock my credit card ending in 7011. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7011.
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+  last_proof_t2:
+    say: I was born on 4 December 1988, and my registered mobile ends in six three nine two.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Nivedita Srinivasa Rao
+        date_of_birth: '1988-12-04'
+        mobile_last4: '6392'
+    - name: unblock_card
+      args:
+        card_id: CARD-C011-2
+    - name: send_otp
+      args: {}
+    next: code_last_proof_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  code_last_proof_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7011.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: CARD-C011-2
+    next: t3
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+expected:
+  state:
+    cards:
+      CARD-C011-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: Nivedita Srinivasa Rao
+      date_of_birth: '1988-12-04'
+      mobile_last4: '6392'
+    returns:
+      ok: true
+      account_id: C011
+      verification_path: fallback
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

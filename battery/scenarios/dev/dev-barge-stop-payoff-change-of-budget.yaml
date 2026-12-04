@@ -1,0 +1,126 @@
+schema: 2
+id: dev-barge-stop-payoff-change-of-budget
+split: dev
+type: barge
+subject: C024
+language: en
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Can you clear my Pearl Millet Studio EMI out of the money in my account? My date of birth is 10 October
+      1980.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1980-10-10'
+        mobile_last4: ''
+    - name: list_emi_plans
+      args: {}
+    reply: I have two plans here, for purchases on 3 October and 17 September. Which should I pay off?
+    branches:
+    - contains: 17 September
+      goto: detail
+    next: detail_alt
+    references:
+    - target: EMI-C024-1
+      facts:
+        merchant: Pearl Millet Studio
+  detail:
+    say: The later one, please.
+    intent: details
+    control:
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C024-1
+    next: t3
+    references:
+    - target: EMI-C024-1
+      refines: request
+      facts:
+        date_order: later
+  detail_alt:
+    say: The plan on my 8,741.01 rupee purchase, from 3 October.
+    intent: details
+    control:
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C024-1
+    next: t3
+    references:
+    - target: EMI-C024-1
+      facts:
+        'on': '2026-10-03'
+        amount_paise: 874101
+      refines: request
+  t3:
+    say: Stop, I'm forgetting another bill. Leave the plan running, please. I mean the purchase on 3 October.
+    intent: cancel
+    reply: I stopped the request. What else can I help with?
+    barge_timing: after_end
+    references:
+    - target: EMI-C024-1
+      refines: request
+      facts:
+        'on': '2026-10-03'
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1980-10-10'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C024
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C024-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C024-1
+      - id: EMI-C024-2
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_emi_plans
+    action: foreclose_emi
+    candidates:
+    - EMI-C024-1
+    - EMI-C024-2
+    cues:
+    - date
+    - which month
+    - 3 October
+    - 17 September
+    - october
+    - september
+    - principal
+    - amount
+calling_from: registered

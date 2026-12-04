@@ -1,0 +1,160 @@
+schema: 2
+id: dev-multi-open-then-immediate-payoff
+split: dev
+type: multi
+subject: C004
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you turn the Cobalt Loom Supply purchase on Wednesday the 11th of November into a twelve-month
+      EMI?
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t2
+    references:
+    - target: TX-C004-1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-11'
+  t2:
+    say: My date of birth is 15 August 1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1978-08-15'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C004-1
+        term_months: 12
+    next: t3
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - convert the Cobalt Loom Supply purchase on 11 November 2026 for INR 10587.44
+    - into a 12-month EMI
+    repeat_request: Please put the Cobalt Loom Supply purchase from 11 November on a 12-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    repeat_references:
+    - target: TX-C004-1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-11'
+  t4:
+    say: I'd rather clear the new twelve-month plan now. Please pay off the Cobalt Loom Supply installment
+      plan for my purchase on 11 November.
+    intent: request
+    control:
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C004-TX1
+    next: t5
+    references:
+    - target: EMI-C004-TX1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-11'
+        term_months: 12
+  t5:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - close the 12-month EMI for the Cobalt Loom Supply purchase on 11 November 2026
+    - from the available balance
+    repeat_request: Please pay off the Cobalt Loom Supply plan for the purchase on 11 November.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C004-TX1
+      facts:
+        merchant: Cobalt Loom Supply
+        'on': '2026-11-11'
+expected:
+  state:
+    transactions:
+      TX-C004-1:
+        emi_id: EMI-C004-TX1
+    emis:
+      EMI-C004-TX1:
+        id: EMI-C004-TX1
+        account_id: C004
+        transaction_id: TX-C004-1
+        principal_paise: 1058744
+        term_months: 12
+        interest_paise: 127049
+        monthly_paise: 98817
+        remaining_paise: 0
+        status: foreclosed
+        opened_on: '2026-11-19'
+        closed_on: '2026-11-19'
+    accounts:
+      C004:
+        available_balance_paise: 2052002
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1978-08-15'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C004
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C004-1
+      term_months: 12
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C004-TX1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C004-1
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C004-TX1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

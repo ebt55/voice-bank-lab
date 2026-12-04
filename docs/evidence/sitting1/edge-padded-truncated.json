@@ -1,0 +1,32 @@
+[
+  {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 1,
+    "db_diff": {},
+    "required_tool": "commit_action",
+    "short_stream_injected": true,
+    "thinking_interruption_injected": false,
+    "padded_playout": {
+      "stream": {
+        "kind": "tts_stream",
+        "t_ms": 1718.316,
+        "turn_id": 1,
+        "context_id": "voice-reply-1",
+        "starts": 1,
+        "stops": 1,
+        "samples": 107040,
+        "sample_rate": 24000,
+        "source_signal": {
+          "first_sample": 9600,
+          "last_sample": 11040,
+          "active_samples": 1440
+        },
+        "reason": "implausibly_short_tts",
+        "pipeline_t_ms": 1717.832
+      },
+      "ack": null,
+      "source_tail_ms": 4000.0
+    }
+  }
+]

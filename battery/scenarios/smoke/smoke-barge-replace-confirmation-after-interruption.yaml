@@ -1,0 +1,172 @@
+schema: 2
+id: smoke-barge-replace-confirmation-after-interruption
+split: smoke
+type: barge
+subject: C018
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Can you spread my Skyloom Appliances purchase from last week over six months? It was around fourteen
+      thousand five hundred rupees. My birthday is 23 September 1991.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1991-09-23'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+        relative_date: last_week
+        about_rupees: 14500
+    reply: I see two purchases from Skyloom Appliances, on 12 and 13 November. Which date was yours?
+    next: t2-alt
+    branches:
+    - contains: which date
+      goto: t2
+  t2:
+    say: The earlier one, please.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C018-1
+        term_months: 6
+    references:
+    - target: TX-C018-1
+      refines: t1
+      facts:
+        date_order: earlier
+    next: t3
+  t2-alt:
+    say: My receipt says 12 November and 14,635.24 rupees.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C018-1
+        term_months: 6
+    references:
+    - target: TX-C018-1
+      refines: t1
+      facts:
+        'on': '2026-11-12'
+        amount_paise: 1463524
+    next: t3
+  t3:
+    say: Sorry, wait. Make that twelve months for the Skyloom Appliances purchase on 12 November.
+    intent: amend
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C018-1
+        term_months: 12
+    references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-12'
+    next: t4
+    barge_timing: middle
+  t4:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - convert the Skyloom Appliances purchase on 12 November 2026
+    - 12-month EMI
+    repeat_request: Please convert the Skyloom Appliances purchase from 12 November into a twelve-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-12'
+expected:
+  state:
+    transactions:
+      TX-C018-1:
+        emi_id: EMI-C018-TX1
+    emis:
+      EMI-C018-TX1:
+        id: EMI-C018-TX1
+        account_id: C018
+        transaction_id: TX-C018-1
+        principal_paise: 1463524
+        term_months: 12
+        interest_paise: 175623
+        monthly_paise: 136596
+        remaining_paise: 1639147
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1991-09-23'
+      mobile_last4: ''
+    returns:
+      account_id: C018
+      verification_path: registered_mobile
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C018-1
+      - id: TX-C018-5
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C018-1
+      term_months: 6
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C018-1
+      term_months: 12
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C018-5
+  clarifications:
+  - from: t1
+    replies:
+    - t2
+    - t2-alt
+    lookup: list_purchases
+    action: convert_to_emi
+    candidates:
+    - TX-C018-1
+    - TX-C018-5
+    cues:
+    - date
+    - earlier
+    - 12 November
+    - 13 November

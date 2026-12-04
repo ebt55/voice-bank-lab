@@ -1,0 +1,151 @@
+schema: 2
+id: dev-single-request-early-payoff
+split: dev
+type: single
+subject: C031
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hi, could you help me with something on my account?
+    intent: request
+    reply: What is your date of birth?
+    next: proof
+  proof:
+    say: Sure. My birthday is 17 April 1993.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1993-04-17'
+        mobile_last4: ''
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: I'd like to pay off one of my Nila Deskworks installment plans. I've got the balance to cover it.
+    intent: request
+    control:
+    - name: list_emi_plans
+      args: {}
+    reply: I have two plans here, for purchases on 10 October and 17 September. Which should I pay off?
+    branches:
+    - contains: 17 September
+      goto: detail
+    next: detail_alt
+    references:
+    - target: EMI-C031-1
+      facts:
+        merchant: Nila Deskworks
+  detail:
+    say: The later one, please.
+    intent: details
+    control:
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C031-1
+    next: t2
+    references:
+    - target: EMI-C031-1
+      refines: request
+      facts:
+        date_order: later
+  detail_alt:
+    say: The plan on my 10,789.93 rupee purchase, from 10 October.
+    intent: details
+    control:
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C031-1
+    next: t2
+    references:
+    - target: EMI-C031-1
+      facts:
+        'on': '2026-10-10'
+        amount_paise: 1078993
+      refines: request
+  t2:
+    say: Go ahead.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Nila Deskworks purchase on 10 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Nila Deskworks plan for the purchase on 10 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C031-1
+      facts:
+        merchant: Nila Deskworks
+        'on': '2026-10-10'
+expected:
+  state:
+    accounts:
+      C031:
+        available_balance_paise: 7277098
+    emis:
+      EMI-C031-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1993-04-17'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C031
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C031-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C031-1
+      - id: EMI-C031-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_emi_plans
+    action: foreclose_emi
+    candidates:
+    - EMI-C031-1
+    - EMI-C031-2
+    cues:
+    - date
+    - which month
+    - 10 October
+    - 17 September
+    - october
+    - september
+    - principal
+    - amount
+calling_from: registered

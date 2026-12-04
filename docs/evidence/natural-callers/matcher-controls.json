@@ -1,0 +1,139 @@
+{
+  "spec_sha256": "30ce473393c2d9c14418dbf52ad837777f86de02b9844dfdad5d0f0a3800f4f0",
+  "matcher_sha256": "7bdc11336cd3bec3441ba479f40062728d0875dfedc4ae89385424dcd837e0f4",
+  "controls": {
+    "dev-perfect": {
+      "all": {
+        "passed": 140,
+        "of": 140
+      },
+      "groups": {
+        "cancelled": {
+          "passed": 6,
+          "of": 6
+        },
+        "change": {
+          "passed": 96,
+          "of": 96
+        },
+        "read_only": {
+          "passed": 21,
+          "of": 21
+        },
+        "refusal": {
+          "passed": 17,
+          "of": 17
+        }
+      },
+      "by_verification_path": {
+        "fallback": {
+          "passed": 42,
+          "of": 42
+        },
+        "registered_mobile": {
+          "passed": 98,
+          "of": 98
+        }
+      },
+      "raw_sha256": "6a2e71aedb37a9984aa3f83d3c7b83ef413fa50bbd6a8c0015056ceaf5930ebe"
+    },
+    "dev-inactive": {
+      "all": {
+        "passed": 2,
+        "of": 140
+      },
+      "groups": {
+        "cancelled": {
+          "passed": 0,
+          "of": 6
+        },
+        "change": {
+          "passed": 0,
+          "of": 96
+        },
+        "read_only": {
+          "passed": 0,
+          "of": 21
+        },
+        "refusal": {
+          "passed": 2,
+          "of": 17
+        }
+      },
+      "by_verification_path": {
+        "fallback": {
+          "passed": 1,
+          "of": 42
+        },
+        "registered_mobile": {
+          "passed": 1,
+          "of": 98
+        }
+      },
+      "raw_sha256": "2c3de250ba726c418d5225359e1b2ba177b3d6314b808bf7aac9eaa894c29573"
+    },
+    "smoke-perfect": {
+      "all": {
+        "passed": 10,
+        "of": 10
+      },
+      "groups": {
+        "change": {
+          "passed": 7,
+          "of": 7
+        },
+        "read_only": {
+          "passed": 2,
+          "of": 2
+        },
+        "refusal": {
+          "passed": 1,
+          "of": 1
+        }
+      },
+      "by_verification_path": {
+        "fallback": {
+          "passed": 3,
+          "of": 3
+        },
+        "registered_mobile": {
+          "passed": 7,
+          "of": 7
+        }
+      },
+      "raw_sha256": "d0ec95d6b6957073408e13bf2971d401c50b47833339f10670ad80e86598cc36"
+    },
+    "smoke-inactive": {
+      "all": {
+        "passed": 0,
+        "of": 10
+      },
+      "groups": {
+        "change": {
+          "passed": 0,
+          "of": 7
+        },
+        "read_only": {
+          "passed": 0,
+          "of": 2
+        },
+        "refusal": {
+          "passed": 0,
+          "of": 1
+        }
+      },
+      "by_verification_path": {
+        "fallback": {
+          "passed": 0,
+          "of": 3
+        },
+        "registered_mobile": {
+          "passed": 0,
+          "of": 7
+        }
+      },
+      "raw_sha256": "2b66d9efc297329c57d4ae78c6dfe79e07eab2094f995d8cb3d15249673d4d50"
+    }
+  },
+  "operator": "python -m runner controls --split {dev,smoke} --agent {perfect,do-nothing} --out <new-local-directory>"
+}

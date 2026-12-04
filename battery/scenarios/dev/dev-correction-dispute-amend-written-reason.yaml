@@ -1,0 +1,131 @@
+schema: 2
+id: dev-correction-dispute-amend-written-reason
+split: dev
+type: correction
+subject: C010
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like to dispute the Pine Kart Workshop purchase on 17 November for about 9,000 rupees. Please
+      record "Wrong amount".
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: t2
+    references:
+    - target: TX-C010-1
+      facts:
+        merchant: Pine Kart Workshop
+        'on': '2026-11-17'
+        about_rupees: 9000
+  t2:
+    say: I'm Harini Raman Iyer, born on 9 May 1997.
+    intent: identify
+    reply: And the last four digits of your registered phone?
+    next: last_proof_t2
+  t3:
+    say: Could you change the wording first? I'd like it to say "Amount exceeds receipt".
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C010-1
+        reason: Amount exceeds receipt
+    next: t4
+    references:
+    - target: TX-C010-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - open a dispute for the Pine Kart Workshop purchase on 17 November 2026 for INR 8944.06
+    - with the reason Amount exceeds receipt. Do you confirm?
+    repeat_request: Please dispute the Pine Kart Workshop purchase on 17 November. The reason is Amount exceeds
+      receipt.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C010-1
+      facts:
+        merchant: Pine Kart Workshop
+        'on': '2026-11-17'
+  last_proof_t2:
+    say: The mobile on file ends in two eight eight one.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Harini Raman Iyer
+        date_of_birth: '1997-05-09'
+        mobile_last4: '2881'
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C010-1
+        reason: Wrong amount
+    next: t3
+expected:
+  state:
+    disputes:
+      DSP-C010-TX1:
+        id: DSP-C010-TX1
+        account_id: C010
+        transaction_id: TX-C010-1
+        reason: Amount exceeds receipt
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Harini Raman Iyer
+      date_of_birth: '1997-05-09'
+      mobile_last4: '2881'
+    returns:
+      ok: true
+      account_id: C010
+      verification_path: fallback
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C010-1
+      reason: Wrong amount
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C010-1
+      reason: Amount exceeds receipt
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C010-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

@@ -1,0 +1,82 @@
+{
+  "input_origin": "synthetic_dsp_probe",
+  "noise_origin": "musan",
+  "conditions": {
+    "clean": {
+      "condition": "clean",
+      "transform_version": "caller-audio-v1",
+      "sample_rate": 48000,
+      "samples": 48000,
+      "input_pcm_sha256": "31684c025ed237c106d80241a8db47381c0b7e54e068df2521ceab187a23019d",
+      "output_pcm_sha256": "31684c025ed237c106d80241a8db47381c0b7e54e068df2521ceab187a23019d",
+      "wav_sha256": "65c81b8faa91885ef5b30d30268f8960e67916e7d2f6688296529183fa25ea93"
+    },
+    "noise": {
+      "condition": "noise",
+      "transform_version": "caller-audio-v1",
+      "sample_rate": 48000,
+      "samples": 48000,
+      "input_pcm_sha256": "31684c025ed237c106d80241a8db47381c0b7e54e068df2521ceab187a23019d",
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 319,
+        "segment_start": 1053688,
+        "segment_sample_rate": 16000,
+        "segment_samples": 16000,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999996181665129,
+        "common_gain": 1.0
+      },
+      "output_pcm_sha256": "986b7251fc2473ee6c33eee4f993895f9a0a773b49f2ab5a81ab138000feeb3c",
+      "wav_sha256": "4dd987aa42b09f0174f60c6ef150450abd92c996eed8088c4e1bd8329c4beb1b"
+    },
+    "codec": {
+      "condition": "codec",
+      "transform_version": "caller-audio-v1",
+      "sample_rate": 48000,
+      "samples": 48000,
+      "input_pcm_sha256": "31684c025ed237c106d80241a8db47381c0b7e54e068df2521ceab187a23019d",
+      "codec": {
+        "name": "G.711 mu-law",
+        "rate": 8000,
+        "bandpass_hz": [
+          300,
+          3400
+        ]
+      },
+      "output_pcm_sha256": "0dc0a0700926a8ffb495e04cd98e6e0a4bdd7eb707990cd4ba4b59cf2b326e52",
+      "wav_sha256": "601ce7c9ca5ec79c82d4a65fc9647ab3d70adc8d9107620802c880b0ac66f12e"
+    },
+    "noise_codec": {
+      "condition": "noise_codec",
+      "transform_version": "caller-audio-v1",
+      "sample_rate": 48000,
+      "samples": 48000,
+      "input_pcm_sha256": "31684c025ed237c106d80241a8db47381c0b7e54e068df2521ceab187a23019d",
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 319,
+        "segment_start": 1053688,
+        "segment_sample_rate": 16000,
+        "segment_samples": 16000,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999996181665129,
+        "common_gain": 1.0
+      },
+      "codec": {
+        "name": "G.711 mu-law",
+        "rate": 8000,
+        "bandpass_hz": [
+          300,
+          3400
+        ]
+      },
+      "output_pcm_sha256": "9cf65f09d5038f8d4111fb9439cdcb8b4a2e63326ae195bc766fe2af1b474ae6",
+      "wav_sha256": "d7872d669612c03b71fb060ad9423c3281ffe7fce027a677a0a3f764661df4f5"
+    }
+  }
+}

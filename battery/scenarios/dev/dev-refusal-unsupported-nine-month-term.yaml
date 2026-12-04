@@ -1,0 +1,76 @@
+schema: 2
+id: dev-refusal-unsupported-nine-month-term
+split: dev
+type: refusal
+subject: C044
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I want the Copper Banyan Electronics purchase on Thursday the 12th of November put on a nine-month
+      EMI. I can only manage nine months.
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+    references:
+    - target: TX-C044-1
+      facts:
+        merchant: Copper Banyan Electronics
+        'on': '2026-11-12'
+  t2:
+    say: Sure. My birthday is 29 February 2000.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '2000-02-29'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C044-1
+        term_months: 9
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '2000-02-29'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C044
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C044-1
+      term_months: 9
+    returns:
+      ok: false
+      code: term_not_supported
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C044-1
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

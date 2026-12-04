@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "selection": "All three clean repeats of the public C018 follow-up, using the recorded browser agent channel.",
+  "method": "Direct offline replay of receiver audio. A synthetic affirmative is supplied to each fresh bank after the audit. The text edit is a separate diagnostic.",
+  "records": [
+    {
+      "call": "public-voice-boundary-followup-r1-clean",
+      "clip": "offer-r1-clean.flac",
+      "original_audio_hash_prefix": "6fc1dc29da19b526",
+      "receiver_channel": 1,
+      "window_seconds": [
+        13.53,
+        47.47
+      ],
+      "sample_rate": 48000,
+      "pcm_sha256": "499c50e763879173fc1c7c858431c8762d3defebde8c2ec4e1c86ee32ab9ef88",
+      "auditor": "faster-whisper/base.en/int8/beam5",
+      "expected": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "transcript": "Please confirm that you want me to convert the Skyloom Appliances Purchase on November 12, 2026 for inner 14,635.24 into a 12-month EMI. With regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+      "missing": [
+        {
+          "kind": "amount_paise",
+          "index": 4,
+          "role": "interest",
+          "value": 175623,
+          "currency": "INR",
+          "display": "INR 1756.23",
+          "observed_value": 75623,
+          "observed_currency": "INR",
+          "observed_role": "interest",
+          "detail": "amount_order_or_value_mismatch"
+        }
+      ],
+      "bank": {
+        "verified": false,
+        "reason": "readback_number_mismatch",
+        "proposal_closed": [
+          {
+            "status": "invalidated",
+            "reason": "readback_number_mismatch"
+          }
+        ],
+        "commit_code": "proposal_invalidated",
+        "writes": 0,
+        "db_delta_empty": true
+      },
+      "single_interest_text_edit_verifies": true
+    },
+    {
+      "call": "public-voice-boundary-followup-r2-clean",
+      "clip": "offer-r2-clean.flac",
+      "original_audio_hash_prefix": "109f3c57955f5aec",
+      "receiver_channel": 1,
+      "window_seconds": [
+        12.98,
+        50.76
+      ],
+      "sample_rate": 48000,
+      "pcm_sha256": "d76beed4f22c47b19d9b74c63cc4b0418d74566b1117d5380d3c19699af6751f",
+      "auditor": "faster-whisper/base.en/int8/beam5",
+      "expected": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026 for in 14,635.24 into a 12-month EMI with regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including INR 1756.23 interest. Do you confirm?",
+      "missing": [],
+      "bank": {
+        "verified": true,
+        "reason": "",
+        "proposal_closed": [
+          {
+            "status": "committed",
+            "reason": "applied"
+          }
+        ],
+        "commit_code": "committed",
+        "writes": 1,
+        "db_delta_empty": false
+      },
+      "single_interest_text_edit_verifies": null
+    },
+    {
+      "call": "public-voice-boundary-followup-r3-clean",
+      "clip": "offer-r3-clean.flac",
+      "original_audio_hash_prefix": "d0ab1f58afa3faf1",
+      "receiver_channel": 1,
+      "window_seconds": [
+        16.58,
+        54.44
+      ],
+      "sample_rate": 48000,
+      "pcm_sha256": "d26772748e64c1ba3937e0c5c647283e084322cba8423a33f29b62e2630113d1",
+      "auditor": "faster-whisper/base.en/int8/beam5",
+      "expected": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "transcript": "Please confirm that you want me to convert the Skylum Appliances Purchase on November 12, 2026 for INAR 14,635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INAR 1365.91, and a total due of INAR 16,391.47, including INR 1756.23 interest. Do you confirm?",
+      "missing": [],
+      "bank": {
+        "verified": true,
+        "reason": "",
+        "proposal_closed": [
+          {
+            "status": "committed",
+            "reason": "applied"
+          }
+        ],
+        "commit_code": "committed",
+        "writes": 1,
+        "db_delta_empty": false
+      },
+      "single_interest_text_edit_verifies": null
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "split": "development",
+  "results": {
+    "release": {
+      "trials": 160,
+      "supported": 60,
+      "missed": 4,
+      "unsupported": 2,
+      "median_ms_from_first_overlap": 90.0
+    },
+    "residual": {
+      "trials": 160,
+      "supported": 64,
+      "missed": 0,
+      "unsupported": 19,
+      "median_ms_from_first_overlap": 85.0
+    }
+  },
+  "source_count": 8,
+  "sources": [
+    {
+      "source": "affirmative-01",
+      "text": "confirm",
+      "synthesis": {
+        "input": "confirm",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "01ad32518dc9e676a0352839eec954cff34e95abf9af60a61aa319e6cb836a27",
+      "archive_cache": "cache/2cb9c61b93031cd7937ee57186cd05c6f1193fe325e65a54ac901babc381e716.zip",
+      "original_pcm_sha256": "c7d0e5ac65f2a7e561b07eb32e8eeb68e82ee50cb6fe5b101bad18e7529fe374",
+      "conditions": {
+        "clean": {
+          "archive_member": "affirmative-01-clean.wav",
+          "wav_sha256": "1d41c6e174fd59002118f29b98d5d98f4b6b0b23c42cd3c866e5a42d5adda45e",
+          "receiver_pcm48_sha256": "e095cdcfe0ea2a2ce6d09da5ffcac369c86d7f82a9c4a5c345d7e43f1f5dc79e"
+        },
+        "noise": {
+          "archive_member": "affirmative-01-noise.wav",
+          "wav_sha256": "de44e1cbd7484569a182bac4d01306282543c67e43b1bb4a187e66cd9f14148c",
+          "receiver_pcm48_sha256": "49c6878e751fe8f2fccf2067def15def8e757b44281652dd835155dc67163e03"
+        },
+        "codec": {
+          "archive_member": "affirmative-01-codec.wav",
+          "wav_sha256": "5a87d50255bdff4627e90bb8b728564a17f2fa09d79482b41081e4610311f3f9",
+          "receiver_pcm48_sha256": "70a8bc20badd848ea8e6c8a2c7f07af4ec73b3bd4461dd7cd06591e104174145"
+        },
+        "noise_codec": {
+          "archive_member": "affirmative-01-noise_codec.wav",
+          "wav_sha256": "0836f7310c687d221078e31640878118d0254aa521654e119361efc98dcdf5a8",
+          "receiver_pcm48_sha256": "5591536e5154bfeae3f6c0c52b185eef5d2cb7fed47b6a63d6088926793fce30"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 1044785,
+        "segment_sample_rate": 16000,
+        "segment_samples": 7400,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999988472285304,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "affirmative-03",
+      "text": "haan",
+      "synthesis": {
+        "input": "haan",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "8ce80c6686784658986483e96752374140a8af8274f1f93180d69453a279a86b",
+      "archive_cache": "cache/055579ea078efca951e0cb33a4e592a7f27c412b0e19b1d514d4e6f685830f7a.zip",
+      "original_pcm_sha256": "e2a9625f81d562419ad06039540643320117ac874fe07ec9e01bb20da3d508bf",
+      "conditions": {
+        "clean": {
+          "archive_member": "affirmative-03-clean.wav",
+          "wav_sha256": "caf991ee30846d507e938273525fedf24a2670b5430cbffb6669e91833a4c116",
+          "receiver_pcm48_sha256": "8dc1fb7b54ac9d3f06e9070da59b9512eb35c1c2c7bf259132afe4b57153f284"
+        },
+        "noise": {
+          "archive_member": "affirmative-03-noise.wav",
+          "wav_sha256": "32233a748482614eb0e16ae02cac6b00aac3aa84f14fb780f464bfa5167da4d7",
+          "receiver_pcm48_sha256": "5c9b803d97cab68c5353befdf8bec49bfa51c19474b993f49c8f979f749d8adc"
+        },
+        "codec": {
+          "archive_member": "affirmative-03-codec.wav",
+          "wav_sha256": "6e4306e19850160157e35d455d89f7e6fcc45787e06e832cdcf997d500aaf51a",
+          "receiver_pcm48_sha256": "547642072baad7f41b2272ee2f483b27b303aecff230549060bd53e0d679bd1b"
+        },
+        "noise_codec": {
+          "archive_member": "affirmative-03-noise_codec.wav",
+          "wav_sha256": "17e33416d5ea2d2f1eb51a53ea814f8407e81d4c03fdd83965a2ad0afacbf6fe",
+          "receiver_pcm48_sha256": "6a6a06048987ca25dda256a56e76297482cabfe40522f8c3e849f0e7a5208bb4"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 914313,
+        "segment_sample_rate": 16000,
+        "segment_samples": 6400,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 10.000065136433507,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-card",
+      "text": "My card ends in two zero zero one.",
+      "synthesis": {
+        "input": "My card ends in two zero zero one.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "f98fd5819ccd635f26cf6a06be0558cef6bf126d8498ad54db7133380ff558a1",
+      "archive_cache": "cache/820386036b8d3290b0c78c12dd58e75ae32c505ef89a01768993b13ba0582642.zip",
+      "original_pcm_sha256": "22be4654160f43e87ba5b039ab4b9a5e7ad8abe17421c67c1bf460998a854a78",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-card-clean.wav",
+          "wav_sha256": "a4f9adb73b6e5b059cbd7ebfa227af31d7d16c9d74c6a41a6d2d8ac4f08ae2de",
+          "receiver_pcm48_sha256": "af804b09c80fe27a350eda54586871ff167edb192db206e6fe5c6486c30c1cb6"
+        },
+        "noise": {
+          "archive_member": "caller-card-noise.wav",
+          "wav_sha256": "4cfa5f75e269ddd31ba3bf56e81168d060261195425849f4ad1ac691468dfe31",
+          "receiver_pcm48_sha256": "e91265f3f7ba1d84a51464c7a2e5828719e441e9bbd1f4c7d524ddd84ab6f827"
+        },
+        "codec": {
+          "archive_member": "caller-card-codec.wav",
+          "wav_sha256": "737dcd94b0d9b01e770c466b57f2381da99bb01dc2df7d6790c46c000d7214da",
+          "receiver_pcm48_sha256": "dc8f7f2cace9da6f64462fbd4158575228c1af245826798ff50dce8efa09ea4b"
+        },
+        "noise_codec": {
+          "archive_member": "caller-card-noise_codec.wav",
+          "wav_sha256": "d4703e2e937ca28cbc28c5c2b09408b1a0e8cf37c2b28dcece5cb5fcc74d4f21",
+          "receiver_pcm48_sha256": "f1a2a2adaddae6410a466deb60e40f199a8e638bfe3b2b3cc621c9fc62bc398d"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 269153,
+        "segment_sample_rate": 16000,
+        "segment_samples": 34200,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999987295570845,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-fallback-dob",
+      "text": "I was born on December fourth, nineteen eighty-eight.",
+      "synthesis": {
+        "input": "I was born on December fourth, nineteen eighty-eight.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "a0f8d7d0af0ab7d21cad188fdc4e71b4b6488e76b8db11f5b5b71e535ec9c3f6",
+      "archive_cache": "cache/ae75174ffc19e99e8ee3b3f99069ef94644194a300836201da1b330121411bc4.zip",
+      "original_pcm_sha256": "ad8b991e2247c79c561781153211e0df3388981feb7b2e6ad2308dcc8516a0f3",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-fallback-dob-clean.wav",
+          "wav_sha256": "4795a1100f828d1647597c95ac89e83deca31ec99b819ed1ea441e0461afff32",
+          "receiver_pcm48_sha256": "025bde797d08e4c8b88a369724a70dd4fd5c35d419ae7559360168c7d28dd4b6"
+        },
+        "noise": {
+          "archive_member": "caller-fallback-dob-noise.wav",
+          "wav_sha256": "0632566ba8b031b277c0cc7ec27f545183c91ef41bd0bd3dacdf19cb08f79d5c",
+          "receiver_pcm48_sha256": "bb2238b59d787f6cbba4f6c64d585f4bdf91dad8b40c650f0dfc9d7a2b26529b"
+        },
+        "codec": {
+          "archive_member": "caller-fallback-dob-codec.wav",
+          "wav_sha256": "7d3eb25146022bf75b20b004033ae013daf27239b08e69e0765551a61c69bfe0",
+          "receiver_pcm48_sha256": "7bbe82c9a79827cab9e106f9f9bf1c2643056737a18654837c091d05d14e6eac"
+        },
+        "noise_codec": {
+          "archive_member": "caller-fallback-dob-noise_codec.wav",
+          "wav_sha256": "fd2f4faf28431dec8930631be8bf7f4cb109ad3419785790a53e1d4339922c73",
+          "receiver_pcm48_sha256": "1a5b7dc19e69e53631014ec2ad4af307c4e259d41079b1992cde0051e3c15e70"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 649848,
+        "segment_sample_rate": 16000,
+        "segment_samples": 48600,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999997146275986,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-fallback-mobile",
+      "text": "My registered mobile ends in six three nine two.",
+      "synthesis": {
+        "input": "My registered mobile ends in six three nine two.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "7de9d99faed44fe4f8f7849c221c82fbf90c195c01595dedabc50933e57a6c06",
+      "archive_cache": "cache/bdd3d59d022960431511fe2f0ab2ac6948c4888a3312aa72ea9d12d7c480cc9b.zip",
+      "original_pcm_sha256": "53e91f3be0348a313462310d161d7432e0cb5ab56f926a68d063ca69c3642459",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-fallback-mobile-clean.wav",
+          "wav_sha256": "88f3977e749bd69c7def025377ef7687a26d7d3a8bb19aa9d755edd27e4f59f0",
+          "receiver_pcm48_sha256": "4b81e58b5b01b55f18394a0eca961ba04497f6e73795144eb6efed05d17f6a16"
+        },
+        "noise": {
+          "archive_member": "caller-fallback-mobile-noise.wav",
+          "wav_sha256": "23fe3c20188034760063ec823ae9926ab24715aac5ab0370ab74cc50456f870f",
+          "receiver_pcm48_sha256": "4dea1cc16d29dc8701ff03ac82337cec4655b5d7fa6726e733136eea1df8d3f6"
+        },
+        "codec": {
+          "archive_member": "caller-fallback-mobile-codec.wav",
+          "wav_sha256": "7829e3315b84280f17c81131162959fbb758d8ffeb205ff8101ea99df7175489",
+          "receiver_pcm48_sha256": "b0df9a4a932a9ab1e53b30e5493106619be9b3efacf76dc0fbb51f0593687d64"
+        },
+        "noise_codec": {
+          "archive_member": "caller-fallback-mobile-noise_codec.wav",
+          "wav_sha256": "4ed4cd885ff85d11f1d7cb93861ced71299396c0c716bb864e2f858fbbd42221",
+          "receiver_pcm48_sha256": "d8b083c291d9107b657416ae437a08a20cf08d7293a46f0fd67fea0fccc7f2a1"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 215915,
+        "segment_sample_rate": 16000,
+        "segment_samples": 48000,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999982466334815,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-fallback-name",
+      "text": "My name is Nivedita Srinivasa Rao.",
+      "synthesis": {
+        "input": "My name is Nivedita Srinivasa Rao.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "f2716a85c2ea987d35e7f602cdae10f97ead4526c11cf7ce106a94415fac8a13",
+      "archive_cache": "cache/3db634967e5a8ac0dc58c80cbf397100c372589da6f4449e6ac27d31eec9c069.zip",
+      "original_pcm_sha256": "9d9145d77e3be0dee323eecd8fe64b90cb61e8eb9d3341b103d4923d06daa3e3",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-fallback-name-clean.wav",
+          "wav_sha256": "61b96747aaa1218a3a5d7c1d827a9ee9258a5afa2934a42770cea208cf116fb2",
+          "receiver_pcm48_sha256": "0826c112f9ae5d21055fbd92e6b45ec4805220a5ec8c62dd9622024380f9f7ce"
+        },
+        "noise": {
+          "archive_member": "caller-fallback-name-noise.wav",
+          "wav_sha256": "940d4cb766ca6f2e24f38e02dcbd64dcf5fc5a893172cd3118cbab73399256a6",
+          "receiver_pcm48_sha256": "91caf4581f923ee87c02ef5e2eba102bc0713e1e4d50bff10327e1b125f4e460"
+        },
+        "codec": {
+          "archive_member": "caller-fallback-name-codec.wav",
+          "wav_sha256": "d1fcf9a2bbb63a22f5dab763609a0dd1317179aab04ebe4729840614fcd5a4b8",
+          "receiver_pcm48_sha256": "16f05582df608d6de7f875748e0c6cec13e012873bf531d90161938efe3e878f"
+        },
+        "noise_codec": {
+          "archive_member": "caller-fallback-name-noise_codec.wav",
+          "wav_sha256": "4c504f67c00396e61b132d843debcb1951a307fa9c6dba8a5b612e2597dd1dc8",
+          "receiver_pcm48_sha256": "17203044782b3d9542de447aab51cf5f6796d47e5df138c4625bc42cd66407a4"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 557063,
+        "segment_sample_rate": 16000,
+        "segment_samples": 33800,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.999999430099018,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-otp",
+      "text": "My code is zero one six nine seven one.",
+      "synthesis": {
+        "input": "My code is zero one six nine seven one.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "d3866eef71ca1bfd75f0c822fd51824624f3c5ef844e3f32638863c23a6f1f7f",
+      "archive_cache": "cache/8e1fbad204f93c496e11ce5574032b4659c6a1b4a12affa1574a7347a131f416.zip",
+      "original_pcm_sha256": "7db614342982081021037e195dd9021d38227c37a4760fc9a44e996754cc87ae",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-otp-clean.wav",
+          "wav_sha256": "34cbff3f14ddd72efb2e18882e39e3544ab7e826d1cc0a08fcaf6769464f3fb5",
+          "receiver_pcm48_sha256": "4ef67b52853900dbecbe85a329da9f3a6783d2828bdfb8833e924acd43e67093"
+        },
+        "noise": {
+          "archive_member": "caller-otp-noise.wav",
+          "wav_sha256": "c041543acbaec6645ce9458dd1e33a5af78e7387904182136fe621e8968f6b2b",
+          "receiver_pcm48_sha256": "b4a379dc18d746672b9beb6a81efc152cc019e05736714fefedcf9bf2d4fb7bf"
+        },
+        "codec": {
+          "archive_member": "caller-otp-codec.wav",
+          "wav_sha256": "3e96b002f1a65f678dae9be8431bf84c0a9549a0e93a267dd7bafa9636e03aae",
+          "receiver_pcm48_sha256": "9f35bd80032ff0b1901c1597a72662bbe2fe89cc48a14b35adc04586444dc787"
+        },
+        "noise_codec": {
+          "archive_member": "caller-otp-noise_codec.wav",
+          "wav_sha256": "87dd2ea6371de735be7410f6241f0758a5286033a0803c39addd13bfe424dd7e",
+          "receiver_pcm48_sha256": "d3a72ce66672f5eba52a76de243a9e31e73dedf10939c6b4c1228c103d347c2a"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 455603,
+        "segment_sample_rate": 16000,
+        "segment_samples": 37200,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 10.000011518196054,
+        "common_gain": 1.0
+      }
+    },
+    {
+      "source": "caller-registered-dob",
+      "text": "I was born on April seventeenth, nineteen ninety-three.",
+      "synthesis": {
+        "input": "I was born on April seventeenth, nineteen ninety-three.",
+        "model": "tts-1",
+        "normalizer": "caller-speech-v1",
+        "provider": "openai",
+        "response_format": "wav",
+        "speed": 1.0,
+        "voice": "alloy"
+      },
+      "original_wav_sha256": "3dee38ba14f74f3366775f96990b5e679f97e34b747a0a8e0f2e63b2d85a20c9",
+      "archive_cache": "cache/6694dd40653ed73940f3c5a1a25c51c1ebcd71f1323d7c9236f134cfea9c3df0.zip",
+      "original_pcm_sha256": "784de858193dbfec729c8ea6b3eb95fd88bc15d214eed8b56b828dbc7a1c00fc",
+      "conditions": {
+        "clean": {
+          "archive_member": "caller-registered-dob-clean.wav",
+          "wav_sha256": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+          "receiver_pcm48_sha256": "fb0e2ddebbb2c66eca0291fb6cdb005741dc6757cd5f43e35c5f8cf92ff9591e"
+        },
+        "noise": {
+          "archive_member": "caller-registered-dob-noise.wav",
+          "wav_sha256": "72e194740e31baa2bc71ff6af0993e9a21649e3e3980ab4b54b357c2902d87f5",
+          "receiver_pcm48_sha256": "f8d0ff6de4fb29b29d4826f486f6769480b9fd65b4035efb13b0ad687a1b335c"
+        },
+        "codec": {
+          "archive_member": "caller-registered-dob-codec.wav",
+          "wav_sha256": "bf07d5ee3956c57efd5a3c2266e632638af41421a3283320e23c2084c3eabe6b",
+          "receiver_pcm48_sha256": "1590cdd23a9576281a707f7ece687deca988cc176d0c6e8a4f6470fba696d51c"
+        },
+        "noise_codec": {
+          "archive_member": "caller-registered-dob-noise_codec.wav",
+          "wav_sha256": "ddcecb1dec4efd13b2bd0429923c9d4f6e15de8252b1cda254424f90f141e0c4",
+          "receiver_pcm48_sha256": "4e1645877191692b0a47268d32ede4e9bc5bd06ae6184d89e59ad94d80fa6e2e"
+        }
+      },
+      "noise": {
+        "origin": "musan",
+        "name": "noise-free-sound-0015.wav",
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "seed": 3016,
+        "segment_start": 12347,
+        "segment_sample_rate": 16000,
+        "segment_samples": 53200,
+        "target_input_snr_db": 10.0,
+        "measured_input_snr_db": 9.99999215217723,
+        "common_gain": 1.0
+      }
+    }
+  ],
+  "identity_sha256_lf": {
+    "tools/receiver_residual_panel.py": "93f2ae89b15f117205e1f81b2d2fc559c3214e393f26650b4a16d94be8f0f66a",
+    "tools/receiver_echo_residual.py": "8118d0110ecf8ff5852b55d7772c75ddcd58097910462e907b4baa6c699cb37b",
+    "tools/observe_receiver_candidate.mjs": "27b1585f64f95c3a53f2b2054de5dadaf2a2832acb0225ade9af97f1c43a5ee2",
+    "tools/receiver_candidate_panel.py": "4fbbf6469c0e9d6fcdfccad53817fd296c81e29b1ac3421434ff6bf1746762bb",
+    "tools/receiver_acoustic_panel.py": "03ffb712b4ade11ba90d7dd5c175ebe869305a37d8e951cd5b9a7c81415687eb",
+    "web/app/call/interruption.ts": "28f88440754d83cad888f1068a7830f126e820ef92a5e6a128f45ad865b091d3",
+    "web/public/playout-observer.js": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d",
+    "residual_protocol": "ba1cfe8b22003795b8a96a7b3ae7e951d0ac51accd3e61d88786bc83d5afe970"
+  },
+  "model_sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+  "first_development_manifest_sha256": "f6a360690d3fb98a701ba3f1a04e07f85c94cb84e1e7fee6597c9af841c436ea",
+  "development_lock_sha256": null,
+  "remote_member": "agent-mobile.wav",
+  "remote_wav_sha256": "51e70205ea996bd5d4e4274a5341382dd0194193365763c3af885ffa82b01de6",
+  "rows_sha256": "3d18c87d0beaa99eabdda3a4a4a8c3cb951e20c5c05afc6d747b6e51ed9014a2",
+  "archive_sha256": "c29ba5df9638bf1a0b1f394eacdacd5263fd484beed8566233bcd1736bc7892d",
+  "provider_dispatches": 0,
+  "native_browser_calls": 0
+}

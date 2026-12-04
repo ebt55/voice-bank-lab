@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "scope": "Local Windows Edge or direct PCM with deterministic synthetic waveforms and fake services. No hosted requests.",
+  "S1": {
+    "command": ".\\.probe-venv\\Scripts\\python.exe web/check_call.py --default-ice --thinking --out .work/browser-thinking",
+    "trace": "voice-thinking.jsonl",
+    "supersession": {
+      "kind": "turn_superseded",
+      "t_ms": 6680.05,
+      "turn_id": 2,
+      "context_id": null,
+      "reason": "new_speech_onset",
+      "pipeline_t_ms": 6679.793
+    },
+    "caller_intents": [
+      "other",
+      "affirmative",
+      "cancel"
+    ],
+    "delivered_replacement": "Stopped. The card is still blocked.",
+    "commit_attempts": 0,
+    "pipeline_errors": 0,
+    "db_diff": {}
+  },
+  "S2": {
+    "command": ".\\.probe-venv\\Scripts\\python.exe web/check_call.py --default-ice --short-tts --out .work/browser-short-tts-final",
+    "trace": "voice-short-tts.jsonl",
+    "stream": {
+      "kind": "tts_stream",
+      "t_ms": 1720.77,
+      "turn_id": 1,
+      "context_id": "voice-reply-1",
+      "starts": 1,
+      "stops": 1,
+      "samples": 1440,
+      "sample_rate": 24000,
+      "reason": "implausibly_short_tts",
+      "pipeline_t_ms": 1720.486
+    },
+    "caller_affirmative": "Yes, please.",
+    "commit_results": [
+      {
+        "ok": false,
+        "code": "proposal_invalidated"
+      }
+    ],
+    "db_diff": {}
+  },
+  "S4_B4": {
+    "command": ".\\.probe-venv\\Scripts\\python.exe -m agent.voice.calibration --out .work/voice-calibration-verified",
+    "fixture_passed": 87,
+    "fixture_count": 87,
+    "affirmative_trials": 72,
+    "caller_identifier_trials": 12,
+    "isolated_agent_readback_trials": 2,
+    "long_readback_fixture_trials": 1,
+    "conditions": [
+      "clean",
+      "codec",
+      "noise",
+      "noise_codec"
+    ],
+    "planned_live_bound_nusd": {
+      "llm": 0,
+      "deepgram": 128345892,
+      "caller_tts": 4050000
+    },
+    "caveat": "Fakes release scripted transcripts. The fixture does not exercise real Deepgram recognition, the 30-second socket gap, or Aura pronunciation. Noise is limited to the caller clip."
+  },
+  "S7": {
+    "raw_timing_trace": "voice-thinking.jsonl",
+    "stages": [
+      "llm_token",
+      "llm_done",
+      "tts_first_audio"
+    ],
+    "tradeoff": "TTS receives the full model reply after any tool rounds. The first token is the first reply text fragment."
+  },
+  "D7": {
+    "command": ".\\.probe-venv\\Scripts\\python.exe web/check_call.py --default-ice --record-sample --out .work/browser-recording-60",
+    "local_artifact": ".work/browser-recording-60/call-sample-14097a29798a4a2c84e133c9cf296a14.webm",
+    "local_manifest": ".work/browser-recording-60/browser-calls.json",
+    "sha256": "03a19f3c70599dd98156eee8ff5a7e18aafdb64b392838a5541804cbc5c3906b",
+    "channels": 2,
+    "seconds": 60.0,
+    "caller_active_windows": 128,
+    "agent_active_windows": 538,
+    "overlap_windows": 20,
+    "window_ms": 20,
+    "caller_continued_after_agent_cutoff": true,
+    "caveat": "One scripted barge-in recording, two synthetic tone channels. Audibility was checked on decoded 20 ms windows. Owner speech and listening remain pending."
+  }
+}

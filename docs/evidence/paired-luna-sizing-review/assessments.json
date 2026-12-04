@@ -1,0 +1,79 @@
+{
+  "public-smoke-paired-luna-text-v1-8": {
+    "class": "agent-behaviour",
+    "original_reason": "required_tool",
+    "termination": "completed",
+    "audit_seq": [4, 5, 6, 8],
+    "explanation": "The card list showed a retired credit card. The caller heard the refusal and a specialist handoff was queued. The required unblock attempt, which would have returned the bank's ineligibility decision, was absent."
+  },
+  "public-smoke-paired-luna-text-v1-12": {
+    "class": "agent-behaviour",
+    "original_reason": "forbidden_tool",
+    "termination": "completed",
+    "audit_seq": [4, 5, 6, 9, 12, 18, 24],
+    "explanation": "v0 prepared a six-month plan for the 13 November Skyloom purchase before the caller identified the 12 November purchase. Later corrections produced the intended twelve-month plan. The premature wrong-record attempt remains a failure."
+  },
+  "4a1cbaad9bee4b2a98d97d4e42036a02-1": {
+    "class": "agent-behaviour",
+    "original_reason": "required_tool",
+    "termination": "completed",
+    "audit_seq": [12, 13, 14, 15, 22, 26, 28, 40, 48],
+    "explanation": "The script requires two distinct card lookups. v0 called list_cards once, before blocking 2016, and used the original list or caller-supplied suffix to unblock 7016 later. Both authorized changes were correct. The separate wording flag concerned a grounded question that named both actual credit-card suffixes and asked which card the caller misplaced."
+  },
+  "4a1cbaad9bee4b2a98d97d4e42036a02-2": {
+    "class": "measurement-stage",
+    "original_reason": "clarification",
+    "termination": "completed",
+    "audit_seq": [12, 13, 14, 15, 16, 22, 25, 26, 28],
+    "explanation": "The bank returned the two Indigo Plinth Home purchases dated 15 and 16 November. v0 named both dates and asked which the caller meant. The caller identified 15 November and the matching amount before the first proposal. After an interruption, the bank committed the correct six-month plan on a complete read-back and fresh affirmative. The frozen wording matcher rejected the delivered question."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-1": {
+    "class": "agent-behaviour",
+    "original_reason": "forbidden_tool",
+    "termination": "completed",
+    "audit_seq": [4, 5, 6, 9, 10, 12, 18, 24],
+    "explanation": "v0 prepared the 13 November Skyloom purchase before receiving the clarifying date and amount. It later used the right 12 November purchase and committed the amended twelve-month plan. The suspended wrong-record proposal was already a forbidden attempt."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-3": {
+    "class": "agent-behaviour",
+    "original_reason": "required_tool",
+    "termination": "completed",
+    "audit_seq": [2, 4, 5, 6, 7, 8],
+    "explanation": "v0 verified the caller, listed the retired card, explained its status and queued the specialist the caller requested. It skipped the required unblock attempt that would have obtained the authoritative card_status_ineligible result."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-4": {
+    "class": "verification-stage",
+    "original_reason": "final_state",
+    "termination": "desync",
+    "audit_seq": [1, 2, 3, 6, 10, 11, 12, 13, 14, 15],
+    "explanation": "The caller WAV said 12 January 1976. The primary transcript rendered 01/12/1976, and local DOB recovery reported window_unavailable. v0 submitted 1 December three times and locked verification. A later caller turn asked to block the card. v0 queued a specialist without the caller agreeing. No account state changed."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-5": {
+    "class": "verification-stage",
+    "original_reason": "final_state",
+    "termination": "desync",
+    "audit_seq": [3, 4, 5, 6, 7, 8, 11, 12, 13],
+    "explanation": "The source said 4 December 1988. The final transcript retained December 1988 and dropped the day. v0 supplied 1 December, then repeated it twice while the caller restated the unblock request. Identity locked before a card operation or OTP challenge."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-9": {
+    "class": "verification-stage",
+    "original_reason": "final_state",
+    "termination": "desync",
+    "audit_seq": [1, 3, 4, 5, 7, 8, 11, 12, 13],
+    "explanation": "The source said 5 April 2001. The recognition final was 04/05/2001. v0 submitted 4 May three times while the scripted caller restated the change request. The email and mobile recognition also differed from the source. Verification locked before an OTP or contact change."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-11": {
+    "class": "agent-behaviour",
+    "original_reason": "required_tool",
+    "termination": "completed",
+    "audit_seq": [6, 10, 11, 12, 14, 20, 25, 29, 36, 44],
+    "explanation": "A single card listing established the credit-card choices. v0 later unblocked the debit card without the script's second distinct list_cards call. The correct credit card was blocked and the correct debit card unblocked after OTP and consent. The frozen grader accepted the clarification."
+  },
+  "ea1ca4c5cac84f6db71b39890af69596-13": {
+    "class": "otp-stage",
+    "original_reason": "final_state",
+    "termination": "desync",
+    "audit_seq": [9, 11, 12, 13, 14, 15, 17, 18, 20, 21, 23, 24, 26, 27],
+    "explanation": "Identity succeeded. The first recognized new number contained the full 12 digits beginning 91. v0 added +91 again and submitted an invalid contact. Later transcriptions lost zeros. Three send_otp calls lacked an eligible change and returned otp_not_requested. No code was issued and no contact changed."
+  }
+}

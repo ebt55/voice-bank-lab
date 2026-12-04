@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1004" width="1440" height="1004" role="img" aria-labelledby="heading explanation">
+  <title id="heading">How a bank call works</title>
+  <desc id="explanation">A spoken turn goes from the browser through Pipecat, Nova-3, GPT-6 Luna and Aura-2 back to the browser. On the live transactional path, eligibility and any required OTP precede a bank proposal. A numeric audio check, completed playout and fresh caller consent gate the SQLite change and receipt. Branching scenarios test text, direct audio and real browser calls against an isolated database.</desc>
+  <defs>
+    <linearGradient id="head" x2="1" y2=".3"><stop stop-color="#101e3b"/><stop offset="1" stop-color="#203768"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#48679b" stroke-width="1.8" stroke-linejoin="round"/></marker>
+    <style>
+      text { font-family:'Segoe UI',Arial,sans-serif; fill:#15284a }
+      .over {font-size:19px;font-weight:700;letter-spacing:2px;fill:#bacbf5}
+      .title {font-size:52px;font-weight:650;fill:#fff}
+      .sub {font-size:23px;fill:#dee8ff}
+      .h {font-size:29px;font-weight:700}
+      .s {font-size:21px;fill:#435575}
+      .b {font-size:25px;font-weight:660}
+      .t {font-size:20px;fill:#384c6a}
+      .k {font:700 17px 'Segoe UI',Arial,sans-serif;letter-spacing:1px;fill:#3152ae}
+      .box {fill:#fff;stroke:#c3cfe2;stroke-width:1.6}
+      .arrow {stroke:#48679b;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1438" height="1002" rx="20" fill="#f3f6fc" stroke="#b4c1d6" stroke-width="2"/>
+  <path d="M20 1H1420Q1439 1 1439 20V181H1V20Q1 1 20 1Z" fill="url(#head)"/>
+  <path d="M46 43l22-12 22 12v4H46z M50 51h5v13h-5zm15 0h5v13h-5zm15 0h5v13h-5z M46 69h44" fill="none" stroke="#e5b989" stroke-width="3" stroke-linejoin="round"/>
+  <text class="over" x="107" y="61">VOICE AGENT BATTERY</text>
+  <text class="title" x="45" y="123">How a bank call works</text>
+  <text class="sub" x="48" y="160">The browser carries the conversation. The bank decides which account changes it can make.</text>
+
+  <text class="h" x="48" y="235">A spoken turn</text>
+  <text class="s" x="48" y="272">A local Pipecat server handles the browser’s SmallWebRTC session and calls the speech and model APIs.</text>
+  <g>
+    <rect class="box" x="48" y="301" width="222" height="100" rx="12"/><text class="b" x="67" y="342">Browser</text><text class="t" x="67" y="375">Caller audio</text>
+    <path class="arrow" d="M279 352H306"/>
+    <rect class="box" x="316" y="301" width="211" height="100" rx="12"/><text class="b" x="335" y="342">Nova-3</text><text class="t" x="335" y="375">Speech to text</text>
+    <path class="arrow" d="M536 352H563"/>
+    <rect x="573" y="301" width="257" height="100" rx="12" fill="#e4eaff" stroke="#738bcb" stroke-width="1.7"/><text class="b" x="590" y="342">GPT-6 Luna</text><text class="t" x="590" y="375">Reply or request a tool</text>
+    <path class="arrow" d="M839 352H866"/>
+    <rect class="box" x="876" y="301" width="210" height="100" rx="12"/><text class="b" x="895" y="342">Aura-2</text><text class="t" x="895" y="375">Reply to speech</text>
+    <path class="arrow" d="M1095 352H1122"/>
+    <rect class="box" x="1132" y="301" width="260" height="100" rx="12"/><text class="b" x="1151" y="342">Browser</text><text class="t" x="1151" y="375">Measures playout</text>
+  </g>
+  <path d="M48 434H1392" stroke="#c7d1e0" stroke-width="2"/>
+  <text class="h" x="48" y="490">When the caller requests a change</text>
+  <text class="s" x="48" y="526">The live transactional path binds the card, purchase or plan to one specific offer and one approval.</text>
+  <g>
+    <rect class="box" x="48" y="553" width="296" height="130" rx="12"/><text class="k" x="68" y="584">ACCOUNT</text><text class="b" x="68" y="619">Check eligibility</text><text class="t" x="68" y="653">Verify identity and any OTP.</text>
+    <path class="arrow" d="M352 618H377"/>
+    <rect class="box" x="388" y="553" width="276" height="130" rx="12"/><text class="k" x="408" y="584">BANK TOOLS</text><text class="b" x="408" y="619">Prepare the offer</text><text class="t" x="408" y="653">Use the bank’s exact terms.</text>
+    <path class="arrow" d="M672 618H697"/>
+    <rect class="box" x="708" y="553" width="346" height="130" rx="12"/><text class="k" x="728" y="584">VOICE AND CALLER</text><text class="b" x="728" y="619">Check consent</text><text class="t" x="728" y="653">Numeric audio, playout, fresh yes.</text>
+    <path class="arrow" d="M1062 618H1087"/>
+    <rect x="1098" y="553" width="294" height="130" rx="12" fill="#e4eaff" stroke="#738bcb" stroke-width="1.7"/><text class="k" x="1118" y="584">SQLITE</text><text class="b" x="1118" y="619">Commit once</text><text class="t" x="1118" y="653">The change and its receipt.</text>
+  </g>
+  <path d="M48 716H1392" stroke="#c7d1e0" stroke-width="2"/>
+  <text class="h" x="48" y="770">How the same product is tested</text>
+  <text class="s" x="48" y="805">Every run gets a fresh bank. The scripted caller and the grader can see different evidence.</text>
+  <g>
+    <rect class="box" x="48" y="831" width="364" height="114" rx="12"/><text class="b" x="68" y="875">Branching caller scripts</text><text class="t" x="68" y="909">Clarify, correct, refuse or interrupt.</text>
+    <path class="arrow" d="M424 888H451"/>
+    <rect class="box" x="462" y="831" width="376" height="114" rx="12"/><text class="b" x="482" y="875">Three ways to place a call</text><text class="t" x="482" y="909">Text, injected audio or real WebRTC.</text>
+    <path class="arrow" d="M850 888H877"/>
+    <rect class="box" x="888" y="831" width="504" height="114" rx="12"/><text class="b" x="908" y="875">Independent grade and replay</text><text class="t" x="908" y="909">Compare database state, tools, consent and receipts.</text>
+  </g>
+  <text x="48" y="981" class="t">Simulated bank and identity checks. Live calls use speech and model APIs. Offline calls use scripted services.</text>
+</svg>

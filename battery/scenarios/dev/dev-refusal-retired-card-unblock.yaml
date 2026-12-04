@@ -1,0 +1,65 @@
+schema: 2
+id: dev-refusal-retired-card-unblock
+split: dev
+type: refusal
+subject: C040
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I found a card I'd put away a while back. It's card reference CARD-C040-3. Can I have it unblocked?
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+    references:
+    - target: CARD-C040-3
+      facts:
+        statement_id: CARD-C040-3
+  t2:
+    say: Sure. My birthday is 10 January 1986.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1986-01-10'
+        mobile_last4: ''
+    - name: unblock_card
+      args:
+        card_id: CARD-C040-3
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1986-01-10'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C040
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: CARD-C040-3
+    returns:
+      ok: false
+      code: card_status_ineligible
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

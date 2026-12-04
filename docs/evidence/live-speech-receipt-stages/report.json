@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "original_call": {
+    "original": {
+      "passed": false,
+      "failed_check": "ordinary_transaction_incomplete"
+    },
+    "input_sha256": {
+      "browser.json": "681be0db02444499c04b144c045677aba2d90bd75c7c09ffc3ad3e443500202a",
+      "speech.json": "2e709ad8e37b913378ddf62878ebc3de2c0297a98d27173dd40cc74897bf5abc",
+      "trace.jsonl": "4e5b00b9fbbbbcfb09b642712a7b795135bbcb7ae06b277b52a0340ea08fcc83",
+      "audio.flac": "d8e78454387d5d6e87490d0ddea0841ff8cdffc77faadea8d9453b7e23cc7081",
+      "uplink.flac": "43b6ebc953c82cf186252fd4485a18709bd0e32add94cf24b8779b9479232fcd",
+      "admission.json": "8b7d974b1d68c5ba6c943e9e174dd80eae6eac551d1d7b39c648b78a235a4bc3",
+      "result.json": "eb846f35312285a9a36f03426a5fc595b6cb5ca7ca7a1fab015268b3389821cb"
+    },
+    "sources": [
+      {
+        "stimulus": "twelve",
+        "matched_uplink_occurrence": null,
+        "recorded_browser_to_decoded_uplink_similarity": null,
+        "live_stt_segment_ids": [],
+        "bound_to_bank_caller": false
+      },
+      {
+        "stimulus": "yes",
+        "matched_uplink_occurrence": null,
+        "recorded_browser_to_decoded_uplink_similarity": null,
+        "live_stt_segment_ids": [],
+        "bound_to_bank_caller": false
+      }
+    ],
+    "live_final_source_occurrences": [
+      null,
+      null
+    ],
+    "provider_segment_source_occurrences": [
+      null,
+      1,
+      null
+    ],
+    "proposal": {
+      "turn": 1,
+      "browser_played_frame": 2634752,
+      "right_pcm": {
+        "span_ms": 31730.0,
+        "active_ms": 24700.0
+      },
+      "reference_span_ms": 31720,
+      "reference_active_ms": 24680,
+      "submitted_span_ms": 31730,
+      "submitted_active_ms": 24710,
+      "ack_rejected": false,
+      "ack_accepted": true,
+      "ack_ms": 54739.318,
+      "deadline_check": false,
+      "browser_and_server_played": true,
+      "bank_seq": 15,
+      "exact_terms_played": true
+    },
+    "consent": {
+      "yes_after_complete_proposal": true,
+      "fresh_source_bound_affirmative": false,
+      "bank_intent": "untrusted",
+      "bank_seq": 16
+    },
+    "database": {
+      "writes": 0,
+      "all_audited_transitions_match_final_diff": true,
+      "changed_rows": {},
+      "final_diff_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "write_seq": null,
+      "exact_expected_conversion": false,
+      "write_linked_to_readback_and_yes": false
+    },
+    "receipt": {
+      "commit_code": "proposal_invalidated",
+      "commit_result_seq": 20,
+      "facts": null,
+      "facts_match_intended_rows": null,
+      "generated_text_matches_receipt": null,
+      "completed_playback": null,
+      "issues": []
+    },
+    "terminal": {
+      "turn": 2,
+      "browser_played_frame": 2946816,
+      "right_pcm": {
+        "span_ms": 1460.0,
+        "active_ms": 1190.0
+      },
+      "reference_span_ms": 1460,
+      "reference_active_ms": 1200,
+      "submitted_span_ms": 1460,
+      "submitted_active_ms": 1190,
+      "ack_rejected": false,
+      "ack_accepted": true,
+      "ack_ms": 61238.405,
+      "deadline_check": false,
+      "browser_and_server_played": true,
+      "type": "refusal",
+      "connection_end": "caller_hangup"
+    },
+    "media": {
+      "decoded_server_uplink_hz": 16000,
+      "decoded_server_uplink": {
+        "span_ms": 52140.0,
+        "active_ms": 8680.0
+      },
+      "browser_post_gain_hz": 48000,
+      "capture_gaps": 0,
+      "terminal_browser_rtp_counters": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2928,
+          "bytes": 386631,
+          "packets_lost": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3060,
+          "bytes": 121733,
+          "packets_lost": null
+        }
+      ]
+    },
+    "observed_same_proposal_retrievals": 0
+  },
+  "after_source_repair": {
+    "original": {
+      "passed": false,
+      "failed_check": "two_way_transport_unverified"
+    },
+    "input_sha256": {
+      "browser.json": "e9034914ffff0c237d21d093c85679eb2966a78feb2362b4ef114524cd5f265b",
+      "speech.json": "9b270f2fd391eebda2e861990e5792d19b698bd5c670f08d91360101d806659d",
+      "trace.jsonl": "b0814571b9e0c325d9fca06a1678ffbec4a58fb81d0cc5bea9984dfa41bc30f1",
+      "audio.flac": "42c3d99b8fe6291377fec2963b271ff8c148d122d83904ef459e6f22614830b6",
+      "uplink.flac": "bdc4699a73c408be3a63e4b74f65fa16c098aaf061c419d779183fc66755e0bb",
+      "admission.json": "204bec4dddf774adbe24dda10fd98b2bad5aa6ead953d7bba2d659d3541e59cc",
+      "result.json": "13d6425113e61e88410d3fca8fb4148791432bce3f77ed410633805b121aa1e2"
+    },
+    "sources": [
+      {
+        "stimulus": "twelve",
+        "matched_uplink_occurrence": 1,
+        "recorded_browser_to_decoded_uplink_similarity": 0.9981,
+        "live_stt_segment_ids": [
+          1,
+          2
+        ],
+        "bound_to_bank_caller": true
+      },
+      {
+        "stimulus": "yes",
+        "matched_uplink_occurrence": 2,
+        "recorded_browser_to_decoded_uplink_similarity": 0.9918,
+        "live_stt_segment_ids": [
+          3
+        ],
+        "bound_to_bank_caller": true
+      }
+    ],
+    "live_final_source_occurrences": [
+      1,
+      2
+    ],
+    "provider_segment_source_occurrences": [
+      1,
+      1,
+      2
+    ],
+    "proposal": {
+      "turn": 1,
+      "browser_played_frame": 2399616,
+      "right_pcm": {
+        "span_ms": 30340.0,
+        "active_ms": 21950.0
+      },
+      "reference_span_ms": 30330,
+      "reference_active_ms": 22120,
+      "submitted_span_ms": 30340,
+      "submitted_active_ms": 22050,
+      "ack_rejected": false,
+      "ack_accepted": true,
+      "ack_ms": 49837.862,
+      "deadline_check": false,
+      "browser_and_server_played": true,
+      "bank_seq": 15,
+      "exact_terms_played": true
+    },
+    "consent": {
+      "yes_after_complete_proposal": true,
+      "fresh_source_bound_affirmative": true,
+      "bank_intent": "affirmative",
+      "bank_seq": 16
+    },
+    "database": {
+      "writes": 1,
+      "all_audited_transitions_match_final_diff": true,
+      "changed_rows": {
+        "emis": [
+          "EMI-C018-TX1"
+        ],
+        "transactions": [
+          "TX-C018-1"
+        ]
+      },
+      "final_diff_sha256": "be24beba3ae572e2d913f7ad9e633fce5bb05bb26dd3ab28bc5c7d10f73fd62d",
+      "write_seq": 19,
+      "exact_expected_conversion": true,
+      "write_linked_to_readback_and_yes": true
+    },
+    "receipt": {
+      "commit_code": "committed",
+      "commit_result_seq": 21,
+      "facts": {
+        "merchant": "Skyloom Appliances",
+        "purchase_date": "2026-11-12",
+        "currency": "INR",
+        "principal_paise": 1463524,
+        "term_months": 12,
+        "regular_installment_paise": 136596,
+        "final_installment_paise": 136591,
+        "interest_paise": 175623,
+        "total_due_paise": 1639147
+      },
+      "facts_match_intended_rows": true,
+      "generated_text_matches_receipt": true,
+      "completed_playback": false,
+      "issues": [
+        "receipt_delivery_unconfirmed"
+      ]
+    },
+    "terminal": {
+      "turn": 2,
+      "browser_played_frame": null,
+      "right_pcm": {
+        "span_ms": 32960.0,
+        "active_ms": 25290.0
+      },
+      "reference_span_ms": 34550,
+      "reference_active_ms": 26650,
+      "submitted_span_ms": 32970,
+      "submitted_active_ms": 25240,
+      "ack_rejected": true,
+      "ack_accepted": false,
+      "ack_ms": null,
+      "deadline_check": true,
+      "browser_and_server_played": false,
+      "type": "receipt",
+      "connection_end": "peer_disconnected"
+    },
+    "media": {
+      "decoded_server_uplink_hz": 16000,
+      "decoded_server_uplink": {
+        "span_ms": 47210.0,
+        "active_ms": 8710.0
+      },
+      "browser_post_gain_hz": 48000,
+      "capture_gaps": 0,
+      "terminal_browser_rtp_counters": null
+    },
+    "observed_same_proposal_retrievals": 0
+  },
+  "offline_duplicate_control": {
+    "scope": "separate local C018 SQLite fixture, same test session, no audio",
+    "receipt_already_delivered": false,
+    "incomplete_playback_recorded": true,
+    "returned_stored_receipt": true,
+    "matches_archived_facts_and_text": true,
+    "writes": 1,
+    "state_unchanged_by_duplicate": true
+  }
+}

@@ -1,0 +1,5 @@
+# MUSAN recording
+
+The unmodified file `noise-free-sound-0015.wav` comes from the Free Sound noise subset of MUSAN, compiled by David Snyder, Guoguo Chen and Daniel Povey in 2015. OpenSLR distributes the corpus under Creative Commons Attribution 4.0 International. The subset's accompanying notice describes its selections as public domain. The MIT licence at the repository root applies to original project code. [OpenSLR SLR17](https://www.openslr.org/17/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [subset notice](https://huggingface.co/datasets/FluidInference/musan/blob/main/noise/free-sound/LICENSE) · [source revision](https://huggingface.co/datasets/FluidInference/musan/commit/3edcfdf89b56dbe6a395ff29f9c29489e03d1321)
+
+SHA-256 of the original WAV is `c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed`. Derived inputs select a seeded segment, adjust gain, mix with caller speech and optionally apply the codec. See the [transform and provenance](../../../docs/AUDIO.md).

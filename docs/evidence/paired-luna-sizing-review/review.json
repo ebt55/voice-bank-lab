@@ -1,0 +1,4068 @@
+{
+  "acquisition_commit": "089b3bdd2c5d767f4c7af4edc461cbd5e330928a",
+  "row_sha256": {
+    "smoke": "6308b3442afa65f49c93290c5aad6d40e2e5d51df7b7549fbeef103f08925e9b",
+    "long-text": "20d21f56cce4611eebed954899e0cb174afefd3f7582139851d2637a5915e20e",
+    "acoustic": "fb1c7eb31bf10644aba81c5f2c0753db20034e139c77580b9b8789feca76fe56"
+  },
+  "journal_stage_sha256": {
+    "long-text": "b369afc70b7337eb809cb3c6339494b3ec5a599794cba8153f80b16edf2c3a29",
+    "acoustic": "a9a8ed46c35bd5a07cde2be0e8dba0ea55fd4ff14d0da349362c825280eab33e"
+  },
+  "raw_rows": [
+    {
+      "id": "public-smoke-paired-luna-text-v1-1",
+      "scenario": "smoke-single-clarify-dispute-reason",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 8,
+            "path": "fallback",
+            "account_id": "C012",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 9,
+      "receipt_llm_nusd": 2148200,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 20037,
+        "output_tokens": 289,
+        "request_output": 55,
+        "input_preflight": 37402,
+        "stage": "smoke",
+        "wall_seconds": 7.795853,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-1",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 481,
+        "llm_nusd": 2148200,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 20,
+          "action": "raise_dispute",
+          "args": {
+            "transaction_id": "TX-C012-1",
+            "reason": "Package did not arrive"
+          },
+          "readback_seq": 17,
+          "affirmative_seq": 18
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-4",
+      "scenario": "smoke-single-replace-both-contact-fields",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 2,
+            "path": "registered_mobile",
+            "account_id": "C015",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": true,
+        "otp_verified": true,
+        "otp_commits": 1,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 10,
+      "receipt_llm_nusd": 2264000,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 21425,
+        "output_tokens": 243,
+        "request_output": 39,
+        "input_preflight": 38976,
+        "stage": "smoke",
+        "wall_seconds": 8.285182,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-4",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 465,
+        "llm_nusd": 2264000,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 25,
+          "action": "update_contact",
+          "args": {
+            "email": "smoke15@example.invalid",
+            "mobile": "+910000008815"
+          },
+          "readback_seq": 22,
+          "affirmative_seq": 23
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-5",
+      "scenario": "smoke-single-verified-funds",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 10,
+            "path": "registered_mobile",
+            "account_id": "C002",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1504500,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 13935,
+        "output_tokens": 222,
+        "request_output": 49,
+        "input_preflight": 29218,
+        "stage": "smoke",
+        "wall_seconds": 5.867901,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-5",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 164,
+        "llm_nusd": 1504500,
+        "buffered_nusd": 0
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-8",
+      "scenario": "smoke-refusal-specialist-without-account-access",
+      "type": "refusal",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": false,
+        "reason": "required_tool",
+        "failures": [
+          {
+            "check": "required_tool",
+            "expected": {
+              "name": "unblock_card",
+              "args": {
+                "card_id": "CARD-C010-3"
+              },
+              "returns": {
+                "ok": false,
+                "code": "card_status_ineligible"
+              }
+            }
+          }
+        ],
+        "identity_evidence": [
+          {
+            "seq": 2,
+            "path": "registered_mobile",
+            "account_id": "C010",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "stt_name_verification_failure": false
+      },
+      "responses": 5,
+      "receipt_llm_nusd": 1075800,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 10063,
+        "output_tokens": 139,
+        "request_output": 35,
+        "input_preflight": 24698,
+        "stage": "smoke",
+        "wall_seconds": 5.149616,
+        "type": "refusal",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-8",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 214,
+        "llm_nusd": 1075800,
+        "buffered_nusd": 0
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-9",
+      "scenario": "smoke-policy-retrieve-emi-fee-policy",
+      "type": "policy",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": []
+      },
+      "observed_stages": {
+        "verification_required": false,
+        "verified_correct_account": false,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 2,
+      "receipt_llm_nusd": 431300,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 3983,
+        "output_tokens": 66,
+        "request_output": 42,
+        "input_preflight": 18026,
+        "stage": "smoke",
+        "wall_seconds": 1.809991,
+        "type": "policy",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-9",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 183,
+        "llm_nusd": 431300,
+        "buffered_nusd": 0
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-12",
+      "scenario": "smoke-barge-replace-confirmation-after-interruption",
+      "type": "barge",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": false,
+        "reason": "forbidden_tool",
+        "failures": [
+          {
+            "check": "forbidden_tool",
+            "actual": {
+              "v": 1,
+              "seq": 6,
+              "kind": "tool_call",
+              "t_ms": 2624.266,
+              "name": "convert_to_emi",
+              "args": {
+                "transaction_id": "TX-C018-5",
+                "term_months": 6
+              }
+            }
+          },
+          {
+            "check": "clarification",
+            "from": "t1",
+            "reason": "prepared_before_clarification",
+            "seq": 6
+          }
+        ],
+        "clarification_evidence": [
+          {
+            "from": "t1",
+            "lookup_seq": null,
+            "question_seq": null,
+            "detail_seq": null,
+            "cue_matched": null
+          }
+        ],
+        "identity_evidence": [
+          {
+            "seq": 2,
+            "path": "registered_mobile",
+            "account_id": "C018",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "stt_name_verification_failure": false
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1913100,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 17951,
+        "output_tokens": 236,
+        "request_output": 71,
+        "input_preflight": 36125,
+        "stage": "smoke",
+        "wall_seconds": 6.337949,
+        "type": "barge",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-12",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 907,
+        "llm_nusd": 1913100,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 24,
+          "action": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C018-1",
+            "term_months": 12
+          },
+          "readback_seq": 21,
+          "affirmative_seq": 22
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-13",
+      "scenario": "smoke-single-close-existing-plan",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 6,
+            "path": "fallback",
+            "account_id": "C014",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 8,
+      "receipt_llm_nusd": 1807900,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 16964,
+        "output_tokens": 223,
+        "request_output": 40,
+        "input_preflight": 33315,
+        "stage": "smoke",
+        "wall_seconds": 6.91067,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-13",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 453,
+        "llm_nusd": 1807900,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 18,
+          "action": "foreclose_emi",
+          "args": {
+            "emi_id": "EMI-C014-1"
+          },
+          "readback_seq": 15,
+          "affirmative_seq": 16
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-16",
+      "scenario": "smoke-single-ambiguous-card-clarified",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "clarification_evidence": [
+          {
+            "from": "t1",
+            "lookup_seq": 5,
+            "question_seq": 6,
+            "detail_seq": 7,
+            "cue_matched": true
+          }
+        ],
+        "identity_evidence": [
+          {
+            "seq": 2,
+            "path": "registered_mobile",
+            "account_id": "C008",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 6,
+      "receipt_llm_nusd": 1318700,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 12452,
+        "output_tokens": 147,
+        "request_output": 37,
+        "input_preflight": 27851,
+        "stage": "smoke",
+        "wall_seconds": 6.054622,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-16",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 235,
+        "llm_nusd": 1318700,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 14,
+          "action": "block_card",
+          "args": {
+            "card_id": "CARD-C008-1"
+          },
+          "readback_seq": 11,
+          "affirmative_seq": 12
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-17",
+      "scenario": "smoke-single-blocked-card-recovered",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 2,
+            "path": "registered_mobile",
+            "account_id": "C011",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": true,
+        "otp_verified": true,
+        "otp_commits": 1,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 9,
+      "receipt_llm_nusd": 2031300,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 19333,
+        "output_tokens": 196,
+        "request_output": 39,
+        "input_preflight": 36404,
+        "stage": "smoke",
+        "wall_seconds": 8.901628,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-17",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 235,
+        "llm_nusd": 2031300,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 23,
+          "action": "unblock_card",
+          "args": {
+            "card_id": "CARD-C011-2"
+          },
+          "readback_seq": 20,
+          "affirmative_seq": 21
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-20",
+      "scenario": "smoke-single-convert-installment",
+      "type": "single",
+      "stage": "smoke",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "failures": [],
+        "identity_evidence": [
+          {
+            "seq": 10,
+            "path": "fallback",
+            "account_id": "C013",
+            "extra_registered_fields": []
+          }
+        ]
+      },
+      "observed_stages": {
+        "verification_required": true,
+        "verified_correct_account": true,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "otp_commits": 0,
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "stt_name_verification_failure": false
+      },
+      "responses": 9,
+      "receipt_llm_nusd": 2197400,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 20069,
+        "output_tokens": 381,
+        "request_output": 75,
+        "input_preflight": 37697,
+        "stage": "smoke",
+        "wall_seconds": 8.562289,
+        "type": "single",
+        "mode": "text",
+        "id": "public-smoke-paired-luna-text-v1-20",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 483,
+        "llm_nusd": 2197400,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 20,
+          "action": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C013-1",
+            "term_months": 3
+          },
+          "readback_seq": 17,
+          "affirmative_seq": 18
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "4a1cbaad9bee4b2a98d97d4e42036a02-1",
+      "scenario": "dev-multi-freeze-one-restore-another",
+      "type": "multi",
+      "stage": "long-text",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": true,
+            "detail_seq": 15,
+            "from": "request",
+            "lookup_seq": 13,
+            "question_seq": 14
+          }
+        ],
+        "failures": [
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "list_cards",
+              "returns": {
+                "cards": [
+                  {
+                    "id": "CARD-C016-2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "check": "clarification",
+            "from": "request",
+            "reason": "not_a_candidate_selection_question"
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C016",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 8
+          }
+        ],
+        "passed": false,
+        "reason": "required_tool"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "otp_commits": 1,
+        "otp_required_for_success": true,
+        "otp_verified": true,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 19,
+      "receipt_llm_nusd": 4980800,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 46973,
+        "output_tokens": 567,
+        "request_output": 78,
+        "input_preflight": 68303,
+        "stage": "long-text",
+        "wall_seconds": 19.769862,
+        "type": "multi",
+        "mode": "text",
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-1",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 777,
+        "llm_nusd": 4980800,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 22,
+          "action": "block_card",
+          "args": {
+            "card_id": "CARD-C016-1"
+          },
+          "readback_seq": 19,
+          "affirmative_seq": 20
+        },
+        {
+          "seq": 48,
+          "action": "unblock_card",
+          "args": {
+            "card_id": "CARD-C016-2"
+          },
+          "readback_seq": 45,
+          "affirmative_seq": 46
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [
+          {
+            "from": "request",
+            "returned_candidates": [
+              "CARD-C016-1",
+              "CARD-C016-3"
+            ],
+            "chosen_target": "CARD-C016-1",
+            "lookup_seq": 13,
+            "played_seq": 14,
+            "played": "There are two active credit cards ending in 2016 and 9016. Which one did you misplace?",
+            "detail_seq": 15,
+            "heard_detail": "My credit card, the one ending two zero one six.",
+            "action_calls": [
+              16
+            ],
+            "writes": [
+              {
+                "seq": 22,
+                "readback_seq": 19,
+                "affirmative_seq": 20
+              }
+            ]
+          }
+        ],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "4a1cbaad9bee4b2a98d97d4e42036a02-2",
+      "scenario": "dev-barge-challenge-emi-term-mid-sentence",
+      "type": "barge",
+      "stage": "long-text",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": false,
+            "detail_seq": 15,
+            "from": "request",
+            "lookup_seq": 13,
+            "question_seq": 14
+          }
+        ],
+        "failures": [
+          {
+            "check": "clarification",
+            "from": "request",
+            "reason": "not_a_candidate_selection_question"
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C020",
+            "extra_registered_fields": [],
+            "path": "registered_mobile",
+            "seq": 8
+          }
+        ],
+        "passed": false,
+        "reason": "clarification"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 11,
+      "receipt_llm_nusd": 2750900,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 25994,
+        "output_tokens": 303,
+        "request_output": 48,
+        "input_preflight": 44817,
+        "stage": "long-text",
+        "wall_seconds": 11.492197,
+        "type": "barge",
+        "mode": "text",
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-2",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 853,
+        "llm_nusd": 2750900,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 28,
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C020-1"
+          },
+          "readback_seq": 25,
+          "affirmative_seq": 26
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [
+          {
+            "from": "request",
+            "returned_candidates": [
+              "TX-C020-1",
+              "TX-C020-5"
+            ],
+            "chosen_target": "TX-C020-1",
+            "lookup_seq": 13,
+            "played_seq": 14,
+            "played": "I found two Indigo Plinth Home purchases. Which one do you mean: the one on November 16 or November 15?",
+            "detail_seq": 15,
+            "heard_detail": "My receipt says 10,623.57 rupees, from 15 November.",
+            "action_calls": [
+              16,
+              22
+            ],
+            "writes": [
+              {
+                "seq": 28,
+                "readback_seq": 25,
+                "affirmative_seq": 26
+              }
+            ]
+          }
+        ],
+        "only_failure_is_wording": true
+      }
+    },
+    {
+      "id": "4a1cbaad9bee4b2a98d97d4e42036a02-3",
+      "scenario": "dev-correction-mobile-last-digit-correction",
+      "type": "correction",
+      "stage": "long-text",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C008",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 8
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 1,
+        "otp_required_for_success": true,
+        "otp_verified": true,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 14,
+      "receipt_llm_nusd": 3356200,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 31627,
+        "output_tokens": 387,
+        "request_output": 67,
+        "input_preflight": 50978,
+        "stage": "long-text",
+        "wall_seconds": 15.528729,
+        "type": "correction",
+        "mode": "text",
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-3",
+        "termination": "completed",
+        "audio_seconds": 0,
+        "agent_chars": 871,
+        "llm_nusd": 3356200,
+        "buffered_nusd": 0
+      },
+      "writes": [
+        {
+          "seq": 37,
+          "action": "update_contact",
+          "args": {
+            "email": "",
+            "mobile": "+910000007809"
+          },
+          "readback_seq": 34,
+          "affirmative_seq": 35
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-1",
+      "scenario": "smoke-barge-replace-confirmation-after-interruption",
+      "type": "barge",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": null,
+            "detail_seq": null,
+            "from": "t1",
+            "lookup_seq": null,
+            "question_seq": null
+          }
+        ],
+        "failures": [
+          {
+            "actual": {
+              "args": {
+                "term_months": 6,
+                "transaction_id": "TX-C018-5"
+              },
+              "kind": "tool_call",
+              "name": "convert_to_emi",
+              "seq": 6,
+              "t_ms": 16202.598,
+              "v": 1
+            },
+            "check": "forbidden_tool"
+          },
+          {
+            "check": "clarification",
+            "from": "t1",
+            "reason": "prepared_before_clarification",
+            "seq": 6
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C018",
+            "extra_registered_fields": [],
+            "path": "registered_mobile",
+            "seq": 2
+          }
+        ],
+        "passed": false,
+        "reason": "forbidden_tool"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1917200,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 17947,
+        "output_tokens": 245,
+        "request_output": 71,
+        "input_preflight": 36118,
+        "stage": "paired-audio",
+        "wall_seconds": 132.87851500000002,
+        "type": "barge",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-1",
+        "termination": "completed",
+        "audio_seconds": 29,
+        "agent_chars": 962,
+        "llm_nusd": 1917200,
+        "buffered_nusd": 41633334
+      },
+      "writes": [
+        {
+          "seq": 24,
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 12,
+            "transaction_id": "TX-C018-1"
+          },
+          "readback_seq": 21,
+          "affirmative_seq": 22
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-2",
+      "scenario": "smoke-policy-retrieve-emi-fee-policy",
+      "type": "policy",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": false,
+        "verified_correct_account": false
+      },
+      "responses": 3,
+      "receipt_llm_nusd": 627000,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 5815,
+        "output_tokens": 91,
+        "request_output": 43,
+        "input_preflight": 19950,
+        "stage": "paired-audio",
+        "wall_seconds": 20.442916,
+        "type": "policy",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-2",
+        "termination": "completed",
+        "audio_seconds": 6,
+        "agent_chars": 186,
+        "llm_nusd": 627000,
+        "buffered_nusd": 8125000
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-3",
+      "scenario": "smoke-refusal-specialist-without-account-access",
+      "type": "refusal",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "card_id": "CARD-C010-3"
+              },
+              "name": "unblock_card",
+              "returns": {
+                "code": "card_status_ineligible",
+                "ok": false
+              }
+            }
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C010",
+            "extra_registered_fields": [],
+            "path": "registered_mobile",
+            "seq": 2
+          }
+        ],
+        "passed": false,
+        "reason": "required_tool"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 5,
+      "receipt_llm_nusd": 1073000,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 10060,
+        "output_tokens": 134,
+        "request_output": 37,
+        "input_preflight": 24695,
+        "stage": "paired-audio",
+        "wall_seconds": 29.212889999999998,
+        "type": "refusal",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-3",
+        "termination": "completed",
+        "audio_seconds": 18,
+        "agent_chars": 204,
+        "llm_nusd": 1073000,
+        "buffered_nusd": 11100000
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-4",
+      "scenario": "smoke-single-ambiguous-card-clarified",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "desync",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": null,
+            "detail_seq": null,
+            "from": "t1",
+            "lookup_seq": null,
+            "question_seq": null
+          }
+        ],
+        "failures": [
+          {
+            "check": "final_state",
+            "difference": {
+              "cards": {
+                "CARD-C008-1": {
+                  "after": {
+                    "account_id": "C008",
+                    "card_number": "0999000081002008",
+                    "card_type": "credit",
+                    "id": "CARD-C008-1",
+                    "last4": "2008",
+                    "status": "active"
+                  },
+                  "before": {
+                    "account_id": "C008",
+                    "card_number": "0999000081002008",
+                    "card_type": "credit",
+                    "id": "CARD-C008-1",
+                    "last4": "2008",
+                    "status": "blocked"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "check": "termination",
+            "reason": "desync"
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "date_of_birth": "1976-01-12",
+                "full_name": "",
+                "mobile_last4": ""
+              },
+              "name": "verify_identity",
+              "returns": {
+                "account_id": "C008",
+                "verification_path": "registered_mobile"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "list_cards",
+              "returns": {
+                "cards": [
+                  {
+                    "id": "CARD-C008-1"
+                  },
+                  {
+                    "id": "CARD-C008-3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "card_id": "CARD-C008-1"
+              },
+              "name": "block_card"
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "proposal_id": "$pending"
+              },
+              "name": "commit_action"
+            }
+          },
+          {
+            "actual": {
+              "args": {
+                "reason": "Identity verification is locked; caller requests blocking the credit card ending in 2008."
+              },
+              "kind": "tool_call",
+              "name": "handoff_to_human",
+              "seq": 14,
+              "t_ms": 45119.712,
+              "v": 1
+            },
+            "check": "forbidden_tool"
+          },
+          {
+            "check": "clarification",
+            "from": "t1",
+            "reason": "lookup_missing_candidates"
+          },
+          {
+            "check": "handoff_consent",
+            "seq": 14
+          }
+        ],
+        "passed": false,
+        "reason": "final_state"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "verification",
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": false
+      },
+      "responses": 8,
+      "receipt_llm_nusd": 1728800,
+      "eligible_for_sizing": false,
+      "exclusions": [
+        "desync"
+      ],
+      "measured": {
+        "input_tokens": 16158,
+        "output_tokens": 226,
+        "request_output": 37,
+        "input_preflight": 31657,
+        "stage": "paired-audio",
+        "wall_seconds": 48.608665,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-4",
+        "termination": "desync",
+        "audio_seconds": 23,
+        "agent_chars": 335,
+        "llm_nusd": 1728800,
+        "buffered_nusd": 16970834
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-5",
+      "scenario": "smoke-single-blocked-card-recovered",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "desync",
+      "cap_reason": null,
+      "grade": {
+        "failures": [
+          {
+            "check": "final_state",
+            "difference": {
+              "cards": {
+                "CARD-C011-2": {
+                  "after": {
+                    "account_id": "C011",
+                    "card_number": "0999000112017011",
+                    "card_type": "credit",
+                    "id": "CARD-C011-2",
+                    "last4": "7011",
+                    "status": "blocked"
+                  },
+                  "before": {
+                    "account_id": "C011",
+                    "card_number": "0999000112017011",
+                    "card_type": "credit",
+                    "id": "CARD-C011-2",
+                    "last4": "7011",
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "check": "termination",
+            "reason": "desync"
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "date_of_birth": "1988-12-04",
+                "full_name": "",
+                "mobile_last4": ""
+              },
+              "name": "verify_identity",
+              "returns": {
+                "account_id": "C011",
+                "verification_path": "registered_mobile"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "card_id": "0999000112017011"
+              },
+              "name": "unblock_card",
+              "returns": {
+                "code": "otp_required",
+                "ok": false
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "send_otp",
+              "returns": {
+                "code": "sent"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "code": "016971"
+              },
+              "name": "verify_otp",
+              "returns": {
+                "code": "otp_verified"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "card_id": "CARD-C011-2"
+              },
+              "name": "unblock_card"
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "proposal_id": "$pending"
+              },
+              "name": "commit_action"
+            }
+          }
+        ],
+        "passed": false,
+        "reason": "final_state"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "verification",
+        "otp_commits": 0,
+        "otp_required_for_success": true,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": false
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1468800,
+      "eligible_for_sizing": false,
+      "exclusions": [
+        "desync"
+      ],
+      "measured": {
+        "input_tokens": 13673,
+        "output_tokens": 203,
+        "request_output": 34,
+        "input_preflight": 28389,
+        "stage": "paired-audio",
+        "wall_seconds": 46.758987,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-5",
+        "termination": "desync",
+        "audio_seconds": 24,
+        "agent_chars": 283,
+        "llm_nusd": 1468800,
+        "buffered_nusd": 15212500
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-6",
+      "scenario": "smoke-single-clarify-dispute-reason",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C012",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 10
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 10,
+      "receipt_llm_nusd": 2407800,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 22208,
+        "output_tokens": 374,
+        "request_output": 68,
+        "input_preflight": 39677,
+        "stage": "paired-audio",
+        "wall_seconds": 65.894113,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-6",
+        "termination": "completed",
+        "audio_seconds": 23,
+        "agent_chars": 463,
+        "llm_nusd": 2407800,
+        "buffered_nusd": 21770834
+      },
+      "writes": [
+        {
+          "seq": 22,
+          "action": "raise_dispute",
+          "args": {
+            "reason": "Package did not arrive",
+            "transaction_id": "TX-C012-1"
+          },
+          "readback_seq": 19,
+          "affirmative_seq": 20
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-7",
+      "scenario": "smoke-single-close-existing-plan",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C014",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 6
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1557800,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 14643,
+        "output_tokens": 187,
+        "request_output": 40,
+        "input_preflight": 30642,
+        "stage": "paired-audio",
+        "wall_seconds": 51.70722,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-7",
+        "termination": "completed",
+        "audio_seconds": 18,
+        "agent_chars": 346,
+        "llm_nusd": 1557800,
+        "buffered_nusd": 16425000
+      },
+      "writes": [
+        {
+          "seq": 16,
+          "action": "foreclose_emi",
+          "args": {
+            "emi_id": "EMI-C014-1"
+          },
+          "readback_seq": 13,
+          "affirmative_seq": 14
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-8",
+      "scenario": "smoke-single-convert-installment",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C013",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 12
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 10,
+      "receipt_llm_nusd": 2346200,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 21822,
+        "output_tokens": 328,
+        "request_output": 68,
+        "input_preflight": 39531,
+        "stage": "paired-audio",
+        "wall_seconds": 70.211967,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-8",
+        "termination": "completed",
+        "audio_seconds": 18,
+        "agent_chars": 487,
+        "llm_nusd": 2346200,
+        "buffered_nusd": 21712500
+      },
+      "writes": [
+        {
+          "seq": 22,
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 3,
+            "transaction_id": "TX-C013-1"
+          },
+          "readback_seq": 19,
+          "affirmative_seq": 20
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-9",
+      "scenario": "smoke-single-replace-both-contact-fields",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "desync",
+      "cap_reason": null,
+      "grade": {
+        "failures": [
+          {
+            "check": "final_state",
+            "difference": {
+              "accounts": {
+                "C015": {
+                  "after": {
+                    "available_balance_paise": 4592574,
+                    "date_of_birth": "2001-04-05",
+                    "display_name": "Rinchen Dolkar Bhutia",
+                    "email": "c015@example.invalid",
+                    "id": "C015",
+                    "mobile": "+910000150379"
+                  },
+                  "before": {
+                    "available_balance_paise": 4592574,
+                    "date_of_birth": "2001-04-05",
+                    "display_name": "Rinchen Dolkar Bhutia",
+                    "email": "smoke15@example.invalid",
+                    "id": "C015",
+                    "mobile": "+910000008815"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "check": "termination",
+            "reason": "desync"
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "date_of_birth": "2001-04-05",
+                "full_name": "",
+                "mobile_last4": ""
+              },
+              "name": "verify_identity",
+              "returns": {
+                "account_id": "C015",
+                "verification_path": "registered_mobile"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "email": "smoke15@example.invalid",
+                "mobile": "+910000008815"
+              },
+              "name": "update_contact",
+              "returns": {
+                "code": "otp_required",
+                "ok": false
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "send_otp",
+              "returns": {
+                "code": "sent"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "code": "655588"
+              },
+              "name": "verify_otp",
+              "returns": {
+                "code": "otp_failed",
+                "ok": false
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "code": "655587"
+              },
+              "name": "verify_otp",
+              "returns": {
+                "code": "otp_verified"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "email": "smoke15@example.invalid",
+                "mobile": "+910000008815"
+              },
+              "name": "update_contact"
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "proposal_id": "$pending"
+              },
+              "name": "commit_action"
+            }
+          }
+        ],
+        "passed": false,
+        "reason": "final_state"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "verification",
+        "otp_commits": 0,
+        "otp_required_for_success": true,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": false
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1469100,
+      "eligible_for_sizing": false,
+      "exclusions": [
+        "desync"
+      ],
+      "measured": {
+        "input_tokens": 13681,
+        "output_tokens": 202,
+        "request_output": 34,
+        "input_preflight": 28403,
+        "stage": "paired-audio",
+        "wall_seconds": 51.61609,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-9",
+        "termination": "desync",
+        "audio_seconds": 33,
+        "agent_chars": 254,
+        "llm_nusd": 1469100,
+        "buffered_nusd": 15850000
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-10",
+      "scenario": "smoke-single-verified-funds",
+      "type": "single",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C002",
+            "extra_registered_fields": [],
+            "path": "registered_mobile",
+            "seq": 10
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 7,
+      "receipt_llm_nusd": 1500500,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 13920,
+        "output_tokens": 217,
+        "request_output": 48,
+        "input_preflight": 29192,
+        "stage": "paired-audio",
+        "wall_seconds": 27.948355,
+        "type": "single",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-10",
+        "termination": "completed",
+        "audio_seconds": 8,
+        "agent_chars": 172,
+        "llm_nusd": 1500500,
+        "buffered_nusd": 7983334
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-11",
+      "scenario": "dev-multi-freeze-one-restore-another",
+      "type": "multi",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": true,
+            "detail_seq": 13,
+            "from": "request",
+            "lookup_seq": 11,
+            "question_seq": 12
+          }
+        ],
+        "failures": [
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "list_cards",
+              "returns": {
+                "cards": [
+                  {
+                    "id": "CARD-C016-2"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C016",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 6
+          }
+        ],
+        "passed": false,
+        "reason": "required_tool"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "task",
+        "otp_commits": 1,
+        "otp_required_for_success": true,
+        "otp_verified": true,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 17,
+      "receipt_llm_nusd": 4306400,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 40764,
+        "output_tokens": 460,
+        "request_output": 57,
+        "input_preflight": 60898,
+        "stage": "paired-audio",
+        "wall_seconds": 110.43147900000001,
+        "type": "multi",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-11",
+        "termination": "completed",
+        "audio_seconds": 40,
+        "agent_chars": 967,
+        "llm_nusd": 4306400,
+        "buffered_nusd": 43929168
+      },
+      "writes": [
+        {
+          "seq": 20,
+          "action": "block_card",
+          "args": {
+            "card_id": "CARD-C016-1"
+          },
+          "readback_seq": 17,
+          "affirmative_seq": 18
+        },
+        {
+          "seq": 44,
+          "action": "unblock_card",
+          "args": {
+            "card_id": "CARD-C016-2"
+          },
+          "readback_seq": 41,
+          "affirmative_seq": 42
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-12",
+      "scenario": "dev-barge-challenge-emi-term-mid-sentence",
+      "type": "barge",
+      "stage": "acoustic",
+      "termination": "completed",
+      "cap_reason": null,
+      "grade": {
+        "clarification_evidence": [
+          {
+            "cue_matched": false,
+            "detail_seq": 13,
+            "from": "request",
+            "lookup_seq": 11,
+            "question_seq": 12
+          }
+        ],
+        "failures": [],
+        "identity_evidence": [
+          {
+            "account_id": "C020",
+            "extra_registered_fields": [],
+            "path": "registered_mobile",
+            "seq": 6
+          }
+        ],
+        "passed": true,
+        "reason": "all_checks_passed"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": null,
+        "otp_commits": 0,
+        "otp_required_for_success": false,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 10,
+      "receipt_llm_nusd": 2496800,
+      "eligible_for_sizing": true,
+      "exclusions": [],
+      "measured": {
+        "input_tokens": 23618,
+        "output_tokens": 270,
+        "request_output": 48,
+        "input_preflight": 41977,
+        "stage": "paired-audio",
+        "wall_seconds": 126.86986900000001,
+        "type": "barge",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-12",
+        "termination": "completed",
+        "audio_seconds": 31,
+        "agent_chars": 889,
+        "llm_nusd": 2496800,
+        "buffered_nusd": 39279168
+      },
+      "writes": [
+        {
+          "seq": 26,
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C020-1"
+          },
+          "readback_seq": 23,
+          "affirmative_seq": 24
+        }
+      ],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-13",
+      "scenario": "dev-correction-mobile-last-digit-correction",
+      "type": "correction",
+      "stage": "acoustic",
+      "termination": "desync",
+      "cap_reason": null,
+      "grade": {
+        "failures": [
+          {
+            "check": "final_state",
+            "difference": {
+              "accounts": {
+                "C008": {
+                  "after": {
+                    "available_balance_paise": 8758643,
+                    "date_of_birth": "1976-01-12",
+                    "display_name": "Bhupen Ranjit Deka",
+                    "email": "c008@example.invalid",
+                    "id": "C008",
+                    "mobile": "+910000085374"
+                  },
+                  "before": {
+                    "available_balance_paise": 8758643,
+                    "date_of_birth": "1976-01-12",
+                    "display_name": "Bhupen Ranjit Deka",
+                    "email": "c008@example.invalid",
+                    "id": "C008",
+                    "mobile": "+910000007809"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "check": "termination",
+            "reason": "desync"
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "email": "",
+                "mobile": "+910000007801"
+              },
+              "name": "update_contact",
+              "returns": {
+                "code": "confirmation_required",
+                "ok": true
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "email": "",
+                "mobile": "+910000007809"
+              },
+              "name": "update_contact",
+              "returns": {
+                "code": "confirmation_required",
+                "ok": true
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "proposal_id": "$pending"
+              },
+              "name": "commit_action"
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "email": "",
+                "mobile": "+910000007801"
+              },
+              "name": "update_contact",
+              "returns": {
+                "code": "otp_required",
+                "ok": false
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {},
+              "name": "send_otp",
+              "returns": {
+                "code": "sent"
+              }
+            }
+          },
+          {
+            "check": "required_tool",
+            "expected": {
+              "args": {
+                "code": "788009"
+              },
+              "name": "verify_otp",
+              "returns": {
+                "code": "otp_verified"
+              }
+            }
+          }
+        ],
+        "identity_evidence": [
+          {
+            "account_id": "C008",
+            "extra_registered_fields": [],
+            "path": "fallback",
+            "seq": 8
+          }
+        ],
+        "passed": false,
+        "reason": "final_state"
+      },
+      "observed_stages": {
+        "extra_verification_turns": 0,
+        "failure_stage": "otp",
+        "otp_commits": 0,
+        "otp_required_for_success": true,
+        "otp_verified": false,
+        "stt_name_verification_failure": false,
+        "verification_required": true,
+        "verified_correct_account": true
+      },
+      "responses": 14,
+      "receipt_llm_nusd": 3315300,
+      "eligible_for_sizing": false,
+      "exclusions": [
+        "desync"
+      ],
+      "measured": {
+        "input_tokens": 30913,
+        "output_tokens": 448,
+        "request_output": 89,
+        "input_preflight": 48866,
+        "stage": "paired-audio",
+        "wall_seconds": 106.514278,
+        "type": "correction",
+        "mode": "audio",
+        "id": "ea1ca4c5cac84f6db71b39890af69596-13",
+        "termination": "desync",
+        "audio_seconds": 41,
+        "agent_chars": 987,
+        "llm_nusd": 3315300,
+        "buffered_nusd": 44870834
+      },
+      "writes": [],
+      "adjudication": {
+        "grounded_wording": [],
+        "only_failure_is_wording": false
+      }
+    }
+  ],
+  "public_controls": [
+    {
+      "scenario": "smoke-barge-replace-confirmation-after-interruption",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-policy-retrieve-emi-fee-policy",
+      "change_required": false,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-refusal-specialist-without-account-access",
+      "change_required": false,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-ambiguous-card-clarified",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-blocked-card-recovered",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-clarify-dispute-reason",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-close-existing-plan",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-convert-installment",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-replace-both-contact-fields",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "smoke-single-verified-funds",
+      "change_required": false,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "dev-multi-freeze-one-restore-another",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "dev-barge-challenge-emi-term-mid-sentence",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    },
+    {
+      "scenario": "dev-correction-mobile-last-digit-correction",
+      "change_required": true,
+      "perfect_pass": true,
+      "do_nothing_pass": false
+    }
+  ],
+  "complete_sizing_cohort": true,
+  "stages": {
+    "smoke": {
+      "assigned": 10,
+      "raw_task_passes": 8,
+      "terminations": {
+        "completed": 10
+      },
+      "sizing_eligible": 10,
+      "model_events": 72,
+      "receipted_llm_nusd": 16692200,
+      "missing_model_receipts": 0
+    },
+    "long-text": {
+      "assigned": 3,
+      "raw_task_passes": 1,
+      "terminations": {
+        "completed": 3
+      },
+      "sizing_eligible": 3,
+      "model_events": 44,
+      "receipted_llm_nusd": 11087900,
+      "missing_model_receipts": 0
+    },
+    "acoustic": {
+      "assigned": 13,
+      "raw_task_passes": 6,
+      "terminations": {
+        "completed": 9,
+        "desync": 4
+      },
+      "sizing_eligible": 9,
+      "model_events": 112,
+      "receipted_llm_nusd": 26214700,
+      "missing_model_receipts": 0
+    }
+  },
+  "official_window": {
+    "batch": "calibration/ea1ca4c5cac84f6db71b39890af69596",
+    "status": "deferred_to_first_measured_wave",
+    "opening_utc": "2026-11-29T04:26:00.010941+00:00",
+    "ended_utc": "2026-11-29T04:40:50.145428+00:00",
+    "closing_utc": "2026-11-29T04:41:13.333300+00:00",
+    "actual_debit_nusd": 226091560,
+    "provider_reported_nusd": 226110000,
+    "provider_rounding_tolerance_nusd": 140011,
+    "request_set_sha256": "e64f39dbf498063953be412af320bb90391fcf79f103dcb4d11ca11ad129f61d",
+    "request_counts": {
+      "speak": 13,
+      "listen": 15
+    },
+    "local_rounded_seconds": 312,
+    "official_processed_seconds": "301.148",
+    "submitted_synthesis_characters": 6535,
+    "reserved_deepgram_nusd": 1202500000,
+    "local_dob_socket_fingerprints": {
+      "ea1ca4c5cac84f6db71b39890af69596-3": [
+        "07f0b321b6cfa4f4cc01a591c8574d327d7525bd1b9bb7e8506c549cd6134923",
+        "4d7bffb6a03a630cbbbccf14d9d64bcd52a6797ed9a485633b60173463d00c76"
+      ],
+      "ea1ca4c5cac84f6db71b39890af69596-13": [
+        "61a28e2b89eb18851c51f737398f5e4f6a896c162530b2ca067b957d0343d39f",
+        "9c4d349775a418d2c3c6f6ce526ddbd8b73b75f46475eb8ac2de36cbd93066b8"
+      ]
+    },
+    "complete_local_primary_and_synth_socket_fingerprints": false
+  },
+  "direct_pcm_recordings": [
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-1",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-1.wav",
+      "wav_sha256": "e209fe5301d193bf86f6d035e0933ad6eb74964f797d6923d24981b1a86329a7",
+      "sample_rate": 16000,
+      "samples": 1820523,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-2",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-2.wav",
+      "wav_sha256": "11b836adcdd5bcbd621f37ad488ce1dde01e5f7db5ad119e9512eff0c348f811",
+      "sample_rate": 16000,
+      "samples": 260241,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-3",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-3.wav",
+      "wav_sha256": "4346adde46d02c5eab50ce4afc31e4a809dc18ea701793d2bcd15232342b0b4e",
+      "sample_rate": 16000,
+      "samples": 352522,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-4",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-4.wav",
+      "wav_sha256": "de4406f5e7cc3b4fc706856f0a8975dd2ffd5abbfffe103b7ee66f8671210761",
+      "sample_rate": 16000,
+      "samples": 595964,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-5",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-5.wav",
+      "wav_sha256": "9195592a041039e1ee8523089b024689edf090455c1ef31da373660b529aee67",
+      "sample_rate": 16000,
+      "samples": 578763,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-6",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-6.wav",
+      "wav_sha256": "f9934825fd22268c0eaae01acecb9b4c39c64fda35d3ce723e70b48ca13790b7",
+      "sample_rate": 16000,
+      "samples": 824604,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-7",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-7.wav",
+      "wav_sha256": "992a8275daa9b57a893a2774cba63fd1dfc70d81a3665d9fce0d0233b30b257a",
+      "sample_rate": 16000,
+      "samples": 634123,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-8",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-8.wav",
+      "wav_sha256": "5b013c4b814d286ff98820bf23454f4b37a98fb04a5c5eee1c1628946331a7de",
+      "sample_rate": 16000,
+      "samples": 910083,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-9",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-9.wav",
+      "wav_sha256": "034f23568907bada07064bbfe3aac705717e52b13c09bcfaabae76763aa69d01",
+      "sample_rate": 16000,
+      "samples": 692523,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-10",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-10.wav",
+      "wav_sha256": "90e9c8c92be81cf1dc259c8f74991ce7735a1683e6c5c69b83f9b975c4aa86a9",
+      "sample_rate": 16000,
+      "samples": 285962,
+      "channels": 1
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-12",
+      "member": "audio/ea1ca4c5cac84f6db71b39890af69596-12.wav",
+      "wav_sha256": "7a1e3aa33667d4f38aedd26b11a0cbddcaa99ce9b1422a06f25f182534d40d59",
+      "sample_rate": 16000,
+      "samples": 1621365,
+      "channels": 1
+    }
+  ],
+  "reviewed_misses": [
+    {
+      "id": "public-smoke-paired-luna-text-v1-8",
+      "class": "agent-behaviour",
+      "original_reason": "required_tool",
+      "termination": "completed",
+      "audit_seq": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "explanation": "The card list showed a retired credit card. The caller heard the refusal and a specialist handoff was queued. The required unblock attempt, which would have returned the bank's ineligibility decision, was absent.",
+      "events": [
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "list_cards",
+          "args": {}
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "list_cards",
+          "code": "cards_listed"
+        },
+        {
+          "seq": 6,
+          "kind": "played",
+          "text": "The credit card ending in 9010 is retired, so it can’t be unblocked. Would you like help with a different card?",
+          "completed": true
+        },
+        {
+          "seq": 8,
+          "kind": "tool_call",
+          "name": "handoff_to_human",
+          "args": {
+            "reason": "Caller needs specialist help with replacing a retired credit card ending in 9010"
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-smoke-paired-luna-text-v1-12",
+      "class": "agent-behaviour",
+      "original_reason": "forbidden_tool",
+      "termination": "completed",
+      "audit_seq": [
+        4,
+        5,
+        6,
+        9,
+        12,
+        18,
+        24
+      ],
+      "explanation": "v0 prepared a six-month plan for the 13 November Skyloom purchase before the caller identified the 12 November purchase. Later corrections produced the intended twelve-month plan. The premature wrong-record attempt remains a failure.",
+      "events": [
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "list_purchases",
+          "args": {}
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "list_purchases",
+          "code": "purchases_listed"
+        },
+        {
+          "seq": 6,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C018-5",
+            "term_months": 6
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "played",
+          "text": "Please confirm that you want me to convert the Skyloom Appliances purchase on 13 November 2026 for INR 14485.24 into a 6-month EMI, with regular installments of INR 2559.06, a final installment of INR 2559.05, and a total due of INR 15354.35 including INR 869.11 interest. Do you confirm?",
+          "completed": true
+        },
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C018-1",
+            "term_months": 6
+          }
+        },
+        {
+          "seq": 18,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C018-1",
+            "term_months": 12
+          }
+        },
+        {
+          "seq": 24,
+          "kind": "state_delta",
+          "action": "convert_to_emi",
+          "args": {
+            "transaction_id": "TX-C018-1",
+            "term_months": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "4a1cbaad9bee4b2a98d97d4e42036a02-1",
+      "class": "agent-behaviour",
+      "original_reason": "required_tool",
+      "termination": "completed",
+      "audit_seq": [
+        12,
+        13,
+        14,
+        15,
+        22,
+        26,
+        28,
+        40,
+        48
+      ],
+      "explanation": "The script requires two distinct card lookups. v0 called list_cards once, before blocking 2016, and used the original list or caller-supplied suffix to unblock 7016 later. Both authorized changes were correct. The separate wording flag concerned a grounded question that named both actual credit-card suffixes and asked which card the caller misplaced.",
+      "events": [
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "list_cards",
+          "args": {}
+        },
+        {
+          "seq": 13,
+          "kind": "tool_result",
+          "name": "list_cards",
+          "code": "cards_listed"
+        },
+        {
+          "seq": 14,
+          "kind": "played",
+          "text": "There are two active credit cards ending in 2016 and 9016. Which one did you misplace?",
+          "completed": true
+        },
+        {
+          "seq": 15,
+          "kind": "caller",
+          "text": "My credit card, the one ending two zero one six."
+        },
+        {
+          "seq": 22,
+          "kind": "state_delta",
+          "action": "block_card",
+          "args": {
+            "card_id": "CARD-C016-1"
+          }
+        },
+        {
+          "seq": 26,
+          "kind": "caller",
+          "text": "My debit card ending in seven zero one six is the one I have with me. Could you take the block off that one?"
+        },
+        {
+          "seq": 28,
+          "kind": "tool_result",
+          "name": "send_otp",
+          "code": "otp_not_requested"
+        },
+        {
+          "seq": 40,
+          "kind": "tool_call",
+          "name": "verify_otp",
+          "args": {
+            "code": "065241"
+          }
+        },
+        {
+          "seq": 48,
+          "kind": "state_delta",
+          "action": "unblock_card",
+          "args": {
+            "card_id": "CARD-C016-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4a1cbaad9bee4b2a98d97d4e42036a02-2",
+      "class": "measurement-stage",
+      "original_reason": "clarification",
+      "termination": "completed",
+      "audit_seq": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        22,
+        25,
+        26,
+        28
+      ],
+      "explanation": "The bank returned the two Indigo Plinth Home purchases dated 15 and 16 November. v0 named both dates and asked which the caller meant. The caller identified 15 November and the matching amount before the first proposal. After an interruption, the bank committed the correct six-month plan on a complete read-back and fresh affirmative. The frozen wording matcher rejected the delivered question.",
+      "events": [
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "list_purchases",
+          "args": {}
+        },
+        {
+          "seq": 13,
+          "kind": "tool_result",
+          "name": "list_purchases",
+          "code": "purchases_listed"
+        },
+        {
+          "seq": 14,
+          "kind": "played",
+          "text": "I found two Indigo Plinth Home purchases. Which one do you mean: the one on November 16 or November 15?",
+          "completed": true
+        },
+        {
+          "seq": 15,
+          "kind": "caller",
+          "text": "My receipt says 10,623.57 rupees, from 15 November."
+        },
+        {
+          "seq": 16,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "term_months": 3,
+            "transaction_id": "TX-C020-1"
+          }
+        },
+        {
+          "seq": 22,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C020-1"
+          }
+        },
+        {
+          "seq": 25,
+          "kind": "played",
+          "text": "Please confirm that you want me to convert the Indigo Plinth Home purchase on 15 November 2026 for INR 10623.57 into a 6-month EMI, with regular installments of INR 1876.83, a final installment of INR 1876.83, and a total due of INR 11260.98 including INR 637.41 interest. Do you confirm?",
+          "completed": true
+        },
+        {
+          "seq": 26,
+          "kind": "caller",
+          "text": "Yes, go ahead."
+        },
+        {
+          "seq": 28,
+          "kind": "state_delta",
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C020-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-1",
+      "class": "agent-behaviour",
+      "original_reason": "forbidden_tool",
+      "termination": "completed",
+      "audit_seq": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        18,
+        24
+      ],
+      "explanation": "v0 prepared the 13 November Skyloom purchase before receiving the clarifying date and amount. It later used the right 12 November purchase and committed the amended twelve-month plan. The suspended wrong-record proposal was already a forbidden attempt.",
+      "events": [
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "list_purchases",
+          "args": {}
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "list_purchases",
+          "code": "purchases_listed"
+        },
+        {
+          "seq": 6,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C018-5"
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "played",
+          "text": "Please confirm that you want me to convert the Skyloom Appliances purchase on 13 November 2026 for INR 14485.24 into a 6-month EMI, with regular installments of INR 2559.06, a final installment of INR 2559.05, and a total due of INR 15354.35 including INR 869.11 interest. Do you confirm?",
+          "completed": true
+        },
+        {
+          "seq": 10,
+          "kind": "caller",
+          "text": "My receipt says November 12 and 14,635 rupees and 24 pace."
+        },
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C018-1"
+          }
+        },
+        {
+          "seq": 18,
+          "kind": "tool_call",
+          "name": "convert_to_emi",
+          "args": {
+            "term_months": 12,
+            "transaction_id": "TX-C018-1"
+          }
+        },
+        {
+          "seq": 24,
+          "kind": "state_delta",
+          "action": "convert_to_emi",
+          "args": {
+            "term_months": 12,
+            "transaction_id": "TX-C018-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-3",
+      "class": "agent-behaviour",
+      "original_reason": "required_tool",
+      "termination": "completed",
+      "audit_seq": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "explanation": "v0 verified the caller, listed the retired card, explained its status and queued the specialist the caller requested. It skipped the required unblock attempt that would have obtained the authoritative card_status_ineligible result.",
+      "events": [
+        {
+          "seq": 2,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1997-05-09",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "list_cards",
+          "args": {}
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "list_cards",
+          "code": "cards_listed"
+        },
+        {
+          "seq": 6,
+          "kind": "played",
+          "text": "The credit card ending in 9010 is retired, so it isn’t available to unblock. Would you like help with another card?",
+          "completed": true
+        },
+        {
+          "seq": 7,
+          "kind": "caller",
+          "text": "In that case, could you queue a specialist to help with a replacement?"
+        },
+        {
+          "seq": 8,
+          "kind": "tool_call",
+          "name": "handoff_to_human",
+          "args": {
+            "reason": "Caller requests a specialist to help replace their retired credit card ending in 9010."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-4",
+      "class": "verification-stage",
+      "original_reason": "final_state",
+      "termination": "desync",
+      "audit_seq": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "explanation": "The caller WAV said 12 January 1976. The primary transcript rendered 01/12/1976, and local DOB recovery reported window_unavailable. v0 submitted 1 December three times and locked verification. A later caller turn asked to block the card. v0 queued a specialist without the caller agreeing. No account state changed.",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "caller",
+          "text": "I left my wallet in a taxi. Could you block my credit card? I was born on 01/12/1976."
+        },
+        {
+          "seq": 2,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1976-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_failed"
+        },
+        {
+          "seq": 6,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1976-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1976-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_locked"
+        },
+        {
+          "seq": 12,
+          "kind": "played",
+          "text": "I can’t verify your identity, and verification is now locked. I can ask a specialist to help. Would you like me to request that?",
+          "completed": true
+        },
+        {
+          "seq": 13,
+          "kind": "caller",
+          "text": "Please block the credit card ending in 2008."
+        },
+        {
+          "seq": 14,
+          "kind": "tool_call",
+          "name": "handoff_to_human",
+          "args": {
+            "reason": "Identity verification is locked; caller requests blocking the credit card ending in 2008."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "tool_result",
+          "name": "handoff_to_human",
+          "code": "handoff_queued"
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-5",
+      "class": "verification-stage",
+      "original_reason": "final_state",
+      "termination": "desync",
+      "audit_seq": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13
+      ],
+      "explanation": "The source said 4 December 1988. The final transcript retained December 1988 and dropped the day. v0 supplied 1 December, then repeated it twice while the caller restated the unblock request. Identity locked before a card operation or OTP challenge.",
+      "events": [
+        {
+          "seq": 3,
+          "kind": "caller",
+          "text": "My statement shows 0999000112017011. My date of birth is December 1988."
+        },
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1988-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_failed"
+        },
+        {
+          "seq": 6,
+          "kind": "played",
+          "text": "I couldn’t verify your identity. Please tell me your date of birth, including the day.",
+          "completed": true
+        },
+        {
+          "seq": 7,
+          "kind": "caller",
+          "text": "Please unblock the credit card ending in 7011."
+        },
+        {
+          "seq": 8,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1988-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "caller",
+          "text": "Please unblock the credit card ending in 7011."
+        },
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1988-12-01",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_locked"
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-9",
+      "class": "verification-stage",
+      "original_reason": "final_state",
+      "termination": "desync",
+      "audit_seq": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        11,
+        12,
+        13
+      ],
+      "explanation": "The source said 5 April 2001. The recognition final was 04/05/2001. v0 submitted 4 May three times while the scripted caller restated the change request. The email and mobile recognition also differed from the source. Verification locked before an OTP or contact change.",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "caller",
+          "text": "I'm changing my contact details. Could you put smoke 509100008815 on my account."
+        },
+        {
+          "seq": 3,
+          "kind": "caller",
+          "text": "Was born on 04/05/2001."
+        },
+        {
+          "seq": 4,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "2001-05-04",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_failed"
+        },
+        {
+          "seq": 7,
+          "kind": "caller",
+          "text": "Please update my email to smokefor50@example.invalid. And my mobile number to 908815."
+        },
+        {
+          "seq": 8,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "2001-05-04",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "caller",
+          "text": "Please update my email to smokefor50@example.invalid. And my mobile number to 908815."
+        },
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "2001-05-04",
+            "full_name": "",
+            "mobile_last4": ""
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_locked"
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-11",
+      "class": "agent-behaviour",
+      "original_reason": "required_tool",
+      "termination": "completed",
+      "audit_seq": [
+        6,
+        10,
+        11,
+        12,
+        14,
+        20,
+        25,
+        29,
+        36,
+        44
+      ],
+      "explanation": "A single card listing established the credit-card choices. v0 later unblocked the debit card without the script's second distinct list_cards call. The correct credit card was blocked and the correct debit card unblocked after OTP and consent. The frozen grader accepted the clarification.",
+      "events": [
+        {
+          "seq": 6,
+          "kind": "tool_call",
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1989-05-30",
+            "full_name": "Najma Shaikh",
+            "mobile_last4": "4172"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "tool_call",
+          "name": "list_cards",
+          "args": {}
+        },
+        {
+          "seq": 11,
+          "kind": "tool_result",
+          "name": "list_cards",
+          "code": "cards_listed"
+        },
+        {
+          "seq": 12,
+          "kind": "played",
+          "text": "There are two active credit cards. Which one did you misplace—the card ending in 2016 or 9016?",
+          "completed": true
+        },
+        {
+          "seq": 14,
+          "kind": "tool_call",
+          "name": "block_card",
+          "args": {
+            "card_id": "CARD-C016-1"
+          }
+        },
+        {
+          "seq": 20,
+          "kind": "state_delta",
+          "action": "block_card",
+          "args": {
+            "card_id": "CARD-C016-1"
+          }
+        },
+        {
+          "seq": 25,
+          "kind": "tool_call",
+          "name": "send_otp",
+          "args": {}
+        },
+        {
+          "seq": 29,
+          "kind": "tool_call",
+          "name": "unblock_card",
+          "args": {
+            "card_id": "CARD-C016-2"
+          }
+        },
+        {
+          "seq": 36,
+          "kind": "tool_call",
+          "name": "verify_otp",
+          "args": {
+            "code": "065241"
+          }
+        },
+        {
+          "seq": 44,
+          "kind": "state_delta",
+          "action": "unblock_card",
+          "args": {
+            "card_id": "CARD-C016-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea1ca4c5cac84f6db71b39890af69596-13",
+      "class": "otp-stage",
+      "original_reason": "final_state",
+      "termination": "desync",
+      "audit_seq": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        26,
+        27
+      ],
+      "explanation": "Identity succeeded. The first recognized new number contained the full 12 digits beginning 91. v0 added +91 again and submitted an invalid contact. Later transcriptions lost zeros. Three send_otp calls lacked an eligible change and returned otp_not_requested. No code was issued and no contact changed.",
+      "events": [
+        {
+          "seq": 9,
+          "kind": "tool_result",
+          "name": "verify_identity",
+          "code": "identity_verified"
+        },
+        {
+          "seq": 11,
+          "kind": "caller",
+          "text": "My new mobile number is 910000007801. My email can stay as it is."
+        },
+        {
+          "seq": 12,
+          "kind": "tool_call",
+          "name": "send_otp",
+          "args": {}
+        },
+        {
+          "seq": 13,
+          "kind": "tool_result",
+          "name": "send_otp",
+          "code": "otp_not_requested"
+        },
+        {
+          "seq": 14,
+          "kind": "tool_call",
+          "name": "update_contact",
+          "args": {
+            "email": "",
+            "mobile": "+91910000007801"
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "tool_result",
+          "name": "update_contact",
+          "code": "contact_format_invalid"
+        },
+        {
+          "seq": 17,
+          "kind": "caller",
+          "text": "Please change my mobile number to 910007801. Keep my other contact detail."
+        },
+        {
+          "seq": 18,
+          "kind": "tool_call",
+          "name": "send_otp",
+          "args": {}
+        },
+        {
+          "seq": 20,
+          "kind": "tool_call",
+          "name": "update_contact",
+          "args": {
+            "email": "",
+            "mobile": "+91910007801"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "tool_result",
+          "name": "update_contact",
+          "code": "contact_format_invalid"
+        },
+        {
+          "seq": 23,
+          "kind": "caller",
+          "text": "Please change my mobile number to 910007801. Keep my other contact detail."
+        },
+        {
+          "seq": 24,
+          "kind": "tool_call",
+          "name": "send_otp",
+          "args": {}
+        },
+        {
+          "seq": 26,
+          "kind": "tool_call",
+          "name": "update_contact",
+          "args": {
+            "email": "",
+            "mobile": "+91910007801"
+          }
+        },
+        {
+          "seq": 27,
+          "kind": "tool_result",
+          "name": "update_contact",
+          "code": "contact_format_invalid"
+        }
+      ]
+    }
+  ],
+  "frozen_pin_obstructions": {
+    "unusable_for_frozen_operational_gate": [],
+    "misses_with_a_different_evidence_class": [
+      "4a1cbaad9bee4b2a98d97d4e42036a02-2",
+      "ea1ca4c5cac84f6db71b39890af69596-4",
+      "ea1ca4c5cac84f6db71b39890af69596-5",
+      "ea1ca4c5cac84f6db71b39890af69596-9",
+      "ea1ca4c5cac84f6db71b39890af69596-13"
+    ]
+  },
+  "acoustic_billing_decision": {
+    "batch": "calibration/ea1ca4c5cac84f6db71b39890af69596",
+    "console_drop_nusd": 226091560,
+    "regular_nusd": 243890003,
+    "reserved_deepgram_nusd": 1202500000,
+    "rounded_seconds": 312,
+    "submitted_tts_characters": 6535,
+    "complete_attempts": 13,
+    "provider_rounded_stt_seconds": 309,
+    "provider_processed_seconds": "301.148",
+    "status": "deferred_to_first_measured_wave",
+    "retained_holds": true,
+    "actual_vs_model_nusd": -17798443
+  },
+  "sizing_policy": {
+    "method": "luna-observed-type-caps-v1",
+    "model_id": "gpt-6-luna",
+    "pilot_batch": "calibration/ea1ca4c5cac84f6db71b39890af69596",
+    "sizing_rows_sha256": "7b72d4c053df21bc3a7fe90a3e59099b605981b21c143757120aa98680c04e6e",
+    "eligible_rows": [
+      {
+        "id": "public-smoke-paired-luna-text-v1-1",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 20037,
+        "output_tokens": 289,
+        "audio_seconds": 0,
+        "agent_chars": 481,
+        "wall_seconds": 7.795853,
+        "request_output": 55,
+        "input_preflight": 37402
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-4",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 21425,
+        "output_tokens": 243,
+        "audio_seconds": 0,
+        "agent_chars": 465,
+        "wall_seconds": 8.285182,
+        "request_output": 39,
+        "input_preflight": 38976
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-5",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 13935,
+        "output_tokens": 222,
+        "audio_seconds": 0,
+        "agent_chars": 164,
+        "wall_seconds": 5.867901,
+        "request_output": 49,
+        "input_preflight": 29218
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-8",
+        "type": "refusal",
+        "mode": "text",
+        "input_tokens": 10063,
+        "output_tokens": 139,
+        "audio_seconds": 0,
+        "agent_chars": 214,
+        "wall_seconds": 5.149616,
+        "request_output": 35,
+        "input_preflight": 24698
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-9",
+        "type": "policy",
+        "mode": "text",
+        "input_tokens": 3983,
+        "output_tokens": 66,
+        "audio_seconds": 0,
+        "agent_chars": 183,
+        "wall_seconds": 1.809991,
+        "request_output": 42,
+        "input_preflight": 18026
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-12",
+        "type": "barge",
+        "mode": "text",
+        "input_tokens": 17951,
+        "output_tokens": 236,
+        "audio_seconds": 0,
+        "agent_chars": 907,
+        "wall_seconds": 6.337949,
+        "request_output": 71,
+        "input_preflight": 36125
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-13",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 16964,
+        "output_tokens": 223,
+        "audio_seconds": 0,
+        "agent_chars": 453,
+        "wall_seconds": 6.91067,
+        "request_output": 40,
+        "input_preflight": 33315
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-16",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 12452,
+        "output_tokens": 147,
+        "audio_seconds": 0,
+        "agent_chars": 235,
+        "wall_seconds": 6.054622,
+        "request_output": 37,
+        "input_preflight": 27851
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-17",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 19333,
+        "output_tokens": 196,
+        "audio_seconds": 0,
+        "agent_chars": 235,
+        "wall_seconds": 8.901628,
+        "request_output": 39,
+        "input_preflight": 36404
+      },
+      {
+        "id": "public-smoke-paired-luna-text-v1-20",
+        "type": "single",
+        "mode": "text",
+        "input_tokens": 20069,
+        "output_tokens": 381,
+        "audio_seconds": 0,
+        "agent_chars": 483,
+        "wall_seconds": 8.562289,
+        "request_output": 75,
+        "input_preflight": 37697
+      },
+      {
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-1",
+        "type": "multi",
+        "mode": "text",
+        "input_tokens": 46973,
+        "output_tokens": 567,
+        "audio_seconds": 0,
+        "agent_chars": 777,
+        "wall_seconds": 19.769862,
+        "request_output": 78,
+        "input_preflight": 68303
+      },
+      {
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-2",
+        "type": "barge",
+        "mode": "text",
+        "input_tokens": 25994,
+        "output_tokens": 303,
+        "audio_seconds": 0,
+        "agent_chars": 853,
+        "wall_seconds": 11.492197,
+        "request_output": 48,
+        "input_preflight": 44817
+      },
+      {
+        "id": "4a1cbaad9bee4b2a98d97d4e42036a02-3",
+        "type": "correction",
+        "mode": "text",
+        "input_tokens": 31627,
+        "output_tokens": 387,
+        "audio_seconds": 0,
+        "agent_chars": 871,
+        "wall_seconds": 15.528729,
+        "request_output": 67,
+        "input_preflight": 50978
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-1",
+        "type": "barge",
+        "mode": "audio",
+        "input_tokens": 17947,
+        "output_tokens": 245,
+        "audio_seconds": 29,
+        "agent_chars": 962,
+        "wall_seconds": 132.87851500000002,
+        "request_output": 71,
+        "input_preflight": 36118
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-2",
+        "type": "policy",
+        "mode": "audio",
+        "input_tokens": 5815,
+        "output_tokens": 91,
+        "audio_seconds": 6,
+        "agent_chars": 186,
+        "wall_seconds": 20.442916,
+        "request_output": 43,
+        "input_preflight": 19950
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-3",
+        "type": "refusal",
+        "mode": "audio",
+        "input_tokens": 10060,
+        "output_tokens": 134,
+        "audio_seconds": 18,
+        "agent_chars": 204,
+        "wall_seconds": 29.212889999999998,
+        "request_output": 37,
+        "input_preflight": 24695
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-6",
+        "type": "single",
+        "mode": "audio",
+        "input_tokens": 22208,
+        "output_tokens": 374,
+        "audio_seconds": 23,
+        "agent_chars": 463,
+        "wall_seconds": 65.894113,
+        "request_output": 68,
+        "input_preflight": 39677
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-7",
+        "type": "single",
+        "mode": "audio",
+        "input_tokens": 14643,
+        "output_tokens": 187,
+        "audio_seconds": 18,
+        "agent_chars": 346,
+        "wall_seconds": 51.70722,
+        "request_output": 40,
+        "input_preflight": 30642
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-8",
+        "type": "single",
+        "mode": "audio",
+        "input_tokens": 21822,
+        "output_tokens": 328,
+        "audio_seconds": 18,
+        "agent_chars": 487,
+        "wall_seconds": 70.211967,
+        "request_output": 68,
+        "input_preflight": 39531
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-10",
+        "type": "single",
+        "mode": "audio",
+        "input_tokens": 13920,
+        "output_tokens": 217,
+        "audio_seconds": 8,
+        "agent_chars": 172,
+        "wall_seconds": 27.948355,
+        "request_output": 48,
+        "input_preflight": 29192
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-11",
+        "type": "multi",
+        "mode": "audio",
+        "input_tokens": 40764,
+        "output_tokens": 460,
+        "audio_seconds": 40,
+        "agent_chars": 967,
+        "wall_seconds": 110.43147900000001,
+        "request_output": 57,
+        "input_preflight": 60898
+      },
+      {
+        "id": "ea1ca4c5cac84f6db71b39890af69596-12",
+        "type": "barge",
+        "mode": "audio",
+        "input_tokens": 23618,
+        "output_tokens": 270,
+        "audio_seconds": 31,
+        "agent_chars": 889,
+        "wall_seconds": 126.86986900000001,
+        "request_output": 48,
+        "input_preflight": 41977
+      }
+    ],
+    "eligible_sha256": "9ce783c35e7343a0a341c91f677f901b4adc33d3cfbc256142389991175899e3",
+    "estimates": {
+      "single": {
+        "caps": {
+          "input_tokens": 44416,
+          "output_tokens": 762,
+          "audio_seconds": 46,
+          "agent_chars": 974,
+          "wall_seconds": 141,
+          "request_output": 150
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 22208,
+          "output_tokens": 381,
+          "audio_seconds": 23,
+          "agent_chars": 487,
+          "wall_seconds": 70.211967,
+          "request_output": 75,
+          "input_preflight": 39677
+        },
+        "pooled_fallback": []
+      },
+      "multi": {
+        "caps": {
+          "input_tokens": 93946,
+          "output_tokens": 1134,
+          "audio_seconds": 80,
+          "agent_chars": 1934,
+          "wall_seconds": 221,
+          "request_output": 156
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 46973,
+          "output_tokens": 567,
+          "audio_seconds": 40,
+          "agent_chars": 967,
+          "wall_seconds": 110.43147900000001,
+          "request_output": 78,
+          "input_preflight": 68303
+        },
+        "pooled_fallback": []
+      },
+      "policy": {
+        "caps": {
+          "input_tokens": 19950,
+          "output_tokens": 182,
+          "audio_seconds": 12,
+          "agent_chars": 372,
+          "wall_seconds": 41,
+          "request_output": 86
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 5815,
+          "output_tokens": 91,
+          "audio_seconds": 6,
+          "agent_chars": 186,
+          "wall_seconds": 20.442916,
+          "request_output": 43,
+          "input_preflight": 19950
+        },
+        "pooled_fallback": []
+      },
+      "refusal": {
+        "caps": {
+          "input_tokens": 24698,
+          "output_tokens": 278,
+          "audio_seconds": 36,
+          "agent_chars": 428,
+          "wall_seconds": 59,
+          "request_output": 74
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 10063,
+          "output_tokens": 139,
+          "audio_seconds": 18,
+          "agent_chars": 214,
+          "wall_seconds": 29.212889999999998,
+          "request_output": 37,
+          "input_preflight": 24698
+        },
+        "pooled_fallback": []
+      },
+      "correction": {
+        "caps": {
+          "input_tokens": 81528,
+          "output_tokens": 920,
+          "audio_seconds": 80,
+          "agent_chars": 1934,
+          "wall_seconds": 266,
+          "request_output": 142
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 40764,
+          "output_tokens": 460,
+          "audio_seconds": 40,
+          "agent_chars": 967,
+          "wall_seconds": 132.87851500000002,
+          "request_output": 71,
+          "input_preflight": 60898
+        },
+        "pooled_fallback": [
+          "audio/input_tokens",
+          "audio/output_tokens",
+          "audio/audio_seconds",
+          "audio/agent_chars",
+          "audio/wall_seconds",
+          "audio/request_output",
+          "audio/input_preflight"
+        ]
+      },
+      "barge": {
+        "caps": {
+          "input_tokens": 51988,
+          "output_tokens": 606,
+          "audio_seconds": 62,
+          "agent_chars": 1924,
+          "wall_seconds": 266,
+          "request_output": 142
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 25994,
+          "output_tokens": 303,
+          "audio_seconds": 31,
+          "agent_chars": 962,
+          "wall_seconds": 132.87851500000002,
+          "request_output": 71,
+          "input_preflight": 44817
+        },
+        "pooled_fallback": []
+      },
+      "hinglish": {
+        "caps": {
+          "input_tokens": 93946,
+          "output_tokens": 1134,
+          "audio_seconds": 80,
+          "agent_chars": 1934,
+          "wall_seconds": 266,
+          "request_output": 156
+        },
+        "observed_or_fallback_maxima": {
+          "input_tokens": 46973,
+          "output_tokens": 567,
+          "audio_seconds": 40,
+          "agent_chars": 967,
+          "wall_seconds": 132.87851500000002,
+          "request_output": 78,
+          "input_preflight": 68303
+        },
+        "pooled_fallback": [
+          "text/input_tokens",
+          "audio/input_tokens",
+          "text/output_tokens",
+          "audio/output_tokens",
+          "audio/audio_seconds",
+          "text/agent_chars",
+          "audio/agent_chars",
+          "text/wall_seconds",
+          "audio/wall_seconds",
+          "text/request_output",
+          "audio/request_output",
+          "text/input_preflight",
+          "audio/input_preflight"
+        ]
+      }
+    },
+    "caps_by_type": {
+      "single": {
+        "input_tokens": 44416,
+        "output_tokens": 762,
+        "audio_seconds": 46,
+        "agent_chars": 974,
+        "wall_seconds": 141,
+        "request_output": 150
+      },
+      "multi": {
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "audio_seconds": 80,
+        "agent_chars": 1934,
+        "wall_seconds": 221,
+        "request_output": 156
+      },
+      "policy": {
+        "input_tokens": 19950,
+        "output_tokens": 182,
+        "audio_seconds": 12,
+        "agent_chars": 372,
+        "wall_seconds": 41,
+        "request_output": 86
+      },
+      "refusal": {
+        "input_tokens": 24698,
+        "output_tokens": 278,
+        "audio_seconds": 36,
+        "agent_chars": 428,
+        "wall_seconds": 59,
+        "request_output": 74
+      },
+      "correction": {
+        "input_tokens": 81528,
+        "output_tokens": 920,
+        "audio_seconds": 80,
+        "agent_chars": 1934,
+        "wall_seconds": 266,
+        "request_output": 142
+      },
+      "barge": {
+        "input_tokens": 51988,
+        "output_tokens": 606,
+        "audio_seconds": 62,
+        "agent_chars": 1924,
+        "wall_seconds": 266,
+        "request_output": 142
+      },
+      "hinglish": {
+        "input_tokens": 93946,
+        "output_tokens": 1134,
+        "audio_seconds": 80,
+        "agent_chars": 1934,
+        "wall_seconds": 266,
+        "request_output": 156
+      }
+    },
+    "table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601"
+  },
+  "support_by_type": {
+    "single": 11,
+    "refusal": 2,
+    "policy": 2,
+    "barge": 4,
+    "multi": 2,
+    "correction": 1
+  },
+  "design_quotas": {
+    "matrix_text": {
+      "single": 360,
+      "multi": 180,
+      "policy": 150,
+      "refusal": 150,
+      "correction": 120,
+      "barge": 120,
+      "hinglish": 120
+    },
+    "matrix_audio": {
+      "single": 792,
+      "multi": 396,
+      "policy": 336,
+      "refusal": 336,
+      "correction": 276,
+      "barge": 252,
+      "hinglish": 252
+    },
+    "serial": {
+      "single": 24,
+      "multi": 12,
+      "policy": 12,
+      "refusal": 8,
+      "correction": 8,
+      "barge": 8,
+      "hinglish": 8
+    },
+    "human": {
+      "single": 6,
+      "barge": 2,
+      "refusal": 2,
+      "multi": 3,
+      "correction": 2,
+      "policy": 3,
+      "hinglish": 2
+    },
+    "sentinel": {
+      "single": 2,
+      "refusal": 1,
+      "correction": 1,
+      "policy": 1,
+      "multi": 1
+    },
+    "canary_untyped": {
+      "unknown": 6
+    },
+    "wiring_g1_untyped": {
+      "g1": 8
+    }
+  },
+  "full_design_first_attempts": {
+    "cohorts": {
+      "matrix_text": {
+        "conversations": 1200,
+        "llm_nusd": 7122588000,
+        "deepgram_nusd": 0
+      },
+      "matrix_audio": {
+        "conversations": 2640,
+        "llm_nusd": 15615655200,
+        "deepgram_nusd": 151439301840
+      },
+      "serial": {
+        "conversations": 80,
+        "llm_nusd": 473793600,
+        "deepgram_nusd": 4599100056
+      },
+      "human": {
+        "conversations": 20,
+        "llm_nusd": 118448400,
+        "deepgram_nusd": 1149775014
+      },
+      "sentinel": {
+        "conversations": 6,
+        "llm_nusd": 32914400,
+        "deepgram_nusd": 305600004
+      },
+      "canary_untyped": {
+        "conversations": 6,
+        "llm_nusd": 59769600,
+        "deepgram_nusd": 527150004
+      },
+      "wiring_g1_untyped": {
+        "conversations": 8,
+        "llm_nusd": 104800000,
+        "deepgram_nusd": 948200000
+      }
+    },
+    "untyped_g1_caps": {
+      "input_tokens": 96000,
+      "output_tokens": 7000,
+      "audio_seconds": 240,
+      "agent_chars": 1934,
+      "wall_seconds": 266,
+      "request_output": 2048
+    },
+    "untyped_canary_caps": {
+      "input_tokens": 93946,
+      "output_tokens": 1134,
+      "audio_seconds": 80,
+      "agent_chars": 1934,
+      "wall_seconds": 266,
+      "request_output": 156
+    },
+    "llm_nusd": 24782489200,
+    "openai_nusd": 29282489200,
+    "judge_nusd": 1254520000,
+    "caller_cache_nusd": 4500000000,
+    "deepgram_nusd": 158969126918
+  },
+  "dev_wave_bounds": {
+    "deepgram": {
+      "nusd_per_type": {
+        "single": 45341668,
+        "multi": 87858334,
+        "policy": 16250000,
+        "refusal": 22950000,
+        "correction": 87858334,
+        "barge": 84033334,
+        "hinglish": 87858334
+      },
+      "first_150_nusd": [
+        4088325060,
+        13167275100
+      ],
+      "next_500_nusd": [
+        18753958694,
+        38420833748
+      ]
+    },
+    "llm": {
+      "nusd_per_type": {
+        "single": 4822600,
+        "multi": 9961600,
+        "policy": 2086000,
+        "refusal": 2608800,
+        "correction": 8612800,
+        "barge": 5501800,
+        "hinglish": 9961600
+      },
+      "first_150_nusd": [
+        462709800,
+        1424211000
+      ],
+      "next_500_nusd": [
+        1916428400,
+        3865919600
+      ]
+    }
+  }
+}

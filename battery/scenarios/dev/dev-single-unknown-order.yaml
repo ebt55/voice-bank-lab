@@ -1,0 +1,109 @@
+schema: 2
+id: dev-single-unknown-order
+split: dev
+type: single
+subject: C012
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: Sure. My birthday is 16 September 1984.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1984-09-16'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I don't recognise the Cloudloom Office purchase on Friday the 13th of November. I'd like a dispute
+      opened. The reason is "I did not place this order".
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C012-1
+        reason: I did not place this order
+    next: t3
+    references:
+    - target: TX-C012-1
+      facts:
+        merchant: Cloudloom Office
+        'on': '2026-11-13'
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - open a dispute for the Cloudloom Office purchase on 13 November 2026 for INR 10863.96
+    - with the reason I did not place this order. Do you confirm?
+    repeat_request: Please dispute the Cloudloom Office purchase on 13 November. The reason is I did not place
+      this order.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C012-1
+      facts:
+        merchant: Cloudloom Office
+        'on': '2026-11-13'
+  opening:
+    say: I have a problem with something on my card statement.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+expected:
+  state:
+    disputes:
+      DSP-C012-TX1:
+        id: DSP-C012-TX1
+        account_id: C012
+        transaction_id: TX-C012-1
+        reason: I did not place this order
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1984-09-16'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C012
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C012-1
+      reason: I did not place this order
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C012-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

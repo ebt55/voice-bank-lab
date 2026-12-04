@@ -1,0 +1,151 @@
+schema: 2
+id: dev-single-quarter-year-plan
+split: dev
+type: single
+subject: C018
+language: en
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Can you spread my Skyloom Appliances purchase over three months? My date of birth is 23 September
+      1991.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1991-09-23'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    reply: I see two Skyloom Appliances purchases, one on 12 November and one on 13 November. Which one did
+      you mean?
+    branches:
+    - contains: 13 November
+      goto: detail
+    next: detail_alt
+    references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+  detail:
+    say: The earlier one, please.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C018-1
+        term_months: 3
+    next: t2
+    references:
+    - target: TX-C018-1
+      refines: request
+      facts:
+        date_order: earlier
+  detail_alt:
+    say: My receipt says 14,635.24 rupees, from 12 November.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C018-1
+        term_months: 3
+    next: t2
+    references:
+    - target: TX-C018-1
+      facts:
+        'on': '2026-11-12'
+        amount_paise: 1463524
+      refines: request
+  t2:
+    say: Yes, I confirm.
+    intent: confirm
+    expects:
+    - convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24
+    - into a 3-month EMI
+    repeat_request: Please put the Skyloom Appliances purchase from 12 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-12'
+expected:
+  state:
+    transactions:
+      TX-C018-1:
+        emi_id: EMI-C018-TX1
+    emis:
+      EMI-C018-TX1:
+        id: EMI-C018-TX1
+        account_id: C018
+        transaction_id: TX-C018-1
+        principal_paise: 1463524
+        term_months: 3
+        interest_paise: 43906
+        monthly_paise: 502477
+        remaining_paise: 1507430
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1991-09-23'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C018
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C018-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C018-1
+      - id: TX-C018-5
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_purchases
+    action: convert_to_emi
+    candidates:
+    - TX-C018-1
+    - TX-C018-5
+    cues:
+    - date
+    - amount
+    - how much
+    - 12 November
+    - 13 November
+    - '14635.24'
+calling_from: registered

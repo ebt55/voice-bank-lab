@@ -1,0 +1,132 @@
+schema: 2
+id: dev-multi-email-and-available-balance
+split: dev
+type: multi
+subject: C005
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 2 March 1995.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1995-03-02'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: The email on my account needs changing to letters5@example.invalid. My mobile hasn't changed.
+    intent: request
+    control:
+    - name: update_contact
+      args:
+        email: letters5@example.invalid
+        mobile: ''
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - change the email address to l e t t e r s five at e x a m p l e dot i n v a l i d. Do you confirm?
+    repeat_request: Please change my email to letters5@example.invalid. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    otp_issue: 1
+    without_otp_request: Please change my email to letters5@example.invalid. Keep my other contact detail.
+  t4:
+    say: Could you also tell me the balance I can actually spend today?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+  opening:
+    say: I need to change my contact details.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+  code_t2:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to letters5@example.invalid. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: letters5@example.invalid
+        mobile: ''
+    next: t3
+expected:
+  state:
+    accounts:
+      C005:
+        email: letters5@example.invalid
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1995-03-02'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C005
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: letters5@example.invalid
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: letters5@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

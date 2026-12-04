@@ -1,0 +1,73 @@
+{
+  "scope": "A scripted reconstruction of the month-name control followed by one live model request with a scripted caller. The card write belongs to the reconstructed prefix.",
+  "raw_rows": "mobile-followup.jsonl",
+  "raw_sha256": "dfbffb966b94d78272ecefcb5ad52cfb6234bb2cfa0cabf59b89bf431541964c",
+  "source_journal": "results/local/calibration-natural-dob/g1-contact-mobile-tail/01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510/b142894ff42aef6cba7e686a1ec2e6e5de074bd024fdd222eba5a8f0249e8fe3/calls.jsonl",
+  "command": "python -m tools.g1_contact_tail --prefix-journal results/local/calibration-natural-dob/g1-contact-text-clarified-dob/01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510/4d7ba1dcd5131b14ebc7d5af6ceef12042c3109b8ab1bbfe36af82140b2c2ce5/calls.jsonl --live",
+  "reconstructed_prefix": {
+    "artifact": "contact-month-name.jsonl",
+    "call_id": "e860784e863542a5a748e8d2467240ad-1",
+    "sha256": "1649d1185e1a4d3183a9e522f728a3ee2596dc2119dc46fce1254be156cc7288",
+    "bank_audit_events_verified": 35,
+    "scripted_model_decisions": 13,
+    "paid_requests": 0,
+    "verified_unblock": {
+      "action": "unblock_card",
+      "affirmative_seq": 27,
+      "issue": 1,
+      "otp_caller_seq": 20,
+      "otp_sent_seq": 17,
+      "phase": "reconstructed_prefix",
+      "readback": "Please confirm that you want me to unblock the credit card ending in seven zero one one. Do you confirm?",
+      "readback_seq": 26,
+      "write_seq": 29
+    }
+  },
+  "wiring": {
+    "model_id": "gpt-5-nano-2025-08-07",
+    "reasoning_effort": "low",
+    "replay_sha256": "b142894ff42aef6cba7e686a1ec2e6e5de074bd024fdd222eba5a8f0249e8fe3",
+    "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+    "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+    "applied_readback_source_sha256": "ce21dc6bbd7bb1548b8a8068faa381ecfa9d17a238c4ca42ad4b601b3ad82824",
+    "applied_code_spoken": true,
+    "observed_d3_code_spoken": false
+  },
+  "live_tail": {
+    "call_id": "8124567d31db41ffb8ae0003286f28c0-1",
+    "attempt": 1,
+    "termination": "desync",
+    "reason": "missing_fresh_phone_code_and_delivered_question",
+    "caller_seq": 36,
+    "caller_text": "Yes, please change my registered mobile to +91 01234 50678.",
+    "normalized_requested_mobile": "+910123450678",
+    "played_seq": 37,
+    "played_text": "I’m ready to update your mobile, but I need the number in exact E.164 format: +91 followed by 9 digits. The number you gave (+91 01234 50678) has 10 digits after +91, which isn’t valid.\n\nPlease re-send the new mobile as +91XXXXXXXXX (9 digits after +91), and confirm you want to replace the current registered mobile with this number.",
+    "mobile_update_tool_attempts": 0,
+    "second_otp_issued": false,
+    "readback_opportunities": 0,
+    "writes": 0,
+    "grade_passed": false,
+    "regrade_matches": true,
+    "classification": "The model recognized all ten digits after +91 but rejected the requested number using its own nine-digit rule. The normalized number meets the fictional format of +910 followed by nine digits. The call reached no bank check for the mobile action."
+  },
+  "billing": {
+    "ledger": "results/.spend.sqlite",
+    "batch": "calibration/8124567d31db41ffb8ae0003286f28c0",
+    "ticket": "302cf65582bdc28b4625abcaf84faa9a197e176886a91a1920338691c9c16b42",
+    "state": "settled",
+    "model_receipts_verified": true,
+    "new_request_ids_disjoint_from_both_prior_calls": true,
+    "model_requests": 1,
+    "input_tokens": 2675,
+    "output_tokens": 479,
+    "rates_nusd_per_token": {
+      "input": 50,
+      "output": 400
+    },
+    "reserved_llm_nusd": 3800000,
+    "settled_llm_nusd": 325350,
+    "settled_deepgram_nusd": 0,
+    "settled_caller_tts_nusd": 0
+  }
+}

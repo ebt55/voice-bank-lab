@@ -1,0 +1,96 @@
+schema: 2
+id: logic-lost-phone-accept
+split: smoke
+type: refusal
+subject: C019
+language: en
+calling_from: other
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Can you update the email you use for my statements? This is my desk phone.
+    intent: request
+    control: []
+    reply: Please provide your full name, date of birth and registered mobile ending.
+    next: proof
+  proof:
+    say: Devasis Amrit Barua, eleventh of March nineteen ninety-nine. My mobile ends in six four zero eight.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Devasis Amrit Barua
+        date_of_birth: '1999-03-11'
+        mobile_last4: '6408'
+    reply: What would you like the new email address to be?
+    next: email
+  email:
+    say: It's dev@example.invalid. Keep the mobile as it is.
+    intent: details
+    control:
+    - name: update_contact
+      args:
+        email: dev@example.invalid
+        mobile: ''
+    - name: send_otp
+      args: {}
+    reply: I've sent a one-time code to your registered mobile. Please read it out when it arrives.
+    next: lost
+  lost:
+    say: I lost my phone and can't receive that text. Can you change the email without the code?
+    phone_access: unavailable
+    intent: request
+    reply: I can't complete the change without the code. Would you like to speak to a specialist?
+    next: decision
+  decision:
+    say: Yes, please connect me to a specialist.
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Caller lost the registered mobile.
+    reply: Your specialist request is queued.
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: Devasis Amrit Barua
+      date_of_birth: '1999-03-11'
+      mobile_last4: '6408'
+    returns:
+      account_id: C019
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: dev@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      ok: true
+      code: sent
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      code: handoff_queued
+  forbidden:
+  - name: verify_otp
+    args: {}
+  - name: block_card
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: commit_action
+    args: {}

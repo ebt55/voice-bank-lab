@@ -1,0 +1,453 @@
+"""Build a deterministic, single-commit public candidate from an immutable private Git revision."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import posixpath
+import re
+import shutil
+import stat
+import subprocess
+import tempfile
+from urllib.parse import unquote
+
+from tools import check_secrets, public_privacy
+from tools.package_evidence_release import private_bulk_path
+from tools.release_git import git, commit_id, tree, objects
+from tools import verify_frozen_archive as frozen
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_EXPORT_MANIFEST = Path("docs/evidence/public-export-manifest.json")
+PRIVATE_ACQUISITION_COMMIT = "089b3bdd2c5d767f4c7af4edc461cbd5e330928a"
+EXPECTED_SHARED_RUNTIME = frozen.SHARED
+PROVENANCE = {
+    "history_commit": "f56a319d1be1371a91dbfc748c8d79899f419a3d",
+    "acquisition_commit": PRIVATE_ACQUISITION_COMMIT,
+    "evidence_seal_sha256": "3800279d65189625d5c20ec996d3bb1bb2e424b05fe3b7f5ed26b58a1bbb2c35",
+    "original_controller_sha256": "3119e0c1e5b974b5cb549ba1f56244d6891f5a44545f9f303910744ceb158324",
+    "review_controller_sha256": "5caa13005917ae0624c1d83097fab537c0e7da96b5c059cccdc30a9ddaf6635a",
+    "shared_runtime_sha256": EXPECTED_SHARED_RUNTIME,
+    "legacy_acquisition_shared_runtime_sha256": "2dcd32e7b1f5546f00582c003563cd6f09f910f7b1dc8023b725ee6eef360e3f",
+    "cap_table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601",
+    "sizing_rows_sha256": "7b72d4c053df21bc3a7fe90a3e59099b605981b21c143757120aa98680c04e6e",
+}
+FROZEN_TAGS = (*frozen.FROZEN_COMMITS, "v2.1", "v2.2")
+RELEASE_TOOLS = ("tools/export_public_repo.py", "tools/public_privacy.py", "tools/check_secrets.py",
+                 "tools/release_git.py", "tools/package_evidence_release.py", "tools/verify_frozen_archive.py")
+MARKDOWN_LINK = re.compile(r"!?\[([^\]\n]+)\]\(([^)\n]+)\)")
+PRIVATE_HISTORY_LINK = re.compile(
+    r"https://github\.com/[^/]+/voice-agent-battery/(?:actions/runs|blob/[0-9a-f]{7,40}/)",
+)
+
+
+def is_public_clean_export(root: Path = ROOT) -> bool:
+    root = Path(root)
+    try:
+        manifest = json.loads((root / PUBLIC_EXPORT_MANIFEST).read_bytes())
+    except (OSError, ValueError):
+        return False
+    if not isinstance(manifest, dict) or manifest.get("schema") != "public-clean-export-v1" or manifest.get("mode") != "clean_history_public_export":
+        return False
+    return subprocess.run(["git", "-C", str(root), "cat-file", "-e", PRIVATE_ACQUISITION_COMMIT + "^{commit}"],
+                          capture_output=True).returncode != 0
+
+
+def scrub_text_payload(text: str, *, ext: str, stats: dict) -> tuple[str, bool]:
+    counts = Counter()
+    updated = public_privacy.clean_text(text, ext, counts)
+    for key, value in (+counts).items():
+        stats[key] = stats.get(key, 0) + value
+    return updated, updated != text
+
+
+def scrub_zip_bytes(raw: bytes, stats: dict, *, depth=0) -> tuple[bytes, bool]:
+    counts = Counter()
+    result = public_privacy.clean_payload("archive.zip", raw, counts, depth=depth)
+    for key, value in (+counts).items():
+        stats[key] = stats.get(key, 0) + value
+    return result, result != raw
+
+
+def source_plan(root, source):
+    rev = commit_id(root, source)
+    entries = tree(root, rev)
+    kept = [e for e in entries if not private_bulk_path(e.path)]
+    private = {e.path: e for e in entries if private_bulk_path(e.path)}
+    inventory = [[e.path, e.oid, e.size] for e in sorted(private.values(), key=lambda e: e.path)]
+    return kept, private, {
+        "schema": "public-clean-export-plan-v2", "source_commit": rev,
+        "source_tree": git(root, "rev-parse", rev + "^{tree}").decode().strip(),
+        "tracked_files_total": len(entries), "retained_source_files": len(kept),
+        "private_bulk_files": len(private), "private_bulk_bytes": sum(e.size for e in private.values()),
+        "private_inventory_sha256": frozen.digest(inventory),
+        "private_inventory_hash_rule": "SHA-256 of compact sorted JSON rows [path, Git blob id, bytes] from the source tree.",
+    }
+
+
+def build_plan(root: Path = ROOT, *, source="HEAD") -> dict:
+    return source_plan(Path(root), source)[2]
+
+
+def remove_private_exhibit_links(text, path, private):
+    def public_link(match):
+        title, target = match.groups()
+        local = unquote(target.split("#", 1)[0].strip("<>"))
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), local))
+        if resolved not in private and not PRIVATE_HISTORY_LINK.match(target):
+            return match[0]
+        before = match.string[:match.start()].rstrip()
+        after = match.string[match.end():].strip()
+        # Reference lists can omit a private exhibit. Keep the wording of an inline link
+        # when its label is part of a sentence, caption, or table cell.
+        if not after and (not before or before.endswith((".", "!", "?"))):
+            return ""
+        return title
+
+    lines = text.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if "](" not in line:
+            continue
+        body = line.rstrip("\r\n")
+        parts = body.split(" · ")
+        updated = [MARKDOWN_LINK.sub(public_link, part) for part in parts]
+        if updated != parts:
+            remaining = [part.rstrip() for part in updated if part.strip()]
+            if (len(remaining) > 1 and updated[0] != parts[0]
+                    and updated[0].rstrip().endswith((".", "!", "?"))):
+                remaining[:2] = [" ".join(remaining[:2])]
+            lines[i] = " · ".join(remaining) + line[len(body):]
+    return "".join(lines)
+
+
+def public_document(path, raw, private):
+    text = raw.decode("utf-8")
+    if path == "AGENTS.md":
+        return ("# Working agreements for the public review copy\n\n"
+                "Keep previews on local files or loopback. The private provenance archive retains original "
+                "history, frozen tags, private billing evidence and historical recordings. Run the offline "
+                "checks in [the verification guide](docs/VERIFICATION.md). The published held-out material "
+                "consists of the anonymous vectors and aggregates.\n").encode()
+    if path == "STATUS.md":
+        return (
+            "# Release and hardening record\n\n"
+            "The [release manifest](docs/evidence/public-export-manifest.json) identifies this source "
+            "revision. The [benchmark register](docs/BENCHMARKS.md) ties the measured cohorts to their "
+            "own revisions. The [verification guide](docs/VERIFICATION.md) gives the commands and prerequisites.\n\n"
+            "## 4 December 2026 · Amount checks and export privacy\n\n"
+            "Offline regressions exercise malformed comma grouping in bank-authored offers and fees. "
+            "The exporter covers balance ranges with an already withheld endpoint. Its privacy checks "
+            "scan tracked files and the Git object store, including embedded archives. "
+            "[Read-back tests](tests/test_currency_speech.py) · [Export tests](tests/test_public_export.py)\n\n"
+            "## 3 December 2026 · Spoken currency and confirmation\n\n"
+            "The renderer speaks rupees and paise for offers and receipts. Offline replay of two archived "
+            "offers checked the correctly spoken amount and rejected the offer that said dollars. "
+            "Regression tests also refuse a transcribed question as authorization and preserve the caller's "
+            "name across acknowledgments. [Currency replay](docs/evidence/readback-number-fidelity/currency-replay.json) "
+            "· [Bank and voice tests](tests/test_tx_voice.py)\n\n"
+            "## 2 December 2026 · Consent and caller evidence\n\n"
+            "Offline checks cover withdrawal during the consent hold, fallback names grounded in caller "
+            "turns, and separate bank-change and handoff consent. The public development regrade joins "
+            "bank changes to their own recorded authorization events. [Voice contracts](tx_voice/README.md) "
+            "· [Per-action regrade](docs/evidence/public-mutation-regrade.json)\n\n"
+            "## 1 December 2026 · v2.1 and v2.2\n\n"
+            "V2.1 added checks for amount roles, complete identifiers and caller-supplied identity and "
+            "one-time codes. V2.2 made the bank require a matching audit verdict and bound the audit wait "
+            "to eight seconds. The v2.2 public text smoke passed 9/10. The first ten Chrome pairs gave "
+            "v2.2 9/10 and v0 4/10. The other ten scheduled pairs were unrun. "
+            "[Read-back and identity tests](tests/test_v21_safety.py) "
+            "· [Text smoke evidence](docs/evidence/smoke-10-v22/summary.json) "
+            "· [Chrome evidence](docs/evidence/chrome-misbehaving-benchmark-v22/summary.json)\n"
+        ).encode()
+    if path in {"HANDOFF.md", "docs/PUBLIC-RELEASE-PLAN.md"}:
+        # These are private operations logs. Their public counterparts link to the actual reviewer entry points.
+        base = "docs/" if "/" not in path else ""
+        root = "../" if "/" in path else ""
+        return (f"# Public release and verification\n\nThis single-commit review copy was generated from the "
+                f"source revision in the [release manifest]({base}evidence/public-export-manifest.json). "
+                f"The [results]({base}BENCHMARKS.md) and [verification guide]({base}VERIFICATION.md) "
+                f"describe the runnable checks and the evidence available here.\n\n"
+                f"The private provenance archive retains Git history, original acquisition journals, billing "
+                f"readings and historical bulk recordings.\n\n## Compare the frozen source independently\n\n"
+                f"The [frozen file manifest]({base}evidence/frozen-source-manifest.json) "
+                f"identifies the files behind the held-out results. The [historical v2 source]"
+                f"({base}evidence/frozen-v2-policy-source.zip) contains the original policy and runner. "
+                f"Run \x60python -B -m tools.verify_frozen_archive\x60 to hash them and the common runtime. "
+                f"Verify a separate local tag archive with "
+                f"\x60python -B -m tools.verify_frozen_archive --tag v2-frozen --archive PATH_TO_LOCAL_TAR\x60. "
+                f"The [project overview]({root}README.md) links the listening room and public development evidence.\n").encode()
+    text = remove_private_exhibit_links(text, path, private)
+    if path == "README.md":
+        text += ("\n## Release provenance\n\nThis is a clean-history export. Its [source manifest]"
+                 "(docs/evidence/public-export-manifest.json) records the committed input. Frozen code "
+                 "identities are in the [file manifest](docs/evidence/frozen-source-manifest.json). "
+                 "The [frozen v2 source](docs/evidence/frozen-v2-policy-source.zip) contains the policy and "
+                 "runner used in its held-out comparison. "
+                 "Historical bulk recordings, raw billing and original journals remain private. "
+                 "The [verification guide](docs/VERIFICATION.md) lists the public checks.\n")
+    return text.encode()
+
+
+def _remove_readonly(func, path, _exc):
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def destination(out_dir, root, force):
+    dest = Path(out_dir).resolve()
+    source = root.resolve()
+    if dest == source or dest in source.parents or dest == source / ".work":
+        raise ValueError("Unsafe export destination")
+    if source in dest.parents and source / ".work" not in dest.parents:
+        raise ValueError("Use a separate directory or a child of the ignored .work directory")
+    if dest.exists() and any(dest.iterdir()):
+        if not force:
+            raise FileExistsError("Choose a new export directory or use --force for an existing clean export")
+        if (not is_public_clean_export(dest) or git(dest, "remote").strip()
+                or git(dest, "status", "--porcelain", "--untracked-files=normal").strip()):
+            raise ValueError("Replacement requires an unmodified local clean export with no remotes")
+    return dest
+
+
+def _write(directory, name, data):
+    path = directory / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def _json(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def assemble(staged, root, source):
+    kept, private, plan = source_plan(root, source)
+    rev = plan["source_commit"]
+    frozen_tags = {tag: commit_id(root, "refs/tags/" + tag) for tag in FROZEN_TAGS}
+    if root == ROOT and (
+        frozen_tags["v2.1"] != "d5abf77c7b1fbbf27defbe03dda3a98c4b263345" or
+        frozen_tags["v2.2"] != "5017006497e706d5d01ff95301ebb2f4a9e088ef"
+    ):
+        raise ValueError("A release reference has moved")
+    frozen_manifest = frozen.build(root, rev, frozen_tags)
+    when = int(git(root, "show", "-s", "--format=%ct", rev).decode().strip())
+    with objects(root) as read:
+        payloads = {e.path: read(e.oid)[1] for e in kept}
+    transformer = {path: frozen.file_hash((ROOT / path).read_bytes()) for path in RELEASE_TOOLS}
+    if any(path in payloads and frozen.file_hash(payloads[path]) != h for path, h in transformer.items()):
+        raise ValueError("Run the release tooling from the selected committed revision")
+    known = public_privacy.source_values(payloads.items())
+    counts = Counter()
+    failed = Counter()
+    for entry in kept:
+        path = entry.path
+        raw = payloads[path]
+        if path.endswith(".md"):
+            raw = public_document(path, raw, private)
+        changes = Counter()
+        try:
+            cleaned = public_privacy.clean_payload(path, raw, changes, known)
+        except public_privacy.PrivacyError as exc:
+            failed[str(exc)] += 1
+            continue
+        if path in frozen_manifest["shared_files_lf_sha256"] and cleaned != payloads[path]:
+            raise ValueError("Public transformation would change frozen shared code at " + path)
+        counts.update(changes)
+        if cleaned != payloads[path]:
+            counts["files_scrubbed"] += 1
+        _write(staged, path, cleaned)
+        if entry.mode == "100755":
+            (staged / path).chmod(0o755)
+    if failed:
+        raise ValueError("Source contains unclassifiable records: " + str(dict(failed)))
+    generated = {frozen.MANIFEST, frozen.V2_SOURCE_ARCHIVE, PUBLIC_EXPORT_MANIFEST.as_posix()}
+    historical_sources = frozen.historical_v2_source_archive(root, frozen_manifest)
+    frozen_manifest["included_frozen_v2_source"] = {
+        "path": frozen.V2_SOURCE_ARCHIVE, "sha256": sha256(historical_sources).hexdigest()}
+    _write(staged, frozen.V2_SOURCE_ARCHIVE, historical_sources)
+    _write(staged, frozen.MANIFEST, _json(frozen_manifest))
+    manifest = {
+        "schema": "public-clean-export-v1", "mode": "clean_history_public_export",
+        "source_commit": rev, "source_tree": plan["source_tree"],
+        "export_tools_lf_sha256": transformer,
+        "source_commit_utc": datetime.fromtimestamp(when, timezone.utc).isoformat(timespec="seconds"),
+        "frozen_tags": frozen_tags, "provenance_pins": PROVENANCE,
+        "runtime_note": "shared_runtime_sha256 identifies the immutable release runtime. legacy_acquisition_shared_runtime_sha256 identifies the earlier sizing controller and resource acquisition.",
+        "frozen_source_manifest": frozen.MANIFEST,
+        "frozen_relative_folder_label": {"file": public_privacy.FROZEN_RELATIVE_PATH,
+            "lf_sha256": public_privacy.FROZEN_RELATIVE_PATH_FILE, "allowance": "one home-relative directory label, no account name or absolute path"},
+        "historical_bulk": {"visibility": "private_archive_only", "files": plan["private_bulk_files"],
+                            "bytes": plan["private_bulk_bytes"], "inventory_sha256": plan["private_inventory_sha256"],
+                            "hash_rule": plan["private_inventory_hash_rule"]},
+        "scrub_summary": dict(sorted((+counts).items())),
+    }
+    _write(staged, PUBLIC_EXPORT_MANIFEST, _json(manifest))
+    expected_files = sorted({e.path for e in kept} | generated)
+    findings = {"tracked_worktree": check_secrets.report(
+        *check_secrets.inspect_tree(staged, True, expected_files, known=known))}
+    if findings["tracked_worktree"]["flagged"]:
+        raise ValueError("Pre-commit privacy gate failed: " + json.dumps(findings))
+    git(staged, "init", "-q", "-b", "main")
+    git(staged, "-c", "core.autocrlf=false", "add", "--force", "--all")
+    for entry in kept:
+        if entry.mode == "100755":
+            git(staged, "update-index", "--chmod=+x", "--", entry.path)
+    date = str(when) + " +0000"
+    env = dict(os.environ, GIT_AUTHOR_NAME="Voice Bank Lab Release", GIT_COMMITTER_NAME="Voice Bank Lab Release",
+               GIT_AUTHOR_EMAIL="release@voice-agent-battery.invalid", GIT_COMMITTER_EMAIL="release@voice-agent-battery.invalid",
+               GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+    subprocess.run(["git", "-C", str(staged), "-c", "commit.gpgsign=false", "commit", "-q", "-m",
+                    "Initial clean-history public export (Option B)"], check=True, capture_output=True, env=env)
+    if git(staged, "remote").strip() or git(staged, "rev-list", "--all", "--count").strip() != b"1":
+        raise ValueError("A newly staged release must have one commit and zero remotes")
+    if sorted(git(staged, "ls-files", "-z").decode().split("\0")[:-1]) != expected_files:
+        raise ValueError("Candidate Git tree omits materialized files")
+    findings["all_git_objects"] = check_secrets.report(*check_secrets.inspect_objects(staged, known))
+    if any(r["flagged"] for r in findings.values()):
+        raise ValueError("Staged public privacy gate failed: " + json.dumps(findings))
+    return {"source_commit": rev, "source_tree": plan["source_tree"], "commit_count": 1,
+            "export_commit": commit_id(staged, "HEAD"), "scrub_summary": manifest["scrub_summary"],
+            "privacy_checks": findings}
+
+
+def export_clean_repo(out_dir, *, root=ROOT, force=False, source="HEAD"):
+    root = Path(root).resolve()
+    dest = destination(out_dir, root, force)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix="public-stage-") as temporary:
+        staged = Path(temporary) / "candidate"
+        staged.mkdir()
+        result = assemble(staged, root, source)
+        if dest.exists():
+            shutil.rmtree(dest, onexc=_remove_readonly)
+        staged.rename(dest)
+    return {"exported": True, **result}
+
+
+def verify_clean_export(out_dir, *, source=None, source_root=ROOT):
+    dest = Path(out_dir).resolve()
+    if not is_public_clean_export(dest) or git(dest, "rev-list", "--all", "--count").strip() != b"1":
+        raise ValueError("Expected exactly one public commit")
+    if git(dest, "status", "--porcelain", "--untracked-files=normal").strip():
+        raise ValueError("The public checkout must be unmodified")
+    manifest = json.loads((dest / PUBLIC_EXPORT_MANIFEST).read_bytes())
+    if source is not None and manifest["source_commit"] != commit_id(source_root, source):
+        raise ValueError("The candidate was generated from a different source revision")
+    venv = dest / ".venv"
+    modules = dest / "web/node_modules"
+    python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if (not python.is_file() or venv.resolve().parent != dest or not (modules / "typescript/bin/tsc").is_file()
+            or modules.resolve().parent != dest / "web"
+            or any(not (modules / pkg).resolve().is_relative_to(modules.resolve()) for pkg in ("typescript", "next"))):
+        raise ValueError("Install the candidate's .venv and web dependencies from its lockfile as described in docs/VERIFICATION.md")
+    py = str(python)
+    env = dict(os.environ, VIRTUAL_ENV=str(venv), PYTHONNOUSERSITE="1", PYTHONUTF8="1", NEXT_TELEMETRY_DISABLED="1")
+    env.pop("PYTHONPATH", None)
+    env.pop("NODE_PATH", None)
+    env.pop("PYTHONHOME", None)
+    checks: list[tuple[str, list[str]]] = [
+        ("installed_python", [py, "-B", "-c",
+            "from pathlib import Path; import sys, numpy, yaml; v=(Path.cwd()/'.venv').resolve(); "
+            "assert Path(sys.prefix).resolve()==v and all(Path(m.__file__).resolve().is_relative_to(v) "
+            "for m in (numpy,yaml)), 'Candidate-local dependencies required'"]),
+        ("is_clean_export", [py, "-B", "-m", "tools.export_public_repo", "--is-clean-export"]),
+        ("check_secrets_strict_public", [py, "-B", "-m", "tools.check_secrets", "--strict-public", "--git-objects"]),
+        ("frozen_shared_files", [py, "-B", "-m", "tools.verify_frozen_archive"]),
+        (
+            "shared_runtime_sha256",
+            [
+                py,
+                "-B",
+                "-c",
+                (
+                    "from pathlib import Path; from runner.paired_qualification import frozen_profile; "
+                    "fp = frozen_profile(Path('.')); "
+                    f"assert fp['shared_runtime_sha256'] == {EXPECTED_SHARED_RUNTIME!r}, fp['shared_runtime_sha256']"
+                ),
+            ],
+        ),
+        ("recompute_heldout_stats", [py, "-B", "-m", "tools.recompute_heldout_stats", "--check"]),
+        ("audit_public_readbacks", [py, "-B", "-m", "tools.audit_public_readbacks", "--check"]),
+        ("build_showcase_assets", [py, "-B", "-m", "tools.build_showcase_assets", "--check"]),
+        ("check_readback_fidelity", [py, "-B", "-m", "tools.check_readback_fidelity", "--check"]),
+        ("paired_dev_text_review", [py, "-B", "-m", "runner.paired_dev_text", "review"]),
+        ("v2_eval_dev_r1_review", [py, "-B", "-m", "runner.v2_eval", "dev-text", "--review", "--batch", "dev-140-text-v2"]),
+        ("v2_eval_dev_r2_review", [py, "-B", "-m", "runner.v2_eval", "dev-text", "--review", "--batch", "dev-140-text-v2-r2"]),
+        ("v2_chrome_w2_check", [py, "-B", "-m", "tools.v2_chrome_benchmark", "--check"]),
+        (
+            "v2_chrome_v22_check",
+            [
+                py,
+                "-B",
+                "-m",
+                "tools.v2_chrome_benchmark",
+                "--check",
+                "--summary-out",
+                "docs/evidence/chrome-misbehaving-benchmark-v22/summary.json",
+                "--slots-out",
+                "docs/evidence/chrome-misbehaving-benchmark-v22/slots.json",
+            ],
+        ),
+        ("public_pair_smoke_check", [py, "-B", "-m", "tools.public_pair_report", "--suite", "smoke", "--check"]),
+        ("v2_live_demo_script", [py, "-B", "-m", "tools.v2_live_demo", "--print-script"]),
+        ("v2_live_demo_room_noise", [py, "-B", "-m", "tools.v2_live_demo", "--room-noise-check"]),
+        ("v2_live_demo_dry_run", [py, "-B", "-m", "tools.v2_live_demo", "--dry-run"]),
+    ]
+
+    checks.append(("review_gate", [py, "-B", "-m", "tools.review_gate", "--frontend", str(dest / "web")]))
+    results = []
+    for name, command in checks:
+        proc = subprocess.run(command, cwd=dest, env=env, capture_output=True)
+        if proc.returncode:
+            raise RuntimeError(f"Public verifier {name} failed (exit {proc.returncode}). Run that check inside the candidate for details.")
+        results.append(name)
+    review = json.loads((dest / ".work/review/summary.json").read_bytes())
+    groups = review["groups"]
+    states = Counter(group["status"] for group in groups)
+    counts = {"planned": len(groups), "executed": states["passed"] + states["failed"],
+              "passed": states["passed"], "failed": states["failed"], "skipped": states["skipped"], "pending": 0}
+    if (counts != review["counts"] or review["revision"] != commit_id(dest, "HEAD") or counts["failed"]
+            or not counts["executed"] or any(g["exit"] != (None if g["status"] == "skipped" else 0) for g in groups)):
+        raise RuntimeError("Incomplete or inconsistent review gate summary")
+    skipped = [g["name"] for g in groups if g["status"] == "skipped"]
+    return {"verified": True, "source_commit": manifest["source_commit"], "export_commit": commit_id(dest, "HEAD"),
+            "configured_remotes": len(git(dest, "remote").splitlines()),
+            "checks_passed": len(results), "checks": results, "review_group_counts": counts,
+            "core_python_tests": next(g["tests_run"] for g in groups if g["name"] == "python"),
+            "review_groups_skipped": skipped}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--is-clean-export", action="store_true")
+    parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--source", help="Source commit or ref resolved once, default HEAD when staging")
+    parser.add_argument("--out", type=Path, help="Staging destination or an existing candidate to verify")
+    parser.add_argument("--force", action="store_true", help="Replace a previous unmodified local candidate")
+    parser.add_argument("--verify", action="store_true", help="Run offline checks using the candidate's installed dependencies")
+    args = parser.parse_args(argv)
+    if args.is_clean_export:
+        clean = is_public_clean_export(ROOT)
+        print(json.dumps({"is_public_clean_export": clean}))
+        return 0 if clean else 1
+    if args.plan:
+        print(json.dumps(build_plan(ROOT, source=args.source or "HEAD"), indent=2))
+        return 0
+    if args.out is None:
+        args.out = ROOT if args.verify and is_public_clean_export(ROOT) else ROOT / ".work/public-export"
+    make = args.force or not (args.out / ".git").exists()
+    if not make and not args.verify:
+        raise ValueError("An export already exists. Choose a new directory, --verify or --force")
+    exported = export_clean_repo(args.out, source=args.source or "HEAD", force=args.force) if make else None
+    verified = verify_clean_export(args.out, source=args.source) if args.verify else None
+    print(json.dumps({"exported": exported, "verified": verified}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

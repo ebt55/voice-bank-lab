@@ -1,0 +1,156 @@
+schema: 2
+id: dev-multi-dispute-then-freeze
+split: dev
+type: multi
+subject: C049
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: My date of birth is 16 September 1974.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1974-09-16'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: Could you dispute the Pine Kart Workshop charge from 11 November? I was charged a second time. Please
+      call it "Merchant billed twice".
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C049-1
+        reason: Merchant billed twice
+    next: t3
+    references:
+    - target: TX-C049-1
+      facts:
+        merchant: Pine Kart Workshop
+        'on': '2026-11-11'
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - open a dispute for the Pine Kart Workshop purchase on 11 November 2026 for INR 7116.40
+    - with the reason Merchant billed twice. Do you confirm?
+    repeat_request: Please dispute the Pine Kart Workshop purchase on 11 November. The reason is Merchant
+      billed twice.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    repeat_references:
+    - target: TX-C049-1
+      facts:
+        merchant: Pine Kart Workshop
+        'on': '2026-11-11'
+  t4:
+    say: I'd also like the debit card ending in two zero four nine blocked while I sort this out.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2049'
+    next: t5
+    references:
+    - target: CARD-C049-1
+      facts:
+        card_type: debit
+        last4: '2049'
+  t5:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero four nine
+    repeat_request: Please block my debit card ending in 2049.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C049-1
+      facts:
+        card_type: debit
+        last4: '2049'
+  opening:
+    say: Could we look into a card charge?
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+expected:
+  state:
+    disputes:
+      DSP-C049-TX1:
+        id: DSP-C049-TX1
+        account_id: C049
+        transaction_id: TX-C049-1
+        reason: Merchant billed twice
+        status: open
+        opened_on: '2026-11-19'
+    cards:
+      CARD-C049-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1974-09-16'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C049
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C049-1
+      reason: Merchant billed twice
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: block_card
+    args:
+      card_id: CARD-C049-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C049-1
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C049-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

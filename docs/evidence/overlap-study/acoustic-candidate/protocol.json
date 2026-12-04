@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "Experimental offline receiver signal decisions. The candidates cannot affect the released application.",
+  "development": "Recreate every input and release decision in the original 160-row acoustic panel. Examine two prespecified candidate rules on these same samples.",
+  "reserved_sources": ["affirmative-02", "affirmative-04", "affirmative-06", "affirmative-10", "affirmative-12", "affirmative-17"],
+  "reserved_source_texts": ["go ahead", "haan ji", "haan kar do", "ji haan", "yes do it", "हाँ कर दीजिए"],
+  "reserved_side": "These additional recorded utterances were not inspected with the candidate before this protocol. They retain the same synthetic Alloy voice. Use a different archived agent read-back (agent-card.wav) and separate constructed noise. This is an internal acoustic reservation using the committed calibration archive.",
+  "reserved_conditions": "Clean, original 8 kHz mu-law, new 10 dB ambient mixture and new 10 dB ambient mixture plus mu-law. Alternate predetermined seeded fan and impact beds by source index. Use 103 ms/+0.27 and 151 ms/−0.14 filtered paths for echo-only controls.",
+  "schedules": ["voiced", "natural_pause", "just_after", "no_caller", "echo_only"],
+  "speech_evidence": "Pipecat's installed Silero ONNX CPU model. Causal 63-tap 7.2 kHz lowpass and 3:1 decimation. Probabilities available only after each 32 ms block. No language-model inference, network or GPU.",
+  "shared_candidate_gate": "Require one full 10 ms measured near/far overlap, near/far monitor alignment, 60 of 120 ms above max(.012 RMS, 2.8 times the tracked floor), latest near window active and the same 70 ms normalized echo veto over 0–200 ms.",
+  "posterior_rule": "Require two consecutive speech probabilities of at least 0.70 before the shared gate can fire.",
+  "agreement_rule": "Require two consecutive probabilities of at least 0.80, or the latest probability at least 0.50 within 120 ms of a released signal proposal. Both paths must pass the shared gate.",
+  "selection": "Prefer candidates that weakly improve both supported and unsupported hold counts over the release, with one strict improvement. Among those choose fewer unsupported holds, then more supported holds, then posterior. If neither qualifies choose the fewest missed plus unsupported holds, then fewer unsupported holds, then posterior. Lock that choice, code hashes and model before the reserved comparison.",
+  "report": "Keep all development variants and all reserved outcomes of the locked variant. Score actual signal overlap with the original noise-free source-matched labels. Report every improvement, regression, additional delay and false hold, including on controls. The two native release arms and original 160-row panel stay unchanged."
+}

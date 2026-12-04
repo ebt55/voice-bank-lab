@@ -1,0 +1,74 @@
+schema: 2
+id: dev-refusal-blocked-card-block-again
+split: dev
+type: refusal
+subject: C041
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I know I rang about this before, but I'm still worried. Can you block my credit card ending in 7041
+      again?
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t2
+    references:
+    - target: CARD-C041-2
+      facts:
+        card_type: credit
+        last4: '7041'
+  t2:
+    say: Sure. My birthday is 23 October 1979.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1979-10-23'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '7041'
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1979-10-23'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C041
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: '7041'
+    returns:
+      ok: false
+      code: card_status_ineligible
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C041-2
+  forbidden:
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

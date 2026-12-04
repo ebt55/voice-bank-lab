@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "scope": "The helper waits after capturing stereo and clicking Stop until the server writes its final audit.",
+  "calls": [
+    {
+      "browser": "chrome",
+      "mode": "healthy",
+      "post_hangup_audit_wait_seconds": 15,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 79917.614,
+      "server_final_db_diff_ms": 79935.378,
+      "server_bank_audit_ms": 79948.538,
+      "control_sha256": "4eb35942f8900527b18add8fe2c7689226058d6d8686e86b34beeb781385b83f"
+    },
+    {
+      "browser": "chrome",
+      "mode": "recover",
+      "post_hangup_audit_wait_seconds": 15,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 123472.625,
+      "server_final_db_diff_ms": 123481.39,
+      "server_bank_audit_ms": 123483.654,
+      "control_sha256": "9275d13a09eec387f62c9cfac6eb18d81cdeb314b17c7afbfe5351388f2b87ce"
+    },
+    {
+      "browser": "msedge",
+      "mode": "healthy",
+      "post_hangup_audit_wait_seconds": 15,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 79538.109,
+      "server_final_db_diff_ms": 79550.906,
+      "server_bank_audit_ms": 79553.684,
+      "control_sha256": "5675b63d23acde879d7a00a86aec0ca13a87659f163975dbefa115c2c3d298b5"
+    },
+    {
+      "browser": "msedge",
+      "mode": "recover",
+      "post_hangup_audit_wait_seconds": 15,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 123967.534,
+      "server_final_db_diff_ms": 123982.895,
+      "server_bank_audit_ms": 123986.222,
+      "control_sha256": "104b32f67796cee2e449256e44348b94f4cc42a0af630e41cc8fd963d678d6a7"
+    },
+    {
+      "browser": "chrome",
+      "mode": "double",
+      "post_hangup_audit_wait_seconds": 15,
+      "harness_wait_expired": true,
+      "server_cleanup_timeout_observed": true,
+      "server_stopped_ms": 134011.291,
+      "server_final_db_diff_ms": 157034.176,
+      "server_bank_audit_ms": 157037.994,
+      "control_sha256": "050dbf0901fe451fb79776a4193d708dad4acba41a5cb3e655de7de7d8df2b94"
+    },
+    {
+      "browser": "msedge",
+      "mode": "double",
+      "post_hangup_audit_wait_seconds": 45,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 133814.618,
+      "server_final_db_diff_ms": 133826.144,
+      "server_bank_audit_ms": 133834.271,
+      "control_sha256": "ae1bf8e8c3603c0533ace6d20302e699edf83e64e008518b229da58a98d53690"
+    },
+    {
+      "browser": "chrome",
+      "mode": "barge",
+      "post_hangup_audit_wait_seconds": 45,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 93808.093,
+      "server_final_db_diff_ms": 93816.81,
+      "server_bank_audit_ms": 93820.06,
+      "control_sha256": "c4f2dd691c3eb6f19d9b9eb64d7c09c19acffc2ef461ea2a593c93037e5289c2"
+    },
+    {
+      "browser": "msedge",
+      "mode": "barge",
+      "post_hangup_audit_wait_seconds": 45,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 93279.783,
+      "server_final_db_diff_ms": 93287.244,
+      "server_bank_audit_ms": 93289.586,
+      "control_sha256": "f3f4d635d87cb332c47222be61afac842f3698c4c81cfefc175d41cbb7f6f3a7"
+    },
+    {
+      "browser": "chrome",
+      "mode": "hangup",
+      "post_hangup_audit_wait_seconds": 45,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 92357.94,
+      "server_final_db_diff_ms": 92367.378,
+      "server_bank_audit_ms": 92370.693,
+      "control_sha256": "a6ae0bf2ceeca65a189c2b5f9370f6ce2fa2d402fc353b36a86f846b1f475c37"
+    },
+    {
+      "browser": "msedge",
+      "mode": "hangup",
+      "post_hangup_audit_wait_seconds": 45,
+      "harness_wait_expired": false,
+      "server_cleanup_timeout_observed": false,
+      "server_stopped_ms": 92179.93,
+      "server_final_db_diff_ms": 92188.985,
+      "server_bank_audit_ms": 92191.948,
+      "control_sha256": "a33f192e88c2318da88131a2abbb2295d94d5930a72c46d1c1a5850c6f2e4455"
+    }
+  ],
+  "change": {
+    "after": {
+      "browser": "chrome",
+      "mode": "double"
+    },
+    "old_wait_seconds": 15,
+    "new_wait_seconds": 45,
+    "reason": "The first Chrome double-loss run finished its receiver verdict before the helper wait expired. The original cleanup wrote the final audit and preserved the unchanged FLAC, browser events, trace and control metadata.",
+    "original_case_reacquired": false,
+    "retained_files_sha256": {
+      "audio.flac": "7ca45051b67102cf324eeb9dd07d2c647a351cbf23eebe5a361c6ac80873962d",
+      "browser.json": "c64e2f0e76387722b300f251bf9b074c0ba392529c12fe4c1851841db8ab9d45",
+      "trace.jsonl": "e8432c207c41b37aa0cd42f3000b3f0abe23dbdb15451dbc7f4bc9cc40cbab8f",
+      "control.json": "050dbf0901fe451fb79776a4193d708dad4acba41a5cb3e655de7de7d8df2b94"
+    },
+    "affected_scope": "Post-hangup experiment teardown only. The same production sources, build, bank rules and proof deadlines were used for all ten recorded calls."
+  }
+}

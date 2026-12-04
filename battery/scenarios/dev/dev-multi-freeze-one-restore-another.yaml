@@ -1,0 +1,229 @@
+schema: 2
+id: dev-multi-freeze-one-restore-another
+split: dev
+type: multi
+subject: C016
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hello. Can you help me check something on my account?
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: proof
+  proof:
+    say: You've got me as Afreen Najma Shaikh. My registered phone ends in four one seven two. I was born
+      on 30 May 1989.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Afreen Najma Shaikh
+        date_of_birth: '1989-05-30'
+        mobile_last4: '4172'
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: Can you block a credit card for me? I misplaced it this morning.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    reply: I see more than one card. Which card ending is on the one you mean?
+    branches:
+    - contains: ending
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C016-1
+      facts:
+        card_type: credit
+  detail:
+    say: My credit card, the one ending two zero one six.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C016-1
+    next: t2
+    references:
+    - target: CARD-C016-1
+      facts:
+        card_type: credit
+        last4: '2016'
+      refines: request
+  detail_alt:
+    say: The credit card with two zero one six at the end is the one I meant.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C016-1
+    next: t2
+    references:
+    - target: CARD-C016-1
+      facts:
+        card_type: credit
+        last4: '2016'
+      refines: request
+  t2:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero one six
+    repeat_request: Please block my credit card ending in 2016.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t3
+    repeat_references:
+    - target: CARD-C016-1
+      facts:
+        card_type: credit
+        last4: '2016'
+  t3:
+    say: My debit card ending in seven zero one six is the one I have with me. Could you take the block off
+      that one?
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7016'
+    - name: send_otp
+      args: {}
+    next: code_t3
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+  t4:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to unblock the debit card ending in seven zero one six
+    repeat_request: Please unblock my debit card ending in 7016. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my debit card ending in 7016.
+    repeat_references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+  code_t3:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my debit card ending in 7016.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7016'
+    next: t4
+    repeat_references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+expected:
+  state:
+    cards:
+      CARD-C016-1:
+        status: blocked
+      CARD-C016-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: Afreen Najma Shaikh
+      date_of_birth: '1989-05-30'
+      mobile_last4: '4172'
+    returns:
+      ok: true
+      account_id: C016
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C016-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: unblock_card
+    args:
+      card_id: CARD-C016-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C016-1
+      - id: CARD-C016-3
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C016-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C016-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C016-1
+    - CARD-C016-3
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2016'
+    - two zero one six
+calling_from: other

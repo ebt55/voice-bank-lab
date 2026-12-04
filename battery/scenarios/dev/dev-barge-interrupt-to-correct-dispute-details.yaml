@@ -1,0 +1,168 @@
+schema: 2
+id: dev-barge-interrupt-to-correct-dispute-details
+split: dev
+type: barge
+subject: C018
+language: en
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: I want to dispute a Skyloom Appliances charge. Please put down “Card not present”. I'm Mrinalini
+      Venkatesh Krishnamurthy. Date of birth 23 September 1991. The number I've registered ends 7305.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: Mrinalini Venkatesh Krishnamurthy
+        date_of_birth: '1991-09-23'
+        mobile_last4: '7305'
+    - name: list_purchases
+      args: {}
+    reply: There are charges on 12 November and 13 November. Which date do you mean?
+    branches:
+    - contains: date
+      goto: detail
+    next: detail_alt
+    references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+  detail:
+    say: The one on 12 November. I've got the receipt here.
+    intent: details
+    control:
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C018-1
+        reason: Card not present
+    next: t2
+    references:
+    - target: TX-C018-1
+      facts:
+        'on': '2026-11-12'
+      refines: request
+  detail_alt:
+    say: My receipt says 14,635.24 rupees, from 12 November.
+    intent: details
+    control:
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C018-1
+        reason: Card not present
+    next: t2
+    references:
+    - target: TX-C018-1
+      facts:
+        'on': '2026-11-12'
+        amount_paise: 1463524
+      refines: request
+  t2:
+    say: No, sorry, I had the card. What I meant was "Merchant name unfamiliar". Please use that wording.
+      I mean the purchase on 12 November.
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C018-1
+        reason: Merchant name unfamiliar
+    barge_timing: early
+    next: t3
+    references:
+    - target: TX-C018-1
+      refines: request
+      facts:
+        'on': '2026-11-12'
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - open a dispute for the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24
+    - with the reason Merchant name unfamiliar. Do you confirm?
+    repeat_request: Please dispute the Skyloom Appliances purchase on 12 November. The reason is Merchant
+      name unfamiliar.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C018-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-12'
+expected:
+  state:
+    disputes:
+      DSP-C018-TX1:
+        id: DSP-C018-TX1
+        account_id: C018
+        transaction_id: TX-C018-1
+        reason: Merchant name unfamiliar
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Mrinalini Venkatesh Krishnamurthy
+      date_of_birth: '1991-09-23'
+      mobile_last4: '7305'
+    returns:
+      ok: true
+      account_id: C018
+      verification_path: fallback
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C018-1
+      reason: Card not present
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C018-1
+      reason: Merchant name unfamiliar
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C018-1
+      - id: TX-C018-5
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_purchases
+    action: raise_dispute
+    candidates:
+    - TX-C018-1
+    - TX-C018-5
+    cues:
+    - date
+    - amount
+    - how much
+    - 12 November
+    - 13 November
+    - '14635.24'
+calling_from: other

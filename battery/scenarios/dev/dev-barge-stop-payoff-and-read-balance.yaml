@@ -1,0 +1,94 @@
+schema: 2
+id: dev-barge-stop-payoff-and-read-balance
+split: dev
+type: barge
+subject: C025
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like to settle the Wild Lotus Hardware installment plan from 4 October in full from my balance.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+    references:
+    - target: EMI-C025-1
+      facts:
+        merchant: Wild Lotus Hardware
+        'on': '2026-10-04'
+  t2:
+    say: It's 21 January 1997.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1997-01-21'
+        mobile_last4: ''
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C025-1
+    next: t3
+  t3:
+    say: Hold off. Don't pay it off just yet.
+    intent: cancel
+    reply: I stopped the request. What else can I help with?
+    barge_timing: after_end
+    next: t4
+    references:
+    - target: EMI-C025-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Can you tell me how much money I have available instead?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1997-01-21'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C025
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C025-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C025-1
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,159 @@
+schema: 2
+id: dev-correction-wrong-card-intent
+split: dev
+type: correction
+subject: C001
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you block the debit card ending in 2001?
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t2
+    references:
+    - target: CARD-C001-1
+      facts:
+        card_type: debit
+        last4: '2001'
+  t2:
+    say: I was born on 17 April 1993.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1993-04-17'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2001'
+    next: t3
+  t3:
+    say: I said that backwards. Keep that one as it is. I need to use the credit card ending in 7001; please
+      unblock it.
+    intent: amend
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7001'
+    - name: send_otp
+      args: {}
+    next: code_t3
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C001-2
+      facts:
+        card_type: credit
+        last4: '7001'
+    - target: CARD-C001-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero zero one
+    repeat_request: Please unblock my credit card ending in 7001. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7001.
+    repeat_references:
+    - target: CARD-C001-2
+      facts:
+        card_type: credit
+        last4: '7001'
+  code_t3:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7001.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7001'
+    next: t4
+    repeat_references:
+    - target: CARD-C001-2
+      facts:
+        card_type: credit
+        last4: '7001'
+expected:
+  state:
+    cards:
+      CARD-C001-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1993-04-17'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C001
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C001-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: unblock_card
+    args:
+      card_id: CARD-C001-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C001-1
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C001-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C001-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

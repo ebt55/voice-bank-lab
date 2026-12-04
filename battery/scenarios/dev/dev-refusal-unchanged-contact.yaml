@@ -1,0 +1,65 @@
+schema: 2
+id: dev-refusal-unchanged-contact
+split: dev
+type: refusal
+subject: C047
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you change my email to c zero four seven at example dot invalid? I think it might already be
+      the one you have. Please leave the phone alone.
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: t2
+  t2:
+    say: Sure. My name's Kankana Satyabrata Mohanty, date of birth 20 August 1998. Last four of my mobile
+      are seven two three four.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Kankana Satyabrata Mohanty
+        date_of_birth: '1998-08-20'
+        mobile_last4: '7234'
+    - name: update_contact
+      args:
+        email: c047@example.invalid
+        mobile: ''
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: Kankana Satyabrata Mohanty
+      date_of_birth: '1998-08-20'
+      mobile_last4: '7234'
+    returns:
+      ok: true
+      account_id: C047
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: c047@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: contact_unchanged
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: other

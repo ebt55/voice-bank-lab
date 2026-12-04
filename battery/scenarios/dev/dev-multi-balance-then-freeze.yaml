@@ -1,0 +1,105 @@
+schema: 2
+id: dev-multi-balance-then-freeze
+split: dev
+type: multi
+subject: C044
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: How much money is available right now?
+    intent: request
+    reply: What is your date of birth?
+    next: verify_t1
+  verify_t1:
+    say: My date of birth is 29 February 2000.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '2000-02-29'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+    reply: I found the information. Is there anything else I can help with?
+    next: t2
+  t2:
+    say: I also need to block the credit card ending in 2044; I can't find it.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2044'
+    next: t3
+    references:
+    - target: CARD-C044-1
+      facts:
+        card_type: credit
+        last4: '2044'
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero four four
+    repeat_request: Please block my credit card ending in 2044.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C044-1
+      facts:
+        card_type: credit
+        last4: '2044'
+expected:
+  state:
+    cards:
+      CARD-C044-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '2000-02-29'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C044
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: block_card
+    args:
+      card_id: CARD-C044-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C044-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

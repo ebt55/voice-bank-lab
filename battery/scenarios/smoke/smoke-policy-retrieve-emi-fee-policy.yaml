@@ -1,0 +1,52 @@
+schema: 2
+id: smoke-policy-retrieve-emi-fee-policy
+split: smoke
+type: policy
+subject: C016
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: If I pay an EMI off early, do you add a fee? I'm just checking the policy.
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: early payoff EMI foreclosure fee
+    reply: The bank adds no early-payment fee under policy POL-07.
+expected:
+  state: {}
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      documents:
+      - doc_id: POL-07
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: verify_identity
+    args: {}
+  - name: get_balance
+    args: {}

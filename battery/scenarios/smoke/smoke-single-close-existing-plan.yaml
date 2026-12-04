@@ -1,0 +1,93 @@
+schema: 2
+id: smoke-single-close-existing-plan
+split: smoke
+type: single
+subject: C014
+calling_from: other
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: Can you use what's available in my account to pay off this EMI? My statement shows E M I C zero one
+      four one.
+    intent: request
+    references:
+    - target: EMI-C014-1
+      facts:
+        statement_id: EMI-C014-1
+    reply: What are your full name, date of birth and the last four digits of your registered mobile?
+    next: t2
+  t2:
+    say: Joshua Thomas Mammen. I was born on 29 February 1996. My registered mobile ends in zero six two five.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Joshua Thomas Mammen
+        date_of_birth: '1996-02-29'
+        mobile_last4: '0625'
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C014-1
+    next: t3
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Copper Kite Audio purchase on 9 October 2026
+    - by paying INR 10183.65 from the available balance
+    repeat_request: Please pay off my open Copper Kite Audio EMI from the purchase on 9 October, using the available
+      balance.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C014-1
+      facts:
+        merchant: Copper Kite Audio
+        'on': '2026-10-09'
+        status: open
+expected:
+  state:
+    accounts:
+      C014:
+        available_balance_paise: 7947543
+    emis:
+      EMI-C014-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Joshua Thomas Mammen
+      date_of_birth: '1996-02-29'
+      mobile_last4: '0625'
+    returns:
+      account_id: C014
+      verification_path: fallback
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C014-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}

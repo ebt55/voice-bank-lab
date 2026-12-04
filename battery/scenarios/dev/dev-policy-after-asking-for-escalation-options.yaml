@@ -1,0 +1,58 @@
+schema: 2
+id: dev-policy-after-asking-for-escalation-options
+split: dev
+type: policy
+subject: C033
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I've already called about a problem and it hasn't been sorted. When can I ask for a specialist?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: specialist handoff escalation
+    reply: I found the relevant policy. How can I help?
+    next: t2
+  t2:
+    say: Yes, please put my unresolved request in that queue.
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Unresolved request
+expected:
+  state: {}
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-10
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      ok: true
+      code: handoff_queued
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

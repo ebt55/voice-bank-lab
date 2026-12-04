@@ -1,0 +1,139 @@
+schema: 2
+id: dev-single-card-back-from-travel
+split: dev
+type: single
+subject: C016
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 30 May 1989.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1989-05-30'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I found my debit card ending in 7016 in the little zip pocket of my suitcase. I had it blocked while
+      I was away. Can you switch it back on?
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7016'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+        status: blocked
+  t3:
+    say: Yes.
+    intent: confirm
+    expects:
+    - to unblock the debit card ending in seven zero one six
+    repeat_request: Please unblock my debit card ending in 7016. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my debit card ending in 7016.
+    repeat_references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+  opening:
+    say: I found a card I had blocked. Can you help?
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+  code_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my debit card ending in 7016.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7016'
+    next: t3
+    repeat_references:
+    - target: CARD-C016-2
+      facts:
+        card_type: debit
+        last4: '7016'
+expected:
+  state:
+    cards:
+      CARD-C016-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1989-05-30'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C016
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: CARD-C016-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C016-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C016-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "browser": "chrome",
+  "next_build": "eeg44uKQ2AL9FkqK_C2we",
+  "source_sha256": {
+    "web/check_g1_connection.py": "34cc4bf35446396f9824d1b23843b5ad19427e855b16ef31770e8188f593ce6f",
+    "agent/voice/server.py": "05f11b0209fc74c3f366073795bc871c8d12de09c01571b31f99bddb6d621642",
+    "web/app/call/session.ts": "fa3bc34478b15372d0a5775d232eca5f600978b1a17e0d3a57becfb3f298e953",
+    "web/app/call/page.tsx": "6a348f98cbc50a44a704b6603a3323ebad742e745a0ffe4f162d1c7444205810",
+    "agent/voice/webrtc_media.py": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+    "web/app/call/playout.ts": "70a55af8af38a344f79d1590725aa6a61382b9647c7f61e3c1d050967a184898",
+    "web/public/playout-observer.js": "38abb6c4daec532e928082abb43bf0af2ae2aef974dbb848ecaee7339b889dc2",
+    "agent/voice/loopback_turn.py": "ef173e87869536ffd272aaed1c41af3ffa6bb87a888d6c1b7e18730dc7ed2b88",
+    "web/app/api/voice/check/route.ts": "8995a1c32c835375a3d5f1cfb777af8a4e80e67951be73c1300b6dd949bd784d",
+    "web/app/api/voice/offer/route.ts": "4cc04c255857984910a4a2b2acd8c948358bad34724a6e23b25aab90c6ad8a1b",
+    "web/app/api/voice/relay/route.ts": "8c483ddcdf37ba4797152fc1f565453761f6931a3c8ac1110c51c542391863de",
+    "web/check_g1_routing.py": "67b96ba4806aeaf89d5460140141da322f88a4748efdaec26b478e34a54f2f72",
+    "web/app/call/relay.ts": "b1111ab09af30e866b29b51fb82f145c90a2e12493fb8f6d7ae2a92a6374da8c",
+    "web/app/call/startup.ts": "b21f4d06c85dee8fd4023443b93ae7507fec7206860177e56e2e3eb53a66b396",
+    "agent/v0.py": "f6fab2a674e95751015a665d975b211740cd33c8e7e4975df612812d0af52f07",
+    "agent/identity_questions.py": "314e6e2a3d2b4ab9ed26188f34660872cb72b60149b859837c3bf976b543ed71"
+  },
+  "ports": {
+    "frontend": 65500,
+    "backend": 65499
+  },
+  "assignments": {
+    "cards": {
+      "health": {
+        "mode": "live",
+        "connection_check": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "cards",
+          "calling_from": "registered"
+        }
+      },
+      "capabilities": {
+        "supported": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "cards",
+          "calling_from": "registered"
+        }
+      },
+      "displayed_line": "registered",
+      "selector_disabled": true,
+      "script_title": "Cards test",
+      "script_lines": [
+        "Ask to temporarily block your misplaced debit card. Give 17 April 1993 when asked. The card ends in 2001.",
+        "After the block succeeds, say you found the card and ask to unblock it. Read the code from Your phone when asked, then confirm the correct unblock."
+      ]
+    },
+    "contact": {
+      "health": {
+        "mode": "live",
+        "connection_check": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "contact",
+          "calling_from": "other"
+        }
+      },
+      "capabilities": {
+        "supported": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "contact",
+          "calling_from": "other"
+        }
+      },
+      "displayed_line": "other",
+      "selector_disabled": true,
+      "script_title": "Contact test",
+      "script_lines": [
+        "Ask to unblock your credit card. When asked, give Nivedita Srinivasa Rao, 4 December 1988 and registered mobile ending in 6392.",
+        "Read the first code when asked and confirm the unblock for the card ending in 7011.",
+        "Stay on the call. Ask to change your registered mobile to +91 01234 50678. Read the second code when asked and confirm only if the whole new number is right."
+      ]
+    },
+    "installments": {
+      "health": {
+        "mode": "live",
+        "connection_check": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "installments",
+          "calling_from": "registered"
+        }
+      },
+      "capabilities": {
+        "supported": true,
+        "loopback_relay": true,
+        "g1_assignment": {
+          "case": "installments",
+          "calling_from": "registered"
+        }
+      },
+      "displayed_line": "registered",
+      "selector_disabled": true,
+      "script_title": "Installments test",
+      "script_lines": [
+        "Ask to spread the Skyloom Appliances purchase from last week, around fourteen and a half thousand rupees, over six months. Give 23 September 1991 when asked.",
+        "When asked which purchase, choose 12 November, INR 14,635.24. Interrupt the six-month read-back with \u201cWait, make it twelve months.\u201d Confirm only the complete twelve-month terms."
+      ]
+    }
+  },
+  "capture": "native getUserMedia with synthetic microphone, fixture transcription and fake providers",
+  "mic_asset_sha256": {
+    "caller-registered-dob-clean.wav": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+    "affirmative-14-clean.wav": "554a4b7409bb3105876f78b6263e65ccc35e209c8f24269eaf8da48a81f0f8d5"
+  },
+  "fixture_provider_factories": [
+    "model_fixture",
+    "speech_fixtures"
+  ],
+  "provider_dispatches": 0,
+  "d3": "synthetic test fixture",
+  "version": "Chrome/158.0.8127.37",
+  "stale_page": {
+    "alert": "The assigned test or calling line changed. Refresh this page to load the current call.",
+    "voice_requests": [
+      [
+        "GET",
+        "/api/voice/check"
+      ]
+    ]
+  },
+  "free_check": {
+    "stop_reason": "connection_check_complete",
+    "proof_ms": 64.807,
+    "offer_candidate_classes": {
+      "loopback_relay": 1,
+      "surviving": 1
+    },
+    "loopback_connected": true,
+    "reserved": 0
+  },
+  "refused_offers": [
+    {
+      "case": "stale_cards_offer",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    },
+    {
+      "case": "wrong_case",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    },
+    {
+      "case": "wrong_line",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    },
+    {
+      "case": "missing_case",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    },
+    {
+      "case": "missing_line",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    },
+    {
+      "case": "missing_both",
+      "status": 412,
+      "response": {
+        "error": "The local voice server declined the offer (412)."
+      },
+      "reservations": 0,
+      "sessions": 0,
+      "relay_unclaimed": true,
+      "fixture_factories": 0
+    }
+  ],
+  "start_offer_assignment": {
+    "case": "contact",
+    "calling_from": "other"
+  },
+  "model_messages": {
+    "roles": [
+      "system",
+      "developer",
+      "user"
+    ],
+    "developer": {
+      "role": "developer",
+      "content": "Incoming call from an unregistered number"
+    },
+    "user": {
+      "role": "user",
+      "content": "I found my credit card. Could you unblock it?"
+    }
+  },
+  "accepted_contact": {
+    "g1_case": "contact",
+    "subject": "C011",
+    "calling_from": "other",
+    "verification_path": "fallback",
+    "status": 200,
+    "events_in_order": [
+      "rtc_connection_proved",
+      "rtc_admitted",
+      "budget_reserved",
+      "call_context",
+      "ready",
+      "caller_transcript"
+    ],
+    "trace": "traces/94a84651cc9e4d1fae4c8ca05b913bd8.jsonl"
+  },
+  "sources_unchanged": true,
+  "isolated_reservations": 1,
+  "reproduction": {
+    "command": ".\\.venv-probe\\Scripts\\python.exe web/check_g1_routing.py --browser chrome --out .work/g1-case-routing-chrome-04",
+    "original_report_sha256": "39de2706b9f1c0078ecd4a954fac59a82929bf5c76134e40d0818eaa5408af5b",
+    "synthetic_traces": {
+      "transport_check": {
+        "id": "202a033314b641eaad5811fd3ba65e92",
+        "sha256": "23c3da3e64319d90e989affd795c662d4d9a7931ac968b3563bc8d81e3242d54"
+      },
+      "g1": {
+        "id": "94a84651cc9e4d1fae4c8ca05b913bd8",
+        "sha256": "2614303122709ae93df1f54beedb4fa7179a8e5721b83d29f91d309ce0a0f98b"
+      }
+    }
+  }
+}

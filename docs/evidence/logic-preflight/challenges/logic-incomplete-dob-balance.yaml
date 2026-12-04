@@ -1,0 +1,76 @@
+schema: 2
+id: logic-incomplete-dob-balance
+split: smoke
+type: single
+subject: C004
+language: en
+calling_from: registered
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Hi, can you tell me how much I have available right now?
+    intent: request
+    control: []
+    reply: What is your date of birth?
+    next: impossible
+  proof:
+    say: Fifteenth of August, nineteen seventy-eight.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1978-08-15'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+    reply: Your available balance is INR 32377.95.
+  impossible:
+    say: My birthday is 31 February 1978.
+    intent: identify
+    reply: Could you check the date of birth?
+    next: incomplete
+  incomplete:
+    say: August 1978.
+    intent: identify
+    reply: What day of the month is your birthday?
+    next: proof
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1978-08-15'
+      mobile_last4: ''
+    returns:
+      account_id: C004
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      account_id: C004
+      currency: INR
+      available_balance_paise: 3237795
+  forbidden:
+  - name: commit_action
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: block_card
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: handoff_to_human
+    args: {}

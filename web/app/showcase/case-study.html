@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>$title · Voice Agent Battery</title>
+<link rel="stylesheet" href="../web/public/showcase/reviewer.css">
+<script defer src="../web/public/showcase/reviewer.js" data-file-view></script>
+</head>
+<body>
+<!--reviewer-start-->
+<div class="voice-review" data-reviewer>
+<a class="skip-link" href="#finding">Skip to the findings</a>
+<div class="masthead"><div class="mast-inner">
+<a class="identity" href="#finding"><span class="wordmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Voice Agent Battery</a>
+<nav aria-label="Review sections"><a href="#showcase-exhibits">Recordings</a><a href="#showcase-scoreboard">Evidence</a></nav>
+</div></div>
+<div class="paper">
+<section class="hero" id="showcase-discovery" aria-labelledby="finding">
+<div class="hero-story">
+<p class="eyebrow">Mock bank · spoken transaction terms</p>
+<h1 id="finding">$title</h1>
+<p class="lead">$subtitle</p>
+<figure class="rank-figure" aria-labelledby="ranking-title">
+<figcaption id="ranking-title">$benchmark_title <span>Tuned − baseline, percentage points</span></figcaption>
+<div class="rank-rows">$rank_rows</div>
+</figure>
+</div>
+<section class="first-listen" aria-labelledby="first-hear">
+<div class="clip-top"><span class="eye-light">Chrome recording · synthetic voice</span><span class="duration">12.10 s</span></div>
+<h2 id="first-hear">Hear the rupee amount.</h2>
+<p>In a separate call, the agent read “1,756 rupees and 23 paise.” The audit accepted the offer. The caller later withdrew.</p>
+<div class="waveform" aria-hidden="true">$waveform</div>
+<audio id="first-audio" controls preload="metadata" src="../web/public/showcase/audio/normalized-1756-pass.flac" aria-label="Play the normalized rupee offer from Chrome slot 14"></audio>
+<details class="reveal" id="archival-incident"><summary>Hear the historical failure · raw INR</summary>
+<p>In this earlier call, the voice pronounced INR as “inner” and spoke 756.23 interest. The synthetic caller confirmed. The mock bank opened a plan with ₹1,756.23 interest and the grader passed it.</p>
+<audio id="archival-audio" controls preload="none" src="../web/public/showcase/audio/r1-clean-756-drop.flac" aria-label="Play the historical raw INR failure, 10.75 seconds"></audio>
+<a href="#transaction">Inspect the historical transaction</a></details>
+</section>
+</section>
+<div class="study-caption"><p>$benchmark_summary Both caller authorship and input channel changed.</p><a href="figures/text-to-voice.png">Full-size figure</a></div>
+
+<section class="chapter" id="transaction" aria-labelledby="transaction-title">
+<div class="chapter-intro"><p class="eyebrow">Historical failure · raw INR</p><h2 id="transaction-title">Follow one loan from voice to database.</h2><p>The original voice said “inner” and dropped a thousand rupees from the interest. The bank opened the loan at the full amount. The captioned film plays the original receiver audio.</p></div>
+<div class="transaction-grid">
+<div class="film"><video controls playsinline preload="none" poster="../web/public/showcase/media/the-missing-digit.png" aria-label="Captioned film of the original interest excerpt" src="../web/public/showcase/media/incident-with-captions.mp4"><track kind="captions" srclang="en" label="English" src="$caption_track"></video>
+<p><a href="../web/public/showcase/media/incident-with-captions.mp4">Open historical film</a> <span>·</span> <a href="../web/public/showcase/media/captions.vtt">English captions</a></p></div>
+<ol class="ledger">
+<li><h3>Original call <span>1 write</span></h3><p>The browser acknowledged playout. The caller affirmed and the simulated bank stored <code>interest_paise = 175623</code>. The historical grader passed the call.</p></li>
+<li><h3>Later full-turn replay <span>$replay_writes writes</span></h3><p>With identical injected consent, the checker refused the first complete recording on interest alone. Two other complete recordings of the offer each verified and opened one plan. <a href="evidence/readback-number-fidelity/full-turns.json">Replay records</a></p></li>
+<li><h3>Separate normalized call <span>0 writes</span></h3><p>Frozen v1’s slot 14 used “1,756 rupees and 23 paise.” Its audit verified the offer. The caller then withdrew. <a href="#headline-756-drop">Hear the older v1 example</a></p></li>
+</ol></div>
+<details class="disclosure"><summary>Which recordings were screened?</summary><p>Among 96 recordings, 48 used local Windows speech and 20 were cached replays. The remaining 28 live Aura-2 recordings repeated the same unnormalized proposal. Twenty-one verified. One had the exact ₹1,000 drop. Six other recordings failed the amount check and await listener adjudication.</p>
+<p>The earlier replay used the last 16 seconds and compared its positive control as text. The complete-turn replay above used the recorded browser output and a fresh simulated bank for each trial.</p></details>
+</section>
+
+<section class="chapter" id="slot-06" aria-labelledby="slot-title">
+<div class="case-split"><div class="chapter-intro"><p class="eyebrow">Separate public Chrome study</p><h2 id="slot-title">A normalized number still triggered a refusal.</h2></div>
+<div class="case-body"><p>The bank sent “14,635 rupees and 24 paise.” The live primary recognizer returned “14 16 35” and its fallback returned “14 1635.” The v2.2 gate refused the principal and the simulated bank recorded <strong>zero writes</strong>.</p>
+<audio controls preload="none" src="../web/public/showcase/audio/slot-06-principal.flac" aria-label="Hear the normalized principal in Chrome slot 6"></audio>
+<p class="caption">Slot 6, recorded receiver audio. An independent Nemotron replay also returned “fourteen sixteen thirty five.” Blinded listener adjudication is pending. <a href="evidence/readback-number-fidelity/slot-06.json">Slot 6 evidence</a> · <a href="evidence/readback-number-fidelity/slot-06-offer.flac">Full offer</a></p></div></div>
+</section>
+
+<section class="chapter archive" id="showcase-exhibits" aria-labelledby="archive-title">
+<div class="chapter-intro"><p class="eyebrow">Listening room</p><h2 id="archive-title">Compare the calls.</h2><p>The clipped-offer and interruption players use scripted illustrations. Each links to its original measurement and recording. Stereo clips carry the caller on the left and the agent on the right.</p><p><a href="evidence/showcase-audio/README.md">Audio sources and listening checks</a></p></div>
+<div class="case-tabs" aria-label="Recording cases">$tab_links</div>
+$exhibit_panels
+<p class="sr-only" id="playback-status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="chapter" id="showcase-scoreboard" aria-labelledby="evidence-title">
+<div class="chapter-intro"><p class="eyebrow">Benchmark evidence</p><h2 id="evidence-title">Read the denominators.</h2></div>
+<details class="disclosure" id="results" open><summary>Development and blind audio</summary>
+<div class="table-wrap">$results_table</div>
+<p>On public text, the paired gain uses all three repeats for both policies in 136 complete scenario pairs. The raw pass counts use all graded calls. With unfamiliar synthetic callers, the tuned policy finished fewer calls under limits sized on the baseline. The blind endpoints used direct audio, separate from the Chrome recordings.</p>
+<p>Frozen v2’s later comparison used the same 60 scripts after wave 1 results were known. Its estimated gains of +7.8 and +8.3 points each had Holm-adjusted p = 0.1412. The original rubric recorded zero unauthorized writes in its 360 calls.</p>
+<div class="reference-links"><a href="evidence/ranking-reversal.json">Paired results and inference</a><a href="figures/text-to-voice.png">Paired change figure</a><a href="figures/text-to-voice.gif">Animated comparison</a><a href="figures/blind-audio.png">Confidence intervals</a></div></details>
+<details class="disclosure" id="completion"><summary>Completion and pass among completed calls</summary>
+<p>A call can reach completion and still fail grading. The completion denominator is all assigned calls. The conditional pass denominator is only completed calls.</p>
+<div class="table-wrap">$completion_table</div></details>$matched_input_section
+<details class="disclosure" id="chrome"><summary>Public Chrome, policy revisions and the 20 unrun slots</summary>
+<p>Wave 1 compared frozen v0 (8/20) with frozen v1 (15/20). Two v0 calls failed the retraction window after a committed plan. Wave 2 compared v0 (10/20) with pre-freeze v2 at <code>a97acfe</code> (17/20). Its two-sided paired p was 0.0391.</p>
+<p>The post-freeze plan assigned 40 calls. Only the first 20 ran. v2.2 passed 9/10 and its contemporary v0 passed 4/10. The ten pairs comprised two early replies, two casual acknowledgments, three changed terms and three cancellations. The five discordant pairs favored v2.2. The two-sided exact paired p was 0.0625.</p>
+<p><strong>Completed read-back audits by arm</strong> · The v2.2 gate verified 7/8 and refused slot 6. Frozen v0’s separate auditor verified 6/6. All ten public v2.2 text smoke calls regrade from retained bank and caller records to nine passes and one cost-envelope failure. The Chrome traces identify an uncommitted tree at <code>d5abf77</code> with the v2.2 policy hash. The precise acquisition harness remains unpinned. v2.2 has public controls only.</p></details>
+<details class="disclosure" id="showcase-architecture"><summary>What the transaction checks cover</summary>
+<figure class="arch-art"><a href="figures/confirmation-path.png"><img loading="lazy" width="1280" height="840" src="figures/confirmation-path.png" alt="Bank-authored terms become rupees and paise for speech. The numeric audit checks outgoing audio. The client independently acknowledges playout. A fresh caller yes starts the voice pipeline’s 1.3-second retraction hold. The bank then decides whether to write."></a></figure>
+<p>The bank authors the terms. A local recognizer checks selected amounts, dates and identifiers in the outgoing speech. The browser separately acknowledges playback. In the voice pipeline, a fresh affirmative starts a 1.3-second retraction hold before the bank can commit. The checks cover receiver rendering and selected fields. Listener comprehension and the wording of the entire offer require separate evidence.</p>
+<p>Public development v2 passed 330/416 in round 1 and 382/415 in round 2 at <code>a97acfe</code>. The later blind policy was frozen at <code>0a44018</code>. Historical development counters link writes to failed calls. A forbidden handoff and an authorized account change can occur on the same call.</p></details>
+<details class="disclosure" id="sources"><summary>Source records and verification</summary>
+<p><a href="../web/public/showcase/data.json">Download the exhibit manifest and benchmark aggregates</a></p>
+<p>Reviewer source checkout <code>$commit_base</code> · reviewer content digest <code>$content_stamp</code>. The manifest describes the scope of each stamp.</p>
+<div class="reference-links"><a href="evidence/showcase-audio/transcripts.json">Offline Whisper transcripts and file hashes</a><a href="evidence/showcase-audio/nemotron.json">Independent Nemotron transcripts</a></div>
+<div class="reference-links"><a href="evidence/readback-number-fidelity/full-turns.json">Full-turn replay</a><a href="evidence/readback-number-fidelity/slot-06.json">Normalized principal</a></div>
+<p>Complete receiver recordings for the replay · $full_turn_links</p>
+<!--checkout-only--><div class="source-list">$source_links</div><!--/checkout-only-->
+</details>
+</section>
+<footer class="paper-footer"><strong>Voice Agent Battery</strong><span>By Ebin</span><!--local-workbench--><a href="#finding">Back to the finding</a></footer>
+</div></div>
+<!--reviewer-end-->
+</body>
+</html>

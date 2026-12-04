@@ -1,0 +1,87 @@
+{
+  "batch": "calibration/f097e1292c194b62b07a847e5e0939c9",
+  "opening": {
+    "source": "Owner's pre-window display, recorded at window opening",
+    "utc": "2026-11-20T08:59:37.3741758+00:00",
+    "precision_usd": "0.01"
+  },
+  "closing": {
+    "utc": "2026-11-20T09:23:19.256708+00:00",
+    "source": "Deepgram project balances",
+    "http_status": 200,
+    "precision_usd": "0.01",
+    "comparison_basis": "one displayed cent; ledger retains API precision"
+  },
+  "usage": {
+    "status": "complete",
+    "requests": 32,
+    "requests_by_endpoint": {
+      "speak": 14,
+      "listen": 18
+    },
+    "missing_fields": {},
+    "unexpected_endpoints": 0,
+    "stt_seconds": 323,
+    "actual_processed_seconds": "316.235",
+    "tts_characters": 10328,
+    "stt_connection_seconds": [
+      "2.77",
+      "3.09",
+      "3.25",
+      "3.49",
+      "4.96",
+      "5.0",
+      "7.912",
+      "12.467",
+      "12.537",
+      "17.522",
+      "23.715",
+      "28.662",
+      "28.975",
+      "29.805",
+      "30.527",
+      "32.439",
+      "32.712",
+      "36.402"
+    ],
+    "tts_connection_characters": [
+      99,
+      187,
+      389,
+      454,
+      454,
+      546,
+      550,
+      611,
+      844,
+      931,
+      1043,
+      1253,
+      1395,
+      1572
+    ],
+    "provider_cost_usd": "0.34125",
+    "request_set_sha256": "4f80d9dfac707f1d24371497a55c8fe21a24e87701d8a4cbc4cf53164cd0b7eb",
+    "utc": "2026-11-20T09:23:21.369908+00:00",
+    "start_utc": "2026-11-20T08:59:37.3741758+00:00",
+    "end_utc": "2026-11-20T09:22:20.3482848+00:00",
+    "source": "Deepgram request logs, filtered by UTC request creation time"
+  },
+  "window_end_utc": "2026-11-20T09:22:20.3482848+00:00",
+  "settlement": {
+    "actual_vs_model_nusd": -19855930,
+    "batch": "calibration/f097e1292c194b62b07a847e5e0939c9",
+    "complete_attempts": 14,
+    "console_drop_nusd": 340430740,
+    "provider_processed_seconds": "316.235",
+    "provider_rounded_stt_seconds": 323,
+    "regular_nusd": 360286670,
+    "reserved_deepgram_nusd": 2537150000,
+    "retained_holds": false,
+    "rounded_seconds": 329,
+    "status": "posted",
+    "submitted_tts_characters": 10328
+  },
+  "opening_precision_note": "Opening display supplied by owner before dispatch, recorded at window start. Closing retains API precision; $0.00081926 difference from provider costs falls inside the original one-cent display increment.",
+  "key_check": "The replacement credential returned a successful balance response during the window. Its first parser discarded the number because USD was lowercase. The first numeric API observation was the closing."
+}

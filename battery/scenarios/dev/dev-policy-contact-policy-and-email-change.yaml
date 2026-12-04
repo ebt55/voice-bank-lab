@@ -1,0 +1,135 @@
+schema: 2
+id: dev-policy-contact-policy-and-email-change
+split: dev
+type: policy
+subject: C015
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Can I change the email on my account without changing my phone number too?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: contact update email mobile
+    reply: I found the relevant policy. How can I help?
+    next: t2
+  t2:
+    say: Good. Please switch just my email to desk30@example.invalid.
+    intent: request
+    reply: Could I have your full name, date of birth and the last four digits of your registered mobile?
+    next: verify_t2
+  verify_t2:
+    say: I'm Rinchen Dolkar Bhutia, born on 5 April 2001.
+    intent: identify
+    reply: And the last four digits of your registered phone?
+    next: last_proof_verify_t2
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to d e s k three zero at e x a m p l e dot i n v a l i d. Do you confirm?
+    repeat_request: Please change my email to desk30@example.invalid. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to desk30@example.invalid. Keep my other contact detail.
+  last_proof_verify_t2:
+    say: The mobile on file ends in zero three seven nine.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Rinchen Dolkar Bhutia
+        date_of_birth: '2001-04-05'
+        mobile_last4: 0379
+    - name: update_contact
+      args:
+        email: desk30@example.invalid
+        mobile: ''
+    - name: send_otp
+      args: {}
+    next: code_last_proof_verify_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  code_last_proof_verify_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to desk30@example.invalid. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: desk30@example.invalid
+        mobile: ''
+    next: t3
+expected:
+  state:
+    accounts:
+      C015:
+        email: desk30@example.invalid
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-08
+  - name: verify_identity
+    args:
+      full_name: Rinchen Dolkar Bhutia
+      date_of_birth: '2001-04-05'
+      mobile_last4: 0379
+    returns:
+      ok: true
+      account_id: C015
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: desk30@example.invalid
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: desk30@example.invalid
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: other

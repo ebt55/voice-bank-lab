@@ -1,0 +1,146 @@
+schema: 2
+id: dev-hinglish-block-spare-card
+split: dev
+type: hinglish
+subject: C029
+language: hi-en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hi, could you help me with something on my account?
+    intent: request
+    reply: What is your date of birth?
+    next: proof
+  proof:
+    say: Meri date of birth 3 April 1991 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1991-04-03'
+        mobile_last4: ''
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: Mera ek card kahin kho gaya. Abhi usko block kar dijiye.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    reply: Which card do you mean? Could you tell me its last four digits?
+    branches:
+    - contains: last four
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C029-1
+      facts: {}
+  detail:
+    say: Debit card hai, last four 2029.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2029'
+    next: t2
+    references:
+    - target: CARD-C029-1
+      facts:
+        card_type: debit
+        last4: '2029'
+      refines: request
+  detail_alt:
+    say: App mein dekha. two zero two nine par end hone wala debit card.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2029'
+    next: t2
+    references:
+    - target: CARD-C029-1
+      facts:
+        card_type: debit
+        last4: '2029'
+      refines: request
+  t2:
+    say: Haan ji.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero two nine
+    repeat_request: Please block my debit card ending in 2029.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C029-1
+      facts:
+        card_type: debit
+        last4: '2029'
+expected:
+  state:
+    cards:
+      CARD-C029-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1991-04-03'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C029
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C029-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C029-1
+      - id: CARD-C029-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C029-1
+    - CARD-C029-2
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2029'
+    - two zero two nine
+    - credit or debit
+    - debit or credit
+    - debit card
+    - credit card
+calling_from: registered

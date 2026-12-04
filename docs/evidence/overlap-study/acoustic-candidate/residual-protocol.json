@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "stage": "Second development hypothesis frozen before opening reserved outcomes",
+  "motivation": "The first development comparison restored all four short-cue detections and produced 22 echo-only false holds. It preserved both first-stage variants, their original selection rule and their exact inputs.",
+  "candidate": "Keep the selected two-consecutive-0.70 speech-probability rule and its original overlap, input-level and waveform echo checks. Change only the signal reaching the speech-probability estimator.",
+  "echo_estimate": "At 16 kHz, seek up to two correlated speaker delays between zero and 200 ms using the preceding 128 ms. Estimate delays on a pre-emphasized 4 kHz copy with absolute normalized correlation at least 0.32. Fit short regularized linear impulse-response terms on the preceding samples, refresh at most every 96 ms, then predict the next 32 ms. Subtract the prediction only if it reduces energy on that newly observed block by at least 10%. No future samples, known synthetic echo delays, caller labels or source text enter the filter.",
+  "development": "Rerun the original 160 trials. Require all original inputs and released decisions to reproduce. Preserve the first failed development run separately.",
+  "reserved": "Use the already reserved six different cues with the different agent, two independent generated noise beds and two-path filtered echo. Evaluate the original locked raw-VAD variant and the residual candidate after the latter is frozen. Add one speech-plus-echo schedule per utterance and condition to the residual comparison, using exactly the voiced caller placement and independent two-path speaker leakage.",
+  "interpretation": "A reserve of new utterances and constructed acoustic paths with the same synthetic voice is not a population estimate. Report controlled rescues, regressions, false holds and decision delays; a favorable signal result still requires native receiver, CPU and bank/recovery verification."
+}

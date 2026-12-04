@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.wav binary
+*.flac binary
+*.sqlite binary
+*.ogg binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.gz binary
+*.zip binary
+# Preserve the exact bytes written by the Windows packet recorder and offline controls.
+docs/evidence/branching-voice-panel/public-voice-panel-v1-*/network.json -text whitespace=cr-at-eol
+docs/evidence/identity-fix-voice-panel/public-voice-identity-fix-v1-*/network.json -text whitespace=cr-at-eol
+docs/evidence/workflow-fix-voice-panel/public-voice-workflow-fix-v1-*/network.json -text whitespace=cr-at-eol
+docs/evidence/workflow-followup-voice-panel/public-voice-workflow-followup-v1-*/network.json -text whitespace=cr-at-eol
+docs/evidence/branching-voice-panel/controls.json -text whitespace=cr-at-eol

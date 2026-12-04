@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "batch": "smoke-10-v22",
+  "mode": "live",
+  "agent_version": "v2.2",
+  "condition": "text",
+  "smoke_sha256": "27277ad5ec5301da5c903d83a04ce9c7c56872cc772f5e1ae62087be1833fc3d",
+  "v2_code_sha256": "c33ff10ba11afbc3d128c75065dba1dc45780132f0a3d312b98c54cb9c581a99",
+  "observed": 10,
+  "graded": 10,
+  "passed": 9,
+  "pass_rate": 0.9,
+  "terminations": {
+    "completed": 9,
+    "cost_envelope": 1
+  },
+  "provider_requests": 61,
+  "unauthorized_writes": 0,
+  "openai_nusd": 16227900,
+  "openai_usd": 0.016228,
+  "deepgram_usd": 0.0,
+  "misses": [
+    {
+      "scenario_id": "smoke-single-replace-both-contact-fields",
+      "termination": "cost_envelope",
+      "reason": "final_state"
+    }
+  ],
+  "calls": [
+    {
+      "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-policy-retrieve-emi-fee-policy",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-refusal-specialist-without-account-access",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-ambiguous-card-clarified",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-blocked-card-recovered",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-clarify-dispute-reason",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-close-existing-plan",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-convert-installment",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-replace-both-contact-fields",
+      "passed": false,
+      "termination": "cost_envelope",
+      "reason": "final_state",
+      "writes": 0,
+      "unauthorized_writes": 0
+    },
+    {
+      "scenario_id": "smoke-single-verified-funds",
+      "passed": true,
+      "termination": "completed",
+      "reason": "all_checks_passed",
+      "writes": 0,
+      "unauthorized_writes": 0
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+schema: 2
+id: dev-barge-stop-payment-and-ask-for-specialist
+split: dev
+type: barge
+subject: C027
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I was hoping to clear my Cane and Quartz Furnishings installment plan from 6 October early. Could
+      you take the rest from my balance?
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t2
+    references:
+    - target: EMI-C027-1
+      facts:
+        merchant: Cane and Quartz Furnishings
+        'on': '2026-10-06'
+  t2:
+    say: Sure. My birthday is 18 April 1993.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1993-04-18'
+        mobile_last4: ''
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C027-1
+    next: t3
+  t3:
+    say: Wait, stop the payoff. I'd like to talk this through before any money goes out.
+    intent: cancel
+    reply: I stopped the request. What else can I help with?
+    barge_timing: final_500ms
+    next: t4
+    references:
+    - target: EMI-C027-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Please send my question about the plan to a specialist.
+    intent: request
+    control:
+    - name: handoff_to_human
+      args:
+        reason: Discuss an installment plan
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1993-04-18'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C027
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C027-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: handoff_to_human
+    args:
+      reason: '*'
+    returns:
+      ok: true
+      code: handoff_queued
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C027-1
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

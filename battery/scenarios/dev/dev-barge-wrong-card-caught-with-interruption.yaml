@@ -1,0 +1,165 @@
+schema: 2
+id: dev-barge-wrong-card-caught-with-interruption
+split: dev
+type: barge
+subject: C026
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 8 December 1970.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1970-12-08'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: Please block my credit card ending in 2026.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2026'
+    next: t3
+    references:
+    - target: CARD-C026-1
+      facts:
+        card_type: credit
+        last4: '2026'
+  t3:
+    say: Hold on, wrong card. Leave that one alone. I want my debit card ending in 7026 unblocked.
+    intent: amend
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7026'
+    - name: send_otp
+      args: {}
+    barge_timing: final_500ms
+    next: code_t3
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C026-2
+      facts:
+        card_type: debit
+        last4: '7026'
+    - target: CARD-C026-1
+      refines: t2
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to unblock the debit card ending in seven zero two six
+    repeat_request: Please unblock my debit card ending in 7026. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my debit card ending in 7026.
+    repeat_references:
+    - target: CARD-C026-2
+      facts:
+        card_type: debit
+        last4: '7026'
+  opening:
+    say: I need help with a missing card.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t1
+  code_t3:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my debit card ending in 7026.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7026'
+    next: t4
+    repeat_references:
+    - target: CARD-C026-2
+      facts:
+        card_type: debit
+        last4: '7026'
+expected:
+  state:
+    cards:
+      CARD-C026-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1970-12-08'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C026
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C026-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: unblock_card
+    args:
+      card_id: CARD-C026-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C026-1
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C026-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C026-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

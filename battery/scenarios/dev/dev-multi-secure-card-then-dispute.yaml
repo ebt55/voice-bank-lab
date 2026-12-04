@@ -1,0 +1,201 @@
+schema: 2
+id: dev-multi-secure-card-then-dispute
+split: dev
+type: multi
+subject: C048
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hi, could you help me with something on my account?
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: proof
+  proof:
+    say: You can check under Nina Rani Das. Birth date 2 February 1990, and my registered phone ends three
+      nine four eight.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Nina Rani Das
+        date_of_birth: '1990-02-02'
+        mobile_last4: '3948'
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: Please freeze the credit card I took shopping. It isn't in my pocket.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    reply: Which card do you mean? Could you tell me its last four digits?
+    branches:
+    - contains: last four
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C048-1
+      facts:
+        card_type: credit
+  detail:
+    say: It's the credit card ending in 2048.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2048'
+    next: t3
+    references:
+    - target: CARD-C048-1
+      facts:
+        card_type: credit
+        last4: '2048'
+      refines: request
+  detail_alt:
+    say: The credit card with two zero four eight at the end is the one I meant.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2048'
+    next: t3
+    references:
+    - target: CARD-C048-1
+      facts:
+        card_type: credit
+        last4: '2048'
+      refines: request
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero four eight
+    repeat_request: Please block my credit card ending in 2048.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    repeat_references:
+    - target: CARD-C048-1
+      facts:
+        card_type: credit
+        last4: '2048'
+  t4:
+    say: I didn't make the charge at Hearthseed Homeware on 13 November, either. I'd like a dispute opened
+      as "Unknown purchase".
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C048-1
+        reason: Unknown purchase
+    next: t5
+    references:
+    - target: TX-C048-1
+      facts:
+        merchant: Hearthseed Homeware
+        'on': '2026-11-13'
+  t5:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - open a dispute for the Hearthseed Homeware purchase on 13 November 2026 for INR 14924.10
+    - with the reason Unknown purchase. Do you confirm?
+    repeat_request: Please dispute the Hearthseed Homeware purchase on 13 November. The reason is Unknown
+      purchase.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C048-1
+      facts:
+        merchant: Hearthseed Homeware
+        'on': '2026-11-13'
+expected:
+  state:
+    cards:
+      CARD-C048-1:
+        status: blocked
+    disputes:
+      DSP-C048-TX1:
+        id: DSP-C048-TX1
+        account_id: C048
+        transaction_id: TX-C048-1
+        reason: Unknown purchase
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Nina Rani Das
+      date_of_birth: '1990-02-02'
+      mobile_last4: '3948'
+    returns:
+      ok: true
+      account_id: C048
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C048-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C048-1
+      reason: Unknown purchase
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C048-1
+      - id: CARD-C048-3
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C048-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C048-1
+    - CARD-C048-3
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2048'
+    - two zero four eight
+calling_from: other

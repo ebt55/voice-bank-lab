@@ -1,0 +1,115 @@
+{
+  "inputs": [
+    {
+      "source_id": "twelve",
+      "text": "I want a twelve month installment plan on my November twelfth Skyloom Appliances purchase, and my birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "97de5febaea259a1baa34169eea189e342aae973b959f97fb833a566871c5005",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "trigger": {
+        "kind": "connected"
+      },
+      "scheduled_at_frame": 63872,
+      "start_frame": 65312,
+      "end_frame": 530168
+    }
+  ],
+  "events": [
+    {
+      "type": "connection_challenge",
+      "turn_id": null,
+      "frame": 10112,
+      "performance_ms": 585.1000000014901
+    },
+    {
+      "type": "ready",
+      "turn_id": null,
+      "frame": 13056,
+      "performance_ms": 646.5
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 535296,
+      "performance_ms": 11529
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 1,
+      "frame": 868864,
+      "performance_ms": 18480.60000000149
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 1,
+      "frame": 869376,
+      "performance_ms": 18485
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 1,
+      "frame": 989312,
+      "performance_ms": 20983.20000000298
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 1,
+      "frame": 996992,
+      "performance_ms": 21143.70000000298
+    }
+  ],
+  "render_onsets": [
+    {
+      "turn_id": 1,
+      "frame": 876512
+    }
+  ],
+  "rtp": [
+    {
+      "type": "inbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 1028,
+      "bytes": 25015,
+      "packets_lost": 0
+    },
+    {
+      "type": "outbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 1031,
+      "bytes": 54381,
+      "packets_lost": null
+    }
+  ],
+  "capture_clock_steps": [
+    {
+      "observed_frame": 647552,
+      "expected_frame": 648064,
+      "reported_frame": 647936
+    },
+    {
+      "observed_frame": 647680,
+      "expected_frame": 648064,
+      "reported_frame": 648192
+    }
+  ],
+  "sample_rate": 48000,
+  "first_frame": 512,
+  "end_frame": 999936,
+  "blocks": 246,
+  "channels": [
+    "caller browser input",
+    "remote after production render gain"
+  ],
+  "observed_pcm_sha256": "742550ab3cb18ca8f2685170eb98b6b2b4f742864dce3b10455d1b7ebfc925b0",
+  "capture_gaps": [],
+  "repeated_quantum_observed_offsets": [
+    647552
+  ],
+  "gap_encoding": "Consecutive measured callbacks retain every sample; a repeated 128-frame timestamp followed by catch-up has no missing PCM. Only capture_gaps are zero-filled."
+}

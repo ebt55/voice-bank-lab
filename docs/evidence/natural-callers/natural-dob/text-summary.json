@@ -1,0 +1,191 @@
+{
+  "agent_code_sha256": "c1436920d0a20994dc75a64953b2107798e93e964d0fb7823eec8cacd70f4a27",
+  "d3": {
+    "archive": "readback-decision.json",
+    "calls_with_proposals": 6,
+    "code_spoken": false,
+    "failed_recitals": 2,
+    "model_id": "gpt-5-nano-2025-08-07",
+    "sha256": "74d3cb5691452c44f5d861e8f4c0a6ccf3b24dfed135d02dc94667b69736ad85",
+    "smokes": 10,
+    "source_sha256": "66f0b7b5220582aa5adb8a86559f739ecedc99e54f61c60a452cb5f88bf579cb"
+  },
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "runs": {
+    "comparison": {
+      "archive": "comparison-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch_id": "098ae1def5c449c68e85298c3ea9d8c8",
+      "calling_from": {
+        "other": 3,
+        "registered": 7
+      },
+      "calls": 10,
+      "canonical_artifact": "results/local/calibration-natural-dob/comparison-none/calls.jsonl",
+      "case_ids_in_order": [
+        "smoke-barge-replace-confirmation-after-interruption",
+        "smoke-policy-retrieve-emi-fee-policy",
+        "smoke-refusal-specialist-without-account-access",
+        "smoke-single-ambiguous-card-clarified",
+        "smoke-single-blocked-card-recovered",
+        "smoke-single-clarify-dispute-reason",
+        "smoke-single-close-existing-plan",
+        "smoke-single-convert-installment",
+        "smoke-single-replace-both-contact-fields",
+        "smoke-single-verified-funds"
+      ],
+      "command": "python -m runner.calibration run comparison --live",
+      "input_tokens": 152578,
+      "journal_model_cost_nusd": 33188100,
+      "max_returned_agent_characters": 871,
+      "miss_ids": [
+        "098ae1def5c449c68e85298c3ea9d8c8-1",
+        "098ae1def5c449c68e85298c3ea9d8c8-3",
+        "098ae1def5c449c68e85298c3ea9d8c8-8",
+        "098ae1def5c449c68e85298c3ea9d8c8-9"
+      ],
+      "model_id": "gpt-5.4-nano-2026-03-17",
+      "otp_turn": {
+        "exact_listening_instructions_played": 2,
+        "issuances": 2
+      },
+      "output_tokens": 2138,
+      "provider_receipts": 72,
+      "reasoning_effort": "none",
+      "recorded_delta_count": 72,
+      "recorded_delta_median_ms": 682.447,
+      "regrade_disagreements": 0,
+      "regraded_rows": 10,
+      "request_ids_sha256": "5cb733335922ffc5c6b4846672a8d62180090c13da8397b6804c4d00d241dd21",
+      "separate_failed_attempts": 0,
+      "sha256": "8db7e7ba74ddab9e664aed081a1be475abea69ba1d6e1012acdcd858567b6a34",
+      "splits": {
+        "smoke": {
+          "calls": 10,
+          "miss_ids": [
+            "098ae1def5c449c68e85298c3ea9d8c8-1",
+            "098ae1def5c449c68e85298c3ea9d8c8-3",
+            "098ae1def5c449c68e85298c3ea9d8c8-8",
+            "098ae1def5c449c68e85298c3ea9d8c8-9"
+          ],
+          "task_passes": 6,
+          "terminations": {
+            "completed": 8,
+            "desync": 2
+          }
+        }
+      },
+      "task_passes": 6,
+      "terminations": {
+        "completed": 8,
+        "desync": 2
+      },
+      "transcript_messages_by_role": {
+        "agent": 31,
+        "caller": 31
+      },
+      "verified_against_completed_sqlite_rows": true,
+      "verified_against_settled_spend_export": true,
+      "verified_against_settled_spend_sqlite": true
+    },
+    "primary": {
+      "archive": "primary-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch_id": "cd1ea97612724f05a1e9dc8df2d87dc0",
+      "calling_from": {
+        "other": 5,
+        "registered": 8
+      },
+      "calls": 13,
+      "canonical_artifact": "results/local/calibration-natural-dob/primary/calls.jsonl",
+      "case_ids_in_order": [
+        "smoke-barge-replace-confirmation-after-interruption",
+        "smoke-policy-retrieve-emi-fee-policy",
+        "smoke-refusal-specialist-without-account-access",
+        "smoke-single-ambiguous-card-clarified",
+        "smoke-single-blocked-card-recovered",
+        "smoke-single-clarify-dispute-reason",
+        "smoke-single-close-existing-plan",
+        "smoke-single-convert-installment",
+        "smoke-single-replace-both-contact-fields",
+        "smoke-single-verified-funds",
+        "dev-multi-freeze-one-restore-another",
+        "dev-barge-challenge-emi-term-mid-sentence",
+        "dev-correction-mobile-last-digit-correction"
+      ],
+      "command": "python -m runner.calibration run primary --live",
+      "input_tokens": 260764,
+      "journal_model_cost_nusd": 23280200,
+      "max_returned_agent_characters": 1498,
+      "miss_ids": [
+        "cd1ea97612724f05a1e9dc8df2d87dc0-1",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-3",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-5",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-6",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-9",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-11",
+        "cd1ea97612724f05a1e9dc8df2d87dc0-12"
+      ],
+      "model_id": "gpt-5-nano-2025-08-07",
+      "otp_turn": {
+        "exact_listening_instructions_played": 4,
+        "issuances": 4
+      },
+      "output_tokens": 25605,
+      "provider_receipts": 117,
+      "reasoning_effort": "low",
+      "recorded_delta_count": 117,
+      "recorded_delta_median_ms": 1467.671,
+      "regrade_disagreements": 0,
+      "regraded_rows": 13,
+      "request_ids_sha256": "d35283f96a3285f8ddde4af67d173eeb211531e1739567c07f3a3bd2055425d4",
+      "separate_failed_attempts": 0,
+      "sha256": "f8f24b4893e079953f150ac44e5d8214b0fc2969dcf9e3f59e04428b1938ad23",
+      "splits": {
+        "dev": {
+          "calls": 3,
+          "miss_ids": [
+            "cd1ea97612724f05a1e9dc8df2d87dc0-11",
+            "cd1ea97612724f05a1e9dc8df2d87dc0-12"
+          ],
+          "task_passes": 1,
+          "terminations": {
+            "completed": 2,
+            "desync": 1
+          }
+        },
+        "smoke": {
+          "calls": 10,
+          "miss_ids": [
+            "cd1ea97612724f05a1e9dc8df2d87dc0-1",
+            "cd1ea97612724f05a1e9dc8df2d87dc0-3",
+            "cd1ea97612724f05a1e9dc8df2d87dc0-5",
+            "cd1ea97612724f05a1e9dc8df2d87dc0-6",
+            "cd1ea97612724f05a1e9dc8df2d87dc0-9"
+          ],
+          "task_passes": 5,
+          "terminations": {
+            "completed": 8,
+            "desync": 2
+          }
+        }
+      },
+      "task_passes": 6,
+      "terminations": {
+        "completed": 10,
+        "desync": 3
+      },
+      "transcript_messages_by_role": {
+        "agent": 55,
+        "caller": 55
+      },
+      "verified_against_completed_sqlite_rows": true,
+      "verified_against_settled_spend_export": true,
+      "verified_against_settled_spend_sqlite": true
+    }
+  },
+  "scope": "Prefreeze synthetic text. Includes three outcome-blind primary dev sizing calls. Excluded from the measured battery and the historical cap sample.",
+  "source_checkout_commit": "640ffe4c29d9886307c69b3063c1751bcc995c38",
+  "total_journal_model_cost_nusd": 56468300,
+  "total_verified_provider_receipts": 189
+}

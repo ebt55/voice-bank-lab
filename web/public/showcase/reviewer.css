@@ -1,0 +1,158 @@
+/* Shared by the local file, the workbench and the static build. */
+body:has(.voice-review) { margin: 0; background: #f9faf6; }
+body:has(.voice-review) > header { display: none; }
+body > main:has(.voice-review) { max-width: none; padding: 0; margin: 0; }
+.voice-review {
+  --paper: #f9faf6; --ink: #182c27; --dim: #4b5c54; --line: #cdd6c9;
+  --forest: #154d42; --green: #176651; --rust: #a14630; --wash: #edf1e9;
+  color-scheme: light; color: var(--ink); background: var(--paper);
+  font: 1rem/1.56 "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  overflow-wrap: break-word; text-rendering: optimizeLegibility;
+}
+.voice-review *, .voice-review *::before, .voice-review *::after { box-sizing: border-box; }
+.voice-review :where(h1,h2,h3,p,figure,figcaption,ol,ul,dl,dd) { margin: 0; }
+.voice-review p { line-height: 1.56; }
+.voice-review h1, .voice-review h2 { font-family: "Baskervville", Georgia, "Times New Roman", serif; font-weight: 400; }
+.voice-review a { color: var(--forest); text-underline-offset: .19em; text-decoration-thickness: 1px; }
+.voice-review a:hover { text-decoration-thickness: 2px; }
+.voice-review :is(button,a,summary,audio,video,[tabindex]):focus-visible { outline: 3px solid #b95326; outline-offset: 3px; }
+.voice-review .paper, .voice-review .mast-inner { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.voice-review .masthead { border-bottom: 1px solid var(--line); }
+.voice-review .mast-inner, .voice-review .mast-inner nav, .voice-review .identity { display: flex; align-items: center; }
+.voice-review .mast-inner { justify-content: space-between; min-height: 4.6rem; gap: .8rem; }
+.voice-review .identity { gap: .7rem; font-size: 1.12rem; font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -.03em; }
+.voice-review .wordmark { display: inline-flex; width: 2.22rem; height: 2.22rem; align-items: center; justify-content: center; gap: 2px; background: var(--forest); border-radius: 50%; color: #e4edc5; }
+.voice-review .wordmark i { width: 2px; height: 6px; background: currentColor; }
+.voice-review .wordmark i:nth-child(2) { height: 14px; }
+.voice-review .wordmark i:nth-child(3) { height: 21px; }
+.voice-review .wordmark i:nth-child(4) { height: 11px; }
+.voice-review .mast-inner nav { gap: clamp(.7rem, 3vw, 2rem); font-size: .9375rem; }
+.voice-review .mast-inner nav a { padding-block: .6rem; text-decoration: none; color: var(--dim); }
+.voice-review .mast-inner nav a:hover { text-decoration: underline; }
+.voice-review .hero { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, .85fr); gap: clamp(1.5rem, 6vw, 6.5rem); align-items: center; padding: clamp(2.5rem, 5.5vw, 5rem) 0 2.4rem; }
+.voice-review .eyebrow, .voice-review .eye-light { margin: 0 0 .72rem; font: 700 .78rem/1.35 "IBM Plex Mono", Consolas, monospace; text-transform: uppercase; letter-spacing: .12em; }
+.voice-review .eyebrow { color: var(--green); }
+.voice-review h1 { margin: 0; font-size: clamp(3.3rem, 5.2vw, 5.15rem); line-height: 1.015; letter-spacing: -.055em; }
+.voice-review h1 em { color: var(--rust); font-weight: 400; }
+.voice-review .lead { margin: 1.15rem 0 1.8rem; max-width: 47ch; font-size: clamp(1.06rem, 1.5vw, 1.24rem); color: var(--dim); line-height: 1.48; }
+.voice-review .rank-figure { max-width: 33rem; }
+.voice-review .rank-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; font-weight: 650; font-size: .94rem; border-bottom: 1px solid var(--line); padding-bottom: .52rem; }
+.voice-review .rank-figure figcaption span { color: var(--dim); font-size: .82rem; font-weight: 400; }
+.voice-review .rank-row { display: grid; grid-template-columns: minmax(7.5rem, 1.2fr) minmax(4rem, 1.3fr) 4.5rem; align-items: center; gap: .85rem; padding: .46rem 0; line-height: 1.2; }
+.voice-review .rank-row .group { font-size: .94rem; }
+.voice-review .plot { display: block; position: relative; height: 1.2rem; }
+.voice-review .plot::before { position: absolute; content: ""; left: 50%; height: 100%; width: 1px; background: #a9b6aa; }
+.voice-review .plot i { position: absolute; height: .55rem; top: 50%; transform: translateY(-50%); background: var(--rust); right: 50%; width: var(--length); }
+.voice-review .positive .plot i { background: var(--green); left: 50%; right: auto; }
+.voice-review .rank-row strong { text-align: right; color: var(--rust); font: 650 1.13rem/1.2 "IBM Plex Mono", Consolas, monospace; }
+.voice-review .positive strong { color: var(--green); }
+.voice-review .first-listen { min-width: 0; align-self: center; background: #173e35; color: #f6f8ed; border-radius: .75rem; padding: clamp(1.4rem, 2.8vw, 2.5rem); }
+.voice-review .clip-top { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+.voice-review .eye-light, .voice-review .duration { color: #d3e5cc; margin: 0; }
+.voice-review .duration { font: .86rem/1.3 "IBM Plex Mono", Consolas, monospace; white-space: nowrap; }
+.voice-review .first-listen h2 { margin: 1.2rem 0 .75rem; font-size: clamp(2.05rem, 2.8vw, 2.85rem); letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+.voice-review .first-listen > p { font-size: 1rem; line-height: 1.45; max-width: 34ch; color: #e2eade; }
+.voice-review .waveform { display: flex; position: relative; align-items: center; gap: 1px; height: 4.1rem; margin-top: .55rem; border-bottom: 1px solid #497064; }
+.voice-review .waveform i { flex: 1; min-width: 0; min-height: 1px; height: var(--height); background: #b8d7ac; }
+.voice-review audio { display: block; width: 100%; min-width: 0; height: 44px; margin: .8rem 0; }
+.voice-review summary { cursor: pointer; color: var(--forest); }
+.voice-review .reveal summary { font-size: .94rem; color: #f6f8ed; font-weight: 600; padding: .4rem .05rem; }
+.voice-review .first-listen .reveal { margin-top: .55rem; border-top: 1px solid #497064; }
+.voice-review .first-listen .reveal[open] { padding-bottom: .25rem; }
+.voice-review .reveal p { margin: .45rem 0; font-size: .96rem; }
+.voice-review .reveal a { color: #e1f0c7; }
+.voice-review .study-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 1.4rem; border-top: 1px solid var(--line); padding: .98rem 0 1.1rem; color: var(--dim); }
+.voice-review .study-caption p { max-width: 80ch; font-size: .94rem; }
+.voice-review .study-caption a { white-space: nowrap; font-size: .94rem; }
+.voice-review .chapter { padding: clamp(2.1rem, 5vw, 4.4rem) 0; border-top: 1px solid var(--line); scroll-margin-top: .8rem; }
+.voice-review .chapter-intro { max-width: 50rem; margin: 0 0 1.5rem; }
+.voice-review .chapter h2 { margin: .2rem 0 .65rem; font-size: clamp(2.05rem, 3.45vw, 3.7rem); line-height: 1.07; letter-spacing: -.05em; text-wrap: balance; }
+.voice-review .chapter-intro > p:last-child:not(.eyebrow) { color: var(--dim); max-width: 68ch; }
+.voice-review .transaction-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 4rem); align-items: start; }
+.voice-review video, .voice-review .arch-art img { display: block; width: 100%; height: auto; border-radius: .4rem; border: 1px solid var(--line); }
+.voice-review .film p, .voice-review .caption, .voice-review .arch-art figcaption { margin: .5rem 0 0; font-size: .9rem; color: var(--dim); }
+.voice-review .film p span { margin: 0 .35rem; }
+.voice-review .ledger { list-style: none; padding: 0; }
+.voice-review .ledger li { border-left: 2px solid #8fac98; padding: 0 0 .85rem 1.05rem; }
+.voice-review .ledger li + li { padding-top: .3rem; }
+.voice-review .ledger li:last-child { padding-bottom: 0; }
+.voice-review .ledger h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; font: 650 1.06rem/1.4 "Source Sans 3", "Segoe UI", sans-serif; margin: 0; }
+.voice-review .ledger h3 span { font: .85rem/1.5 "IBM Plex Mono", Consolas, monospace; color: var(--green); }
+.voice-review .ledger p { color: var(--dim); margin-top: .2rem; }
+.voice-review .case-split { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 5vw, 5rem); }
+.voice-review .case-split .chapter-intro { margin: 0; }
+.voice-review .case-body p { margin: 0 0 .55rem; }
+.voice-review .case-tabs { display: flex; overflow-x: auto; gap: .25rem; border-bottom: 1px solid var(--line); padding: .3rem .15rem .36rem; scrollbar-width: thin; }
+.voice-review .case-tabs a { flex: 0 0 auto; text-decoration: none; font-size: .94rem; padding: .48rem .72rem; border-radius: .25rem; }
+.voice-review .case-tabs [aria-selected=true] { color: white; background: var(--forest); }
+.voice-review .exhibit-panel { padding: 1.5rem 0 .25rem; scroll-margin-top: 4.2rem; }
+.voice-review .exhibit-panel[hidden] { display: none; }
+.voice-review .exhibit-panel > h3 { font: 400 clamp(1.6rem, 2.5vw, 2.2rem)/1.1 "Baskervville", Georgia, serif; letter-spacing: -.035em; margin: 0 0 .5rem; }
+.voice-review .exhibit-panel > p { max-width: 79ch; color: var(--dim); }
+.voice-review .exhibit-panel > .media-note { margin: .55rem 0; font-size: .94rem; }
+.voice-review .clip-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.1rem; margin-top: .8rem; }
+.voice-review .archive-clip { padding: 1.1rem 1.25rem; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
+.voice-review .archive-clip h4 { margin: .25rem 0; font-size: 1.14rem; line-height: 1.25; }
+.voice-review .arm { color: var(--dim); font-size: .88rem; }
+.voice-review .clip-outcome { font-weight: 650; }
+.voice-review .archive-clip audio { margin: .6rem 0; }
+.voice-review .archive-clip details { border-top: 1px solid var(--line); margin-top: .6rem; padding-top: .55rem; }
+.voice-review .archive-clip details p, .voice-review .archive-clip details ul { margin: .55rem 0; }
+.voice-review .archive-clip ul { padding-left: 1.2rem; }
+.voice-review .archive-clip .sources { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .55rem; font-size: .9rem; }
+.voice-review .sequence { background: #fff; border: 1px solid var(--forest); color: var(--forest); border-radius: .3rem; padding: .4rem .85rem; margin-top: .8rem; font: 600 .94rem/1.45 "Source Sans 3", "Segoe UI", sans-serif; cursor: pointer; }
+.voice-review .sequence[aria-pressed=true] { background: var(--forest); color: white; }
+.voice-review .arch-art { margin-top: 1rem; max-width: 43rem; }
+.voice-review .disclosure { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+.voice-review .disclosure summary { font-weight: 650; padding: .2rem 0; }
+.voice-review .disclosure > p { max-width: 86ch; margin: .55rem 0; }
+.voice-review .table-wrap { overflow: auto; margin: .6rem 0; }
+.voice-review table { width: 100%; border-collapse: collapse; font-size: .94rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.voice-review th, .voice-review td { color: var(--ink); border-bottom: 1px solid var(--line); padding: .55rem .6rem; text-align: left; font-size: inherit; }
+.voice-review th { background: var(--wash); }
+.voice-review .reference-links, .voice-review .source-list { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .6rem 0; }
+.voice-review .source-list { font-size: .91rem; }
+.voice-review code { font: .93em/1.4 "IBM Plex Mono", Consolas, monospace; }
+.voice-review .paper-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; color: var(--dim); font-size: .91rem; padding: 1.3rem 0 2rem; border-top: 1px solid var(--line); }
+.voice-review .sr-only, .voice-review .skip-link:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.voice-review .skip-link:focus { position: absolute; z-index: 2; top: .3rem; left: .5rem; padding: .45rem 1rem; background: white; }
+@media (max-width: 740px) {
+  .voice-review .paper, .voice-review .mast-inner { width: calc(100% - 2.4rem); }
+  .voice-review .mast-inner { min-height: 3.5rem; }
+  .voice-review .identity { white-space: nowrap; font-size: 1rem; gap: .4rem; }
+  .voice-review .wordmark { width: 1.9rem; height: 1.9rem; }
+  .voice-review .hero, .voice-review .case-split, .voice-review .transaction-grid, .voice-review .clip-grid { grid-template-columns: minmax(0, 1fr); }
+  .voice-review .hero { gap: 1.3rem; padding: 1.65rem 0 1.25rem; }
+  .voice-review h1 { font-size: clamp(2.45rem, 8.9vw, 3.65rem); line-height: 1.02; }
+  .voice-review .lead { margin: .7rem 0 1rem; font-size: 1.04rem; }
+  .voice-review .eyebrow { margin-bottom: .45rem; }
+  .voice-review .rank-row { padding: .33rem 0; }
+  .voice-review .first-listen { padding: 1.1rem 1.2rem .85rem; }
+  .voice-review .first-listen h2 { margin: .7rem 0 .38rem; font-size: 1.9rem; }
+  .voice-review .first-listen > p { max-width: none; }
+  .voice-review .waveform { height: 2.4rem; margin-top: .4rem; }
+  .voice-review .first-listen audio { margin: .45rem 0 .2rem; }
+  .voice-review .study-caption { flex-wrap: wrap; gap: .4rem; }
+  .voice-review .clip-grid { gap: .65rem; }
+  .voice-review .case-split { gap: .8rem; }
+  /* Reserve a separate dark strip for native playback controls under the film's text. */
+  .voice-review .film video { aspect-ratio: 6 / 5; object-fit: contain; object-position: center top; background: #172a24; }
+  .voice-review .rank-row { grid-template-columns: minmax(7.2rem, 1.22fr) minmax(3rem, 1fr) 4rem; gap: .45rem; }
+  .voice-review .table-wrap { font-size: .88rem; }
+  .voice-review th, .voice-review td { padding: .4rem .3rem; }
+}
+@media (max-width: 370px) {
+  .voice-review .paper, .voice-review .mast-inner { width: calc(100% - 1.5rem); }
+  .voice-review .identity { font-size: .97rem; gap: .35rem; }
+  .voice-review .wordmark { display: none; }
+  .voice-review .mast-inner nav { gap: .6rem; font-size: .87rem; }
+  .voice-review .hero { padding-top: 1.2rem; gap: 1rem; }
+  .voice-review .lead { margin: .6rem 0 .65rem; }
+  .voice-review .first-listen { display: grid; padding: .85rem 1rem; }
+  .voice-review .first-listen .clip-top { grid-row: 1; }
+  .voice-review .first-listen h2 { grid-row: 2; font-size: 1.65rem; }
+  .voice-review .first-listen > audio { grid-row: 3; }
+  .voice-review .first-listen .reveal { grid-row: 4; }
+  .voice-review .first-listen > p { grid-row: 5; margin: .3rem 0; }
+  .voice-review .first-listen .waveform { display: none; }
+}

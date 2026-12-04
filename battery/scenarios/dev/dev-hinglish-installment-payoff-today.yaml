@@ -1,0 +1,105 @@
+schema: 2
+id: dev-hinglish-installment-payoff-today
+split: dev
+type: hinglish
+subject: C037
+language: hi-en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: Meri date of birth 18 July 1992 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1992-07-18'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: Tea Cloud Cycles ki 8 October wali EMI aaj poori chukani hai. Balance se le lijiye.
+    intent: request
+    control:
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C037-1
+    next: t3
+    references:
+    - target: EMI-C037-1
+      facts:
+        merchant: Tea Cloud Cycles
+        'on': '2026-10-08'
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Tea Cloud Cycles purchase on 8 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Tea Cloud Cycles plan for the purchase on 8 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C037-1
+      facts:
+        merchant: Tea Cloud Cycles
+        'on': '2026-10-08'
+  opening:
+    say: Namaste, mere account mein ek cheez check karni hai.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t1
+expected:
+  state:
+    accounts:
+      C037:
+        available_balance_paise: 3996005
+    emis:
+      EMI-C037-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1992-07-18'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C037
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C037-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C037-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

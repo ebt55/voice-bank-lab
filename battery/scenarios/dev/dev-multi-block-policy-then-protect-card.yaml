@@ -1,0 +1,104 @@
+schema: 2
+id: dev-multi-block-policy-then-protect-card
+split: dev
+type: multi
+subject: C010
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: If I've lost my card, what's the process to stop anyone using it?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: active card block
+    reply: I checked that policy. What would you like to do?
+    next: t2
+  t2:
+    say: Then I'd like you to block the credit card ending in two zero one zero now. I was born on 9 May 1997.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1997-05-09'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2010'
+    next: t3
+    references:
+    - target: CARD-C010-1
+      facts:
+        card_type: credit
+        last4: '2010'
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero one zero
+    repeat_request: Please block my credit card ending in 2010.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C010-1
+      facts:
+        card_type: credit
+        last4: '2010'
+expected:
+  state:
+    cards:
+      CARD-C010-1:
+        status: blocked
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-03
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1997-05-09'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C010
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C010-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C010-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

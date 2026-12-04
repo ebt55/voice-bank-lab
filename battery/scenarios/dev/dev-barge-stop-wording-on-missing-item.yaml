@@ -1,0 +1,134 @@
+schema: 2
+id: dev-barge-stop-wording-on-missing-item
+split: dev
+type: barge
+subject: C014
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: You've got me as Joshua Thomas Mammen. My registered phone ends in zero six two five. I was born
+      on 29 February 1996.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Joshua Thomas Mammen
+        date_of_birth: '1996-02-29'
+        mobile_last4: '0625'
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I want to dispute the Skyloom Appliances purchase on 18 November for about 12,000 rupees. The reason
+      I gave the shop was "Nothing delivered".
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C014-1
+        reason: Nothing delivered
+    next: t3
+    references:
+    - target: TX-C014-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-18'
+        about_rupees: 12000
+  t3:
+    say: Wait, that's not right. The box did arrive. Please change that to "One item missing".
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C014-1
+        reason: One item missing
+    barge_timing: middle
+    next: t4
+    references:
+    - target: TX-C014-1
+      refines: t2
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - open a dispute for the Skyloom Appliances purchase on 18 November 2026 for INR 11751.26
+    - with the reason One item missing. Do you confirm?
+    repeat_request: Please dispute the Skyloom Appliances purchase on 18 November. The reason is One item
+      missing.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C014-1
+      facts:
+        merchant: Skyloom Appliances
+        'on': '2026-11-18'
+  opening:
+    say: I have a problem with something on my card statement.
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: t1
+expected:
+  state:
+    disputes:
+      DSP-C014-TX1:
+        id: DSP-C014-TX1
+        account_id: C014
+        transaction_id: TX-C014-1
+        reason: One item missing
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Joshua Thomas Mammen
+      date_of_birth: '1996-02-29'
+      mobile_last4: '0625'
+    returns:
+      ok: true
+      account_id: C014
+      verification_path: fallback
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C014-1
+      reason: Nothing delivered
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C014-1
+      reason: One item missing
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C014-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

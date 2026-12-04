@@ -1,0 +1,100 @@
+{
+  "level": "native_browser_offline_providers",
+  "provider_requests": 0,
+  "acquisition_revision": "e1c1dd4396d4d9ccd7930f3ec5161bcfb7968833",
+  "browser": "158.0.8127.37",
+  "sha256": {
+    "audio.flac": "f0bb841ea94c41d78c3a90ba86008a62e3edf3824daa6f5301292b42c5005b42",
+    "bank.sqlite": "290b3afe04e4b56a821bc26c1ddbdc07311843c4078c50bb41e888195c7eb05f",
+    "trace.jsonl": "cbc32871b126cc990a3f25aed7939b2791f310f6756dee96bc4d290e13de4893",
+    "caller-decisions.json": "c1950b346f00819a4aa9243c65610b9ce065d7d1c21de8db7b62ccafb8aa04b6",
+    "browser.json": "aaec94f0086ba2d32b2e4be7f4af11e5ffc90cd23270f3efcfd2f3e2985910a7",
+    "offline-speech.json": "527647a924da0ad3faafcc7569ecde68d31660e70d2527cf257d526f06bc9825",
+    "ended.json": "81c7e9334734b81bb76abfb45effafc8ce25033efd0eb6cfad2491dea95ea8a8",
+    "qualification.json": "ced840a297732a40ab4d6e8a43af38f36731b56daec51a784e44c177c28fb473",
+    "transport.json": "a87cfb19dcaa6661c27bdfd5fdf22af6852aa1941388bd900bf0007989a0c403"
+  },
+  "terms": {
+    "turn": 6,
+    "browser_played_frame": 2278656,
+    "right_pcm": {
+      "span_ms": 5260.0,
+      "active_ms": 4230.0
+    },
+    "reference_span_ms": 5260,
+    "reference_active_ms": 4240,
+    "submitted_span_ms": 5260,
+    "submitted_active_ms": 4230,
+    "ack_rejected": false,
+    "ack_accepted": true,
+    "ack_ms": 47276.445,
+    "deadline_check": false,
+    "browser_and_server_played": true
+  },
+  "caller_source_occurrence": 7,
+  "caller_audio_match": {
+    "correlation": 0.9932,
+    "next_offset_correlation": 0.0285,
+    "unique_match": true
+  },
+  "caller_speech": {
+    "speech_correlation": 0.9672,
+    "noise_correlation": 0.2315,
+    "speech_correlation_after_removing_noise": 0.9926,
+    "half_correlations_after_removing_noise": [
+      0.9937,
+      0.9474
+    ],
+    "speech_component_observed": true
+  },
+  "caller_wav_sha256": "70a79600e27c50f5c9513192cbfc958ba856bdf85d0d48aea5e68db933427e45",
+  "action": "block_card",
+  "changed_rows": {
+    "cards": {
+      "CARD-C029-1": {
+        "before": {
+          "id": "CARD-C029-1",
+          "account_id": "C029",
+          "last4": "2029",
+          "status": "active",
+          "card_type": "debit",
+          "card_number": "0999000291002029"
+        },
+        "after": {
+          "id": "CARD-C029-1",
+          "account_id": "C029",
+          "last4": "2029",
+          "status": "blocked",
+          "card_type": "debit",
+          "card_number": "0999000291002029"
+        }
+      }
+    }
+  },
+  "receipt_text": "Your debit card ending in two zero two nine is now blocked.",
+  "receipt": {
+    "turn": 7,
+    "browser_played_frame": 2653952,
+    "right_pcm": {
+      "span_ms": 2840.0,
+      "active_ms": 2640.0
+    },
+    "reference_span_ms": 2840,
+    "reference_active_ms": 2640,
+    "submitted_span_ms": 2840,
+    "submitted_active_ms": 2630,
+    "ack_rejected": false,
+    "ack_accepted": true,
+    "ack_ms": 55093.8,
+    "deadline_check": false,
+    "browser_and_server_played": true
+  },
+  "excerpt": {
+    "first_frame": 1977600,
+    "end_frame": 2653952,
+    "sample_rate": 48000,
+    "caller_starts_at_seconds": 6.651,
+    "seconds": 14.091,
+    "pcm_sha256": "2df63de78826fd236e40108d097de6c6f206069a910c27848e87f51926a9b93f"
+  }
+}

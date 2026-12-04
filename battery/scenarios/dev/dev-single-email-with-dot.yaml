@@ -1,0 +1,115 @@
+schema: 2
+id: dev-single-email-with-dot
+split: dev
+type: single
+subject: C035
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I gave you my old work address. Could you change just my email to help.desk35@example.org? There's
+      a dot between help and desk.
+    intent: request
+    reply: What is your date of birth?
+    next: verify_t1
+  verify_t1:
+    say: I was born on 1 October 1996.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1996-10-01'
+        mobile_last4: ''
+    - name: update_contact
+      args:
+        email: help.desk35@example.org
+        mobile: ''
+    - name: send_otp
+      args: {}
+    next: code_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t2:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to h e l p dot d e s k three five at e x a m p l e dot o r g. Do you confirm?
+    repeat_request: Please change my email to help.desk35@example.org. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to help.desk35@example.org. Keep my other contact detail.
+  code_verify_t1:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to help.desk35@example.org. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: help.desk35@example.org
+        mobile: ''
+    next: t2
+expected:
+  state:
+    accounts:
+      C035:
+        email: help.desk35@example.org
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1996-10-01'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C035
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: help.desk35@example.org
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: help.desk35@example.org
+      mobile: ''
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

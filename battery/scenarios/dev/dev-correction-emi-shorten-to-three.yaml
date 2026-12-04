@@ -1,0 +1,133 @@
+schema: 2
+id: dev-correction-emi-shorten-to-three
+split: dev
+type: correction
+subject: C003
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I want a twelve-month installment plan for the Blue Tamarind Furnishings purchase last week for about
+      15,000 rupees.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+    references:
+    - target: TX-C003-1
+      facts:
+        merchant: Blue Tamarind Furnishings
+        about_rupees: 15000
+        relative_date: last_week
+  verify_t1:
+    say: I was born on 26 February 1998.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1998-02-26'
+        mobile_last4: ''
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C003-1
+        term_months: 12
+    next: t2
+  t2:
+    say: Twelve is too long, actually. I'd rather finish paying in three months.
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C003-1
+        term_months: 3
+    next: t3
+    references:
+    - target: TX-C003-1
+      refines: t1
+      facts: {}
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - convert the Blue Tamarind Furnishings purchase on 13 November 2026 for INR 14770.36
+    - into a 3-month EMI
+    repeat_request: Please put the Blue Tamarind Furnishings purchase from 13 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C003-1
+      facts:
+        merchant: Blue Tamarind Furnishings
+        'on': '2026-11-13'
+expected:
+  state:
+    transactions:
+      TX-C003-1:
+        emi_id: EMI-C003-TX1
+    emis:
+      EMI-C003-TX1:
+        id: EMI-C003-TX1
+        account_id: C003
+        transaction_id: TX-C003-1
+        principal_paise: 1477036
+        term_months: 3
+        interest_paise: 44311
+        monthly_paise: 507116
+        remaining_paise: 1521347
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1998-02-26'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C003
+      verification_path: registered_mobile
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C003-1
+      term_months: 12
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C003-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C003-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

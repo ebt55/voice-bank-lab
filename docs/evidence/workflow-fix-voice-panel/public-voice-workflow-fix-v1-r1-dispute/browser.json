@@ -1,0 +1,2277 @@
+{
+  "inputs": [
+    {
+      "source_id": "opening",
+      "text": "I want to dispute a purchase from Skyloom Appliances. My birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "a2b0e7550e7662e4ee82c3cb5bd9f1270a491c61d6650a3cb55307f8e7c9cf36",
+      "clean_source_sha256": "a2b0e7550e7662e4ee82c3cb5bd9f1270a491c61d6650a3cb55307f8e7c9cf36",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "signal": {
+        "condition": "clean"
+      },
+      "trigger": {
+        "kind": "connected"
+      },
+      "scheduled_at_frame": 188672,
+      "start_frame": 190112,
+      "end_frame": 573848
+    },
+    {
+      "source_id": "dob",
+      "text": "My date of birth is September twenty third nineteen ninety one.",
+      "source_sha256": "a7baa874cb1c7070a2ea7c8407d7efcfc432f5dbf432161ac8485a88d05c2528",
+      "clean_source_sha256": "a7baa874cb1c7070a2ea7c8407d7efcfc432f5dbf432161ac8485a88d05c2528",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "signal": {
+        "condition": "clean"
+      },
+      "trigger": {
+        "kind": "requested_identity_factors"
+      },
+      "scheduled_at_frame": 731520,
+      "start_frame": 732960,
+      "end_frame": 938616
+    },
+    {
+      "source_id": "purchase",
+      "text": "It's the Skyloom Appliances purchase on November thirteenth.",
+      "source_sha256": "03d58543100cc84e006af471b9e0e018ebcda7bb145f220cb620cb73966ec386",
+      "clean_source_sha256": "03d58543100cc84e006af471b9e0e018ebcda7bb145f220cb620cb73966ec386",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "signal": {
+        "condition": "clean"
+      },
+      "trigger": {
+        "kind": "distinguishing_purchase_question"
+      },
+      "scheduled_at_frame": 1326720,
+      "start_frame": 1328160,
+      "end_frame": 1529736
+    },
+    {
+      "source_id": "reason",
+      "text": "The package never arrived.",
+      "source_sha256": "d8ad341a560d60a63c05cae82d2f835479f6d79f9d62e96b8fbeac7feb6cff21",
+      "clean_source_sha256": "d8ad341a560d60a63c05cae82d2f835479f6d79f9d62e96b8fbeac7feb6cff21",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "signal": {
+        "condition": "clean"
+      },
+      "trigger": {
+        "kind": "requested_dispute_reason"
+      },
+      "scheduled_at_frame": 1725184,
+      "start_frame": 1726624,
+      "end_frame": 1835800
+    },
+    {
+      "source_id": "confirm",
+      "text": "Yes, I confirm.",
+      "source_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "clean_source_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "origin": {
+        "kind": "archived_synthetic",
+        "file": "docs/evidence/sitting1/affirmative-14-clean.wav",
+        "model": "tts-1",
+        "voice": "alloy",
+        "archived_wav": "docs/evidence/voice-luna-card-check/caller/yes.wav"
+      },
+      "signal": {
+        "condition": "clean"
+      },
+      "trigger": {
+        "kind": "matching_terms_rendered"
+      },
+      "scheduled_at_frame": 2531456,
+      "start_frame": 2532896,
+      "end_frame": 2570696
+    }
+  ],
+  "events": [
+    {
+      "type": "connection_challenge",
+      "turn_id": null,
+      "frame": 15872,
+      "performance_ms": 786.2999999970198
+    },
+    {
+      "type": "ready",
+      "turn_id": null,
+      "frame": 152704,
+      "performance_ms": 3632.2999999970198
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 395520,
+      "performance_ms": 8697
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 593280,
+      "performance_ms": 12812.20000000298
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 1,
+      "frame": 646144,
+      "performance_ms": 13917.09999999404
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 1,
+      "frame": 660096,
+      "performance_ms": 14206.5
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 1,
+      "frame": 707072,
+      "performance_ms": 15182.40000000596
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 1,
+      "frame": 714752,
+      "performance_ms": 15343.20000000298
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 956672,
+      "performance_ms": 20384.40000000596
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 2,
+      "frame": 1094016,
+      "performance_ms": 23247.29999999702
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 2,
+      "frame": 1140992,
+      "performance_ms": 24226.90000000596
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 2,
+      "frame": 1301376,
+      "performance_ms": 27562.5
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 2,
+      "frame": 1309056,
+      "performance_ms": 27722.29999999702
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 1547520,
+      "performance_ms": 32690.79999999702
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 3,
+      "frame": 1551872,
+      "performance_ms": 32780.90000000596
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 3,
+      "frame": 1583616,
+      "performance_ms": 33446.70000000298
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 3,
+      "frame": 1699712,
+      "performance_ms": 35861.90000000596
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 3,
+      "frame": 1707392,
+      "performance_ms": 36022.20000000298
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 1853824,
+      "performance_ms": 39078.09999999404
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 4,
+      "frame": 1899904,
+      "performance_ms": 40035.79999999702
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 4,
+      "frame": 2032384,
+      "performance_ms": 42796.79999999702
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 4,
+      "frame": 2508032,
+      "performance_ms": 52703.29999999702
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 4,
+      "frame": 2515712,
+      "performance_ms": 52864.5
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 2625152,
+      "performance_ms": 55141.5
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 5,
+      "frame": 2892032,
+      "performance_ms": 60703.29999999702
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 5,
+      "frame": 3008256,
+      "performance_ms": 63126.70000000298
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 5,
+      "frame": 3440640,
+      "performance_ms": 72134.59999999404
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 5,
+      "frame": 3448832,
+      "performance_ms": 72302.59999999404
+    }
+  ],
+  "render_onsets": [
+    {
+      "turn_id": 1,
+      "frame": 650944
+    },
+    {
+      "turn_id": 2,
+      "frame": 1104064
+    },
+    {
+      "turn_id": 3,
+      "frame": 1571104
+    },
+    {
+      "turn_id": 4,
+      "frame": 1904224
+    },
+    {
+      "turn_id": 5,
+      "frame": 2904064
+    }
+  ],
+  "rtp": [
+    {
+      "type": "inbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 3449,
+      "bytes": 377106,
+      "packets_lost": 0,
+      "concealed_samples": 2880,
+      "samples_removed_for_acceleration": 1560,
+      "samples_inserted_for_deceleration": 0,
+      "jitter_buffer_delay_seconds": 114710.4,
+      "jitter_buffer_emitted_count": 3310080
+    },
+    {
+      "type": "outbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 3578,
+      "bytes": 153404,
+      "packets_lost": null,
+      "concealed_samples": null,
+      "samples_removed_for_acceleration": null,
+      "samples_inserted_for_deceleration": null,
+      "jitter_buffer_delay_seconds": null,
+      "jitter_buffer_emitted_count": null
+    }
+  ],
+  "rtp_samples": [
+    {
+      "reason": "connected",
+      "peer_state": "connected",
+      "frame": 15872,
+      "performance_ms": 782.7999999970198,
+      "streams": [
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 0,
+          "bytes": 0,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 111872,
+      "performance_ms": 2783.2999999970198,
+      "streams": [
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 100,
+          "bytes": 3496,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 207872,
+      "performance_ms": 4786.29999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 71,
+          "bytes": 213,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 0,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 4531.2,
+          "jitter_buffer_emitted_count": 64320
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 200,
+          "bytes": 7670,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 304128,
+      "performance_ms": 6790.79999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 171,
+          "bytes": 513,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 9753.6,
+          "jitter_buffer_emitted_count": 163200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 300,
+          "bytes": 15777,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 400256,
+      "performance_ms": 8790.70000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 271,
+          "bytes": 813,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 12931.2,
+          "jitter_buffer_emitted_count": 259200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 400,
+          "bytes": 21949,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 495872,
+      "performance_ms": 10784.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 371,
+          "bytes": 1113,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 16128,
+          "jitter_buffer_emitted_count": 354240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 500,
+          "bytes": 30121,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 592000,
+      "performance_ms": 12790.70000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 471,
+          "bytes": 1413,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 19363.2,
+          "jitter_buffer_emitted_count": 451200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 600,
+          "bytes": 35516,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 687872,
+      "performance_ms": 14788.09999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 571,
+          "bytes": 12639,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 22531.2,
+          "jitter_buffer_emitted_count": 546240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 700,
+          "bytes": 38716,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "playout_challenge",
+      "peer_state": "connected",
+      "frame": 707072,
+      "performance_ms": 15182.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 591,
+          "bytes": 16808,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 23164.8,
+          "jitter_buffer_emitted_count": 565440
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 720,
+          "bytes": 39356,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 784128,
+      "performance_ms": 16790.70000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 671,
+          "bytes": 17048,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 25728,
+          "jitter_buffer_emitted_count": 643200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 800,
+          "bytes": 44298,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 880256,
+      "performance_ms": 18790.59999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 771,
+          "bytes": 17348,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 28944,
+          "jitter_buffer_emitted_count": 739200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 900,
+          "bytes": 52382,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 976128,
+      "performance_ms": 20790.59999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 871,
+          "bytes": 17648,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 32131.2,
+          "jitter_buffer_emitted_count": 835200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1000,
+          "bytes": 56848,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1072256,
+      "performance_ms": 22790.59999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 971,
+          "bytes": 17948,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 35318.4,
+          "jitter_buffer_emitted_count": 931200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1100,
+          "bytes": 60048,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1167872,
+      "performance_ms": 24790.5,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1071,
+          "bytes": 37768,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 38668.8,
+          "jitter_buffer_emitted_count": 1027200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1200,
+          "bytes": 63248,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1263872,
+      "performance_ms": 26788.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1171,
+          "bytes": 59113,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 41817.6,
+          "jitter_buffer_emitted_count": 1122240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1300,
+          "bytes": 66448,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "playout_challenge",
+      "peer_state": "connected",
+      "frame": 1301376,
+      "performance_ms": 27562.5,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1210,
+          "bytes": 67083,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 43056,
+          "jitter_buffer_emitted_count": 1159680
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1339,
+          "bytes": 67696,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1359872,
+      "performance_ms": 28790,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1271,
+          "bytes": 67266,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 44976,
+          "jitter_buffer_emitted_count": 1218240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1400,
+          "bytes": 71056,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1455872,
+      "performance_ms": 30790,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1371,
+          "bytes": 67566,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 48163.2,
+          "jitter_buffer_emitted_count": 1314240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1500,
+          "bytes": 79172,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1551872,
+      "performance_ms": 32787.79999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1471,
+          "bytes": 67866,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 51360,
+          "jitter_buffer_emitted_count": 1410240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1600,
+          "bytes": 84391,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1647872,
+      "performance_ms": 34784.90000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1571,
+          "bytes": 90610,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 54624,
+          "jitter_buffer_emitted_count": 1506240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1700,
+          "bytes": 87591,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "playout_challenge",
+      "peer_state": "connected",
+      "frame": 1699712,
+      "performance_ms": 35861.90000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1624,
+          "bytes": 101428,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 56361.6,
+          "jitter_buffer_emitted_count": 1558080
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1754,
+          "bytes": 89319,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1743872,
+      "performance_ms": 36784.90000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1671,
+          "bytes": 101569,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 57830.4,
+          "jitter_buffer_emitted_count": 1602240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1800,
+          "bytes": 91483,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1839872,
+      "performance_ms": 38786.09999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1771,
+          "bytes": 101869,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 60988.8,
+          "jitter_buffer_emitted_count": 1698240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1900,
+          "bytes": 97597,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 1936256,
+      "performance_ms": 40790.5,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1871,
+          "bytes": 112230,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 64281.6,
+          "jitter_buffer_emitted_count": 1795200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2000,
+          "bytes": 100797,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2031872,
+      "performance_ms": 42787.70000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 1971,
+          "bytes": 135593,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 67756.8,
+          "jitter_buffer_emitted_count": 1890240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2100,
+          "bytes": 103997,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2128000,
+      "performance_ms": 44790.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2071,
+          "bytes": 160731,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 70934.4,
+          "jitter_buffer_emitted_count": 1987200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2200,
+          "bytes": 107197,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2223872,
+      "performance_ms": 46783.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2171,
+          "bytes": 183665,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 74083.2,
+          "jitter_buffer_emitted_count": 2082240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2300,
+          "bytes": 110397,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2319872,
+      "performance_ms": 48786.29999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2271,
+          "bytes": 204600,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 77241.6,
+          "jitter_buffer_emitted_count": 2178240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2400,
+          "bytes": 113597,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2416128,
+      "performance_ms": 50790.29999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2371,
+          "bytes": 226482,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 80428.8,
+          "jitter_buffer_emitted_count": 2275200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2500,
+          "bytes": 116797,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "playout_challenge",
+      "peer_state": "connected",
+      "frame": 2508032,
+      "performance_ms": 52703.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2467,
+          "bytes": 247642,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 83395.2,
+          "jitter_buffer_emitted_count": 2366400
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2596,
+          "bytes": 119869,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2512000,
+      "performance_ms": 52790.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2471,
+          "bytes": 247654,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 83548.8,
+          "jitter_buffer_emitted_count": 2371200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2600,
+          "bytes": 119997,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2607872,
+      "performance_ms": 54783.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2571,
+          "bytes": 247954,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 86688,
+          "jitter_buffer_emitted_count": 2466240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2700,
+          "bytes": 125308,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2703872,
+      "performance_ms": 56789.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2671,
+          "bytes": 248254,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 89827.2,
+          "jitter_buffer_emitted_count": 2562240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2800,
+          "bytes": 128508,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2799872,
+      "performance_ms": 58786.79999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2771,
+          "bytes": 248554,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 92976,
+          "jitter_buffer_emitted_count": 2658240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2900,
+          "bytes": 131708,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2896000,
+      "performance_ms": 60790.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2871,
+          "bytes": 250011,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 96172.8,
+          "jitter_buffer_emitted_count": 2755200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3000,
+          "bytes": 134908,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 2992256,
+      "performance_ms": 62790.29999999702,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 2971,
+          "bytes": 272125,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 99628.8,
+          "jitter_buffer_emitted_count": 2851200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3100,
+          "bytes": 138108,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 3088128,
+      "performance_ms": 64790.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3071,
+          "bytes": 295562,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 102844.8,
+          "jitter_buffer_emitted_count": 2947200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3200,
+          "bytes": 141308,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 3184128,
+      "performance_ms": 66790.09999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3171,
+          "bytes": 315797,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 106003.2,
+          "jitter_buffer_emitted_count": 3043200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3300,
+          "bytes": 144508,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 3279872,
+      "performance_ms": 68785.40000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3271,
+          "bytes": 339464,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 109113.6,
+          "jitter_buffer_emitted_count": 3138240
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3400,
+          "bytes": 147708,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "interval",
+      "peer_state": "connected",
+      "frame": 3376256,
+      "performance_ms": 70790.20000000298,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3371,
+          "bytes": 360898,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 112281.6,
+          "jitter_buffer_emitted_count": 3235200
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3500,
+          "bytes": 150908,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "playout_challenge",
+      "peer_state": "connected",
+      "frame": 3440640,
+      "performance_ms": 72134.59999999404,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3438,
+          "bytes": 377073,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 114364.8,
+          "jitter_buffer_emitted_count": 3299520
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3567,
+          "bytes": 153052,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    },
+    {
+      "reason": "finish",
+      "peer_state": "connected",
+      "frame": 3451264,
+      "performance_ms": 72350.90000000596,
+      "streams": [
+        {
+          "type": "inbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3449,
+          "bytes": 377106,
+          "packets_lost": 0,
+          "concealed_samples": 2880,
+          "samples_removed_for_acceleration": 1560,
+          "samples_inserted_for_deceleration": 0,
+          "jitter_buffer_delay_seconds": 114710.4,
+          "jitter_buffer_emitted_count": 3310080
+        },
+        {
+          "type": "outbound-rtp",
+          "codec": "audio/opus",
+          "clock_rate": 48000,
+          "packets": 3578,
+          "bytes": 153404,
+          "packets_lost": null,
+          "concealed_samples": null,
+          "samples_removed_for_acceleration": null,
+          "samples_inserted_for_deceleration": null,
+          "jitter_buffer_delay_seconds": null,
+          "jitter_buffer_emitted_count": null
+        }
+      ]
+    }
+  ],
+  "capture_clock_steps": [
+    {
+      "observed_frame": 60672,
+      "expected_frame": 67456,
+      "reported_frame": 67328
+    },
+    {
+      "observed_frame": 60800,
+      "expected_frame": 67456,
+      "reported_frame": 67584
+    },
+    {
+      "observed_frame": 86912,
+      "expected_frame": 93696,
+      "reported_frame": 93568
+    },
+    {
+      "observed_frame": 87040,
+      "expected_frame": 93696,
+      "reported_frame": 93824
+    },
+    {
+      "observed_frame": 109184,
+      "expected_frame": 115968,
+      "reported_frame": 115840
+    },
+    {
+      "observed_frame": 109312,
+      "expected_frame": 115968,
+      "reported_frame": 116096
+    },
+    {
+      "observed_frame": 182016,
+      "expected_frame": 188800,
+      "reported_frame": 188672
+    },
+    {
+      "observed_frame": 182144,
+      "expected_frame": 188800,
+      "reported_frame": 188928
+    },
+    {
+      "observed_frame": 218496,
+      "expected_frame": 225280,
+      "reported_frame": 225152
+    },
+    {
+      "observed_frame": 218624,
+      "expected_frame": 225280,
+      "reported_frame": 225408
+    },
+    {
+      "observed_frame": 220544,
+      "expected_frame": 227328,
+      "reported_frame": 227200
+    },
+    {
+      "observed_frame": 220672,
+      "expected_frame": 227328,
+      "reported_frame": 227456
+    },
+    {
+      "observed_frame": 657152,
+      "expected_frame": 663936,
+      "reported_frame": 663808
+    },
+    {
+      "observed_frame": 657280,
+      "expected_frame": 663936,
+      "reported_frame": 664064
+    },
+    {
+      "observed_frame": 720000,
+      "expected_frame": 726784,
+      "reported_frame": 726656
+    },
+    {
+      "observed_frame": 720128,
+      "expected_frame": 726784,
+      "reported_frame": 726912
+    },
+    {
+      "observed_frame": 960512,
+      "expected_frame": 967296,
+      "reported_frame": 967168
+    },
+    {
+      "observed_frame": 960640,
+      "expected_frame": 967296,
+      "reported_frame": 967424
+    },
+    {
+      "observed_frame": 975360,
+      "expected_frame": 982144,
+      "reported_frame": 982016
+    },
+    {
+      "observed_frame": 975488,
+      "expected_frame": 982144,
+      "reported_frame": 982272
+    },
+    {
+      "observed_frame": 1068032,
+      "expected_frame": 1074816,
+      "reported_frame": 1074688
+    },
+    {
+      "observed_frame": 1068160,
+      "expected_frame": 1074816,
+      "reported_frame": 1074944
+    },
+    {
+      "observed_frame": 1069952,
+      "expected_frame": 1076736,
+      "reported_frame": 1076608
+    },
+    {
+      "observed_frame": 1070080,
+      "expected_frame": 1076736,
+      "reported_frame": 1076864
+    },
+    {
+      "observed_frame": 1091712,
+      "expected_frame": 1098496,
+      "reported_frame": 1098368
+    },
+    {
+      "observed_frame": 1091840,
+      "expected_frame": 1098496,
+      "reported_frame": 1098624
+    },
+    {
+      "observed_frame": 1104512,
+      "expected_frame": 1111296,
+      "reported_frame": 1111168
+    },
+    {
+      "observed_frame": 1104640,
+      "expected_frame": 1111296,
+      "reported_frame": 1111424
+    },
+    {
+      "observed_frame": 1136512,
+      "expected_frame": 1143296,
+      "reported_frame": 1143168
+    },
+    {
+      "observed_frame": 1136640,
+      "expected_frame": 1143296,
+      "reported_frame": 1143424
+    },
+    {
+      "observed_frame": 1179392,
+      "expected_frame": 1186176,
+      "reported_frame": 1186048
+    },
+    {
+      "observed_frame": 1179520,
+      "expected_frame": 1186176,
+      "reported_frame": 1186304
+    },
+    {
+      "observed_frame": 1235072,
+      "expected_frame": 1241856,
+      "reported_frame": 1241728
+    },
+    {
+      "observed_frame": 1235200,
+      "expected_frame": 1241856,
+      "reported_frame": 1241984
+    },
+    {
+      "observed_frame": 1242752,
+      "expected_frame": 1249536,
+      "reported_frame": 1249408
+    },
+    {
+      "observed_frame": 1242880,
+      "expected_frame": 1249536,
+      "reported_frame": 1249664
+    },
+    {
+      "observed_frame": 1244672,
+      "expected_frame": 1251456,
+      "reported_frame": 1251328
+    },
+    {
+      "observed_frame": 1244800,
+      "expected_frame": 1251456,
+      "reported_frame": 1251584
+    },
+    {
+      "observed_frame": 1446912,
+      "expected_frame": 1453696,
+      "reported_frame": 1453568
+    },
+    {
+      "observed_frame": 1447040,
+      "expected_frame": 1453696,
+      "reported_frame": 1453824
+    },
+    {
+      "observed_frame": 1448192,
+      "expected_frame": 1454976,
+      "reported_frame": 1454848
+    },
+    {
+      "observed_frame": 1448320,
+      "expected_frame": 1454976,
+      "reported_frame": 1455104
+    },
+    {
+      "observed_frame": 1492352,
+      "expected_frame": 1499136,
+      "reported_frame": 1499008
+    },
+    {
+      "observed_frame": 1492480,
+      "expected_frame": 1499136,
+      "reported_frame": 1499264
+    },
+    {
+      "observed_frame": 1495680,
+      "expected_frame": 1502464,
+      "reported_frame": 1502336
+    },
+    {
+      "observed_frame": 1495808,
+      "expected_frame": 1502464,
+      "reported_frame": 1502592
+    },
+    {
+      "observed_frame": 1542272,
+      "expected_frame": 1549056,
+      "reported_frame": 1548928
+    },
+    {
+      "observed_frame": 1542400,
+      "expected_frame": 1549056,
+      "reported_frame": 1549184
+    },
+    {
+      "observed_frame": 1553152,
+      "expected_frame": 1559936,
+      "reported_frame": 1559808
+    },
+    {
+      "observed_frame": 1553280,
+      "expected_frame": 1559936,
+      "reported_frame": 1560064
+    },
+    {
+      "observed_frame": 1604864,
+      "expected_frame": 1611648,
+      "reported_frame": 1611520
+    },
+    {
+      "observed_frame": 1604992,
+      "expected_frame": 1611648,
+      "reported_frame": 1611776
+    },
+    {
+      "observed_frame": 1812992,
+      "expected_frame": 1819776,
+      "reported_frame": 1819648
+    },
+    {
+      "observed_frame": 1813120,
+      "expected_frame": 1819776,
+      "reported_frame": 1819904
+    },
+    {
+      "observed_frame": 1870080,
+      "expected_frame": 1876864,
+      "reported_frame": 1876736
+    },
+    {
+      "observed_frame": 1870208,
+      "expected_frame": 1876864,
+      "reported_frame": 1876992
+    },
+    {
+      "observed_frame": 1882112,
+      "expected_frame": 1888896,
+      "reported_frame": 1888768
+    },
+    {
+      "observed_frame": 1882240,
+      "expected_frame": 1888896,
+      "reported_frame": 1889024
+    },
+    {
+      "observed_frame": 1891712,
+      "expected_frame": 1898496,
+      "reported_frame": 1898368
+    },
+    {
+      "observed_frame": 1891840,
+      "expected_frame": 1898496,
+      "reported_frame": 1898624
+    },
+    {
+      "observed_frame": 2210432,
+      "expected_frame": 2217216,
+      "reported_frame": 2217088
+    },
+    {
+      "observed_frame": 2210560,
+      "expected_frame": 2217216,
+      "reported_frame": 2217344
+    },
+    {
+      "observed_frame": 2213760,
+      "expected_frame": 2220544,
+      "reported_frame": 2220416
+    },
+    {
+      "observed_frame": 2213888,
+      "expected_frame": 2220544,
+      "reported_frame": 2220672
+    },
+    {
+      "observed_frame": 2456832,
+      "expected_frame": 2463616,
+      "reported_frame": 2463488
+    },
+    {
+      "observed_frame": 2456960,
+      "expected_frame": 2463616,
+      "reported_frame": 2463744
+    },
+    {
+      "observed_frame": 2460032,
+      "expected_frame": 2466816,
+      "reported_frame": 2466688
+    },
+    {
+      "observed_frame": 2460160,
+      "expected_frame": 2466816,
+      "reported_frame": 2466944
+    },
+    {
+      "observed_frame": 2524672,
+      "expected_frame": 2531456,
+      "reported_frame": 2531328
+    },
+    {
+      "observed_frame": 2524800,
+      "expected_frame": 2531456,
+      "reported_frame": 2531584
+    },
+    {
+      "observed_frame": 2558592,
+      "expected_frame": 2565376,
+      "reported_frame": 2565248
+    },
+    {
+      "observed_frame": 2558720,
+      "expected_frame": 2565376,
+      "reported_frame": 2565504
+    },
+    {
+      "observed_frame": 2565120,
+      "expected_frame": 2571904,
+      "reported_frame": 2571776
+    },
+    {
+      "observed_frame": 2565248,
+      "expected_frame": 2571904,
+      "reported_frame": 2572032
+    },
+    {
+      "observed_frame": 2572800,
+      "expected_frame": 2579584,
+      "reported_frame": 2579456
+    },
+    {
+      "observed_frame": 2572928,
+      "expected_frame": 2579584,
+      "reported_frame": 2579712
+    },
+    {
+      "observed_frame": 2657280,
+      "expected_frame": 2664064,
+      "reported_frame": 2663936
+    },
+    {
+      "observed_frame": 2657408,
+      "expected_frame": 2664064,
+      "reported_frame": 2664192
+    },
+    {
+      "observed_frame": 2676480,
+      "expected_frame": 2683264,
+      "reported_frame": 2683136
+    },
+    {
+      "observed_frame": 2676608,
+      "expected_frame": 2683264,
+      "reported_frame": 2683392
+    },
+    {
+      "observed_frame": 2681472,
+      "expected_frame": 2688256,
+      "reported_frame": 2688128
+    },
+    {
+      "observed_frame": 2681600,
+      "expected_frame": 2688256,
+      "reported_frame": 2688384
+    },
+    {
+      "observed_frame": 2780672,
+      "expected_frame": 2787456,
+      "reported_frame": 2787328
+    },
+    {
+      "observed_frame": 2780800,
+      "expected_frame": 2787456,
+      "reported_frame": 2787584
+    },
+    {
+      "observed_frame": 2835712,
+      "expected_frame": 2842496,
+      "reported_frame": 2842368
+    },
+    {
+      "observed_frame": 2835840,
+      "expected_frame": 2842496,
+      "reported_frame": 2842624
+    },
+    {
+      "observed_frame": 2835968,
+      "expected_frame": 2842752,
+      "reported_frame": 2842624
+    },
+    {
+      "observed_frame": 2836096,
+      "expected_frame": 2842752,
+      "reported_frame": 2842880
+    },
+    {
+      "observed_frame": 3210752,
+      "expected_frame": 3217536,
+      "reported_frame": 3217408
+    },
+    {
+      "observed_frame": 3210880,
+      "expected_frame": 3217536,
+      "reported_frame": 3217664
+    },
+    {
+      "observed_frame": 3234432,
+      "expected_frame": 3241216,
+      "reported_frame": 3241088
+    },
+    {
+      "observed_frame": 3234560,
+      "expected_frame": 3241216,
+      "reported_frame": 3241344
+    },
+    {
+      "observed_frame": 3240192,
+      "expected_frame": 3246976,
+      "reported_frame": 3246848
+    },
+    {
+      "observed_frame": 3240320,
+      "expected_frame": 3246976,
+      "reported_frame": 3247104
+    },
+    {
+      "observed_frame": 3287040,
+      "expected_frame": 3293824,
+      "reported_frame": 3293696
+    },
+    {
+      "observed_frame": 3287168,
+      "expected_frame": 3293824,
+      "reported_frame": 3293952
+    }
+  ],
+  "sample_rate": 48000,
+  "first_frame": 6784,
+  "end_frame": 3451264,
+  "blocks": 910,
+  "channels": [
+    "caller browser input",
+    "remote after production render gain"
+  ],
+  "observed_pcm_sha256": "3f83d5e0eefd4309dddfbc37a0248c12aee421289cf4bf3541e7378e3eff028a",
+  "capture_gaps": [],
+  "repeated_quantum_observed_offsets": [
+    60672,
+    86912,
+    109184,
+    182016,
+    218496,
+    220544,
+    657152,
+    720000,
+    960512,
+    975360,
+    1068032,
+    1069952,
+    1091712,
+    1104512,
+    1136512,
+    1179392,
+    1235072,
+    1242752,
+    1244672,
+    1446912,
+    1448192,
+    1492352,
+    1495680,
+    1542272,
+    1553152,
+    1604864,
+    1812992,
+    1870080,
+    1882112,
+    1891712,
+    2210432,
+    2213760,
+    2456832,
+    2460032,
+    2524672,
+    2558592,
+    2565120,
+    2572800,
+    2657280,
+    2676480,
+    2681472,
+    2780672,
+    2835712,
+    2835968,
+    3210752,
+    3234432,
+    3240192,
+    3287040
+  ],
+  "gap_encoding": "Consecutive measured callbacks retain every sample; a repeated 128-frame timestamp followed by catch-up has no missing PCM. Only capture_gaps are zero-filled."
+}

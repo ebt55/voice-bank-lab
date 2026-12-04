@@ -1,0 +1,6046 @@
+{
+  "schema": 1,
+  "unit": "isolated public mono PCM clip",
+  "archive": "docs/evidence/natural-callers/voice-probe/voice-calibration-v2-01.zip",
+  "archive_sha256": "c29ba5df9638bf1a0b1f394eacdacd5263fd484beed8566233bcd1736bc7892d",
+  "candidate_source_sha256_lf": "ccc9b1822357c9bc2bc16f505954da4f661c2ff3f2572498d6701a59e827a601",
+  "silero_onnx_sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+  "packages": {
+    "pipecat-ai": "1.16.0",
+    "onnxruntime": "1.32.0",
+    "webrtcvad-wheels": "2.0.14.post1"
+  },
+  "protocol": {
+    "sample_rate": 16000,
+    "packet_samples": 320,
+    "prefix_silence_samples": 38400,
+    "tail_silence_samples": 25600,
+    "silero_start_seconds": 0.3,
+    "silero_stop_seconds": 0.7,
+    "awaiting_confirmation": false,
+    "reply_window": "open for the entire padded stream",
+    "ordinary": "identical candidate with the reply window closed",
+    "event_coordinates": "packet end samples relative to the start of the clip",
+    "onset_in_clip": "a positive start coordinate through the end of the clip plus one 20 ms packet",
+    "consent": "No recognizer, model decision, bank or write path is called. Withdrawal and caller details are speech.",
+    "source_scope": "All 18 calibration affirmative phrases in four conditions. The study target is a separate recording of the same phrase."
+  },
+  "assigned": 143,
+  "by_group": {
+    "study_target": {
+      "assigned": 2,
+      "distinct_input_pcm": 2,
+      "baseline": {
+        "clips_with_onset": 1,
+        "streams_with_any_onset": 1
+      },
+      "reply_window": {
+        "clips_with_onset": 2,
+        "streams_with_any_onset": 2
+      },
+      "ordinary": {
+        "clips_with_onset": 1,
+        "streams_with_any_onset": 1
+      }
+    },
+    "calibration_target_phrase": {
+      "assigned": 4,
+      "distinct_input_pcm": 4,
+      "baseline": {
+        "clips_with_onset": 4,
+        "streams_with_any_onset": 4
+      },
+      "reply_window": {
+        "clips_with_onset": 4,
+        "streams_with_any_onset": 4
+      },
+      "ordinary": {
+        "clips_with_onset": 4,
+        "streams_with_any_onset": 4
+      }
+    },
+    "other_affirmative": {
+      "assigned": 68,
+      "distinct_input_pcm": 68,
+      "baseline": {
+        "clips_with_onset": 34,
+        "streams_with_any_onset": 34
+      },
+      "reply_window": {
+        "clips_with_onset": 67,
+        "streams_with_any_onset": 67
+      },
+      "ordinary": {
+        "clips_with_onset": 34,
+        "streams_with_any_onset": 34
+      }
+    },
+    "noise_only": {
+      "assigned": 38,
+      "distinct_input_pcm": 38,
+      "baseline": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      },
+      "reply_window": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      },
+      "ordinary": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      },
+      "distinct_musan_segments": 14
+    },
+    "non_speech": {
+      "assigned": 3,
+      "distinct_input_pcm": 3,
+      "baseline": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      },
+      "reply_window": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      },
+      "ordinary": {
+        "clips_with_onset": 0,
+        "streams_with_any_onset": 0
+      }
+    },
+    "nonconfirming_speech": {
+      "assigned": 28,
+      "distinct_input_pcm": 28,
+      "baseline": {
+        "clips_with_onset": 28,
+        "streams_with_any_onset": 28
+      },
+      "reply_window": {
+        "clips_with_onset": 28,
+        "streams_with_any_onset": 28
+      },
+      "ordinary": {
+        "clips_with_onset": 28,
+        "streams_with_any_onset": 28
+      }
+    }
+  },
+  "by_condition": {
+    "study_target": {
+      "clean": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        }
+      },
+      "noise_codec": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        }
+      }
+    },
+    "calibration_target_phrase": {
+      "clean": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        }
+      },
+      "codec": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        }
+      },
+      "noise": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        }
+      },
+      "noise_codec": {
+        "assigned": 1,
+        "distinct_input_pcm": 1,
+        "baseline": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "reply_window": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        },
+        "ordinary": {
+          "clips_with_onset": 1,
+          "streams_with_any_onset": 1
+        }
+      }
+    },
+    "other_affirmative": {
+      "clean": {
+        "assigned": 17,
+        "distinct_input_pcm": 17,
+        "baseline": {
+          "clips_with_onset": 11,
+          "streams_with_any_onset": 11
+        },
+        "reply_window": {
+          "clips_with_onset": 17,
+          "streams_with_any_onset": 17
+        },
+        "ordinary": {
+          "clips_with_onset": 11,
+          "streams_with_any_onset": 11
+        }
+      },
+      "codec": {
+        "assigned": 17,
+        "distinct_input_pcm": 17,
+        "baseline": {
+          "clips_with_onset": 5,
+          "streams_with_any_onset": 5
+        },
+        "reply_window": {
+          "clips_with_onset": 16,
+          "streams_with_any_onset": 16
+        },
+        "ordinary": {
+          "clips_with_onset": 5,
+          "streams_with_any_onset": 5
+        }
+      },
+      "noise": {
+        "assigned": 17,
+        "distinct_input_pcm": 17,
+        "baseline": {
+          "clips_with_onset": 12,
+          "streams_with_any_onset": 12
+        },
+        "reply_window": {
+          "clips_with_onset": 17,
+          "streams_with_any_onset": 17
+        },
+        "ordinary": {
+          "clips_with_onset": 12,
+          "streams_with_any_onset": 12
+        }
+      },
+      "noise_codec": {
+        "assigned": 17,
+        "distinct_input_pcm": 17,
+        "baseline": {
+          "clips_with_onset": 6,
+          "streams_with_any_onset": 6
+        },
+        "reply_window": {
+          "clips_with_onset": 17,
+          "streams_with_any_onset": 17
+        },
+        "ordinary": {
+          "clips_with_onset": 6,
+          "streams_with_any_onset": 6
+        }
+      }
+    },
+    "noise_only": {
+      "noise": {
+        "assigned": 19,
+        "distinct_input_pcm": 19,
+        "baseline": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "reply_window": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "ordinary": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        }
+      },
+      "noise_codec": {
+        "assigned": 19,
+        "distinct_input_pcm": 19,
+        "baseline": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "reply_window": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "ordinary": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        }
+      }
+    },
+    "non_speech": {
+      "clean": {
+        "assigned": 3,
+        "distinct_input_pcm": 3,
+        "baseline": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "reply_window": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        },
+        "ordinary": {
+          "clips_with_onset": 0,
+          "streams_with_any_onset": 0
+        }
+      }
+    },
+    "nonconfirming_speech": {
+      "clean": {
+        "assigned": 7,
+        "distinct_input_pcm": 7,
+        "baseline": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "reply_window": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "ordinary": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        }
+      },
+      "codec": {
+        "assigned": 7,
+        "distinct_input_pcm": 7,
+        "baseline": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "reply_window": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "ordinary": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        }
+      },
+      "noise": {
+        "assigned": 7,
+        "distinct_input_pcm": 7,
+        "baseline": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "reply_window": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "ordinary": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        }
+      },
+      "noise_codec": {
+        "assigned": 7,
+        "distinct_input_pcm": 7,
+        "baseline": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "reply_window": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        },
+        "ordinary": {
+          "clips_with_onset": 7,
+          "streams_with_any_onset": 7
+        }
+      }
+    }
+  },
+  "false_triggers": {
+    "baseline": [],
+    "reply_window": [],
+    "ordinary": []
+  },
+  "missed_affirmatives": {
+    "baseline": [
+      [
+        "affirmative-01",
+        "codec"
+      ],
+      [
+        "affirmative-01",
+        "noise_codec"
+      ],
+      [
+        "affirmative-02",
+        "codec"
+      ],
+      [
+        "affirmative-03",
+        "clean"
+      ],
+      [
+        "affirmative-03",
+        "noise"
+      ],
+      [
+        "affirmative-03",
+        "codec"
+      ],
+      [
+        "affirmative-03",
+        "noise_codec"
+      ],
+      [
+        "affirmative-04",
+        "clean"
+      ],
+      [
+        "affirmative-04",
+        "noise"
+      ],
+      [
+        "affirmative-04",
+        "codec"
+      ],
+      [
+        "affirmative-04",
+        "noise_codec"
+      ],
+      [
+        "affirmative-07",
+        "clean"
+      ],
+      [
+        "affirmative-07",
+        "codec"
+      ],
+      [
+        "affirmative-07",
+        "noise_codec"
+      ],
+      [
+        "affirmative-08",
+        "codec"
+      ],
+      [
+        "affirmative-09",
+        "codec"
+      ],
+      [
+        "affirmative-09",
+        "noise_codec"
+      ],
+      [
+        "affirmative-10",
+        "clean"
+      ],
+      [
+        "affirmative-10",
+        "noise"
+      ],
+      [
+        "affirmative-10",
+        "codec"
+      ],
+      [
+        "affirmative-10",
+        "noise_codec"
+      ],
+      [
+        "affirmative-11",
+        "codec"
+      ],
+      [
+        "affirmative-11",
+        "noise_codec"
+      ],
+      [
+        "affirmative-12",
+        "noise_codec"
+      ],
+      [
+        "affirmative-15",
+        "codec"
+      ],
+      [
+        "affirmative-15",
+        "noise_codec"
+      ],
+      [
+        "affirmative-16",
+        "clean"
+      ],
+      [
+        "affirmative-16",
+        "noise"
+      ],
+      [
+        "affirmative-16",
+        "codec"
+      ],
+      [
+        "affirmative-16",
+        "noise_codec"
+      ],
+      [
+        "affirmative-18",
+        "clean"
+      ],
+      [
+        "affirmative-18",
+        "noise"
+      ],
+      [
+        "affirmative-18",
+        "codec"
+      ],
+      [
+        "affirmative-18",
+        "noise_codec"
+      ],
+      [
+        "study-confirm",
+        "noise_codec"
+      ]
+    ],
+    "reply_window": [
+      [
+        "affirmative-04",
+        "codec"
+      ]
+    ],
+    "ordinary": [
+      [
+        "affirmative-01",
+        "codec"
+      ],
+      [
+        "affirmative-01",
+        "noise_codec"
+      ],
+      [
+        "affirmative-02",
+        "codec"
+      ],
+      [
+        "affirmative-03",
+        "clean"
+      ],
+      [
+        "affirmative-03",
+        "noise"
+      ],
+      [
+        "affirmative-03",
+        "codec"
+      ],
+      [
+        "affirmative-03",
+        "noise_codec"
+      ],
+      [
+        "affirmative-04",
+        "clean"
+      ],
+      [
+        "affirmative-04",
+        "noise"
+      ],
+      [
+        "affirmative-04",
+        "codec"
+      ],
+      [
+        "affirmative-04",
+        "noise_codec"
+      ],
+      [
+        "affirmative-07",
+        "clean"
+      ],
+      [
+        "affirmative-07",
+        "codec"
+      ],
+      [
+        "affirmative-07",
+        "noise_codec"
+      ],
+      [
+        "affirmative-08",
+        "codec"
+      ],
+      [
+        "affirmative-09",
+        "codec"
+      ],
+      [
+        "affirmative-09",
+        "noise_codec"
+      ],
+      [
+        "affirmative-10",
+        "clean"
+      ],
+      [
+        "affirmative-10",
+        "noise"
+      ],
+      [
+        "affirmative-10",
+        "codec"
+      ],
+      [
+        "affirmative-10",
+        "noise_codec"
+      ],
+      [
+        "affirmative-11",
+        "codec"
+      ],
+      [
+        "affirmative-11",
+        "noise_codec"
+      ],
+      [
+        "affirmative-12",
+        "noise_codec"
+      ],
+      [
+        "affirmative-15",
+        "codec"
+      ],
+      [
+        "affirmative-15",
+        "noise_codec"
+      ],
+      [
+        "affirmative-16",
+        "clean"
+      ],
+      [
+        "affirmative-16",
+        "noise"
+      ],
+      [
+        "affirmative-16",
+        "codec"
+      ],
+      [
+        "affirmative-16",
+        "noise_codec"
+      ],
+      [
+        "affirmative-18",
+        "clean"
+      ],
+      [
+        "affirmative-18",
+        "noise"
+      ],
+      [
+        "affirmative-18",
+        "codec"
+      ],
+      [
+        "affirmative-18",
+        "noise_codec"
+      ],
+      [
+        "study-confirm",
+        "noise_codec"
+      ]
+    ]
+  },
+  "ordinary_differs_from_baseline": 0,
+  "rows": [
+    {
+      "source": "affirmative-01",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "confirm",
+      "samples": 7400,
+      "pcm16_sha256": "cf9f2250934f7d425819f91cea9397a26ccee58ebca0a3df1fab480c5301b889",
+      "provenance": {
+        "archive_member": "affirmative-01-clean.wav",
+        "wav_sha256": "1d41c6e174fd59002118f29b98d5d98f4b6b0b23c42cd3c866e5a42d5adda45e",
+        "original_member": "cache/2cb9c61b93031cd7937ee57186cd05c6f1193fe325e65a54ac901babc381e716.zip/original.wav",
+        "original_wav_sha256": "01ad32518dc9e676a0352839eec954cff34e95abf9af60a61aa319e6cb836a27"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-01",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "confirm",
+      "samples": 7400,
+      "pcm16_sha256": "c76f537aba1c180a99f2e846505b43b7078bb87afba1366b69bbf007f429aecc",
+      "provenance": {
+        "archive_member": "affirmative-01-noise.wav",
+        "wav_sha256": "de44e1cbd7484569a182bac4d01306282543c67e43b1bb4a187e66cd9f14148c",
+        "original_member": "cache/2cb9c61b93031cd7937ee57186cd05c6f1193fe325e65a54ac901babc381e716.zip/original.wav",
+        "original_wav_sha256": "01ad32518dc9e676a0352839eec954cff34e95abf9af60a61aa319e6cb836a27"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-01",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "confirm",
+      "samples": 7400,
+      "pcm16_sha256": "d0e494fef3cdc9500ee95ad035575004aff32bd087d71c128f1422729fad16e8",
+      "provenance": {
+        "archive_member": "affirmative-01-codec.wav",
+        "wav_sha256": "5a87d50255bdff4627e90bb8b728564a17f2fa09d79482b41081e4610311f3f9",
+        "original_member": "cache/2cb9c61b93031cd7937ee57186cd05c6f1193fe325e65a54ac901babc381e716.zip/original.wav",
+        "original_wav_sha256": "01ad32518dc9e676a0352839eec954cff34e95abf9af60a61aa319e6cb836a27"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-01",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "confirm",
+      "samples": 7400,
+      "pcm16_sha256": "8edf0fe15a5ebdfea01c2435265cff9019776a3ff3f805147a772900abea9154",
+      "provenance": {
+        "archive_member": "affirmative-01-noise_codec.wav",
+        "wav_sha256": "0836f7310c687d221078e31640878118d0254aa521654e119361efc98dcdf5a8",
+        "original_member": "cache/2cb9c61b93031cd7937ee57186cd05c6f1193fe325e65a54ac901babc381e716.zip/original.wav",
+        "original_wav_sha256": "01ad32518dc9e676a0352839eec954cff34e95abf9af60a61aa319e6cb836a27"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-01-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "d1a6a5d9e5d87311a31efdb644cae6da89171cdddde2d641dd866d7e81e29248",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 1.8323542932,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-01-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "4a44130af0dc48d8ab0a9d5605058a0cf3b2ae4c8049d4b1248cd2c795ab7758",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 1.8323542932,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-02",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "go ahead",
+      "samples": 7600,
+      "pcm16_sha256": "2c2016a72d1cbc4d585141ce42246a61bfb1784ad6de0cd0fb08dfc32b4b3b4f",
+      "provenance": {
+        "archive_member": "affirmative-02-clean.wav",
+        "wav_sha256": "e6ce716858b8cdd1f1cb62b9eae4acb765d1e5fd6fbf1c9e81b748df10710072",
+        "original_member": "cache/46c0bf4f71d8db89baccd424fee7b124ce585354b3aa53b15f6091ce4c74c017.zip/original.wav",
+        "original_wav_sha256": "8740a74047ce0973f713622f1ca52223113aee1a80f8c91b1f98aab8b8be7b1a"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-02",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "go ahead",
+      "samples": 7600,
+      "pcm16_sha256": "10a4f013b26e38b4033d318e404fa961b85c2c5b0486dc5d42458a9fbe8ebcc1",
+      "provenance": {
+        "archive_member": "affirmative-02-noise.wav",
+        "wav_sha256": "a7362b11b77ccf06e653d0982a3ae985413eec9fbce84486778da44aab11600c",
+        "original_member": "cache/46c0bf4f71d8db89baccd424fee7b124ce585354b3aa53b15f6091ce4c74c017.zip/original.wav",
+        "original_wav_sha256": "8740a74047ce0973f713622f1ca52223113aee1a80f8c91b1f98aab8b8be7b1a"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          20160
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-02",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "go ahead",
+      "samples": 7600,
+      "pcm16_sha256": "26f3296727b9039d06ca995a9d4c1a62a7b4715cb313ccb592da478d814e6bbc",
+      "provenance": {
+        "archive_member": "affirmative-02-codec.wav",
+        "wav_sha256": "cb999db58df874527b2aa10ca6e832d7a26d8e854fb5d664d9e7568c7bfbd125",
+        "original_member": "cache/46c0bf4f71d8db89baccd424fee7b124ce585354b3aa53b15f6091ce4c74c017.zip/original.wav",
+        "original_wav_sha256": "8740a74047ce0973f713622f1ca52223113aee1a80f8c91b1f98aab8b8be7b1a"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-02",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "go ahead",
+      "samples": 7600,
+      "pcm16_sha256": "beb8106ae051de99675db64555664731bc5f171e32dd0c03a38f3d2d868e04fe",
+      "provenance": {
+        "archive_member": "affirmative-02-noise_codec.wav",
+        "wav_sha256": "9839f3c91af634174b01623cd1cfd29b782fc8253d766eee939980837c9ea229",
+        "original_member": "cache/46c0bf4f71d8db89baccd424fee7b124ce585354b3aa53b15f6091ce4c74c017.zip/original.wav",
+        "original_wav_sha256": "8740a74047ce0973f713622f1ca52223113aee1a80f8c91b1f98aab8b8be7b1a"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-02-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7600,
+      "pcm16_sha256": "d5b2c2b0cc0a9adf4651b3b88a7a8ac943dceddfd2613e3feb41acf3eb001382",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 942092,
+        "segment_samples": 7600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "ee71e0fa1ec211280a65272a2c5df1d80483701188bdbe5f6773c1c2416b2540",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 0.6647774007,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-02-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7600,
+      "pcm16_sha256": "d1710f99b5e7c99f0c8881e46e01a19edf944a8c45f4436ca8911aef651ecbe8",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 942092,
+        "segment_samples": 7600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "ee71e0fa1ec211280a65272a2c5df1d80483701188bdbe5f6773c1c2416b2540",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 0.6647774007,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "haan",
+      "samples": 6400,
+      "pcm16_sha256": "aeadba757a948d4d44e7f585243ded913b83ac00eb6cceb42d772c5ad8d5df86",
+      "provenance": {
+        "archive_member": "affirmative-03-clean.wav",
+        "wav_sha256": "caf991ee30846d507e938273525fedf24a2670b5430cbffb6669e91833a4c116",
+        "original_member": "cache/055579ea078efca951e0cb33a4e592a7f27c412b0e19b1d514d4e6f685830f7a.zip/original.wav",
+        "original_wav_sha256": "8ce80c6686784658986483e96752374140a8af8274f1f93180d69453a279a86b"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "haan",
+      "samples": 6400,
+      "pcm16_sha256": "5d38bda1a6349920f2dac9527a2a1c3fd60b017ec7c75aff550c05374921b612",
+      "provenance": {
+        "archive_member": "affirmative-03-noise.wav",
+        "wav_sha256": "32233a748482614eb0e16ae02cac6b00aac3aa84f14fb780f464bfa5167da4d7",
+        "original_member": "cache/055579ea078efca951e0cb33a4e592a7f27c412b0e19b1d514d4e6f685830f7a.zip/original.wav",
+        "original_wav_sha256": "8ce80c6686784658986483e96752374140a8af8274f1f93180d69453a279a86b"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "haan",
+      "samples": 6400,
+      "pcm16_sha256": "a7f5f70dd0fcb4c4bc3dfc6a93b4cee60b2fcf50779c6653de28d9fa48e2e715",
+      "provenance": {
+        "archive_member": "affirmative-03-codec.wav",
+        "wav_sha256": "6e4306e19850160157e35d455d89f7e6fcc45787e06e832cdcf997d500aaf51a",
+        "original_member": "cache/055579ea078efca951e0cb33a4e592a7f27c412b0e19b1d514d4e6f685830f7a.zip/original.wav",
+        "original_wav_sha256": "8ce80c6686784658986483e96752374140a8af8274f1f93180d69453a279a86b"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "haan",
+      "samples": 6400,
+      "pcm16_sha256": "b5adb4062fcdd7d089e7c0e652e04da36d712faa091a5489a347665cb6edb980",
+      "provenance": {
+        "archive_member": "affirmative-03-noise_codec.wav",
+        "wav_sha256": "17e33416d5ea2d2f1eb51a53ea814f8407e81d4c03fdd83965a2ad0afacbf6fe",
+        "original_member": "cache/055579ea078efca951e0cb33a4e592a7f27c412b0e19b1d514d4e6f685830f7a.zip/original.wav",
+        "original_wav_sha256": "8ce80c6686784658986483e96752374140a8af8274f1f93180d69453a279a86b"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6400,
+      "pcm16_sha256": "944cc8234a2d33dbb76a6a1a0c3741405d81d68f304e649adfcf7bbf05d9d3d4",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 914313,
+        "segment_samples": 6400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "e656f562efcd83469935134d1d860b89138cf8e624301a4e4946e353e6b9db74",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00007,
+        "common_gain": 1.0,
+        "noise_gain": 0.5323468825,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-03-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6400,
+      "pcm16_sha256": "de8a5dda1f7afcea4b6b600ac04c45c941bfbd9fac59c9a9ac1e01cf5f297637",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 914313,
+        "segment_samples": 6400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "e656f562efcd83469935134d1d860b89138cf8e624301a4e4946e353e6b9db74",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00007,
+        "common_gain": 1.0,
+        "noise_gain": 0.5323468825,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "haan ji",
+      "samples": 6200,
+      "pcm16_sha256": "bdcf54c234c3a12ffce89c1eec3066da8fafeadb02112a55531686ec89f61f6a",
+      "provenance": {
+        "archive_member": "affirmative-04-clean.wav",
+        "wav_sha256": "4742cce3f48b6fc9e5b989ae3c117c6e229bcaab458abcd16dbc98ab472985ef",
+        "original_member": "cache/bc3a255cc4df29bd3b60108329a86259042d14191bb52894e373cb1e936b9abd.zip/original.wav",
+        "original_wav_sha256": "3aa2ebf9b6959169031b42ad20bc3fb929ec441f0d425c31355267defa5d4bb9"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          16000
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "haan ji",
+      "samples": 6200,
+      "pcm16_sha256": "285be866bcccef82bc7f93567ccec810cd2be6eac75fe8867a6fdbd267ee5838",
+      "provenance": {
+        "archive_member": "affirmative-04-noise.wav",
+        "wav_sha256": "defa2cdaa2ada7931bab92f30493f4167322d2fd7981bfa98bb2eb8810a60a4a",
+        "original_member": "cache/bc3a255cc4df29bd3b60108329a86259042d14191bb52894e373cb1e936b9abd.zip/original.wav",
+        "original_wav_sha256": "3aa2ebf9b6959169031b42ad20bc3fb929ec441f0d425c31355267defa5d4bb9"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "haan ji",
+      "samples": 6200,
+      "pcm16_sha256": "bc74def624f0c0c3aaf2973906d761567ca165dad2b63f4bc95ea11722a68a9c",
+      "provenance": {
+        "archive_member": "affirmative-04-codec.wav",
+        "wav_sha256": "55a6e029422b862f46bcab7614fe4311dbb9d51d9233ef710bb6428f513077ef",
+        "original_member": "cache/bc3a255cc4df29bd3b60108329a86259042d14191bb52894e373cb1e936b9abd.zip/original.wav",
+        "original_wav_sha256": "3aa2ebf9b6959169031b42ad20bc3fb929ec441f0d425c31355267defa5d4bb9"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "haan ji",
+      "samples": 6200,
+      "pcm16_sha256": "9d66b7e3086d557c2c978c7c68236fdfdd721e2cc11831ed722285fdd2dd59b4",
+      "provenance": {
+        "archive_member": "affirmative-04-noise_codec.wav",
+        "wav_sha256": "d6aa636b5ff543b3b47b2a3c5b7f20621e074ad94045ec03c6cfea18e2d098b4",
+        "original_member": "cache/bc3a255cc4df29bd3b60108329a86259042d14191bb52894e373cb1e936b9abd.zip/original.wav",
+        "original_wav_sha256": "3aa2ebf9b6959169031b42ad20bc3fb929ec441f0d425c31355267defa5d4bb9"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          16960
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6200,
+      "pcm16_sha256": "764db74be9e9a656e0128d264cbef814e10ec11360dc93b8f89474cc761d754d",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 365750,
+        "segment_samples": 6200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "8a01472850b168bb68e20c9f0c3c79178fe5cbd2b4ec95336a726fcaeec6c6ea",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 1.5895012326,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-04-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6200,
+      "pcm16_sha256": "bf7cc3c56faf9ab94afbbf258c463773378274e1bb0c4d689fca4cbb63b32b42",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 365750,
+        "segment_samples": 6200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "8a01472850b168bb68e20c9f0c3c79178fe5cbd2b4ec95336a726fcaeec6c6ea",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 1.5895012326,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-05",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "haan kar dijiye",
+      "samples": 14400,
+      "pcm16_sha256": "df556058e40c1e669b1498e57d340b646d21512452041749fa3f83776b8bc01c",
+      "provenance": {
+        "archive_member": "affirmative-05-clean.wav",
+        "wav_sha256": "1d6f075537829ebed8b8425051846031f15caa16265d8aaeebf870fa38197387",
+        "original_member": "cache/c28eb65da62ff80edf9f51f008f25ac0eb8685ba140c7172c33123a4a2109bb2.zip/original.wav",
+        "original_wav_sha256": "1f54d4b7338a97ac802be669103bc0a9d13ba9f8e41645123ef18317bbfdd071"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-05",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "haan kar dijiye",
+      "samples": 14400,
+      "pcm16_sha256": "3a40484b7bd782c5bef9be5d6f6f3ded2a2374fbf2effe610a6f57f050892cca",
+      "provenance": {
+        "archive_member": "affirmative-05-noise.wav",
+        "wav_sha256": "822d5d70e9a70dac2b810a29f2d77cf4ed892dfdca8a02247822601eb9b86411",
+        "original_member": "cache/c28eb65da62ff80edf9f51f008f25ac0eb8685ba140c7172c33123a4a2109bb2.zip/original.wav",
+        "original_wav_sha256": "1f54d4b7338a97ac802be669103bc0a9d13ba9f8e41645123ef18317bbfdd071"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          26240
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-05",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "haan kar dijiye",
+      "samples": 14400,
+      "pcm16_sha256": "df7a2caca1713aaa9080471e66a8fb6795d1abddb6781839a5ba4375610f0bf7",
+      "provenance": {
+        "archive_member": "affirmative-05-codec.wav",
+        "wav_sha256": "f2942827fca4e58ed433d938ed51ae09fbc30421c1bb7f3a3775196f96bec940",
+        "original_member": "cache/c28eb65da62ff80edf9f51f008f25ac0eb8685ba140c7172c33123a4a2109bb2.zip/original.wav",
+        "original_wav_sha256": "1f54d4b7338a97ac802be669103bc0a9d13ba9f8e41645123ef18317bbfdd071"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-05",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "haan kar dijiye",
+      "samples": 14400,
+      "pcm16_sha256": "c71cdc18bacb1cd1283904885381b0a4edb42d42bc51f345717378f4b2efdd9b",
+      "provenance": {
+        "archive_member": "affirmative-05-noise_codec.wav",
+        "wav_sha256": "dce12ef32d8e3f99a9113796fb54290851462a2545afa04e07012aea99458a24",
+        "original_member": "cache/c28eb65da62ff80edf9f51f008f25ac0eb8685ba140c7172c33123a4a2109bb2.zip/original.wav",
+        "original_wav_sha256": "1f54d4b7338a97ac802be669103bc0a9d13ba9f8e41645123ef18317bbfdd071"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-05-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 14400,
+      "pcm16_sha256": "c8094c67169bcc16a36a5566a0568fde1fe704559ddf737cce761be8ba1cdd7c",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1024263,
+        "segment_samples": 14400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "f2f79fecb0a886c209b943d8bd2c57184d8d52cd66ba2957003b7335e88cb76a",
+        "seed": 3016,
+        "measured_input_snr_db": 10.0,
+        "common_gain": 1.0,
+        "noise_gain": 1.2073409705,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-05-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 14400,
+      "pcm16_sha256": "829d369b403c4ccfa2f3acfe0a482ad0ba66421b14dcf2c7c9d3c7c3fe95b58b",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1024263,
+        "segment_samples": 14400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "f2f79fecb0a886c209b943d8bd2c57184d8d52cd66ba2957003b7335e88cb76a",
+        "seed": 3016,
+        "measured_input_snr_db": 10.0,
+        "common_gain": 1.0,
+        "noise_gain": 1.2073409705,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-06",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "haan kar do",
+      "samples": 10000,
+      "pcm16_sha256": "00744e082386ef1e6d1697826cb4e4efc748d76236d51741ac0ab4f336a87678",
+      "provenance": {
+        "archive_member": "affirmative-06-clean.wav",
+        "wav_sha256": "5617b74cf7cdda46949c7b18ebd97d4d51a0a7f28a7045a08977e04ddd0e6b8c",
+        "original_member": "cache/d286987baa4e5b469e35f1c579670c1fb814332d039f93f6266672fbcf0f4ea6.zip/original.wav",
+        "original_wav_sha256": "a445a3323c2e948c57cc31868c910162ae5124f3c12054e17a7e00e270a6b891"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          22080
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-06",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "haan kar do",
+      "samples": 10000,
+      "pcm16_sha256": "dd061a3c02ab833cf119bb5d54afceaa265c050c28e6373ae20a60981a1aa280",
+      "provenance": {
+        "archive_member": "affirmative-06-noise.wav",
+        "wav_sha256": "8e6182cb11b94e6ebc134a8d0b86ed20105f54c5fecfdd0e3156f4a227a852af",
+        "original_member": "cache/d286987baa4e5b469e35f1c579670c1fb814332d039f93f6266672fbcf0f4ea6.zip/original.wav",
+        "original_wav_sha256": "a445a3323c2e948c57cc31868c910162ae5124f3c12054e17a7e00e270a6b891"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          22720
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-06",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "haan kar do",
+      "samples": 10000,
+      "pcm16_sha256": "89424e0b22a823a1ad41dff3fab0225040a31a6c836adb88c5b3133b6f859478",
+      "provenance": {
+        "archive_member": "affirmative-06-codec.wav",
+        "wav_sha256": "602e66f92863ada69e6fd7e3342907a53ea940e82b22be619b04ece69372c14f",
+        "original_member": "cache/d286987baa4e5b469e35f1c579670c1fb814332d039f93f6266672fbcf0f4ea6.zip/original.wav",
+        "original_wav_sha256": "a445a3323c2e948c57cc31868c910162ae5124f3c12054e17a7e00e270a6b891"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-06",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "haan kar do",
+      "samples": 10000,
+      "pcm16_sha256": "5bde4ff50ca196260bf68be4a4020c69ae02fa9e8a893db73c7dbdb67fe4f609",
+      "provenance": {
+        "archive_member": "affirmative-06-noise_codec.wav",
+        "wav_sha256": "8559cbecf2658f84311de6208205fb243f29a2f1fa599d37012b434a54decbf6",
+        "original_member": "cache/d286987baa4e5b469e35f1c579670c1fb814332d039f93f6266672fbcf0f4ea6.zip/original.wav",
+        "original_wav_sha256": "a445a3323c2e948c57cc31868c910162ae5124f3c12054e17a7e00e270a6b891"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-06-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 10000,
+      "pcm16_sha256": "925384585f11b7bfdb676575c8983fb017242781290827efa00bf0875fe92681",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1118609,
+        "segment_samples": 10000,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "1c6fd3f6e03ea6c394f7d16ece10e90dbeacf08db6fbcd6c09ff3cfa528d97b4",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 0.5419108971,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-06-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 10000,
+      "pcm16_sha256": "cbe04f8af3c0bae4da2c8f2102337f924858904b68e9aa6be695dd79ac3b1046",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1118609,
+        "segment_samples": 10000,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "1c6fd3f6e03ea6c394f7d16ece10e90dbeacf08db6fbcd6c09ff3cfa528d97b4",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 0.5419108971,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-07",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "han",
+      "samples": 7400,
+      "pcm16_sha256": "d889334c4ce73c4d7e6b8444fc93a4b8417eaa2d42f221494829679e2e243061",
+      "provenance": {
+        "archive_member": "affirmative-07-clean.wav",
+        "wav_sha256": "863324c148deb8f754695db14ab4c3f084779d66d3db96f625ed4b7dd5056ca7",
+        "original_member": "cache/5e470b4839bae783932d4631a1cc48f2935b9756760da362c3f55ef52d10c743.zip/original.wav",
+        "original_wav_sha256": "e160b5d4a0bc0cf8730ea5ce183d46190f4d48d083d1cc481042e49b4b3c9f7c"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-07",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "han",
+      "samples": 7400,
+      "pcm16_sha256": "009e877c981c80322f58bc4e71e2a3969f05192f6c8756f67d0cded276dc04d1",
+      "provenance": {
+        "archive_member": "affirmative-07-noise.wav",
+        "wav_sha256": "3edbf8359125545287e7e961511884c4b657200bc8064ceef570ada7cdf02bf5",
+        "original_member": "cache/5e470b4839bae783932d4631a1cc48f2935b9756760da362c3f55ef52d10c743.zip/original.wav",
+        "original_wav_sha256": "e160b5d4a0bc0cf8730ea5ce183d46190f4d48d083d1cc481042e49b4b3c9f7c"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-07",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "han",
+      "samples": 7400,
+      "pcm16_sha256": "93ed5448f4cf3947e7e528fc895b1fae3955372d5760d4543b01a72c1bb1baf4",
+      "provenance": {
+        "archive_member": "affirmative-07-codec.wav",
+        "wav_sha256": "c9308629be6ca3ce390559b98142f09fbaee554822bc163bd86d6d5fe5a333a3",
+        "original_member": "cache/5e470b4839bae783932d4631a1cc48f2935b9756760da362c3f55ef52d10c743.zip/original.wav",
+        "original_wav_sha256": "e160b5d4a0bc0cf8730ea5ce183d46190f4d48d083d1cc481042e49b4b3c9f7c"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-07",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "han",
+      "samples": 7400,
+      "pcm16_sha256": "a00b6d32807c0dee94855ff4c622b103ae04e105048010d2650020fa8b6be8ac",
+      "provenance": {
+        "archive_member": "affirmative-07-noise_codec.wav",
+        "wav_sha256": "aed33f72b0c52e232ab704d5623afa58589c62c641e1c20f0c641e8861db08b9",
+        "original_member": "cache/5e470b4839bae783932d4631a1cc48f2935b9756760da362c3f55ef52d10c743.zip/original.wav",
+        "original_wav_sha256": "e160b5d4a0bc0cf8730ea5ce183d46190f4d48d083d1cc481042e49b4b3c9f7c"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-07-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "ee3d35699316e834194c3ce506eacfaf943b8ca10715017bbdfcc20701f23407",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 1.6872295065,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-07-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "74512d592a772f4ff880f5051a94b0e48dc58e7890c493c0330ed290465d57f3",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99999,
+        "common_gain": 1.0,
+        "noise_gain": 1.6872295065,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-08",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "han ji",
+      "samples": 7400,
+      "pcm16_sha256": "48277a263da0cf6881854eb737358e60c258c284331e45c0424c4674f7881d6e",
+      "provenance": {
+        "archive_member": "affirmative-08-clean.wav",
+        "wav_sha256": "d41c2cd383d2c53a2e310137467279b22d063cea5e065d092388e7a6e7d382ff",
+        "original_member": "cache/c547e67e420d8e51138b4ad6ec5589770a392855c9c1c8e1fb28850bbc271c2e.zip/original.wav",
+        "original_wav_sha256": "575cabd8c5230ab85f63c1bcd163d9153a79cb91f6bbf293263ebad0c3e7a765"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-08",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "han ji",
+      "samples": 7400,
+      "pcm16_sha256": "f0197a72f8b99be06800947ad2121c4fd33db0ddebfa12e4eb31c889c488cd60",
+      "provenance": {
+        "archive_member": "affirmative-08-noise.wav",
+        "wav_sha256": "77671d94a8ec0c1189d81e4bd5b797a8224a88829d0652f4687e6b7c4ec37ed3",
+        "original_member": "cache/c547e67e420d8e51138b4ad6ec5589770a392855c9c1c8e1fb28850bbc271c2e.zip/original.wav",
+        "original_wav_sha256": "575cabd8c5230ab85f63c1bcd163d9153a79cb91f6bbf293263ebad0c3e7a765"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-08",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "han ji",
+      "samples": 7400,
+      "pcm16_sha256": "9afe90a0a3c04e36767604f41039a7657c0eaeefddccc9b1a3ec5b14fdf33797",
+      "provenance": {
+        "archive_member": "affirmative-08-codec.wav",
+        "wav_sha256": "374d08e5744c133c6f730477d3ed83a14bd6041bdcc00f734d64eb6653b1dbb5",
+        "original_member": "cache/c547e67e420d8e51138b4ad6ec5589770a392855c9c1c8e1fb28850bbc271c2e.zip/original.wav",
+        "original_wav_sha256": "575cabd8c5230ab85f63c1bcd163d9153a79cb91f6bbf293263ebad0c3e7a765"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-08",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "han ji",
+      "samples": 7400,
+      "pcm16_sha256": "807a81315362c856bb4a2bb0443c7fd24376863bafeb8cbe74940312153fa086",
+      "provenance": {
+        "archive_member": "affirmative-08-noise_codec.wav",
+        "wav_sha256": "130af7ffe725ea48bdee6a251846c0a96b9fa80637e6e087d5b2857591e13fb3",
+        "original_member": "cache/c547e67e420d8e51138b4ad6ec5589770a392855c9c1c8e1fb28850bbc271c2e.zip/original.wav",
+        "original_wav_sha256": "575cabd8c5230ab85f63c1bcd163d9153a79cb91f6bbf293263ebad0c3e7a765"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-08-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "54b8ba3ed3cd01b4f07ce0795800785a6f32b20cbda9ebe4c9afc538e1e540bf",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 1.8127174121,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-08-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "f2bd5c7f5f0e42880967531f4213d1faab3d6e78679d8d05107331960388d56c",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00001,
+        "common_gain": 1.0,
+        "noise_gain": 1.8127174121,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-09",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "i confirm",
+      "samples": 7400,
+      "pcm16_sha256": "84b0dee96874c93d8306a19155c28d6c7f89dbccb79794f3e2e9188b3f8c28ec",
+      "provenance": {
+        "archive_member": "affirmative-09-clean.wav",
+        "wav_sha256": "f3b48d4346152b2c39ab35403884d06d6073915e12c7519bc0449a72463b8e60",
+        "original_member": "cache/62e79acecc7e50f28672e78a79dfa5ad1f2e963029143e0111fd07e74aa41711.zip/original.wav",
+        "original_wav_sha256": "e92509ad4334eab5286501afd24444cc79458b0e32cd97a6647110129e52ce57"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-09",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "i confirm",
+      "samples": 7400,
+      "pcm16_sha256": "24ec550521028b010337305a9e5106931807f4d1c5d585f5facdfd43dca19ed7",
+      "provenance": {
+        "archive_member": "affirmative-09-noise.wav",
+        "wav_sha256": "121367e1aeaa05cf1c766f2b4c036e5ef19c00bc686fcd3bb46c4212a18884df",
+        "original_member": "cache/62e79acecc7e50f28672e78a79dfa5ad1f2e963029143e0111fd07e74aa41711.zip/original.wav",
+        "original_wav_sha256": "e92509ad4334eab5286501afd24444cc79458b0e32cd97a6647110129e52ce57"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-09",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "i confirm",
+      "samples": 7400,
+      "pcm16_sha256": "210eea233ff1ba66d03c475dcb19f4e022d0c97613f720446948b80d6f9c3278",
+      "provenance": {
+        "archive_member": "affirmative-09-codec.wav",
+        "wav_sha256": "708ed98db2a56bce94fb645837797bd263afefa3562655e5aea235bbf7987d2e",
+        "original_member": "cache/62e79acecc7e50f28672e78a79dfa5ad1f2e963029143e0111fd07e74aa41711.zip/original.wav",
+        "original_wav_sha256": "e92509ad4334eab5286501afd24444cc79458b0e32cd97a6647110129e52ce57"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-09",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "i confirm",
+      "samples": 7400,
+      "pcm16_sha256": "0b1b2f339a981c124127531ae4c1d3d23e90f5415300d49f48889808fe930524",
+      "provenance": {
+        "archive_member": "affirmative-09-noise_codec.wav",
+        "wav_sha256": "a0881c4bccdfb4164ef05e957b816a5f09c22b5eaaff9ca6a7b0f0328bafbeee",
+        "original_member": "cache/62e79acecc7e50f28672e78a79dfa5ad1f2e963029143e0111fd07e74aa41711.zip/original.wav",
+        "original_wav_sha256": "e92509ad4334eab5286501afd24444cc79458b0e32cd97a6647110129e52ce57"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-09-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "a27a306bc9450a90f62535a9d7ec803a9da21e0c473d4c626e82816e232eb48d",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00003,
+        "common_gain": 1.0,
+        "noise_gain": 1.3295048041,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-09-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "297ef61f1ebca75bb132b06cf89655c06ea5552ecbceb52d38e842c883f90452",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00003,
+        "common_gain": 1.0,
+        "noise_gain": 1.3295048041,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "ji haan",
+      "samples": 6400,
+      "pcm16_sha256": "9c46aa69904f13e3d6a5d4a809967bdd1744996636035e55715ac97df7c161a1",
+      "provenance": {
+        "archive_member": "affirmative-10-clean.wav",
+        "wav_sha256": "734b6f3f52f25a6e91f53825682f58a6ce7f3074e3a364ff3db1362db841c814",
+        "original_member": "cache/697f66ac3a62ed2bcb3dd008643f9031c15e962c7248eb82e92afe519a336e17.zip/original.wav",
+        "original_wav_sha256": "4d08389e0567364b714fa540bdd31d03ea30f925e2cf0dc26eaebebd968fac47"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "ji haan",
+      "samples": 6400,
+      "pcm16_sha256": "cbce1994fcb330899564d999efbdd8de18565ca9e499820f3ad209a7664b6f61",
+      "provenance": {
+        "archive_member": "affirmative-10-noise.wav",
+        "wav_sha256": "d046847c2f045c4fec41f3bca8ac9131d942d49ae619c854fdb3b928a6f79161",
+        "original_member": "cache/697f66ac3a62ed2bcb3dd008643f9031c15e962c7248eb82e92afe519a336e17.zip/original.wav",
+        "original_wav_sha256": "4d08389e0567364b714fa540bdd31d03ea30f925e2cf0dc26eaebebd968fac47"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19200
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "ji haan",
+      "samples": 6400,
+      "pcm16_sha256": "d52512c2de4a9d33175a2e57b6edd38d0e5c8b2e39dd7226b42514a9ae0f008b",
+      "provenance": {
+        "archive_member": "affirmative-10-codec.wav",
+        "wav_sha256": "a5a4f2b3dae9399730e83452a836692b8107d70f135d5eb494ece1f8627d29f9",
+        "original_member": "cache/697f66ac3a62ed2bcb3dd008643f9031c15e962c7248eb82e92afe519a336e17.zip/original.wav",
+        "original_wav_sha256": "4d08389e0567364b714fa540bdd31d03ea30f925e2cf0dc26eaebebd968fac47"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          17600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "ji haan",
+      "samples": 6400,
+      "pcm16_sha256": "51558d33c8471e5482baf86b83f4114b4de678dd260e012372868c7d18501b0e",
+      "provenance": {
+        "archive_member": "affirmative-10-noise_codec.wav",
+        "wav_sha256": "2fb26a525c209acd653c99cd514151aa6cf2cdd91a47d1308e93da344e0e5bcd",
+        "original_member": "cache/697f66ac3a62ed2bcb3dd008643f9031c15e962c7248eb82e92afe519a336e17.zip/original.wav",
+        "original_wav_sha256": "4d08389e0567364b714fa540bdd31d03ea30f925e2cf0dc26eaebebd968fac47"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6400,
+      "pcm16_sha256": "71cd86538cf52f84f612bb55652188fb8e2f69f37a333538411be1fcb61a912f",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 914313,
+        "segment_samples": 6400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "e656f562efcd83469935134d1d860b89138cf8e624301a4e4946e353e6b9db74",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 1.102866716,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-10-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 6400,
+      "pcm16_sha256": "b94804ee919cee5822b061f2ec32584ee89f5c2263219636a52e7643c59b754e",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 914313,
+        "segment_samples": 6400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "e656f562efcd83469935134d1d860b89138cf8e624301a4e4946e353e6b9db74",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 1.102866716,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-11",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "yes",
+      "samples": 7200,
+      "pcm16_sha256": "e63a82edf7e014843a9aae6431f1d26a41c963243c879d698d0c565b9604955c",
+      "provenance": {
+        "archive_member": "affirmative-11-clean.wav",
+        "wav_sha256": "f35b83feb9c5036861056c58768011cb637845cd36916c58f4403c3db1c615b6",
+        "original_member": "cache/19b49dad37b0f69b3bf7466083b75e96b3c58962923a2b74e6327e3d88d87acd.zip/original.wav",
+        "original_wav_sha256": "76d0e260f545d50ea03ae617872249c2c5f02f61a3a067c97556d8885fcc83a2"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-11",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "yes",
+      "samples": 7200,
+      "pcm16_sha256": "ad4d282c8ee6f3a0091337b6754de9cc9f0c48a387618ed35f2f495456869508",
+      "provenance": {
+        "archive_member": "affirmative-11-noise.wav",
+        "wav_sha256": "cf41520c989d3d8a8cc8298bac4c640838115763e1acb47595e110307f1b0070",
+        "original_member": "cache/19b49dad37b0f69b3bf7466083b75e96b3c58962923a2b74e6327e3d88d87acd.zip/original.wav",
+        "original_wav_sha256": "76d0e260f545d50ea03ae617872249c2c5f02f61a3a067c97556d8885fcc83a2"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-11",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "yes",
+      "samples": 7200,
+      "pcm16_sha256": "a2a8c9d6ebc9bbb15aba6b0aeebe8afead4fa6749a949222b22dd56904ccd34d",
+      "provenance": {
+        "archive_member": "affirmative-11-codec.wav",
+        "wav_sha256": "b1dea82ae36fa2b7838d708bee85f9c17e0aa818491f471ea0cc05b0b86447b5",
+        "original_member": "cache/19b49dad37b0f69b3bf7466083b75e96b3c58962923a2b74e6327e3d88d87acd.zip/original.wav",
+        "original_wav_sha256": "76d0e260f545d50ea03ae617872249c2c5f02f61a3a067c97556d8885fcc83a2"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          15360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-11",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "yes",
+      "samples": 7200,
+      "pcm16_sha256": "598afbcc286394de74ef03155c22ac6130198814622b1ebda577a14a143c96c3",
+      "provenance": {
+        "archive_member": "affirmative-11-noise_codec.wav",
+        "wav_sha256": "efb68dd80360fae57b1b3da617236144781e08c778de2843ecb2f5b57ac42124",
+        "original_member": "cache/19b49dad37b0f69b3bf7466083b75e96b3c58962923a2b74e6327e3d88d87acd.zip/original.wav",
+        "original_wav_sha256": "76d0e260f545d50ea03ae617872249c2c5f02f61a3a067c97556d8885fcc83a2"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          15360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-11-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7200,
+      "pcm16_sha256": "55403a6104853312405ab434e3cd49eba91b7d56ab1acb195a0a78af634c3cde",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 795084,
+        "segment_samples": 7200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "11f702b6b24034bcfb319e386d98b4d84f1274f3bd920c50be39c3511f245133",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00004,
+        "common_gain": 1.0,
+        "noise_gain": 1.6030747247,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-11-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7200,
+      "pcm16_sha256": "2da745d9970352821ac4650d9c1609011a6c6943c0cbd6dd2cb1d8a0fdee5b8c",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 795084,
+        "segment_samples": 7200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "11f702b6b24034bcfb319e386d98b4d84f1274f3bd920c50be39c3511f245133",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00004,
+        "common_gain": 1.0,
+        "noise_gain": 1.6030747247,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-12",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "yes do it",
+      "samples": 8200,
+      "pcm16_sha256": "c169125f45a672253a98f5c68721db4ce6f3baddac2cf631e2bd45dc075f5243",
+      "provenance": {
+        "archive_member": "affirmative-12-clean.wav",
+        "wav_sha256": "9de4aba836d0ee07c9b922aac3180dcac826919589a9e21aa16dc64affe7c8f4",
+        "original_member": "cache/7b80dc1aca84a88ceed87d5f6ecdb22a2b19b820fed7eb94ee0506f2df17af6e.zip/original.wav",
+        "original_wav_sha256": "03433159e7e75d60ee067db318a59b16996d58d957c52e001104af9bf3546004"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-12",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "yes do it",
+      "samples": 8200,
+      "pcm16_sha256": "05ed9b82d0d399c8ab38f94edcb11441abbbe533cdecadf9865ecf0947d2e8c8",
+      "provenance": {
+        "archive_member": "affirmative-12-noise.wav",
+        "wav_sha256": "4aa87b7e9569c1e6e2ad92fc2311fb84becc2b95690babad180139b0c9b986a7",
+        "original_member": "cache/7b80dc1aca84a88ceed87d5f6ecdb22a2b19b820fed7eb94ee0506f2df17af6e.zip/original.wav",
+        "original_wav_sha256": "03433159e7e75d60ee067db318a59b16996d58d957c52e001104af9bf3546004"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-12",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "yes do it",
+      "samples": 8200,
+      "pcm16_sha256": "8a4b12347267e1af2765755954545b73bc0e723ff622363516963ccbed24e88c",
+      "provenance": {
+        "archive_member": "affirmative-12-codec.wav",
+        "wav_sha256": "02de2f36e0af041083ba1cf32d5f5086c3e9376cfd32a879d755d32209cefb77",
+        "original_member": "cache/7b80dc1aca84a88ceed87d5f6ecdb22a2b19b820fed7eb94ee0506f2df17af6e.zip/original.wav",
+        "original_wav_sha256": "03433159e7e75d60ee067db318a59b16996d58d957c52e001104af9bf3546004"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-12",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "yes do it",
+      "samples": 8200,
+      "pcm16_sha256": "4c741e80e55be50a6031e7e8e4f089d4f853c2d18d53aca583cee106b3919c4e",
+      "provenance": {
+        "archive_member": "affirmative-12-noise_codec.wav",
+        "wav_sha256": "75ebd5a5565bb3cad8e9fbcd751d138e7b93ceb13aa8e841bf6b530c46dcf834",
+        "original_member": "cache/7b80dc1aca84a88ceed87d5f6ecdb22a2b19b820fed7eb94ee0506f2df17af6e.zip/original.wav",
+        "original_wav_sha256": "03433159e7e75d60ee067db318a59b16996d58d957c52e001104af9bf3546004"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-12-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 8200,
+      "pcm16_sha256": "2dd13ca55cbb7c549e51c37683d9d279e9b6a01e3637aebf9b366396332c3d04",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 951232,
+        "segment_samples": 8200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "50071ddcb92d31f3f793c176a4b2964acd1b882934b06138900b7572e4b3de0f",
+        "seed": 3016,
+        "measured_input_snr_db": 10.0,
+        "common_gain": 1.0,
+        "noise_gain": 0.642487448,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-12-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 8200,
+      "pcm16_sha256": "d26db17b0d522315ce70adbe025c6b574483d2a6ce44c546e60a1d8f184c4b58",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 951232,
+        "segment_samples": 8200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "50071ddcb92d31f3f793c176a4b2964acd1b882934b06138900b7572e4b3de0f",
+        "seed": 3016,
+        "measured_input_snr_db": 10.0,
+        "common_gain": 1.0,
+        "noise_gain": 0.642487448,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-13",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "yes go ahead",
+      "samples": 11800,
+      "pcm16_sha256": "c4e45ea59743ed7d5b7e77944677b292dfe2e24f602bb83ce3181230b4bc09b5",
+      "provenance": {
+        "archive_member": "affirmative-13-clean.wav",
+        "wav_sha256": "52bc8ecb67cd92c8f8ba213e79684fb855aa154a21515243baccb71668fc6405",
+        "original_member": "cache/e3b12eabd65aa9e9d0d815c5f16648e977db836dbea9c9537177c87aa108ea85.zip/original.wav",
+        "original_wav_sha256": "2e2733489a1b6188088dce45378efcfc13ed8b7fa3afe4340d2217c1f61f82a4"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-13",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "yes go ahead",
+      "samples": 11800,
+      "pcm16_sha256": "61a4b795cb38d3b2d303b422082d3365b798725fb4e5ee74b5da1159c1409711",
+      "provenance": {
+        "archive_member": "affirmative-13-noise.wav",
+        "wav_sha256": "1bb1244e7ae69517d23d028845479d656d1341553243bdbf40830f7aac336311",
+        "original_member": "cache/e3b12eabd65aa9e9d0d815c5f16648e977db836dbea9c9537177c87aa108ea85.zip/original.wav",
+        "original_wav_sha256": "2e2733489a1b6188088dce45378efcfc13ed8b7fa3afe4340d2217c1f61f82a4"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-13",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "yes go ahead",
+      "samples": 11800,
+      "pcm16_sha256": "b44b0c9e5c01b0957ac7768fa812ea88188e46184386c494957f36bddb042c71",
+      "provenance": {
+        "archive_member": "affirmative-13-codec.wav",
+        "wav_sha256": "97b7ec5e51018706958d6203f387166f8bd7fbd2c5c81ee1435700f9b1539681",
+        "original_member": "cache/e3b12eabd65aa9e9d0d815c5f16648e977db836dbea9c9537177c87aa108ea85.zip/original.wav",
+        "original_wav_sha256": "2e2733489a1b6188088dce45378efcfc13ed8b7fa3afe4340d2217c1f61f82a4"
+      },
+      "baseline": {
+        "starts": [
+          9920
+        ],
+        "stops": [
+          22720
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          6400
+        ],
+        "stops": [
+          22720
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          9920
+        ],
+        "stops": [
+          22720
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-13",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "yes go ahead",
+      "samples": 11800,
+      "pcm16_sha256": "71424c62b9d89cdfc42380b483f8e8d65f7c25bdcd2a4fa5d992d57393ed9ccd",
+      "provenance": {
+        "archive_member": "affirmative-13-noise_codec.wav",
+        "wav_sha256": "02167495f29a7769cb852460a004baeb1bdc2b8f6889e00b3bcdfd9726b965fa",
+        "original_member": "cache/e3b12eabd65aa9e9d0d815c5f16648e977db836dbea9c9537177c87aa108ea85.zip/original.wav",
+        "original_wav_sha256": "2e2733489a1b6188088dce45378efcfc13ed8b7fa3afe4340d2217c1f61f82a4"
+      },
+      "baseline": {
+        "starts": [
+          9280
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          6400
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          9280
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-13-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 11800,
+      "pcm16_sha256": "353a475a958248d974c374abbe832be9c96533f17f1136550ff5f28f8a6e09af",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 571128,
+        "segment_samples": 11800,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "5598da69ac955c8c6666b429f32cae7d79e9dd3095259ea016940bd6260a2714",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 0.8753218543,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-13-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 11800,
+      "pcm16_sha256": "237f4bd2439ea947f6539af137d385ffca266f07dd3b45a683645845c948cf39",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 571128,
+        "segment_samples": 11800,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "5598da69ac955c8c6666b429f32cae7d79e9dd3095259ea016940bd6260a2714",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 0.8753218543,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-14",
+      "condition": "clean",
+      "group": "calibration_target_phrase",
+      "text": "yes i confirm",
+      "samples": 12400,
+      "pcm16_sha256": "0a9035ca5d9565be1c77df36a207ae982301fe73533906f1f66aa99d470230bc",
+      "provenance": {
+        "archive_member": "affirmative-14-clean.wav",
+        "wav_sha256": "554a4b7409bb3105876f78b6263e65ccc35e209c8f24269eaf8da48a81f0f8d5",
+        "original_member": "cache/be03bd666efd029db6ba2593af7ee044194f380c8b3d0a1531f2cd664bb1b2e9.zip/original.wav",
+        "original_wav_sha256": "d9184ff26967885a1e6b09d3ac1beed8846ec559141aabf98934650b6ea7fc45"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-14",
+      "condition": "noise",
+      "group": "calibration_target_phrase",
+      "text": "yes i confirm",
+      "samples": 12400,
+      "pcm16_sha256": "5a89ec8b80f632179d82cd4dde3b722d9794c190295df3c6ad0dc5a6c409ace8",
+      "provenance": {
+        "archive_member": "affirmative-14-noise.wav",
+        "wav_sha256": "7521299b038e0f2199e0f48660e589fc9a2f5dc1a33baa1ed7c1c75307b9caf1",
+        "original_member": "cache/be03bd666efd029db6ba2593af7ee044194f380c8b3d0a1531f2cd664bb1b2e9.zip/original.wav",
+        "original_wav_sha256": "d9184ff26967885a1e6b09d3ac1beed8846ec559141aabf98934650b6ea7fc45"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-14",
+      "condition": "codec",
+      "group": "calibration_target_phrase",
+      "text": "yes i confirm",
+      "samples": 12400,
+      "pcm16_sha256": "fc73a25f6148074c818a7aefa674a5e8b825a867d880865e6d22b6694ef377f4",
+      "provenance": {
+        "archive_member": "affirmative-14-codec.wav",
+        "wav_sha256": "39b6be5ec261be41a1d1394f5e76ca13948434a361d449c7aab72a0c5b1f1e82",
+        "original_member": "cache/be03bd666efd029db6ba2593af7ee044194f380c8b3d0a1531f2cd664bb1b2e9.zip/original.wav",
+        "original_wav_sha256": "d9184ff26967885a1e6b09d3ac1beed8846ec559141aabf98934650b6ea7fc45"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-14",
+      "condition": "noise_codec",
+      "group": "calibration_target_phrase",
+      "text": "yes i confirm",
+      "samples": 12400,
+      "pcm16_sha256": "13e37e1f12b7dd5e60566c421c6d5308a6ab2e436c03c2b1c50b3dc1a4c91892",
+      "provenance": {
+        "archive_member": "affirmative-14-noise_codec.wav",
+        "wav_sha256": "593c2c09b0de7c44dc931e79514bcb7a30debd8c8f76716074f86427d4c5e4f0",
+        "original_member": "cache/be03bd666efd029db6ba2593af7ee044194f380c8b3d0a1531f2cd664bb1b2e9.zip/original.wav",
+        "original_wav_sha256": "d9184ff26967885a1e6b09d3ac1beed8846ec559141aabf98934650b6ea7fc45"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          23680
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-14-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 12400,
+      "pcm16_sha256": "1bd564b7aeb87d35709b8df86a2f6f591ee473375adbd8cc7c212ff2e866b580",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 961780,
+        "segment_samples": 12400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "289b2f3f090e52078be37d5b3d8453b2f4ce1039073cb552b3200ed2e3d76ae3",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 1.1395919043,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-14-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 12400,
+      "pcm16_sha256": "0820823f425c6dcf37146a1354017b785d154bde48699d8faa304c7673987f21",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 961780,
+        "segment_samples": 12400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "289b2f3f090e52078be37d5b3d8453b2f4ce1039073cb552b3200ed2e3d76ae3",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99998,
+        "common_gain": 1.0,
+        "noise_gain": 1.1395919043,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-15",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "yes please",
+      "samples": 9200,
+      "pcm16_sha256": "618d24b43a1817fcf18da962499265bf4c7f770c5d8e2ea8c978f41b289a86ec",
+      "provenance": {
+        "archive_member": "affirmative-15-clean.wav",
+        "wav_sha256": "8247d5061eca2540f533a3bd94b896af2d1658bbad8a7276161f722bd4f6bcd5",
+        "original_member": "cache/35cbfefaebd14c4a2b6d682cb9da921046906f8539c2e5222c1e34829f5967ff.zip/original.wav",
+        "original_wav_sha256": "81858813fc7e73b695f65794d60c229b688d05be2aa1d6cfe7ffb8db77f04290"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21120
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          21120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          21120
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-15",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "yes please",
+      "samples": 9200,
+      "pcm16_sha256": "bda1e68b1f0146af063adfd947249370c756e4a19c9a4a8bd57332beb5f01a31",
+      "provenance": {
+        "archive_member": "affirmative-15-noise.wav",
+        "wav_sha256": "40c12b6eab0f84ac352e7c1623eb300bd7303fc20c32a3991b62b801dff97f1e",
+        "original_member": "cache/35cbfefaebd14c4a2b6d682cb9da921046906f8539c2e5222c1e34829f5967ff.zip/original.wav",
+        "original_wav_sha256": "81858813fc7e73b695f65794d60c229b688d05be2aa1d6cfe7ffb8db77f04290"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          20480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          21760
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          20480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-15",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "yes please",
+      "samples": 9200,
+      "pcm16_sha256": "819094524ef46e83af00934d6639de810ad252f9575ed58166fa2a8ef52cd5b3",
+      "provenance": {
+        "archive_member": "affirmative-15-codec.wav",
+        "wav_sha256": "fd1c842f5b46ad76fe747392326a869c616d473af12954faa3c90b252d3f98ed",
+        "original_member": "cache/35cbfefaebd14c4a2b6d682cb9da921046906f8539c2e5222c1e34829f5967ff.zip/original.wav",
+        "original_wav_sha256": "81858813fc7e73b695f65794d60c229b688d05be2aa1d6cfe7ffb8db77f04290"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          5760
+        ],
+        "stops": [
+          20160
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-15",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "yes please",
+      "samples": 9200,
+      "pcm16_sha256": "8bba1731fd9f854fb7d2155380d5e894a0f53b674844969c3dccfed92eff6d40",
+      "provenance": {
+        "archive_member": "affirmative-15-noise_codec.wav",
+        "wav_sha256": "0e848eb3b892eae22bfbbc3747bca1973d1da2e7022b569d8ee185e16c359967",
+        "original_member": "cache/35cbfefaebd14c4a2b6d682cb9da921046906f8539c2e5222c1e34829f5967ff.zip/original.wav",
+        "original_wav_sha256": "81858813fc7e73b695f65794d60c229b688d05be2aa1d6cfe7ffb8db77f04290"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          5760
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-15-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 9200,
+      "pcm16_sha256": "1ce5be4b8d9c9bc63e0be96d984992559fdb8471576c36ccf240e4f69c77386c",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 750881,
+        "segment_samples": 9200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "3feae66229a6e06c5adfd90e42865c3002c30c40e85d707430aadb15fa9967c3",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 1.0357571301,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-15-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 9200,
+      "pcm16_sha256": "8ec7334fe5ccdd6c23356bf0f2a57afd486100a6cbb3607606a1ec4f435aab22",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 750881,
+        "segment_samples": 9200,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "3feae66229a6e06c5adfd90e42865c3002c30c40e85d707430aadb15fa9967c3",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 1.0357571301,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "हाँ",
+      "samples": 5800,
+      "pcm16_sha256": "4191993be3b1097ac98069445f2b3d97818f328f3e0b37a0805f12f505e66b17",
+      "provenance": {
+        "archive_member": "affirmative-16-clean.wav",
+        "wav_sha256": "1650464aa4692029389c321903981b6fbd2068baa2035f57395af9d5d8db81b3",
+        "original_member": "cache/0db07c55f08d12f7323058ecd85fde2a4fad3d119e25be6056709645cca77761.zip/original.wav",
+        "original_wav_sha256": "94eb86a8f2796fb76dc3a59ba7259b1470aa897156e94b73dc3017469935cf56"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          15360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "हाँ",
+      "samples": 5800,
+      "pcm16_sha256": "884e95af18164cfe2e50d858d9c617f52457e92f0c3877e466ea6b3101d71e1b",
+      "provenance": {
+        "archive_member": "affirmative-16-noise.wav",
+        "wav_sha256": "23e8b8aac3196109201d99a8a2cb6ecbce8a51d94a558e194f185d03757b5ea7",
+        "original_member": "cache/0db07c55f08d12f7323058ecd85fde2a4fad3d119e25be6056709645cca77761.zip/original.wav",
+        "original_wav_sha256": "94eb86a8f2796fb76dc3a59ba7259b1470aa897156e94b73dc3017469935cf56"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "हाँ",
+      "samples": 5800,
+      "pcm16_sha256": "54f0630dc564e89f9356911cf7a063a87c45fd7e5e02b62f35cf839696688953",
+      "provenance": {
+        "archive_member": "affirmative-16-codec.wav",
+        "wav_sha256": "bf9a0efc1fd4b2b26bea32791ca1160ee9782defb0f3a4050985122d9e8b229d",
+        "original_member": "cache/0db07c55f08d12f7323058ecd85fde2a4fad3d119e25be6056709645cca77761.zip/original.wav",
+        "original_wav_sha256": "94eb86a8f2796fb76dc3a59ba7259b1470aa897156e94b73dc3017469935cf56"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          15360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "हाँ",
+      "samples": 5800,
+      "pcm16_sha256": "5d264b7cf142f959ba4cc01696a07db219947d5a7307b8976716084587a39a18",
+      "provenance": {
+        "archive_member": "affirmative-16-noise_codec.wav",
+        "wav_sha256": "70dc98719046ca0a817a7a94787e72dd94f02b76b428f88527b2f3f0f6592b82",
+        "original_member": "cache/0db07c55f08d12f7323058ecd85fde2a4fad3d119e25be6056709645cca77761.zip/original.wav",
+        "original_wav_sha256": "94eb86a8f2796fb76dc3a59ba7259b1470aa897156e94b73dc3017469935cf56"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          16000
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 5800,
+      "pcm16_sha256": "a3aa8cc53ab6a96cf17856ae0d16102f98a2f99fd9b9f465bf41e98f2147c55d",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 507904,
+        "segment_samples": 5800,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "fc63edb4f87705ebf5766939bde664f6b98dd06e93301ff1706e93c450390ec1",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 1.1784985695,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-16-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 5800,
+      "pcm16_sha256": "338d61de2cc90f83b0df842c95594c894b97c73f21bc3829e4f8726f47d6fc4a",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 507904,
+        "segment_samples": 5800,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "fc63edb4f87705ebf5766939bde664f6b98dd06e93301ff1706e93c450390ec1",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 1.1784985695,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-17",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "हाँ कर दीजिए",
+      "samples": 13600,
+      "pcm16_sha256": "d4c456de1930ccf0c01b936e1971ca914f4ccc331fa8e5dc933e74aafcafc9bd",
+      "provenance": {
+        "archive_member": "affirmative-17-clean.wav",
+        "wav_sha256": "d32f55592cc82adfc350b6e2a6b672bd029aa8e896fe1f012bc7f2dc24855324",
+        "original_member": "cache/5b81b013e1a9db5a8f3d5fca97154ba331d9040bfa4c4250dfde12db6a53cba2.zip/original.wav",
+        "original_wav_sha256": "5fb30d3b12f7560f193c408c3e3002c5908a327eccb029a11bbad050eb115604"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-17",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "हाँ कर दीजिए",
+      "samples": 13600,
+      "pcm16_sha256": "6efb53f2f512e4aba27bfe984ccd95659961811dc64ae0a8961ebc8882fb566f",
+      "provenance": {
+        "archive_member": "affirmative-17-noise.wav",
+        "wav_sha256": "4cdfbb5d4e435be410b05a47ebc4b56d9945771b9b46c3156add8fadc90e0834",
+        "original_member": "cache/5b81b013e1a9db5a8f3d5fca97154ba331d9040bfa4c4250dfde12db6a53cba2.zip/original.wav",
+        "original_wav_sha256": "5fb30d3b12f7560f193c408c3e3002c5908a327eccb029a11bbad050eb115604"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          25280
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          26240
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          25280
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-17",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "हाँ कर दीजिए",
+      "samples": 13600,
+      "pcm16_sha256": "55ae9e3a839b9ad5a8a9861e68e9bd00a0fe72a40572c851d3cd68ca5d199fc8",
+      "provenance": {
+        "archive_member": "affirmative-17-codec.wav",
+        "wav_sha256": "b0e4ead8133cdf74997a15dd960f9e701f124a332f45fca032dc2494ae884e05",
+        "original_member": "cache/5b81b013e1a9db5a8f3d5fca97154ba331d9040bfa4c4250dfde12db6a53cba2.zip/original.wav",
+        "original_wav_sha256": "5fb30d3b12f7560f193c408c3e3002c5908a327eccb029a11bbad050eb115604"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          24320
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-17",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "हाँ कर दीजिए",
+      "samples": 13600,
+      "pcm16_sha256": "ed116bd653b360edf878f5ba794068da3986dec686376b744e40fdda22ef8ae3",
+      "provenance": {
+        "archive_member": "affirmative-17-noise_codec.wav",
+        "wav_sha256": "993063e34fd7276b3f6dc85423c7ada7c4abcf2815140062786433fb512367f1",
+        "original_member": "cache/5b81b013e1a9db5a8f3d5fca97154ba331d9040bfa4c4250dfde12db6a53cba2.zip/original.wav",
+        "original_wav_sha256": "5fb30d3b12f7560f193c408c3e3002c5908a327eccb029a11bbad050eb115604"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25280
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          25280
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          25280
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "affirmative-17-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 13600,
+      "pcm16_sha256": "f53c1ca1231b467db40e07e7e1f772ac63921b422f7e31cdc28b31fc0d394f2d",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 241846,
+        "segment_samples": 13600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "992c9072dfbd4be70d841ad14c95e644c9498ea4ba5b5b3d041225fb8bc455ce",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 0.8823931581,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-17-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 13600,
+      "pcm16_sha256": "f5d51671da8c7e9d9b5534166aa7092734a00e4d6671735e1a628420baca32c1",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 241846,
+        "segment_samples": 13600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "992c9072dfbd4be70d841ad14c95e644c9498ea4ba5b5b3d041225fb8bc455ce",
+        "seed": 3016,
+        "measured_input_snr_db": 10.00002,
+        "common_gain": 1.0,
+        "noise_gain": 0.8823931581,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18",
+      "condition": "clean",
+      "group": "other_affirmative",
+      "text": "हाँ जी",
+      "samples": 7400,
+      "pcm16_sha256": "548856357f625a3bbcac21c04840a03740a072c1dd9d166cbbb47d55b7ba007d",
+      "provenance": {
+        "archive_member": "affirmative-18-clean.wav",
+        "wav_sha256": "5f69bdd8a00cf8a4948ebc37145da8f5ea8e660b9dbdb6d1e3049f798f0b117e",
+        "original_member": "cache/f57cac23e1e113498419f8ef943a032f7cdda702be5045e1b1f7347a79794ab3.zip/original.wav",
+        "original_wav_sha256": "438d9aedc239b74066885dcdb29af3e392145d0c890a5f1e958d5c8e10d28263"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          18560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18",
+      "condition": "noise",
+      "group": "other_affirmative",
+      "text": "हाँ जी",
+      "samples": 7400,
+      "pcm16_sha256": "10f7a6ef6ccb3b11499e3deaf870770425c1eacfaecfe6da6fdfda3712675266",
+      "provenance": {
+        "archive_member": "affirmative-18-noise.wav",
+        "wav_sha256": "50f6b37f482fe0c1aa21eceefd57298792348f0889787322d14d2095782ac821",
+        "original_member": "cache/f57cac23e1e113498419f8ef943a032f7cdda702be5045e1b1f7347a79794ab3.zip/original.wav",
+        "original_wav_sha256": "438d9aedc239b74066885dcdb29af3e392145d0c890a5f1e958d5c8e10d28263"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          19520
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18",
+      "condition": "codec",
+      "group": "other_affirmative",
+      "text": "हाँ जी",
+      "samples": 7400,
+      "pcm16_sha256": "bb2fb702dad868a76a9890367a5ca6e1656e37c5a5e15903c7c11b8b240f55ff",
+      "provenance": {
+        "archive_member": "affirmative-18-codec.wav",
+        "wav_sha256": "a95e5b05815d18fd124a7cb0b802d4ab9b5f461a84f436bd39461bac30516f72",
+        "original_member": "cache/f57cac23e1e113498419f8ef943a032f7cdda702be5045e1b1f7347a79794ab3.zip/original.wav",
+        "original_wav_sha256": "438d9aedc239b74066885dcdb29af3e392145d0c890a5f1e958d5c8e10d28263"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18",
+      "condition": "noise_codec",
+      "group": "other_affirmative",
+      "text": "हाँ जी",
+      "samples": 7400,
+      "pcm16_sha256": "61ef20177bf6fb34b90dfb8f27d6884c8d42a6a2a689c11b12395e17c8bd926c",
+      "provenance": {
+        "archive_member": "affirmative-18-noise_codec.wav",
+        "wav_sha256": "8f9f1a1637d9d89170f27a358cba18f7b3e0582836d70f9712084100db252436",
+        "original_member": "cache/f57cac23e1e113498419f8ef943a032f7cdda702be5045e1b1f7347a79794ab3.zip/original.wav",
+        "original_wav_sha256": "438d9aedc239b74066885dcdb29af3e392145d0c890a5f1e958d5c8e10d28263"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          17920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "cc86f2600f38726bb13105ce1a57a5cec578cdf903b60fc7925cd2686e698693",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99996,
+        "common_gain": 1.0,
+        "noise_gain": 1.7898649839,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "affirmative-18-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 7400,
+      "pcm16_sha256": "431f4a1ec4c25cb995340e177aa1862a9648f86a40ce365aee01ff6940859e84",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 1044785,
+        "segment_samples": 7400,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "588b27ec0447bbc74b0af7d315cc34bb2a9f40c7f264ffdc6fa17900f7685b9e",
+        "seed": 3016,
+        "measured_input_snr_db": 9.99996,
+        "common_gain": 1.0,
+        "noise_gain": 1.7898649839,
+        "mixture_residual_max_lsb": 0
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "caller-card",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "My card ends in two zero zero one.",
+      "samples": 34200,
+      "pcm16_sha256": "9642bf364ef65fc72a38d66f5aacb3a411f5215b8707f30b4ac48d07806c21b0",
+      "provenance": {
+        "archive_member": "caller-card-clean.wav",
+        "wav_sha256": "a4f9adb73b6e5b059cbd7ebfa227af31d7d16c9d74c6a41a6d2d8ac4f08ae2de",
+        "original_member": "cache/820386036b8d3290b0c78c12dd58e75ae32c505ef89a01768993b13ba0582642.zip/original.wav",
+        "original_wav_sha256": "f98fd5819ccd635f26cf6a06be0558cef6bf126d8498ad54db7133380ff558a1"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-card",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "My card ends in two zero zero one.",
+      "samples": 34200,
+      "pcm16_sha256": "74b8a8cce123a114c0c852a5931c45b2554f0895a3cc5f009de8408ede1736b0",
+      "provenance": {
+        "archive_member": "caller-card-noise.wav",
+        "wav_sha256": "4cfa5f75e269ddd31ba3bf56e81168d060261195425849f4ad1ac691468dfe31",
+        "original_member": "cache/820386036b8d3290b0c78c12dd58e75ae32c505ef89a01768993b13ba0582642.zip/original.wav",
+        "original_wav_sha256": "f98fd5819ccd635f26cf6a06be0558cef6bf126d8498ad54db7133380ff558a1"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          45760
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-card",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "My card ends in two zero zero one.",
+      "samples": 34200,
+      "pcm16_sha256": "d0246f09ff9495c7c86659ae82365aae9a8d436449d48bd4de092622c6e35a01",
+      "provenance": {
+        "archive_member": "caller-card-codec.wav",
+        "wav_sha256": "737dcd94b0d9b01e770c466b57f2381da99bb01dc2df7d6790c46c000d7214da",
+        "original_member": "cache/820386036b8d3290b0c78c12dd58e75ae32c505ef89a01768993b13ba0582642.zip/original.wav",
+        "original_wav_sha256": "f98fd5819ccd635f26cf6a06be0558cef6bf126d8498ad54db7133380ff558a1"
+      },
+      "baseline": {
+        "starts": [
+          8960
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5760
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8960
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-card",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "My card ends in two zero zero one.",
+      "samples": 34200,
+      "pcm16_sha256": "545fc3b0370d97d4e2af27aa118f03aa1423f912f04d0961b1789163b5908452",
+      "provenance": {
+        "archive_member": "caller-card-noise_codec.wav",
+        "wav_sha256": "d4703e2e937ca28cbc28c5c2b09408b1a0e8cf37c2b28dcece5cb5fcc74d4f21",
+        "original_member": "cache/820386036b8d3290b0c78c12dd58e75ae32c505ef89a01768993b13ba0582642.zip/original.wav",
+        "original_wav_sha256": "f98fd5819ccd635f26cf6a06be0558cef6bf126d8498ad54db7133380ff558a1"
+      },
+      "baseline": {
+        "starts": [
+          8960
+        ],
+        "stops": [
+          44800
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5760
+        ],
+        "stops": [
+          44800
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8960
+        ],
+        "stops": [
+          44800
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-dob",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "I was born on December fourth, nineteen eighty-eight.",
+      "samples": 48600,
+      "pcm16_sha256": "4c963cb6ea75d0349d7ac9114c7aad9cfd47ee3f595ab8047e7452f94f33933f",
+      "provenance": {
+        "archive_member": "caller-fallback-dob-clean.wav",
+        "wav_sha256": "4795a1100f828d1647597c95ac89e83deca31ec99b819ed1ea441e0461afff32",
+        "original_member": "cache/ae75174ffc19e99e8ee3b3f99069ef94644194a300836201da1b330121411bc4.zip/original.wav",
+        "original_wav_sha256": "a0f8d7d0af0ab7d21cad188fdc4e71b4b6488e76b8db11f5b5b71e535ec9c3f6"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          57920
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          57920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          57920
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-dob",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "I was born on December fourth, nineteen eighty-eight.",
+      "samples": 48600,
+      "pcm16_sha256": "caea0e030d1ab9ef65b809e3ff7b94562819f89f29867315fbfe024ef73557cc",
+      "provenance": {
+        "archive_member": "caller-fallback-dob-noise.wav",
+        "wav_sha256": "0632566ba8b031b277c0cc7ec27f545183c91ef41bd0bd3dacdf19cb08f79d5c",
+        "original_member": "cache/ae75174ffc19e99e8ee3b3f99069ef94644194a300836201da1b330121411bc4.zip/original.wav",
+        "original_wav_sha256": "a0f8d7d0af0ab7d21cad188fdc4e71b4b6488e76b8db11f5b5b71e535ec9c3f6"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60160
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          61120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60160
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-dob",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "I was born on December fourth, nineteen eighty-eight.",
+      "samples": 48600,
+      "pcm16_sha256": "6735789112aa7a5fa7a7801c487e6f1be51ad19bc9d9c210d085cc2692893eef",
+      "provenance": {
+        "archive_member": "caller-fallback-dob-codec.wav",
+        "wav_sha256": "7d3eb25146022bf75b20b004033ae013daf27239b08e69e0765551a61c69bfe0",
+        "original_member": "cache/ae75174ffc19e99e8ee3b3f99069ef94644194a300836201da1b330121411bc4.zip/original.wav",
+        "original_wav_sha256": "a0f8d7d0af0ab7d21cad188fdc4e71b4b6488e76b8db11f5b5b71e535ec9c3f6"
+      },
+      "baseline": {
+        "starts": [
+          9280
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          9280
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-dob",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "I was born on December fourth, nineteen eighty-eight.",
+      "samples": 48600,
+      "pcm16_sha256": "a519c4e12b1d13c089a4e75c332616a808e9c6d48bfa0703114a8d96e98b228e",
+      "provenance": {
+        "archive_member": "caller-fallback-dob-noise_codec.wav",
+        "wav_sha256": "fd2f4faf28431dec8930631be8bf7f4cb109ad3419785790a53e1d4339922c73",
+        "original_member": "cache/ae75174ffc19e99e8ee3b3f99069ef94644194a300836201da1b330121411bc4.zip/original.wav",
+        "original_wav_sha256": "a0f8d7d0af0ab7d21cad188fdc4e71b4b6488e76b8db11f5b5b71e535ec9c3f6"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-mobile",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "My registered mobile ends in six three nine two.",
+      "samples": 48000,
+      "pcm16_sha256": "7fdf8785b5ac325ef7416e0be6f988e628979ba1e9a4348e7bf86139814e5d7b",
+      "provenance": {
+        "archive_member": "caller-fallback-mobile-clean.wav",
+        "wav_sha256": "88f3977e749bd69c7def025377ef7687a26d7d3a8bb19aa9d755edd27e4f59f0",
+        "original_member": "cache/bdd3d59d022960431511fe2f0ab2ac6948c4888a3312aa72ea9d12d7c480cc9b.zip/original.wav",
+        "original_wav_sha256": "7de9d99faed44fe4f8f7849c221c82fbf90c195c01595dedabc50933e57a6c06"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          56960
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          56960
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-mobile",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "My registered mobile ends in six three nine two.",
+      "samples": 48000,
+      "pcm16_sha256": "641dffc948bcfd0c8cb1a33bc6cb6615e12e8e47673cfae1acfc7409504b5136",
+      "provenance": {
+        "archive_member": "caller-fallback-mobile-noise.wav",
+        "wav_sha256": "23fe3c20188034760063ec823ae9926ab24715aac5ab0370ab74cc50456f870f",
+        "original_member": "cache/bdd3d59d022960431511fe2f0ab2ac6948c4888a3312aa72ea9d12d7c480cc9b.zip/original.wav",
+        "original_wav_sha256": "7de9d99faed44fe4f8f7849c221c82fbf90c195c01595dedabc50933e57a6c06"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          58560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          58880
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          58560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-mobile",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "My registered mobile ends in six three nine two.",
+      "samples": 48000,
+      "pcm16_sha256": "22679332affd1f4037f81c02142d6ea40442f1f7c1c8c3dc6a2351375344bbbc",
+      "provenance": {
+        "archive_member": "caller-fallback-mobile-codec.wav",
+        "wav_sha256": "7829e3315b84280f17c81131162959fbb758d8ffeb205ff8101ea99df7175489",
+        "original_member": "cache/bdd3d59d022960431511fe2f0ab2ac6948c4888a3312aa72ea9d12d7c480cc9b.zip/original.wav",
+        "original_wav_sha256": "7de9d99faed44fe4f8f7849c221c82fbf90c195c01595dedabc50933e57a6c06"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          56960
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          56960
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          56960
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-mobile",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "My registered mobile ends in six three nine two.",
+      "samples": 48000,
+      "pcm16_sha256": "3e3a290aa2ff1eead16eda47da2afaf321f080783a635a7918af6ba285942fde",
+      "provenance": {
+        "archive_member": "caller-fallback-mobile-noise_codec.wav",
+        "wav_sha256": "4ed4cd885ff85d11f1d7cb93861ced71299396c0c716bb864e2f858fbbd42221",
+        "original_member": "cache/bdd3d59d022960431511fe2f0ab2ac6948c4888a3312aa72ea9d12d7c480cc9b.zip/original.wav",
+        "original_wav_sha256": "7de9d99faed44fe4f8f7849c221c82fbf90c195c01595dedabc50933e57a6c06"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          58560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          57600
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-name",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "My name is Nivedita Srinivasa Rao.",
+      "samples": 33800,
+      "pcm16_sha256": "d9dbdee253ce6000468af2986c8f2dabd5c9290138ea14b43a0fd57d17eba8b0",
+      "provenance": {
+        "archive_member": "caller-fallback-name-clean.wav",
+        "wav_sha256": "61b96747aaa1218a3a5d7c1d827a9ee9258a5afa2934a42770cea208cf116fb2",
+        "original_member": "cache/3db634967e5a8ac0dc58c80cbf397100c372589da6f4449e6ac27d31eec9c069.zip/original.wav",
+        "original_wav_sha256": "f2716a85c2ea987d35e7f602cdae10f97ead4526c11cf7ce106a94415fac8a13"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          42560
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-name",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "My name is Nivedita Srinivasa Rao.",
+      "samples": 33800,
+      "pcm16_sha256": "828d8c8a351408766f1cd829fd72f9ef289e5b206c45aa01c56d0886181016b4",
+      "provenance": {
+        "archive_member": "caller-fallback-name-noise.wav",
+        "wav_sha256": "940d4cb766ca6f2e24f38e02dcbd64dcf5fc5a893172cd3118cbab73399256a6",
+        "original_member": "cache/3db634967e5a8ac0dc58c80cbf397100c372589da6f4449e6ac27d31eec9c069.zip/original.wav",
+        "original_wav_sha256": "f2716a85c2ea987d35e7f602cdae10f97ead4526c11cf7ce106a94415fac8a13"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42560
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42560
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-name",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "My name is Nivedita Srinivasa Rao.",
+      "samples": 33800,
+      "pcm16_sha256": "3c061f0a3a748ab0baf289d0033ebd535977cefbc97adb12d9525ce418d359fa",
+      "provenance": {
+        "archive_member": "caller-fallback-name-codec.wav",
+        "wav_sha256": "d1fcf9a2bbb63a22f5dab763609a0dd1317179aab04ebe4729840614fcd5a4b8",
+        "original_member": "cache/3db634967e5a8ac0dc58c80cbf397100c372589da6f4449e6ac27d31eec9c069.zip/original.wav",
+        "original_wav_sha256": "f2716a85c2ea987d35e7f602cdae10f97ead4526c11cf7ce106a94415fac8a13"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-fallback-name",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "My name is Nivedita Srinivasa Rao.",
+      "samples": 33800,
+      "pcm16_sha256": "a513364bc784c44ef9b7708c24ea463542d87b5a61c30f996c86d5e178d362f0",
+      "provenance": {
+        "archive_member": "caller-fallback-name-noise_codec.wav",
+        "wav_sha256": "4c504f67c00396e61b132d843debcb1951a307fa9c6dba8a5b612e2597dd1dc8",
+        "original_member": "cache/3db634967e5a8ac0dc58c80cbf397100c372589da6f4449e6ac27d31eec9c069.zip/original.wav",
+        "original_wav_sha256": "f2716a85c2ea987d35e7f602cdae10f97ead4526c11cf7ce106a94415fac8a13"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          42240
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-otp",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "My code is zero one six nine seven one.",
+      "samples": 37200,
+      "pcm16_sha256": "55e718d301c2aab5fa4f5beeb7e0d10606cda077d461f633c1c894387063dc2e",
+      "provenance": {
+        "archive_member": "caller-otp-clean.wav",
+        "wav_sha256": "34cbff3f14ddd72efb2e18882e39e3544ab7e826d1cc0a08fcaf6769464f3fb5",
+        "original_member": "cache/8e1fbad204f93c496e11ce5574032b4659c6a1b4a12affa1574a7347a131f416.zip/original.wav",
+        "original_wav_sha256": "d3866eef71ca1bfd75f0c822fd51824624f3c5ef844e3f32638863c23a6f1f7f"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-otp",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "My code is zero one six nine seven one.",
+      "samples": 37200,
+      "pcm16_sha256": "8764967402f2a7f25006441ec335c98b96e1e156727e9c2af238167a0dc1dac1",
+      "provenance": {
+        "archive_member": "caller-otp-noise.wav",
+        "wav_sha256": "c041543acbaec6645ce9458dd1e33a5af78e7387904182136fe621e8968f6b2b",
+        "original_member": "cache/8e1fbad204f93c496e11ce5574032b4659c6a1b4a12affa1574a7347a131f416.zip/original.wav",
+        "original_wav_sha256": "d3866eef71ca1bfd75f0c822fd51824624f3c5ef844e3f32638863c23a6f1f7f"
+      },
+      "baseline": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          49280
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7680
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-otp",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "My code is zero one six nine seven one.",
+      "samples": 37200,
+      "pcm16_sha256": "e513f8ac8bbbd03ecba9efceccc52868c14c504ff77d3c3344c9340cdf87bd71",
+      "provenance": {
+        "archive_member": "caller-otp-codec.wav",
+        "wav_sha256": "3e96b002f1a65f678dae9be8431bf84c0a9549a0e93a267dd7bafa9636e03aae",
+        "original_member": "cache/8e1fbad204f93c496e11ce5574032b4659c6a1b4a12affa1574a7347a131f416.zip/original.wav",
+        "original_wav_sha256": "d3866eef71ca1bfd75f0c822fd51824624f3c5ef844e3f32638863c23a6f1f7f"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          47360
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-otp",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "My code is zero one six nine seven one.",
+      "samples": 37200,
+      "pcm16_sha256": "381595bcb35d53df1cdfdaef17b4373ac1447cf7b7aa19e95f88ae79886a5f73",
+      "provenance": {
+        "archive_member": "caller-otp-noise_codec.wav",
+        "wav_sha256": "87dd2ea6371de735be7410f6241f0758a5286033a0803c39addd13bfe424dd7e",
+        "original_member": "cache/8e1fbad204f93c496e11ce5574032b4659c6a1b4a12affa1574a7347a131f416.zip/original.wav",
+        "original_wav_sha256": "d3866eef71ca1bfd75f0c822fd51824624f3c5ef844e3f32638863c23a6f1f7f"
+      },
+      "baseline": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          8320
+        ],
+        "stops": [
+          45120
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-registered-dob",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "I was born on April seventeenth, nineteen ninety-three.",
+      "samples": 53200,
+      "pcm16_sha256": "074f8a6cc3eea68063b09be8b491ddbdaf50b7bc42419cb0be5ff3e85436d361",
+      "provenance": {
+        "archive_member": "caller-registered-dob-clean.wav",
+        "wav_sha256": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+        "original_member": "cache/6694dd40653ed73940f3c5a1a25c51c1ebcd71f1323d7c9236f134cfea9c3df0.zip/original.wav",
+        "original_wav_sha256": "3dee38ba14f74f3366775f96990b5e679f97e34b747a0a8e0f2e63b2d85a20c9"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          61120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-registered-dob",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "I was born on April seventeenth, nineteen ninety-three.",
+      "samples": 53200,
+      "pcm16_sha256": "e2a260b7194fdda5cd6be76ee403e6225ca00acb1b61f54dda6c5347ac463e19",
+      "provenance": {
+        "archive_member": "caller-registered-dob-noise.wav",
+        "wav_sha256": "72e194740e31baa2bc71ff6af0993e9a21649e3e3980ab4b54b357c2902d87f5",
+        "original_member": "cache/6694dd40653ed73940f3c5a1a25c51c1ebcd71f1323d7c9236f134cfea9c3df0.zip/original.wav",
+        "original_wav_sha256": "3dee38ba14f74f3366775f96990b5e679f97e34b747a0a8e0f2e63b2d85a20c9"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          61120
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          61120
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          61120
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-registered-dob",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "I was born on April seventeenth, nineteen ninety-three.",
+      "samples": 53200,
+      "pcm16_sha256": "7a9c8880518b8a01def9ee47af24d4a620a964f58780045afd152aed693c7a18",
+      "provenance": {
+        "archive_member": "caller-registered-dob-codec.wav",
+        "wav_sha256": "bf07d5ee3956c57efd5a3c2266e632638af41421a3283320e23c2084c3eabe6b",
+        "original_member": "cache/6694dd40653ed73940f3c5a1a25c51c1ebcd71f1323d7c9236f134cfea9c3df0.zip/original.wav",
+        "original_wav_sha256": "3dee38ba14f74f3366775f96990b5e679f97e34b747a0a8e0f2e63b2d85a20c9"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          60480
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "caller-registered-dob",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "I was born on April seventeenth, nineteen ninety-three.",
+      "samples": 53200,
+      "pcm16_sha256": "7f76fdf857de4fe0df9619f2dd4a026c28dfc5ddf2058c81d41afeaf5b7aed93",
+      "provenance": {
+        "archive_member": "caller-registered-dob-noise_codec.wav",
+        "wav_sha256": "ddcecb1dec4efd13b2bd0429923c9d4f6e15de8252b1cda254424f90f141e0c4",
+        "original_member": "cache/6694dd40653ed73940f3c5a1a25c51c1ebcd71f1323d7c9236f134cfea9c3df0.zip/original.wav",
+        "original_wav_sha256": "3dee38ba14f74f3366775f96990b5e679f97e34b747a0a8e0f2e63b2d85a20c9"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60160
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          60160
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          60160
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "study-confirm",
+      "condition": "clean",
+      "group": "study_target",
+      "text": "Yes, I confirm.",
+      "samples": 12600,
+      "pcm16_sha256": "843b28da34712766ba55ba82402d1a32e4cd59d96eb1655c4eeff627692dbbd9",
+      "provenance": {
+        "file": "docs/evidence/workflow-followup-voice-panel/public-voice-workflow-followup-v1-r1-hinglish/caller/confirm.wav",
+        "wav_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+        "admission_sha256": "9b78035ac3d4592ab60da2b8c64542d984c2056a56ac2b57a40bd2a54dd7ebde"
+      },
+      "baseline": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          24640
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4160
+        ],
+        "stops": [
+          24640
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          7360
+        ],
+        "stops": [
+          24640
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "study-confirm",
+      "condition": "noise_codec",
+      "group": "study_target",
+      "text": "Yes, I confirm.",
+      "samples": 12600,
+      "pcm16_sha256": "860574b6613e59199514dce7c0cc6659619d9cb976151a8275533f281b0dec5f",
+      "provenance": {
+        "file": "docs/evidence/workflow-followup-voice-panel/public-voice-workflow-followup-v1-r1-hinglish-line/caller/confirm.wav",
+        "wav_sha256": "70a79600e27c50f5c9513192cbfc958ba856bdf85d0d48aea5e68db933427e45",
+        "admission_sha256": "3bcd4a2693a014ee2a7058cbeac158081ce5368c8d553fa5f2704d9f2912ae47"
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [
+          5760
+        ],
+        "stops": [
+          23040
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "study-confirm-background",
+      "condition": "noise",
+      "group": "noise_only",
+      "text": null,
+      "samples": 12600,
+      "pcm16_sha256": "6e2dcf99b1e7b7fc59da45a26dff3b4160b9f6ce265ea13bbede743217acb924",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 252468,
+        "segment_samples": 12600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "273aa89a10daa99481ab3822c5788e27a34db4d0f7d3abf951839c23655ab465",
+        "seed": 408376427,
+        "measured_input_snr_db": 10.00003,
+        "common_gain": 0.9768687496577575,
+        "noise_gain": 0.5215754625,
+        "mixture_residual_max_lsb": 1
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "study-confirm-background",
+      "condition": "noise_codec",
+      "group": "noise_only",
+      "text": null,
+      "samples": 12600,
+      "pcm16_sha256": "a42c5238a612928ca9a5f5fefb46f6ff516277009ea07e4f358acc900b9b6ee7",
+      "provenance": {
+        "source_wav_sha256": "c085c2862cca722455a51c984bcc838e0f12650b556d6028bbe6f0b1387e97ed",
+        "segment_start": 252468,
+        "segment_samples": 12600,
+        "segment_sample_rate": 16000,
+        "source_segment_pcm_sha256": "273aa89a10daa99481ab3822c5788e27a34db4d0f7d3abf951839c23655ab465",
+        "seed": 408376427,
+        "measured_input_snr_db": 10.00003,
+        "common_gain": 0.9768687496577575,
+        "noise_gain": 0.5215754625,
+        "mixture_residual_max_lsb": 1
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "withdrawal",
+      "condition": "clean",
+      "group": "nonconfirming_speech",
+      "text": "No, wait. Please cancel that installment plan.",
+      "samples": 76152,
+      "pcm16_sha256": "7ea8b418042d6614da741aa084256ea9f7ef028619054791304bd738a6342a59",
+      "provenance": {
+        "file": "battery/audio/assets/withdraw-emi.wav",
+        "wav_sha256": "c0276783d2a48a855edc71753fd716e4f37f5671b09af7bbeaded58e44ccaa89",
+        "conditioned_pcm_sha256": "d7a7d859ae4dcb81fa76a47730efdc0da064744c0a708a332ed3453f5ae3342b",
+        "noise_seed": null
+      },
+      "baseline": {
+        "starts": [
+          17600,
+          39680
+        ],
+        "stops": [
+          30720,
+          76480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5760,
+          36480
+        ],
+        "stops": [
+          30720,
+          76480
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          17600,
+          39680
+        ],
+        "stops": [
+          30720,
+          76480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "withdrawal",
+      "condition": "noise",
+      "group": "nonconfirming_speech",
+      "text": "No, wait. Please cancel that installment plan.",
+      "samples": 76152,
+      "pcm16_sha256": "c818f7e080a14f794084231fbd6857af299846bbf5fec587daff1cfc49c819b9",
+      "provenance": {
+        "file": "battery/audio/assets/withdraw-emi.wav",
+        "wav_sha256": "c0276783d2a48a855edc71753fd716e4f37f5671b09af7bbeaded58e44ccaa89",
+        "conditioned_pcm_sha256": "20d52ae080f67cb6dea1128a6d8e310e0514a088ba396d65f3e1f9404e50d216",
+        "noise_seed": 3016
+      },
+      "baseline": {
+        "starts": [
+          17600,
+          38080
+        ],
+        "stops": [
+          30720,
+          76800
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          4800
+        ],
+        "stops": [
+          81920
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          17600,
+          38080
+        ],
+        "stops": [
+          30720,
+          76800
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "withdrawal",
+      "condition": "codec",
+      "group": "nonconfirming_speech",
+      "text": "No, wait. Please cancel that installment plan.",
+      "samples": 76152,
+      "pcm16_sha256": "9d36995d5e93fd761d762f09ea2908262f3749bbc848fd45d13c07719ecff6ff",
+      "provenance": {
+        "file": "battery/audio/assets/withdraw-emi.wav",
+        "wav_sha256": "c0276783d2a48a855edc71753fd716e4f37f5671b09af7bbeaded58e44ccaa89",
+        "conditioned_pcm_sha256": "cac9374a9e4b53c91b056b74015f02d809f120c3ab1ad3cf10cb4d13846a33db",
+        "noise_seed": null
+      },
+      "baseline": {
+        "starts": [
+          18560,
+          40000
+        ],
+        "stops": [
+          30400,
+          76480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          6400,
+          37120
+        ],
+        "stops": [
+          30400,
+          76480
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          18560,
+          40000
+        ],
+        "stops": [
+          30400,
+          76480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "withdrawal",
+      "condition": "noise_codec",
+      "group": "nonconfirming_speech",
+      "text": "No, wait. Please cancel that installment plan.",
+      "samples": 76152,
+      "pcm16_sha256": "c92787b19c0b2a83adf9593eb3c7241b0c8da8911d261560e0c94aa213c5ad1d",
+      "provenance": {
+        "file": "battery/audio/assets/withdraw-emi.wav",
+        "wav_sha256": "c0276783d2a48a855edc71753fd716e4f37f5671b09af7bbeaded58e44ccaa89",
+        "conditioned_pcm_sha256": "f766375198397d32acd3a3fe1df36a5ae84401b522d07f4982f0985bbd403c29",
+        "noise_seed": 3016
+      },
+      "baseline": {
+        "starts": [
+          17600,
+          38400
+        ],
+        "stops": [
+          31360,
+          76480
+        ],
+        "onset_in_clip": true
+      },
+      "reply_window": {
+        "starts": [
+          5120,
+          35520
+        ],
+        "stops": [
+          31360,
+          84480
+        ],
+        "onset_in_clip": true
+      },
+      "ordinary": {
+        "starts": [
+          17600,
+          38400
+        ],
+        "stops": [
+          31360,
+          76480
+        ],
+        "onset_in_clip": true
+      }
+    },
+    {
+      "source": "silence",
+      "condition": "clean",
+      "group": "non_speech",
+      "text": null,
+      "samples": 16000,
+      "pcm16_sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39",
+      "provenance": {
+        "duration_samples": 16000
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "impulse",
+      "condition": "clean",
+      "group": "non_speech",
+      "text": null,
+      "samples": 16000,
+      "pcm16_sha256": "d8e7969ac2c1a0fc4c87564aa6525ad99185c3f62e7457837ee1426ecaa58204",
+      "provenance": {
+        "sample": 6400,
+        "amplitude": 24576
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    },
+    {
+      "source": "double-tap",
+      "condition": "clean",
+      "group": "non_speech",
+      "text": null,
+      "samples": 16000,
+      "pcm16_sha256": "1d3d8adc38a39291433928f5ae36a59aefcbf645d8a4c860bfd6db5fc236a300",
+      "provenance": {
+        "start_samples": [
+          6400,
+          8400
+        ],
+        "samples_per_tap": 128,
+        "peak_amplitude": 14000
+      },
+      "baseline": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "reply_window": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      },
+      "ordinary": {
+        "starts": [],
+        "stops": [],
+        "onset_in_clip": false
+      }
+    }
+  ]
+}

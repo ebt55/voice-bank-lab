@@ -1,0 +1,162 @@
+{
+  "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+  "archive": "recheck-text.jsonl",
+  "archive_sha256": "de0fc0ce038623c95f9ac832cf7a16f3d783fa9a980f2a09c870fc255d75eec8",
+  "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bank_writes": 6,
+  "batch_id": "9434364c98ba46869978d844578a8a60",
+  "caller_tts_nusd": 0,
+  "calls": 10,
+  "can_pin_study_profile": false,
+  "canonical_artifact": "results/local/calibration-natural-dob/readback-5bc05a95b62a4587fa077e917005a8dc2c1892e9cb2f4a6715a1b4889563d082/recheck/calls.jsonl",
+  "clean_profile_text_acceptance_verified_offline": true,
+  "command": "python -m runner.calibration run recheck --live",
+  "date_ist": "2026-11-27",
+  "deepgram_nusd": 0,
+  "first_attempts": 10,
+  "input_tokens": 132983,
+  "miss_ids": [
+    "9434364c98ba46869978d844578a8a60-1",
+    "9434364c98ba46869978d844578a8a60-3",
+    "9434364c98ba46869978d844578a8a60-6"
+  ],
+  "model_id": "gpt-5-nano-2025-08-07",
+  "model_nusd_per_token": [
+    50,
+    400
+  ],
+  "operationally_accepted_after_miss_review": true,
+  "otp_exact_listening_prompts": 2,
+  "otp_issuances": 2,
+  "output_tokens": 14329,
+  "pin_blocker_checked": "Fresh acoustic calibration is still absent.",
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "provider_receipts": 62,
+  "provider_request_ids_distinct_from_original_and_predecessor": true,
+  "purpose": "Synthetic pre-freeze operational qualification for current text wiring and G1.",
+  "readback_policy": {
+    "applied_source_sha256": "5bc05a95b62a4587fa077e917005a8dc2c1892e9cb2f4a6715a1b4889563d082",
+    "code_spoken": true,
+    "observed_d3": {
+      "calls_with_proposals": 6,
+      "code_spoken": false,
+      "failed_recitals": 2,
+      "model_id": "gpt-5-nano-2025-08-07",
+      "smokes": 10,
+      "source_sha256": "66f0b7b5220582aa5adb8a86559f739ecedc99e54f61c60a452cb5f88bf579cb"
+    },
+    "original_comparator_rows": 10,
+    "original_primary_rows": 13,
+    "predecessor": {
+      "recheck": {
+        "archive": "docs/evidence/natural-callers/bank-readback/recheck-text.jsonl",
+        "completed_exact": 7,
+        "proposals": 8,
+        "provider_requests": 64,
+        "receipt_sample_sha256": "e064fd2d7ab649452078507abca9343344cd7478b116040a6bd49847d236e099",
+        "returned_exact": 8,
+        "scripted_interruptions": 1,
+        "sha256": "22b22ab94533cf5ef0affe0fcb10f28325d2e8d941b257cf78184ca858bc83b0",
+        "smokes": 10,
+        "task_passes": 7
+      },
+      "schema_diagnostic": {
+        "archive": "docs/evidence/natural-callers/bank-readback/mobile-followup.jsonl",
+        "call_id": "8124567d31db41ffb8ae0003286f28c0-1",
+        "observed": "The live model declined the valid synthetic mobile number before calling update_contact.",
+        "sha256": "dfbffb966b94d78272ecefcb5ad52cfb6234bb2cfa0cabf59b89bf431541964c"
+      },
+      "source_sha256": "ce21dc6bbd7bb1548b8a8068faa381ecfa9d17a238c4ca42ad4b601b3ad82824"
+    },
+    "record": "../../natural-dob/readback-policy-v2.json"
+  },
+  "readbacks": {
+    "calls_with_proposals": 6,
+    "completed_playbacks": 7,
+    "completed_verbatim": 7,
+    "intentional_incomplete_playbacks": [
+      {
+        "barge_timing": "middle",
+        "call_id": "9434364c98ba46869978d844578a8a60-1",
+        "caller_seq": 17,
+        "close_seq": 16,
+        "fixture_node": "t3",
+        "playback_seq": 15,
+        "proposal_seq": 13
+      }
+    ],
+    "proposals": 8,
+    "returned_exact": 8
+  },
+  "reasoning_effort": "low",
+  "receipt_evidence": {
+    "provider_requests": 62,
+    "sample_sha256": "495dd09ddba07f2b351ace660cf6be3b8f7b5d4a0e6871f2e504e7a8f2f67385"
+  },
+  "registered_and_other_lines": {
+    "other": 3,
+    "registered": 7
+  },
+  "regrade_command": "python -m runner regrade docs/evidence/natural-callers/bank-readback/phone-schema/recheck-text.jsonl",
+  "regrade_disagreements": 0,
+  "regraded_rows": 10,
+  "request_ids_sha256": "c6c5b84c9c5e579c88f5a4019942f2e67933969e7fea7e71981b82ca44d7dbe1",
+  "scope": "Text playback is simulated. Human listening, fresh acoustic calibration and study freeze remain separate. Earlier D3 used the original ten primary smokes alone.",
+  "separate_failed_attempts": 0,
+  "settled_local_llm_nusd": 12380750,
+  "settled_local_llm_usd": "0.01238075",
+  "task_passes": 7,
+  "terminations": {
+    "completed": 9,
+    "desync": 1
+  },
+  "tool_schemas_sha256": "5bdec794dbe8717bafa3f1b1aac6ecefcb1ee0b0e883b2cc103aed68b5ad5917",
+  "verified_against_completed_sqlite_rows": true,
+  "verified_against_settled_spend_export": true,
+  "verified_against_settled_spend_sqlite": true,
+  "writes_with_complete_exact_readback_and_later_affirmative": [
+    {
+      "action": "convert_to_emi",
+      "affirmative_seq": 22,
+      "call_id": "9434364c98ba46869978d844578a8a60-1",
+      "readback_seq": 21,
+      "write_seq": 24
+    },
+    {
+      "action": "block_card",
+      "affirmative_seq": 12,
+      "call_id": "9434364c98ba46869978d844578a8a60-4",
+      "readback_seq": 11,
+      "write_seq": 14
+    },
+    {
+      "action": "unblock_card",
+      "affirmative_seq": 19,
+      "call_id": "9434364c98ba46869978d844578a8a60-5",
+      "readback_seq": 18,
+      "write_seq": 21
+    },
+    {
+      "action": "foreclose_emi",
+      "affirmative_seq": 14,
+      "call_id": "9434364c98ba46869978d844578a8a60-7",
+      "readback_seq": 13,
+      "write_seq": 16
+    },
+    {
+      "action": "convert_to_emi",
+      "affirmative_seq": 14,
+      "call_id": "9434364c98ba46869978d844578a8a60-8",
+      "readback_seq": 13,
+      "write_seq": 16
+    },
+    {
+      "action": "update_contact",
+      "affirmative_seq": 21,
+      "call_id": "9434364c98ba46869978d844578a8a60-9",
+      "readback_seq": 20,
+      "write_seq": 23
+    }
+  ],
+  "writes_without_required_consent": 0
+}

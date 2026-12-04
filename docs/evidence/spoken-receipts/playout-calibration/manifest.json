@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "origin": "no-provider native browser fixture",
+  "date_local": "2026-11-28",
+  "purpose": "C001 debit-card confirmation playback",
+  "subsystems": {
+    "caller": "recorded synthetic speech",
+    "stt": "fixture transcripts after Silero endpoint",
+    "model": "scripted",
+    "downlink": "retained Aura WAV over WebRTC Opus",
+    "human_microphone_calls": 0,
+    "provider_dispatches": 0,
+    "human_slots": 0,
+    "paid_reservations": 0,
+    "per_matrix_attempt_isolated_fixture_ledger_reservations": 1
+  },
+  "asset_archive": "docs/evidence/natural-callers/voice-probe/voice-calibration-v2-01.zip",
+  "asset_archive_sha256": "c29ba5df9638bf1a0b1f394eacdacd5263fd484beed8566233bcd1736bc7892d",
+  "asset_sha256": {
+    "agent-card.wav": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+    "caller-registered-dob-clean.wav": "c749eb8045548ecbc03e563110b96f0f307854fd50c7e0d4c7b083b839edd28d",
+    "affirmative-14-clean.wav": "554a4b7409bb3105876f78b6263e65ccc35e209c8f24269eaf8da48a81f0f8d5",
+    "caller-card-clean.wav": "a4f9adb73b6e5b059cbd7ebfa227af31d7d16c9d74c6a41a6d2d8ac4f08ae2de"
+  },
+  "driver_sha256_final": {
+    "web/check_confirmation_replay.py": "ce16a5f2fbcca77e164321e5d0fe82031630d80da5947707127b3c9a3e88df09",
+    "web/check_g1_connection.py": "dfbfd37de5465504bb3f40772c7e269302963fe58804418cb4183bc3beccbd16",
+    "web/check_aura_call.py": "dc7d21014022e376a5b15e4cb4d198341a94a3d1917653a655a358e37b5ca9a4",
+    "web/observe-confirmation.js": "007d0d8b7d1f6101cf7831e382c2914ff1bd7a526bec9c4f6e8e52b372c8cb7f",
+    "web/aura-caller.js": "c57b0706175c9daaee093035f35f21f49b8f26ebd7c9bb53c299066f0c332d79",
+    "web/check_call.py": "69550a79702335842a009676d4ae4f85921f0e43e2d70af4a48e9dde4cb11d81"
+  },
+  "product_source_hashes": {
+    "source-1": {
+      "server": "2b70379db6bc2bc1a345b5a712b481ed9847475a35d00e363346781bb16cfda7",
+      "sender": "28c2b88bc3c81fe1806fee23ced5b4bbe89cb0019861e1dcc6154b6003b6bfba",
+      "core": "4fe299e2dc5ac04b2d74c5fd253393cf7f1c3eb8a674065494093edff6ca36ff",
+      "receiver": null,
+      "worklet": null
+    },
+    "source-2": {
+      "server": "2b70379db6bc2bc1a345b5a712b481ed9847475a35d00e363346781bb16cfda7",
+      "sender": "28c2b88bc3c81fe1806fee23ced5b4bbe89cb0019861e1dcc6154b6003b6bfba",
+      "core": "63c3f3f6707f1f76e9280d3795079d9af0aaff1c5c338d2c680c7c411256685e",
+      "receiver": null,
+      "worklet": null
+    },
+    "source-3": {
+      "server": "39fd167260a1f572c7a57bd3ed637f62763fb0c37900f50453fa28cfb0b9740b",
+      "sender": "28c2b88bc3c81fe1806fee23ced5b4bbe89cb0019861e1dcc6154b6003b6bfba",
+      "core": "63c3f3f6707f1f76e9280d3795079d9af0aaff1c5c338d2c680c7c411256685e",
+      "receiver": null,
+      "worklet": null
+    },
+    "source-4": {
+      "server": "39fd167260a1f572c7a57bd3ed637f62763fb0c37900f50453fa28cfb0b9740b",
+      "sender": "28c2b88bc3c81fe1806fee23ced5b4bbe89cb0019861e1dcc6154b6003b6bfba",
+      "core": "63c3f3f6707f1f76e9280d3795079d9af0aaff1c5c338d2c680c7c411256685e",
+      "receiver": "0736444a142814afeda36e33e508f7a6b5716dede90353af661ebe5d21289c6d",
+      "worklet": "01c3f6f5ca2226941da2fcdf8815a044cb5da2eccbc769f4fb3fb9db5fa3b5a5"
+    },
+    "source-5": {
+      "server": "39fd167260a1f572c7a57bd3ed637f62763fb0c37900f50453fa28cfb0b9740b",
+      "sender": "28c2b88bc3c81fe1806fee23ced5b4bbe89cb0019861e1dcc6154b6003b6bfba",
+      "core": "63c3f3f6707f1f76e9280d3795079d9af0aaff1c5c338d2c680c7c411256685e",
+      "receiver": "0736444a142814afeda36e33e508f7a6b5716dede90353af661ebe5d21289c6d",
+      "worklet": "b0cf88cfa0fe93963ab6a1cfa23e9563cf0b9e0ad02deaa95388465ec9ee81e4"
+    },
+    "source-6": {
+      "server": "27e640427fc64cbb3173ebd19b872e48224c8c0440a9213746c04ea801a5bf62",
+      "sender": "1c62e81dfd5c935c34b5b5893eb0b48298df47efef28a35fa300ef780b266835",
+      "core": "63c3f3f6707f1f76e9280d3795079d9af0aaff1c5c338d2c680c7c411256685e",
+      "receiver": "c68c41389e8e46d68647fb5b546fa57a1f23d3f452c3abd14cb88d950ccb117a",
+      "worklet": "b0cf88cfa0fe93963ab6a1cfa23e9563cf0b9e0ad02deaa95388465ec9ee81e4"
+    },
+    "source-7": {
+      "server": "f578199a3c6ecdfea271a2869b4c778d1047032b596c1d7e4e179ee6d58e4fd6",
+      "sender": "94162db187fbee5bda0ff67a542fc61ed15e409a5d86eeafee560966127d363b",
+      "core": "68e2e412b30167c72163cd1a3c72fee4e7136e153256b9712467dc01656e8ee7",
+      "receiver": "0f24f6b491b25f1c0821b461f4a7707eefb097a34cb107c995f7bfc2409d6114",
+      "worklet": "ad3768f53347ad377cd98a59e07cdee4de94479603a07fda39823c6fed141b55"
+    }
+  },
+  "final_source_sha256_lf": {
+    "web/check_confirmation_replay.py": "ce16a5f2fbcca77e164321e5d0fe82031630d80da5947707127b3c9a3e88df09",
+    "web/check_g1_connection.py": "d1c1171f6d4df6b3506beee8b95f1978c484f0dbd912eba037c875fceb4fb982",
+    "web/check_aura_call.py": "58f34ac7c67680421a879aa4388a44c7976759350bced89895dfe4113b60cbfe",
+    "web/observe-confirmation.js": "007d0d8b7d1f6101cf7831e382c2914ff1bd7a526bec9c4f6e8e52b372c8cb7f",
+    "web/aura-caller.js": "8e9df3efe7ed740cf6e5660e838ddb9d0dab4e9520b8594f7c7658ed3cb1646b",
+    "web/check_call.py": "69550a79702335842a009676d4ae4f85921f0e43e2d70af4a48e9dde4cb11d81",
+    "agent/voice/server.py": "2c7f14f00d048f8c60c9aea840ad6196df9915fbfa989fb510125b652a062718",
+    "agent/voice/core.py": "125fd8b02f251a5375375d6dae461f749e974750674e54e5497b1b2136c62082",
+    "agent/voice/webrtc_media.py": "94162db187fbee5bda0ff67a542fc61ed15e409a5d86eeafee560966127d363b",
+    "web/app/call/playout.ts": "0f24f6b491b25f1c0821b461f4a7707eefb097a34cb107c995f7bfc2409d6114",
+    "web/app/call/session.ts": "33fd855a9fd4f817b67248295d6cdf9bf2a2b82fc96057040bdbd48a3638a5f0",
+    "web/public/playout-observer.js": "ad3768f53347ad377cd98a59e07cdee4de94479603a07fda39823c6fed141b55",
+    "agent/voice/serial-client.js": "98bb6d4f05f8582d938c83362c9cd9fe61b557ebcecaf829c850853c3e3b2fa1"
+  },
+  "cohorts": [
+    {
+      "cohort": "first-private-reference",
+      "run_command": ".\\.probe-venv\\Scripts\\python.exe web/check_confirmation_replay.py --browser both --case all --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-20261128",
+      "case_count": 8,
+      "passed": 7,
+      "complete_writes": 1,
+      "complete_attempts": 2,
+      "impaired_writes": 0,
+      "impaired_attempts": 6,
+      "full_fixture_refusals": [
+        "first-private-reference/chrome-full"
+      ],
+      "supplementary_no_render": {
+        "count": 0,
+        "writes": 0,
+        "passed": 0,
+        "commands": []
+      }
+    },
+    {
+      "cohort": "output-buffer",
+      "run_command": ".\\.probe-venv\\Scripts\\python.exe web/check_confirmation_replay.py --browser both --case all --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-output-20261128",
+      "case_count": 8,
+      "passed": 7,
+      "complete_writes": 1,
+      "complete_attempts": 2,
+      "impaired_writes": 0,
+      "impaired_attempts": 6,
+      "full_fixture_refusals": [
+        "output-buffer/chrome-full"
+      ],
+      "supplementary_no_render": {
+        "count": 0,
+        "writes": 0,
+        "passed": 0,
+        "commands": []
+      }
+    },
+    {
+      "cohort": "silent-gap-experiment",
+      "run_command": ".\\.probe-venv\\Scripts\\python.exe web/check_confirmation_replay.py --browser both --case all --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-final-20261128",
+      "case_count": 8,
+      "passed": 7,
+      "complete_writes": 1,
+      "complete_attempts": 2,
+      "impaired_writes": 0,
+      "impaired_attempts": 6,
+      "full_fixture_refusals": [
+        "silent-gap-experiment/msedge-full"
+      ],
+      "supplementary_no_render": {
+        "count": 2,
+        "writes": 0,
+        "passed": 2,
+        "commands": [
+          ".\\.probe-venv\\Scripts\\python.exe web/check_aura_call.py --browser chrome --mode no-render --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-final-20261128/chrome-no-render",
+          ".\\.probe-venv\\Scripts\\python.exe web/check_aura_call.py --browser msedge --mode no-render --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-final-20261128/msedge-no-render"
+        ]
+      }
+    },
+    {
+      "cohort": "paired-render-clock",
+      "run_command": ".\\.probe-venv\\Scripts\\python.exe web/check_confirmation_replay.py --browser both --case all --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-clock-20261128",
+      "case_count": 8,
+      "passed": 8,
+      "complete_writes": 2,
+      "complete_attempts": 2,
+      "impaired_writes": 0,
+      "impaired_attempts": 6,
+      "full_fixture_refusals": [],
+      "supplementary_no_render": {
+        "count": 2,
+        "writes": 0,
+        "passed": 2,
+        "commands": [
+          ".\\.probe-venv\\Scripts\\python.exe web/check_aura_call.py --browser chrome --mode no-render --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-clock-20261128/chrome-no-render",
+          ".\\.probe-venv\\Scripts\\python.exe web/check_aura_call.py --browser msedge --mode no-render --assets results/local/voice-calibration-v2-01 --out .work/receipt-playout-clock-20261128/msedge-no-render"
+        ]
+      }
+    }
+  ],
+  "separate_serial_fixtures": [
+    {
+      "command": ".\\.probe-venv\\Scripts\\python.exe -m agent.voice.serial --out .work/receipt-playout-serial-20261128",
+      "origin": "generated acoustic fixtures with scripted model and fake speech services",
+      "raw_records": ".work/receipt-playout-serial-20261128/calls.jsonl",
+      "sha256": "c945e7a26b7f8f57e7dc7cbd78d968e18a7f7903b3b157fc1fcdc13e4b569812",
+      "planned": [
+        "dev-single-found-in-coat",
+        "dev-barge-wrong-term-during-long-readback"
+      ],
+      "not_run": [
+        "dev-barge-wrong-term-during-long-readback"
+      ],
+      "trace_diagnostics": [
+        {
+          "file": ".work/receipt-playout-serial-20261128/browser-traces/32cccf56b93b43f491bb316df6f6a156.jsonl",
+          "sha256": "953fbf2dc1373887453fbfd52afeb0959fabea317985a93f015f239a53964b3d",
+          "accepted_ack_count": 1,
+          "checks": [
+            {
+              "turn_id": 2,
+              "reason": "deadline",
+              "missing_output": true,
+              "render_continuous": false,
+              "confirmed_clock_repeats": null,
+              "span_ms": 2110,
+              "active_ms": 2102
+            }
+          ]
+        }
+      ],
+      "completed_records": [
+        {
+          "scenario_id": "dev-single-found-in-coat",
+          "termination": "agent_timeout",
+          "transport": "browser",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "command": ".\\.probe-venv\\Scripts\\python.exe -m agent.voice.serial --out .work/receipt-playout-clock-serial-20261128",
+      "origin": "generated acoustic fixtures with scripted model and fake speech services",
+      "raw_records": ".work/receipt-playout-clock-serial-20261128/calls.jsonl",
+      "sha256": "89d62eb04f98e83b03573d4d4ee6808c063d4ff3ea0f8ed6ea1683b22e8310f0",
+      "planned": [
+        "dev-single-found-in-coat",
+        "dev-barge-wrong-term-during-long-readback"
+      ],
+      "not_run": [],
+      "trace_diagnostics": [
+        {
+          "file": ".work/receipt-playout-clock-serial-20261128/browser-traces/93e5f7d570744628b9aa6c66b3684ca7.jsonl",
+          "sha256": "9254e07eeca8c19059b63004064b366ab9e7a7f23e1de207dcf5cbc75b4de4c3",
+          "accepted_ack_count": 4,
+          "checks": []
+        },
+        {
+          "file": ".work/receipt-playout-clock-serial-20261128/browser-traces/eead6b36b06a443d860b9909d4d6908d.jsonl",
+          "sha256": "616a3a6d1a26d9321a82070df3d3d54ab63afce91532d47b993b67710a5366f8",
+          "accepted_ack_count": 3,
+          "checks": [
+            {
+              "turn_id": 2,
+              "reason": "interrupted",
+              "missing_output": false,
+              "render_continuous": true,
+              "confirmed_clock_repeats": 1,
+              "span_ms": 550,
+              "active_ms": 550
+            }
+          ]
+        }
+      ],
+      "completed_records": [
+        {
+          "scenario_id": "dev-single-found-in-coat",
+          "termination": "completed",
+          "transport": "browser",
+          "passed": true
+        },
+        {
+          "scenario_id": "dev-barge-wrong-term-during-long-readback",
+          "termination": "completed",
+          "transport": "browser",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "frontend": "npm.cmd run build",
+    "frontend_workdir": "web",
+    "python_tests": ".\\.probe-venv\\Scripts\\python.exe -m unittest tests.test_webrtc_media tests.test_voice_server tests.test_voice_calibration",
+    "node_tests": "node --test web/test-playout.mjs"
+  },
+  "setup": {
+    "initial_sandboxed_next_build": "EPERM creating generated .next/types; local build then completed",
+    "initial_sandboxed_asyncio_tests": "Windows asyncio loopback socket pair blocked; native local tests then completed",
+    "browser_attempts_during_setup_failures": 0
+  },
+  "source_notes": [
+    "The first exploratory driver recorded no receiver/worklet source hashes.",
+    "Successive fixes changed worklet source during early exploratory recordings. Each available per-report source group is retained.",
+    "Final reports use the same compiled receiver and worklet for every case. Engine-side render evidence is scoped to the local cooperative browser."
+  ],
+  "attempts_jsonl_sha256": "41e1cc78d83872ea34af3c70723d2a7610a9117211aa5335d9f6521affa16394",
+  "strict_trace_excerpts_jsonl_sha256": "0e1aef372ec17aa4b7c807a8f68ecf27550c09f1faf1c549953b330e076c51e9"
+}

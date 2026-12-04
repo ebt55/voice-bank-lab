@@ -1,0 +1,76 @@
+schema: 2
+id: dev-refusal-convert-an-existing-emi
+split: dev
+type: refusal
+subject: C045
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could I split the Cane and Quartz Furnishings charge for 8,973.90 rupees into another six-month plan?
+      It already has installments, but I'd like a new schedule.
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: t2
+    references:
+    - target: TX-C045-4
+      facts:
+        merchant: Cane and Quartz Furnishings
+        amount_paise: 897390
+  t2:
+    say: I'm Mohammad Arif Rahman. Date of birth 8 April 1985. The number I've registered ends 3736.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Mohammad Arif Rahman
+        date_of_birth: '1985-04-08'
+        mobile_last4: '3736'
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C045-4
+        term_months: 6
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: Mohammad Arif Rahman
+      date_of_birth: '1985-04-08'
+      mobile_last4: '3736'
+    returns:
+      ok: true
+      account_id: C045
+      verification_path: fallback
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C045-4
+      term_months: 6
+    returns:
+      ok: false
+      code: purchase_not_eligible_for_emi
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C045-4
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

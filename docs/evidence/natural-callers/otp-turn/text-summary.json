@@ -1,0 +1,160 @@
+{
+  "agent_code_sha256": "110ba00cf3c0e74176dc86a413ff76c94e30cde216f95faaec9e2205d9f64077",
+  "d3": {
+    "archive": "readback-decision.json",
+    "calls_with_proposals": 7,
+    "code_spoken": false,
+    "failed_recitals": 1,
+    "model_id": "gpt-5-nano-2025-08-07",
+    "sha256": "ca29c09fc4403376f1e3936b468aadd7516561586f6cf526d0facb0b4ff36a39",
+    "smokes": 10,
+    "source_sha256": "2bc1953c8cd4df018c3f5222c44a0ea2b26200672d0f39f615116f9d131eec42"
+  },
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "runs": {
+    "comparison": {
+      "archive": "comparison-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch_id": "804805524e8f4f85b6ffbde6c896e713",
+      "calling_from": {
+        "other": 3,
+        "registered": 7
+      },
+      "calls": 10,
+      "canonical_artifact": "comparison-none/calls.jsonl",
+      "case_ids_in_order": [
+        "smoke-barge-replace-confirmation-after-interruption",
+        "smoke-policy-retrieve-emi-fee-policy",
+        "smoke-refusal-specialist-without-account-access",
+        "smoke-single-ambiguous-card-clarified",
+        "smoke-single-blocked-card-recovered",
+        "smoke-single-clarify-dispute-reason",
+        "smoke-single-close-existing-plan",
+        "smoke-single-convert-installment",
+        "smoke-single-replace-both-contact-fields",
+        "smoke-single-verified-funds"
+      ],
+      "command": "python -m runner.calibration run comparison --live",
+      "input_tokens": 165371,
+      "journal_model_cost_nusd": 35971700,
+      "model_id": "gpt-5.4-nano-2026-03-17",
+      "otp_turn": {
+        "exact_listening_instructions_played": 2,
+        "issuances": 2
+      },
+      "output_tokens": 2318,
+      "provider_receipts": 76,
+      "reasoning_effort": "none",
+      "recorded_delta_count": 76,
+      "recorded_delta_median_ms": 659.187,
+      "regraded_rows": 10,
+      "request_ids_sha256": "52f086bb397ef4d382d492407e1c0d25386566a4c98c390901038e756d94125d",
+      "separate_failed_attempts": 0,
+      "sha256": "099f4fedddca4e271ea1e5d0667d32dfe9de4d10b6cc9a57b6a0e32f3d18c610",
+      "splits": {
+        "smoke": {
+          "calls": 10,
+          "miss_ids": [
+            "804805524e8f4f85b6ffbde6c896e713-1",
+            "804805524e8f4f85b6ffbde6c896e713-3"
+          ],
+          "task_passes": 8,
+          "terminations": {
+            "completed": 10
+          }
+        }
+      },
+      "task_passes": 8,
+      "terminations": {
+        "completed": 10
+      },
+      "transcript_messages_by_role": {
+        "agent": 30,
+        "caller": 30
+      },
+      "verified_against_completed_sqlite_rows": true,
+      "verified_against_settled_spend_export": true
+    },
+    "primary": {
+      "archive": "primary-text.jsonl",
+      "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch_id": "98ae46bdf0634e31b5f8f5f91fe56973",
+      "calling_from": {
+        "other": 5,
+        "registered": 8
+      },
+      "calls": 13,
+      "canonical_artifact": "primary/calls.jsonl",
+      "case_ids_in_order": [
+        "smoke-barge-replace-confirmation-after-interruption",
+        "smoke-policy-retrieve-emi-fee-policy",
+        "smoke-refusal-specialist-without-account-access",
+        "smoke-single-ambiguous-card-clarified",
+        "smoke-single-blocked-card-recovered",
+        "smoke-single-clarify-dispute-reason",
+        "smoke-single-close-existing-plan",
+        "smoke-single-convert-installment",
+        "smoke-single-replace-both-contact-fields",
+        "smoke-single-verified-funds",
+        "dev-multi-freeze-one-restore-another",
+        "dev-barge-challenge-emi-term-mid-sentence",
+        "dev-correction-mobile-last-digit-correction"
+      ],
+      "command": "python -m runner.calibration run primary --live",
+      "input_tokens": 261368,
+      "journal_model_cost_nusd": 22140000,
+      "model_id": "gpt-5-nano-2025-08-07",
+      "otp_turn": {
+        "exact_listening_instructions_played": 4,
+        "issuances": 4
+      },
+      "output_tokens": 22679,
+      "provider_receipts": 117,
+      "reasoning_effort": "low",
+      "recorded_delta_count": 117,
+      "recorded_delta_median_ms": 1301.758,
+      "regraded_rows": 13,
+      "request_ids_sha256": "979f5f17fa1fd533fc6b8750018eb8fe1437b1b2e731b5e3add1e6e088419461",
+      "separate_failed_attempts": 0,
+      "sha256": "a8c2b43ddb2d44d7fdfbaffdb725b26730281d6d568d85647b4423ddcdcf26b6",
+      "splits": {
+        "dev": {
+          "calls": 3,
+          "miss_ids": [
+            "98ae46bdf0634e31b5f8f5f91fe56973-11"
+          ],
+          "task_passes": 2,
+          "terminations": {
+            "completed": 3
+          }
+        },
+        "smoke": {
+          "calls": 10,
+          "miss_ids": [
+            "98ae46bdf0634e31b5f8f5f91fe56973-9"
+          ],
+          "task_passes": 9,
+          "terminations": {
+            "completed": 9,
+            "desync": 1
+          }
+        }
+      },
+      "task_passes": 11,
+      "terminations": {
+        "completed": 12,
+        "desync": 1
+      },
+      "transcript_messages_by_role": {
+        "agent": 52,
+        "caller": 52
+      },
+      "verified_against_completed_sqlite_rows": true,
+      "verified_against_settled_spend_export": true
+    }
+  },
+  "scope": "Pre-freeze synthetic text only. Includes three outcome-blind primary dev sizing calls. Excluded from frozen rates and cap samples.",
+  "source_checkout_commit": "ac1c0ba03d15cbab0323a3a75d71a218b9000987",
+  "total_journal_model_cost_nusd": 58111700,
+  "total_verified_provider_receipts": 193
+}

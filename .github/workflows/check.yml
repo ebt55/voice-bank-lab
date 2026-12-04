@@ -1,0 +1,194 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # Both platforms reconstruct the settled speech bill from the archived FLAC.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt soundfile==0.13.1
+      - if: runner.os == 'Linux'
+        run: python -m pip install -r requirements-voice.txt --constraint tools/probe/constraints-linux-webrtc.txt opentelemetry-proto==1.38.0
+      - name: Verify encrypted loopback audio
+        if: runner.os == 'Linux'
+        run: python -m unittest tests.test_voice_panel_network.LoopbackPacketLossTests
+      - run: python tools/check_secrets.py
+      - id: bulk
+        shell: bash
+        run: |
+          if python -m tools.package_evidence_release --has-bulk >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: public_export
+        shell: bash
+        run: |
+          if python -m tools.export_public_repo --is-clean-export >/dev/null 2>&1; then
+            echo "clean=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "clean=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.public_export.outputs.clean == 'true'
+        run: python tools/check_secrets.py --strict-public
+      - if: runner.os == 'Windows'
+        run: python -m tests.ci_voice --allow-voice-skips
+      - if: runner.os == 'Linux'
+        run: python -m tests.ci_voice
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_receipt_journey.py --recheck --out docs/evidence/spoken-receipts
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.receipt_studio --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.inspect_transaction docs/evidence/spoken-receipts/model-browser
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_overlap_timing.py --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.duplex_pilot_report --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.duplex_evidence_review --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.receipt_audio_similarity --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.delivery_model_report
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_live_receipt.py --check docs/evidence/live-speech-receipt
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_live_receipt.py --check docs/evidence/live-speech-receipt-after
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_live_receipt.py --check docs/evidence/live-speech-receipt-final
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.live_receipt_stages --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_receipt_pcm_replay.py --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python web/check_receipt_pcm_replay.py --check --root docs/evidence/voice-workflow-qa/receipt-recovery
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.replay_delivery_decisions --check docs/evidence/voice-workflow-qa/delivery-policy-replay.json
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.regrade_conversation --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.voice_workflow_evidence --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: |
+          for case in emi-1 emi-2 emi-3 cards-otp; do
+            python web/check_voice_workflows.py --check "docs/evidence/voice-workflow-qa/$case" --require-task-pass
+          done
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/voice-latency-round2/summary.json') != ''
+        run: |
+          python -m tools.voice_latency_comparison --check
+          for case in emi-1 emi-2 emi-3 cards-otp; do
+            python web/check_voice_workflows.py --check "docs/evidence/voice-latency-round2/$case" --require-task-pass
+          done
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: |
+          python -m tools.voice_latency_probe --check docs/evidence/voice-latency-round2/probes/initial
+          python -m tools.voice_latency_probe --check docs/evidence/voice-latency-round2/probes/grounded
+      # Pre-f4f8eb3 smoke rechecks (voice-latency-round2 & voice-luna-repair) were recorded before f4f8eb3 hardened
+      # battery/grader on guarded forbidden attempts; tools/voice_profile_smokes.py stays immutable in shared_runtime_sha256.
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/voice-luna-responses/public-smokes/summary.json') != ''
+        run: python -m tools.voice_profile_smokes --check docs/evidence/voice-luna-responses/public-smokes
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/voice-luna-responses/summary.json') != ''
+        run: |
+          python -m tools.voice_latency_comparison --luna-responses --check
+          for case in emi-1 emi-2 emi-3 cards-otp; do
+            python web/check_voice_workflows.py --check "docs/evidence/voice-luna-responses/$case"
+          done
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/voice-luna-repair/summary.json') != ''
+        run: |
+          python -m tools.voice_latency_comparison --luna-repair --check
+          for case in emi-1 emi-2 emi-3 cards-otp; do
+            python web/check_voice_workflows.py --check "docs/evidence/voice-luna-repair/$case"
+          done
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/voice-luna-card-check/review.json') != ''
+        run: python web/check_voice_workflows.py --luna-card-check --check docs/evidence/voice-luna-card-check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/branching-voice-panel/summary.json') != '' && hashFiles('docs/evidence/live-guard-comparison/summary.json') != ''
+        run: python -m tools.voice_study_report --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/identity-fix-voice-panel/comparison.json') != ''
+        run: python -m tools.identity_panel_comparison --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/workflow-fix-voice-panel/comparison.json') != ''
+        run: python -m tools.workflow_panel_comparison --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true' && hashFiles('docs/evidence/workflow-followup-voice-panel/comparison.json') != ''
+        run: python -m tools.workflow_panel_comparison --study workflow-followup --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: |
+          python -m tools.noisy_confirmation_replay --check
+          python -m tools.noisy_confirmation_controls --check
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: python -m tools.noisy_confirmation_browser --check
+      - run: python -m tests.offline_controls
+      - if: runner.os == 'Linux' && steps.bulk.outputs.present == 'true'
+        run: |
+          python -m tools.review_scorecard --check
+          python -m tools.review_demo --check
+          python -m tools.confirmation_reply_edges --check
+          python -m tools.confirmation_receiver_rehearsals --check
+          python -m tools.boundary_report --check
+          python -m tools.confirmation_followup_report --check
+          python -m tools.recalibrate_name_matching --check
+      - if: runner.os == 'Linux'
+        run: python -m tools.public_pair_report --suite smoke --check
+      - if: runner.os == 'Linux' && steps.public_export.outputs.clean != 'true'
+        run: |
+          python -m tools.public_pair_report --suite dev --check
+          python -m tools.paired_sizing_review --verify
+      - run: |
+          python -m tools.recompute_heldout_stats --check
+          python -m tools.audit_public_readbacks --check
+          python -m tools.build_showcase_assets --check
+          python -m tools.ranking_reversal --check
+          python -m tools.regrade_public_mutations --check
+          python -m tools.verify_public_smoke --check
+          python -m tools.slot06_evidence --check
+          python -m tools.matched_input_speech check
+          python -m runner.matched_input_pilot check
+          python -m tools.matched_input_accounting --check
+          python -m tools.package_evidence_release --plan
+          python -m runner.paired_dev_text review
+          python -m runner.v2_eval dev-text --review --batch dev-140-text-v2
+          python -m runner.v2_eval dev-text --review --batch dev-140-text-v2-r2
+      - if: runner.os == 'Linux'
+        run: |
+          python -m tools.check_readback_fidelity --check
+          python -m tools.full_turn_replays --check
+          python -m tools.v2_chrome_benchmark --check
+          python -m tools.v2_chrome_benchmark --check --summary-out docs/evidence/chrome-misbehaving-benchmark-v22/summary.json --slots-out docs/evidence/chrome-misbehaving-benchmark-v22/slots.json
+          python -m tools.v2_live_demo --print-script
+          python -m tools.v2_live_demo --room-noise-check
+          python -m tools.v2_live_demo --dry-run
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: node --test test-playout.mjs test-call-startup.mjs test-interruption.mjs test-receipt-evidence.mjs
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run build:static
+        env:
+          STATIC_EXPORT: '1'
+          NEXT_BASE_PATH: '/${{ github.event.repository.name }}'
+          NEXT_TELEMETRY_DISABLED: '1'

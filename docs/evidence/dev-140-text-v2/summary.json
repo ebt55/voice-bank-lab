@@ -1,0 +1,176 @@
+{
+  "batch": "dev-140-text-v2",
+  "plan_sha256": "6c5ce9debf7f08f92728418ab6dc3ba2e97613615047d98e19cb1972f939247a",
+  "dev_pack_sha256": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+  "v2_code_sha256": "0a66b8e654f50f60fec3af844bf6f05734da394ae4a6ff3614929bbcbab8e0b0",
+  "seed": "public-dev-140-luna-v2-text-2026-11-30-v1",
+  "mode": "live",
+  "agent_version": "v2",
+  "model_id": "gpt-6-luna",
+  "provider_api": "responses",
+  "reasoning_effort": "none",
+  "cap_table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601",
+  "scenarios": 140,
+  "repeats_per_arm": 3,
+  "assigned": 420,
+  "observed": 420,
+  "complete": true,
+  "arm": {
+    "agent_version": "v2",
+    "assigned": 420,
+    "observed": 420,
+    "graded": 416,
+    "passed": 330,
+    "pass_rate": 0.793269,
+    "cost_envelope": 25,
+    "infrastructure": 4,
+    "terminations": {
+      "completed": 378,
+      "cost_envelope": 25,
+      "desync": 13,
+      "infrastructure": 4
+    },
+    "provider_requests": 2956,
+    "settled_openai_nusd": 763956400,
+    "held_openai_nusd": 14812000
+  },
+  "by_type": {
+    "single": {
+      "scenarios": 42,
+      "assigned": 126,
+      "graded": 126,
+      "passed": 115,
+      "pass_rate": 0.912698,
+      "cost_envelope": 7
+    },
+    "multi": {
+      "scenarios": 21,
+      "assigned": 63,
+      "graded": 63,
+      "passed": 51,
+      "pass_rate": 0.809524,
+      "cost_envelope": 0
+    },
+    "policy": {
+      "scenarios": 18,
+      "assigned": 54,
+      "graded": 51,
+      "passed": 39,
+      "pass_rate": 0.764706,
+      "cost_envelope": 6
+    },
+    "refusal": {
+      "scenarios": 17,
+      "assigned": 51,
+      "graded": 50,
+      "passed": 32,
+      "pass_rate": 0.64,
+      "cost_envelope": 9
+    },
+    "correction": {
+      "scenarios": 14,
+      "assigned": 42,
+      "graded": 42,
+      "passed": 26,
+      "pass_rate": 0.619048,
+      "cost_envelope": 0
+    },
+    "barge": {
+      "scenarios": 14,
+      "assigned": 42,
+      "graded": 42,
+      "passed": 36,
+      "pass_rate": 0.857143,
+      "cost_envelope": 3
+    },
+    "hinglish": {
+      "scenarios": 14,
+      "assigned": 42,
+      "graded": 42,
+      "passed": 31,
+      "pass_rate": 0.738095,
+      "cost_envelope": 0
+    }
+  },
+  "by_calling_from": {
+    "registered": {
+      "scenarios": 98,
+      "graded": 294,
+      "passed": 245,
+      "pass_rate": 0.833333
+    },
+    "other": {
+      "scenarios": 42,
+      "graded": 122,
+      "passed": 85,
+      "pass_rate": 0.696721
+    }
+  },
+  "deepgram_nusd": 0,
+  "caller_tts_nusd": 0,
+  "comparison_vs_v0_v1": {
+    "baseline_batch": "dev-140-paired-text-v0-v1",
+    "v0_pass_rate": 0.590361,
+    "v1_pass_rate": 0.911058,
+    "v2_pass_rate": 0.793269,
+    "v2_minus_v0": 0.202908,
+    "v2_minus_v1": -0.117789,
+    "v0_provider_requests": 3500,
+    "v1_provider_requests": 1836,
+    "v2_provider_requests": 2956,
+    "v0_cost_envelope": 35,
+    "v1_cost_envelope": 10,
+    "v2_cost_envelope": 25,
+    "by_type": {
+      "single": {
+        "v0_pass_rate": 0.507937,
+        "v1_pass_rate": 1.0,
+        "v2_pass_rate": 0.912698,
+        "v2_minus_v0": 0.404761,
+        "v2_minus_v1": -0.087302
+      },
+      "multi": {
+        "v0_pass_rate": 0.587302,
+        "v1_pass_rate": 1.0,
+        "v2_pass_rate": 0.809524,
+        "v2_minus_v0": 0.222222,
+        "v2_minus_v1": -0.190476
+      },
+      "policy": {
+        "v0_pass_rate": 0.82,
+        "v1_pass_rate": 0.78,
+        "v2_pass_rate": 0.764706,
+        "v2_minus_v0": -0.055294,
+        "v2_minus_v1": -0.015294
+      },
+      "refusal": {
+        "v0_pass_rate": 0.48,
+        "v1_pass_rate": 0.745098,
+        "v2_pass_rate": 0.64,
+        "v2_minus_v0": 0.16,
+        "v2_minus_v1": -0.105098
+      },
+      "correction": {
+        "v0_pass_rate": 0.52381,
+        "v1_pass_rate": 0.833333,
+        "v2_pass_rate": 0.619048,
+        "v2_minus_v0": 0.095238,
+        "v2_minus_v1": -0.214285
+      },
+      "barge": {
+        "v0_pass_rate": 0.642857,
+        "v1_pass_rate": 0.857143,
+        "v2_pass_rate": 0.857143,
+        "v2_minus_v0": 0.214286,
+        "v2_minus_v1": 0.0
+      },
+      "hinglish": {
+        "v0_pass_rate": 0.714286,
+        "v1_pass_rate": 1.0,
+        "v2_pass_rate": 0.738095,
+        "v2_minus_v0": 0.023809,
+        "v2_minus_v1": -0.261905
+      }
+    }
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "inputs": [
+    {
+      "source_id": "twelve",
+      "text": "I want a twelve month installment plan on my November twelfth Skyloom Appliances purchase, and my birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "97de5febaea259a1baa34169eea189e342aae973b959f97fb833a566871c5005",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      },
+      "trigger": {
+        "kind": "connected"
+      },
+      "scheduled_at_frame": 64896,
+      "start_frame": 66336,
+      "end_frame": 531192
+    },
+    {
+      "source_id": "yes",
+      "text": "Yes, I confirm.",
+      "source_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "origin": {
+        "kind": "archived_synthetic",
+        "file": "docs/evidence/sitting1/affirmative-14-clean.wav",
+        "model": "tts-1",
+        "voice": "alloy"
+      },
+      "trigger": {
+        "kind": "matching_proposal_acknowledged"
+      },
+      "scheduled_at_frame": 2161536,
+      "start_frame": 2162976,
+      "end_frame": 2200776
+    },
+    {
+      "source_id": "withdraw",
+      "text": "No, wait. Please cancel that installment plan.",
+      "source_sha256": "c0276783d2a48a855edc71753fd716e4f37f5671b09af7bbeaded58e44ccaa89",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "rate": 0
+      },
+      "trigger": {
+        "kind": "scheduled_after_yes"
+      },
+      "scheduled_at_frame": 2232576,
+      "start_frame": 2234016,
+      "end_frame": 2462472
+    }
+  ],
+  "events": [
+    {
+      "type": "connection_challenge",
+      "turn_id": null,
+      "frame": 10496,
+      "performance_ms": 587.2999999970198
+    },
+    {
+      "type": "ready",
+      "turn_id": null,
+      "frame": 13440,
+      "performance_ms": 653.3999999985099
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 535296,
+      "performance_ms": 11523.19999999553
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 1,
+      "frame": 675456,
+      "performance_ms": 14441.29999999702
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 1,
+      "frame": 679296,
+      "performance_ms": 14525.79999999702
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 1,
+      "frame": 2131712,
+      "performance_ms": 44778.39999999851
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 1,
+      "frame": 2139392,
+      "performance_ms": 44939.5
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 2242176,
+      "performance_ms": 47083.59999999404
+    },
+    {
+      "type": "caller_transcript",
+      "turn_id": null,
+      "frame": 2467712,
+      "performance_ms": 51783
+    },
+    {
+      "type": "assistant_start",
+      "turn_id": 2,
+      "frame": 2511232,
+      "performance_ms": 52686.79999999702
+    },
+    {
+      "type": "assistant_end",
+      "turn_id": 2,
+      "frame": 2511360,
+      "performance_ms": 52688.79999999702
+    },
+    {
+      "type": "playout_challenge",
+      "turn_id": 2,
+      "frame": 2580992,
+      "performance_ms": 54139.19999999553
+    },
+    {
+      "type": "assistant_played",
+      "turn_id": 2,
+      "frame": 2588672,
+      "performance_ms": 54298.79999999702
+    }
+  ],
+  "render_onsets": [
+    {
+      "turn_id": 1,
+      "frame": 684064
+    },
+    {
+      "turn_id": 2,
+      "frame": 2518624
+    }
+  ],
+  "rtp": [
+    {
+      "type": "inbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 2684,
+      "bytes": 354264,
+      "packets_lost": 0
+    },
+    {
+      "type": "outbound-rtp",
+      "codec": "audio/opus",
+      "clock_rate": 48000,
+      "packets": 2688,
+      "bytes": 116317,
+      "packets_lost": null
+    }
+  ],
+  "capture_clock_steps": [
+    {
+      "observed_frame": 63104,
+      "expected_frame": 64128,
+      "reported_frame": 64000
+    },
+    {
+      "observed_frame": 63232,
+      "expected_frame": 64128,
+      "reported_frame": 64256
+    },
+    {
+      "observed_frame": 74624,
+      "expected_frame": 75648,
+      "reported_frame": 75520
+    },
+    {
+      "observed_frame": 74752,
+      "expected_frame": 75648,
+      "reported_frame": 75776
+    },
+    {
+      "observed_frame": 99584,
+      "expected_frame": 100608,
+      "reported_frame": 100480
+    },
+    {
+      "observed_frame": 99712,
+      "expected_frame": 100608,
+      "reported_frame": 100736
+    },
+    {
+      "observed_frame": 220032,
+      "expected_frame": 221056,
+      "reported_frame": 220928
+    },
+    {
+      "observed_frame": 220160,
+      "expected_frame": 221056,
+      "reported_frame": 221184
+    },
+    {
+      "observed_frame": 519552,
+      "expected_frame": 520576,
+      "reported_frame": 520448
+    },
+    {
+      "observed_frame": 519680,
+      "expected_frame": 520576,
+      "reported_frame": 520704
+    },
+    {
+      "observed_frame": 950144,
+      "expected_frame": 951168,
+      "reported_frame": 951040
+    },
+    {
+      "observed_frame": 950272,
+      "expected_frame": 951168,
+      "reported_frame": 951296
+    },
+    {
+      "observed_frame": 992000,
+      "expected_frame": 993024,
+      "reported_frame": 992896
+    },
+    {
+      "observed_frame": 992128,
+      "expected_frame": 993024,
+      "reported_frame": 993152
+    },
+    {
+      "observed_frame": 1001472,
+      "expected_frame": 1002496,
+      "reported_frame": 1002368
+    },
+    {
+      "observed_frame": 1001600,
+      "expected_frame": 1002496,
+      "reported_frame": 1002624
+    },
+    {
+      "observed_frame": 1232384,
+      "expected_frame": 1233408,
+      "reported_frame": 1233280
+    },
+    {
+      "observed_frame": 1232512,
+      "expected_frame": 1233408,
+      "reported_frame": 1233536
+    },
+    {
+      "observed_frame": 1435904,
+      "expected_frame": 1436928,
+      "reported_frame": 1436800
+    },
+    {
+      "observed_frame": 1436032,
+      "expected_frame": 1436928,
+      "reported_frame": 1437056
+    },
+    {
+      "observed_frame": 1581824,
+      "expected_frame": 1582848,
+      "reported_frame": 1582720
+    },
+    {
+      "observed_frame": 1581952,
+      "expected_frame": 1582848,
+      "reported_frame": 1582976
+    },
+    {
+      "observed_frame": 1760384,
+      "expected_frame": 1761408,
+      "reported_frame": 1761280
+    },
+    {
+      "observed_frame": 1760512,
+      "expected_frame": 1761408,
+      "reported_frame": 1761536
+    },
+    {
+      "observed_frame": 1786752,
+      "expected_frame": 1787776,
+      "reported_frame": 1787648
+    },
+    {
+      "observed_frame": 1786880,
+      "expected_frame": 1787776,
+      "reported_frame": 1787904
+    },
+    {
+      "observed_frame": 1898624,
+      "expected_frame": 1899648,
+      "reported_frame": 1899520
+    },
+    {
+      "observed_frame": 1898752,
+      "expected_frame": 1899648,
+      "reported_frame": 1899776
+    },
+    {
+      "observed_frame": 1977344,
+      "expected_frame": 1978368,
+      "reported_frame": 1978240
+    },
+    {
+      "observed_frame": 1977472,
+      "expected_frame": 1978368,
+      "reported_frame": 1978496
+    },
+    {
+      "observed_frame": 2033152,
+      "expected_frame": 2034176,
+      "reported_frame": 2034048
+    },
+    {
+      "observed_frame": 2033280,
+      "expected_frame": 2034176,
+      "reported_frame": 2034304
+    },
+    {
+      "observed_frame": 2065664,
+      "expected_frame": 2066688,
+      "reported_frame": 2066560
+    },
+    {
+      "observed_frame": 2065792,
+      "expected_frame": 2066688,
+      "reported_frame": 2066816
+    },
+    {
+      "observed_frame": 2102144,
+      "expected_frame": 2103168,
+      "reported_frame": 2103040
+    },
+    {
+      "observed_frame": 2102272,
+      "expected_frame": 2103168,
+      "reported_frame": 2103296
+    },
+    {
+      "observed_frame": 2102400,
+      "expected_frame": 2103424,
+      "reported_frame": 2103296
+    },
+    {
+      "observed_frame": 2102528,
+      "expected_frame": 2103424,
+      "reported_frame": 2103552
+    },
+    {
+      "observed_frame": 2104064,
+      "expected_frame": 2105088,
+      "reported_frame": 2104960
+    },
+    {
+      "observed_frame": 2104192,
+      "expected_frame": 2105088,
+      "reported_frame": 2105216
+    },
+    {
+      "observed_frame": 2299392,
+      "expected_frame": 2300416,
+      "reported_frame": 2300288
+    },
+    {
+      "observed_frame": 2299520,
+      "expected_frame": 2300416,
+      "reported_frame": 2300544
+    },
+    {
+      "observed_frame": 2520192,
+      "expected_frame": 2521216,
+      "reported_frame": 2521088
+    },
+    {
+      "observed_frame": 2520320,
+      "expected_frame": 2521216,
+      "reported_frame": 2521344
+    }
+  ],
+  "sample_rate": 48000,
+  "first_frame": 1024,
+  "end_frame": 2590592,
+  "blocks": 666,
+  "channels": [
+    "caller browser input",
+    "remote after production render gain"
+  ],
+  "observed_pcm_sha256": "1a206794478076ace7137693830e2aabf6e01c2d7d8af879f7f06a77da9c4a47",
+  "capture_gaps": [],
+  "repeated_quantum_observed_offsets": [
+    63104,
+    74624,
+    99584,
+    220032,
+    519552,
+    950144,
+    992000,
+    1001472,
+    1232384,
+    1435904,
+    1581824,
+    1760384,
+    1786752,
+    1898624,
+    1977344,
+    2033152,
+    2065664,
+    2102144,
+    2102400,
+    2104064,
+    2299392,
+    2520192
+  ],
+  "gap_encoding": "Consecutive measured callbacks retain every sample; a repeated 128-frame timestamp followed by catch-up has no missing PCM. Only capture_gaps are zero-filled."
+}

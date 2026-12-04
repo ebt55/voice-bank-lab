@@ -1,0 +1,84 @@
+{
+  "writes": 1,
+  "terms": [
+    6,
+    12
+  ],
+  "commit_codes": [
+    "committed"
+  ],
+  "interrupted_turn_ids": [
+    1
+  ],
+  "readback_ack": true,
+  "database_matches_receipt": true,
+  "receipt_played": true,
+  "guard_refusals": 0,
+  "valid_transaction": true,
+  "receiver_holds": [],
+  "abandonments": [],
+  "files_sha256": {
+    "audio.flac": "3da5f75ba4cf6503c38b75f558e6438296322ff822df34bedf6e700bba3eadee",
+    "browser.json": "d3a8b83e86759910ebc5120e44213587cd3b8e013cd131458049899acac9ea66",
+    "result.json": "11bf3c139cecfc3221d2a91f0e61dec731e1a0acffbf66e20e86823c0fd9c1a6",
+    "speech.json": "9e5ddd465306b958cce727e6719eac50d49e600b2e2d49a0c5171c2b3105e4a8",
+    "trace.jsonl": "04607f863e423d7c95fc3df964108fe7436565748ad8c8cf7e41204513deb4dc",
+    "uplink.flac": "e982c5270d17e41dabc82c9a3f5344cd8ca90cee88848f3dd44e333d62939d44"
+  },
+  "observed_stereo_digest_verified": true,
+  "verified_loopback_opus": true,
+  "native_clock_missing_frames": 0,
+  "native_clock_repeated_quanta": 62,
+  "browser_inputs": [
+    "six",
+    "change",
+    "yes"
+  ],
+  "source_hashes": {
+    "six": "7cb8e474fdbd08976f1a6d855ffe3958d6dd909278b2a2fd48289368a4f939ab",
+    "change": "f2b8352287a10f3e66057c6de125dcf9b79f9a4d5edecd12ff8eabd832eb924a",
+    "yes": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950"
+  },
+  "input_schedule": [
+    {
+      "source_id": "six",
+      "trigger": {
+        "kind": "connected"
+      }
+    },
+    {
+      "source_id": "change",
+      "trigger": {
+        "kind": "render_onset",
+        "turn_id": 1,
+        "offset_ms": 15500
+      }
+    },
+    {
+      "source_id": "yes",
+      "trigger": {
+        "kind": "sender_reference_plus_1050_ms"
+      }
+    }
+  ],
+  "agent_source_pcm_sha256": [
+    "60d19a38f605378977f24dfb76c5c6c63e1e9e57038b11f5516d24f205e495c5",
+    "059a4916ac2416260f6d71b26c7e4c66abc3ae501c0d5ca6b6aab6e28ac999b5",
+    "de841cdfca11a01766035c5d8994dbf5ed866c786a4f0490ce95876af0eafd53"
+  ],
+  "recognized_source_ids": [
+    "six",
+    "change",
+    "yes"
+  ],
+  "measurement": {
+    "classification": "genuine_overlap",
+    "caller_onset_file_ms": 27530.667,
+    "old_output_end_file_ms": 28800.667,
+    "stop_after_sustained_onset_ms": 1270,
+    "old_active_at_onset": true,
+    "overlapping_signal_windows": 57,
+    "canonical_interruption_message_after_onset_ms": 1261.333,
+    "missing_interval_frames": 0
+  }
+}

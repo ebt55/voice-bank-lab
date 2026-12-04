@@ -1,0 +1,91 @@
+schema: 2
+id: dev-hinglish-clear-the-existing-emi
+split: dev
+type: hinglish
+subject: C035
+language: hi-en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: Meri plan reference EMI-C035-1 ka jo bhi baki hai, aaj balance se pay karna hai. EMI close kar dijiye.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+    references:
+    - target: EMI-C035-1
+      facts:
+        statement_id: EMI-C035-1
+  t2:
+    say: Meri date of birth 1 October 1996 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1996-10-01'
+        mobile_last4: ''
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C035-1
+    next: t3
+  t3:
+    say: Haan ji.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Dewdrop Garden Room purchase on 6 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Dewdrop Garden Room plan for the purchase on 6 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C035-1
+      facts:
+        merchant: Dewdrop Garden Room
+        'on': '2026-10-06'
+expected:
+  state:
+    accounts:
+      C035:
+        available_balance_paise: 3180021
+    emis:
+      EMI-C035-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1996-10-01'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C035
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C035-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

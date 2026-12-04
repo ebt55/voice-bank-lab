@@ -1,0 +1,60 @@
+schema: 2
+id: dev-single-check-money-available
+split: dev
+type: single
+subject: C039
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Could you check my available balance? My rent's coming out and I'd like to know what's left to spend.
+    intent: request
+    reply: What is your date of birth?
+    next: t2
+  t2:
+    say: My date of birth is 9 June 2002.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '2002-06-09'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '2002-06-09'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C039
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

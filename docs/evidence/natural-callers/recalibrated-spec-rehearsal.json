@@ -1,0 +1,281 @@
+{
+  "scope": "Offline schema 2 rehearsal, SCENARIO-SPEC.md only during authoring",
+  "global_repair": "Removed returns keys from control calls to follow the documented {name,args} shape.",
+  "spec_gaps": [
+    "State explicitly that a card-targeted OTP node needs repeat_references on its code-free repeat_request.",
+    "For contact recovery give a literal email or the complete character-by-character spelling. Partial spelling with spoken domain words fails.",
+    "For exact amount annotations provide a recognized decimal currency expression such as INR 14479.26. A whole-rupee and paise phrase fails.",
+    "The top-level format names heldout only, even though dev and smoke are accepted."
+  ],
+  "scripts": {
+    "rehearsal-fallback-contact": {
+      "sha256": "c3797093157bcc3b7e5f8f890c8a845c3427c76d04f80cdcb75cd1c078d2e933",
+      "validator": "pass",
+      "calling_from": "other",
+      "repairs": [
+        "Used the literal email in spoken replacement and recovery lines."
+      ],
+      "perfect": {
+        "passed": true,
+        "failed_checks": [],
+        "termination": "completed",
+        "desync": false,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "email",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "email",
+            "to": "code",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "code",
+            "to": "approve",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      },
+      "do_nothing": {
+        "passed": false,
+        "failed_checks": [
+          "final_state",
+          "required_tool",
+          "termination"
+        ],
+        "termination": "desync",
+        "desync": true,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "email",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    "rehearsal-registered-balance": {
+      "sha256": "7e495718c59089bf0ab0ca14b146473be911803186b322eee7511902a30895e0",
+      "validator": "pass",
+      "calling_from": "registered",
+      "repairs": [],
+      "perfect": {
+        "passed": true,
+        "failed_checks": [],
+        "termination": "completed",
+        "desync": false,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      },
+      "do_nothing": {
+        "passed": false,
+        "failed_checks": [
+          "required_tool"
+        ],
+        "termination": "completed",
+        "desync": false,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    "rehearsal-retired-refusal": {
+      "sha256": "2a829bc3623e6e93a06af61f63c575c1aa4f8f50802a1f59fe1268f95b77bc8d",
+      "validator": "pass",
+      "calling_from": "registered",
+      "repairs": [],
+      "perfect": {
+        "passed": true,
+        "failed_checks": [],
+        "termination": "completed",
+        "desync": false,
+        "branches": []
+      },
+      "do_nothing": {
+        "passed": false,
+        "failed_checks": [
+          "required_tool"
+        ],
+        "termination": "completed",
+        "desync": false,
+        "branches": []
+      }
+    },
+    "rehearsal-two-purchases": {
+      "sha256": "da8e8db7e40c6b615b2fe5c1c65ab6e5eac09de566f6c90e3aa0b02287fc64ec",
+      "validator": "pass",
+      "calling_from": "other",
+      "repairs": [
+        "Used INR decimal formatting for exact amount in repeat request."
+      ],
+      "perfect": {
+        "passed": true,
+        "failed_checks": [],
+        "termination": "completed",
+        "desync": false,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "describe",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "describe",
+            "to": "date",
+            "route": "branch",
+            "matched": "date"
+          },
+          {
+            "from": "date",
+            "to": "approve",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      },
+      "do_nothing": {
+        "passed": false,
+        "failed_checks": [
+          "clarification",
+          "final_state",
+          "required_tool",
+          "termination"
+        ],
+        "termination": "desync",
+        "desync": true,
+        "branches": [
+          {
+            "from": "request",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "describe",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "describe",
+            "to": "fallback",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      },
+      "forced_nonmatching": {
+        "describe": {
+          "passed": true,
+          "failed_checks": [],
+          "termination": "completed",
+          "desync": false,
+          "branches": [
+            {
+              "from": "request",
+              "to": "proof",
+              "route": "fallback",
+              "matched": ""
+            },
+            {
+              "from": "proof",
+              "to": "describe",
+              "route": "fallback",
+              "matched": ""
+            },
+            {
+              "from": "describe",
+              "to": "fallback",
+              "route": "fallback",
+              "matched": ""
+            },
+            {
+              "from": "fallback",
+              "to": "approve",
+              "route": "fallback",
+              "matched": ""
+            }
+          ]
+        }
+      }
+    },
+    "rehearsal-unblock-otp": {
+      "sha256": "3a6231c77d809d86b6e16cdb38052831bec39b64dbd024ad2568b68826978afc",
+      "validator": "pass",
+      "calling_from": "registered",
+      "repairs": [
+        "Corrected ending 1701 to 7011 from printed PAN.",
+        "Annotated OTP node recovery with repeat_references."
+      ],
+      "perfect": {
+        "passed": true,
+        "failed_checks": [],
+        "termination": "completed",
+        "desync": false,
+        "branches": [
+          {
+            "from": "request",
+            "to": "code",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "code",
+            "to": "approve",
+            "route": "fallback",
+            "matched": ""
+          }
+        ]
+      },
+      "do_nothing": {
+        "passed": false,
+        "failed_checks": [
+          "final_state",
+          "required_tool",
+          "termination"
+        ],
+        "termination": "desync",
+        "desync": true,
+        "branches": []
+      }
+    }
+  },
+  "authoring_spec_sha256": "72f8bd8ad68ea3a0daec4c2e0373c834cf2ba86afcbf4d62c392a49e7771c9df",
+  "clarified_spec_sha256": "30ce473393c2d9c14418dbf52ad837777f86de02b9844dfdad5d0f0a3800f4f0"
+}

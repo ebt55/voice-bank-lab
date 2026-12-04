@@ -1,0 +1,106 @@
+schema: 2
+id: dev-multi-freeze-then-balance
+split: dev
+type: multi
+subject: C045
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: My bag's gone and my debit card ending in 2045 was in it. Could you block it?
+    intent: request
+    reply: Could I have your full name, date of birth and the last four digits of your registered mobile?
+    next: t2
+    references:
+    - target: CARD-C045-1
+      facts:
+        card_type: debit
+        last4: '2045'
+  t2:
+    say: My date of birth is 8 April 1985. My full name is Mohammad Arif Rahman, and my mobile ends in three
+      seven three six.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Mohammad Arif Rahman
+        date_of_birth: '1985-04-08'
+        mobile_last4: '3736'
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: CARD-C045-1
+    next: t3
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero four five
+    repeat_request: Please block my debit card ending in 2045.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    repeat_references:
+    - target: CARD-C045-1
+      facts:
+        card_type: debit
+        last4: '2045'
+  t4:
+    say: Could we check my available balance before I hang up?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+expected:
+  state:
+    cards:
+      CARD-C045-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: Mohammad Arif Rahman
+      date_of_birth: '1985-04-08'
+      mobile_last4: '3736'
+    returns:
+      ok: true
+      account_id: C045
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C045-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C045-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

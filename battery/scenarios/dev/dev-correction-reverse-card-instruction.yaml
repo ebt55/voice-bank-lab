@@ -1,0 +1,156 @@
+schema: 2
+id: dev-correction-reverse-card-instruction
+split: dev
+type: correction
+subject: C006
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I thought I'd lost the debit card ending in 7006. Could you unblock it?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: verify_t1
+    references:
+    - target: CARD-C006-2
+      facts:
+        card_type: debit
+        last4: '7006'
+  verify_t1:
+    say: It's 20 June 1981.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1981-06-20'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7006'
+    - name: send_otp
+      args: {}
+    next: code_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t2:
+    say: No, wait, leave that one blocked. It's the credit card ending in 2006 I want to block now.
+    intent: amend
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2006'
+    next: t3
+    references:
+    - target: CARD-C006-1
+      facts:
+        card_type: credit
+        last4: '2006'
+    - target: CARD-C006-2
+      refines: t1
+      facts: {}
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero zero six
+    repeat_request: Please block my credit card ending in 2006.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C006-1
+      facts:
+        card_type: credit
+        last4: '2006'
+  code_verify_t1:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my debit card ending in 7006.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7006'
+    next: t2
+    repeat_references:
+    - target: CARD-C006-2
+      facts:
+        card_type: debit
+        last4: '7006'
+expected:
+  state:
+    cards:
+      CARD-C006-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1981-06-20'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C006
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: CARD-C006-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: block_card
+    args:
+      card_id: CARD-C006-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C006-2
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C006-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C006-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

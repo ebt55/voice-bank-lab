@@ -1,0 +1,3 @@
+# EMI purchase conversion
+
+A purchase of at least INR 5000.00 posted within the past 30 calendar days, including today and the thirtieth day, may be converted if it has neither a dispute nor an EMI. Identify the purchase by its merchant, amount or date, resolving multiple matches with the caller before making a proposal. Available terms are 3, 6 and 12 months. The demo bank applies annual simple interest of 12 percent and rounds the interest once to the nearest paise, rounding half up. There is no additional fee. Regular installments round up to the next whole paise if necessary. The final installment collects the remaining amount. The caller confirms the term and amounts in the readback.

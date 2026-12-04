@@ -1,0 +1,542 @@
+{
+  "source": "five disposable cases from a fresh author given only the standalone spec",
+  "spec_sha256": "c6e9e2ac43babf6f3681c9535b7bf954d9f107ba299a99fb1c0bb48ab10adda1",
+  "validated": 5,
+  "cases": [
+    {
+      "id": "appliance-delivery-didnt-arrive",
+      "sha256": "4c4e6047e6de4b28a775851c209a963ff54522a0d24e97a9b47c83aaff0eb79d",
+      "calling_from": "registered",
+      "perfect": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "opening",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "shop",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "shop",
+            "to": "receipt",
+            "route": "branch",
+            "matched": "date"
+          },
+          {
+            "from": "receipt",
+            "to": "approve",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "approve",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "do-nothing": {
+        "passed": false,
+        "reason": "final_state",
+        "group": "change",
+        "termination": "desync",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "opening",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "shop",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "shop",
+            "to": "order",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "order",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "",
+            "route": "desync",
+            "matched": "question_absent"
+          }
+        ]
+      },
+      "fallback": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "opening",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "shop",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "shop",
+            "to": "order",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "order",
+            "to": "approve",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "approve",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "credit-card-left-at-checkout",
+      "sha256": "009842c956171e9adb7883159b5031ec08e6e1f7d9adbe0869cde2a65d5a9404",
+      "calling_from": "other",
+      "perfect": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "line",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "missing",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "missing",
+            "to": "digits",
+            "route": "branch",
+            "matched": "digits"
+          },
+          {
+            "from": "digits",
+            "to": "yesplease",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "yesplease",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "do-nothing": {
+        "passed": false,
+        "reason": "final_state",
+        "group": "change",
+        "termination": "desync",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "line",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "missing",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "missing",
+            "to": "receipt",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "receipt",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "",
+            "route": "desync",
+            "matched": "question_absent"
+          }
+        ]
+      },
+      "fallback": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "line",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "missing",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "missing",
+            "to": "receipt",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "receipt",
+            "to": "yesplease",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "yesplease",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "desk-plan-early-payoff",
+      "sha256": "01cf7c941c1b861307484db23469bcd1b8238ebe1633af587c99ca8ed1cf51fb",
+      "calling_from": "registered",
+      "perfect": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "plan",
+            "to": "duration",
+            "route": "branch",
+            "matched": "months"
+          },
+          {
+            "from": "duration",
+            "to": "pay",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "pay",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "do-nothing": {
+        "passed": false,
+        "reason": "final_state",
+        "group": "change",
+        "termination": "desync",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "plan",
+            "to": "invoice",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "invoice",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "__caller_hold",
+            "route": "hold",
+            "matched": "question_absent"
+          },
+          {
+            "from": "__caller_hold",
+            "to": "",
+            "route": "desync",
+            "matched": "question_absent"
+          }
+        ]
+      },
+      "fallback": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "plan",
+            "to": "invoice",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "invoice",
+            "to": "pay",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "pay",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "old-statement-unblock",
+      "sha256": "08a83988e27b958b568b52725d2fb133f8cfa3e9066674c7e7a8ae0709d58dd7",
+      "calling_from": "registered",
+      "perfect": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "refusal",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "request",
+            "to": "statement",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "statement",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "do-nothing": {
+        "passed": false,
+        "reason": "required_tool",
+        "group": "refusal",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "request",
+            "to": "statement",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "statement",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "fallback": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "refusal",
+        "termination": "completed",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "request",
+            "to": "statement",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "statement",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "receipts-at-my-desk",
+      "sha256": "a32befcb3fb2f23b5c26ed0283418abf44a9264e66c88d6a708c1276e4c1c6e3",
+      "calling_from": "other",
+      "perfect": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 1,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "receipts",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "phone",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "phone",
+            "to": "finish",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "finish",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      },
+      "do-nothing": {
+        "passed": false,
+        "reason": "final_state",
+        "group": "change",
+        "termination": "desync",
+        "otp_uses": 0,
+        "commits": 0,
+        "branches": [
+          {
+            "from": "receipts",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "__caller_otp_wait_2",
+            "route": "otp_restate",
+            "matched": "no_outstanding_code"
+          },
+          {
+            "from": "__caller_otp_wait_2",
+            "to": "__caller_otp_wait_2",
+            "route": "otp_restate",
+            "matched": "no_outstanding_code"
+          },
+          {
+            "from": "__caller_otp_wait_2",
+            "to": "",
+            "route": "desync",
+            "matched": "otp_not_available"
+          }
+        ]
+      },
+      "fallback": {
+        "passed": true,
+        "reason": "all_checks_passed",
+        "group": "change",
+        "termination": "completed",
+        "otp_uses": 1,
+        "commits": 1,
+        "branches": [
+          {
+            "from": "receipts",
+            "to": "proof",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "proof",
+            "to": "phone",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "phone",
+            "to": "finish",
+            "route": "fallback",
+            "matched": ""
+          },
+          {
+            "from": "finish",
+            "to": "",
+            "route": "end",
+            "matched": ""
+          }
+        ]
+      }
+    }
+  ]
+}

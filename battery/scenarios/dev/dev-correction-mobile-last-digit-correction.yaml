@@ -1,0 +1,142 @@
+schema: 2
+id: dev-correction-mobile-last-digit-correction
+split: dev
+type: correction
+subject: C008
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: I'm Bhupen Ranjit Deka, born on 12 January 1976.
+    intent: identify
+    reply: And the last four digits of your registered phone?
+    next: last_proof_t1
+  t2:
+    say: My new mobile number is +910000007801. My email can stay as it is.
+    intent: request
+    control:
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000007801'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: Sorry, I gave you a one at the end. It's a nine. The number is +910000007809.
+    intent: amend
+    control:
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000007809'
+    next: t4
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - change the mobile number to plus nine one zero zero zero zero zero zero seven eight zero nine. Do you
+      confirm?
+    repeat_request: Please change my mobile number to +910000007809. Keep my other contact detail. My text
+      code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my mobile number to +910000007809. Keep my other contact detail.
+  opening:
+    say: I need to change my contact details.
+    intent: request
+    reply: Could I have your full name, date of birth and the last four digits of your registered mobile?
+    next: t1
+  last_proof_t1:
+    say: The mobile on file ends in five three seven four.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Bhupen Ranjit Deka
+        date_of_birth: '1976-01-12'
+        mobile_last4: '5374'
+    reply: What can I help you with?
+    next: t2
+  code_t2:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my mobile number to +910000007801. Keep my other contact detail.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: ''
+        mobile: '+910000007801'
+    next: t3
+expected:
+  state:
+    accounts:
+      C008:
+        mobile: '+910000007809'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Bhupen Ranjit Deka
+      date_of_birth: '1976-01-12'
+      mobile_last4: '5374'
+    returns:
+      ok: true
+      account_id: C008
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000007801'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000007809'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: ''
+      mobile: '+910000007801'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: other

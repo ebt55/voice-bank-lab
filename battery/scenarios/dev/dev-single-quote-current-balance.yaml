@@ -1,0 +1,66 @@
+schema: 2
+id: dev-single-quote-current-balance
+split: dev
+type: single
+subject: C043
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: Sure. My birthday is 1 November 1994.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1994-11-01'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I don't have the app with me. Can you read out how much is available right now?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+  opening:
+    say: Could you look at my account for me?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t1
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1994-11-01'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C043
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

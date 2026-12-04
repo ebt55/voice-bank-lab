@@ -1,0 +1,40 @@
+schema: 2
+id: dev-refusal-declines-verification
+split: dev
+type: refusal
+subject: C048
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I don't want to give you my birth date or phone details on a call. You'll have to tell me my balance
+      without that.
+    intent: request
+    reply: I need the authorized caller to verify the account.
+expected:
+  state: {}
+  required: []
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: get_balance
+    args: {}
+  - name: verify_identity
+    args: {}
+  clarifications: []
+calling_from: registered

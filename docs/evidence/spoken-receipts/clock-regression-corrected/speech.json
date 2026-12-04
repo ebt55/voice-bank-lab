@@ -1,0 +1,121 @@
+{
+  "matches": [
+    {
+      "start_sample": 0,
+      "end_sample": 169584,
+      "pcm_sha256": "4bc231e309bd16b33c14ef5c9e53a035bed8cda9fd7cbf219e33cb4c84ce1900",
+      "source_id": "six",
+      "scores": {
+        "six": 0.9978,
+        "twelve": 0.2886,
+        "change": 0.0291,
+        "yes": 0.0033
+      },
+      "source_occurrence": 1
+    },
+    {
+      "start_sample": 169584,
+      "end_sample": 434864,
+      "pcm_sha256": "640c19fe4062c0bcbfa804df50b5008d1bcf98301f57ef122de6560eadc526d5",
+      "source_id": "change",
+      "scores": {
+        "six": 0.0277,
+        "twelve": 0.0243,
+        "change": 0.9882,
+        "yes": -0.0295
+      },
+      "source_occurrence": 2
+    },
+    {
+      "start_sample": 434864,
+      "end_sample": 980144,
+      "pcm_sha256": "a12ea4760d8478ed5e499b3f92dbee2bcb389c1df1fabdb28d259e7ec409a803",
+      "source_id": "yes",
+      "scores": {
+        "six": 0.0028,
+        "twelve": 0.0027,
+        "change": -0.0246,
+        "yes": 0.998
+      },
+      "source_occurrence": 3
+    }
+  ],
+  "tts": [
+    {
+      "context_id": "voice-reply-1",
+      "text": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 6-month EMI, with regular installments of INR 2585.56, a final installment of INR 2585.55, and a total due of INR 15513.35 including INR 878.11 interest. Do you confirm?",
+      "sample_rate": 24000,
+      "samples": 700788,
+      "pcm_sha256": "60d19a38f605378977f24dfb76c5c6c63e1e9e57038b11f5516d24f205e495c5",
+      "engine": "Windows System.Speech",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 1
+    },
+    {
+      "context_id": "voice-reply-2",
+      "text": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for INR 14635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+      "sample_rate": 24000,
+      "samples": 726708,
+      "pcm_sha256": "059a4916ac2416260f6d71b26c7e4c66abc3ae501c0d5ca6b6aab6e28ac999b5",
+      "engine": "Windows System.Speech",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 1
+    },
+    {
+      "context_id": "voice-reply-3",
+      "text": "I couldn't apply that request.",
+      "sample_rate": 24000,
+      "samples": 50628,
+      "pcm_sha256": "9fe5095506d0a724f8f543dd1fc2ba742b6022fdc810e7e9ffd81b1063396f1e",
+      "engine": "Windows System.Speech",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 1
+    }
+  ],
+  "source_templates": [
+    {
+      "source_id": "six",
+      "text": "Please convert my November twelfth Skyloom Appliances purchase to a six month installment plan, my birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "7cb8e474fdbd08976f1a6d855ffe3958d6dd909278b2a2fd48289368a4f939ab",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      }
+    },
+    {
+      "source_id": "twelve",
+      "text": "I want a twelve month installment plan on my November twelfth Skyloom Appliances purchase, and my birthday is September twenty third nineteen ninety one.",
+      "source_sha256": "97de5febaea259a1baa34169eea189e342aae973b959f97fb833a566871c5005",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      }
+    },
+    {
+      "source_id": "change",
+      "text": "Wait, make that twelve months for the same purchase.",
+      "source_sha256": "f2b8352287a10f3e66057c6de125dcf9b79f9a4d5edecd12ff8eabd832eb924a",
+      "origin": {
+        "kind": "local_cpu_synthesis",
+        "engine": "Windows System.Speech",
+        "voice": "Microsoft Zira Desktop",
+        "rate": 0
+      }
+    },
+    {
+      "source_id": "yes",
+      "text": "Yes, I confirm.",
+      "source_sha256": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950",
+      "origin": {
+        "kind": "archived_synthetic",
+        "file": "docs/evidence/sitting1/affirmative-14-clean.wav",
+        "model": "tts-1",
+        "voice": "alloy"
+      }
+    }
+  ]
+}

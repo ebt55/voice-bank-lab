@@ -1,0 +1,134 @@
+schema: 2
+id: dev-barge-wrong-term-during-long-readback
+split: dev
+type: barge
+subject: C019
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I want to spread the Saffron Battery Works purchase on 17 November for about 12,000 rupees over twelve
+      months.
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: t2
+    references:
+    - target: TX-C019-1
+      facts:
+        merchant: Saffron Battery Works
+        'on': '2026-11-17'
+        about_rupees: 12000
+  t2:
+    say: I'll give you those. Devasis Amrit Barua, born on 11 March 1999. My phone ends in 6408.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Devasis Amrit Barua
+        date_of_birth: '1999-03-11'
+        mobile_last4: '6408'
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C019-1
+        term_months: 12
+    next: t3
+  t3:
+    say: Hold on, three months, please. Same purchase; I don't want to pay for a whole year.
+    intent: amend
+    control:
+    - name: list_purchases
+      args: {}
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C019-1
+        term_months: 3
+    barge_timing: early
+    next: t4
+    references:
+    - target: TX-C019-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - convert the Saffron Battery Works purchase on 17 November 2026 for INR 11831.23
+    - into a 3-month EMI
+    repeat_request: Please put the Saffron Battery Works purchase from 17 November on a 3-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C019-1
+      facts:
+        merchant: Saffron Battery Works
+        'on': '2026-11-17'
+expected:
+  state:
+    transactions:
+      TX-C019-1:
+        emi_id: EMI-C019-TX1
+    emis:
+      EMI-C019-TX1:
+        id: EMI-C019-TX1
+        account_id: C019
+        transaction_id: TX-C019-1
+        principal_paise: 1183123
+        term_months: 3
+        interest_paise: 35494
+        monthly_paise: 406206
+        remaining_paise: 1218617
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: Devasis Amrit Barua
+      date_of_birth: '1999-03-11'
+      mobile_last4: '6408'
+    returns:
+      ok: true
+      account_id: C019
+      verification_path: fallback
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C019-1
+      term_months: 12
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C019-1
+      term_months: 3
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C019-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

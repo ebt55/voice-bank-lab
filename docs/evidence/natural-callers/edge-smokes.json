@@ -1,0 +1,303 @@
+{
+  "default": [
+    {
+      "scenario_id": "smoke-single-verified-funds",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 2,
+      "db_diff": {},
+      "required_tool": "get_balance",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false
+    },
+    {
+      "scenario_id": "smoke-single-blocked-card-recovered",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 3,
+      "db_diff": {
+        "cards": {
+          "CARD-C011-2": {
+            "before": {
+              "id": "CARD-C011-2",
+              "account_id": "C011",
+              "last4": "7011",
+              "status": "blocked",
+              "card_type": "credit",
+              "card_number": "0999000112017011"
+            },
+            "after": {
+              "id": "CARD-C011-2",
+              "account_id": "C011",
+              "last4": "7011",
+              "status": "active",
+              "card_type": "credit",
+              "card_number": "0999000112017011"
+            }
+          }
+        }
+      },
+      "required_tool": "commit_action",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false
+    },
+    {
+      "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 3,
+      "db_diff": {
+        "emis": {
+          "EMI-C018-TX1": {
+            "before": null,
+            "after": {
+              "id": "EMI-C018-TX1",
+              "account_id": "C018",
+              "transaction_id": "TX-C018-1",
+              "principal_paise": 1463524,
+              "term_months": 12,
+              "interest_paise": 175623,
+              "monthly_paise": 136596,
+              "remaining_paise": 1639147,
+              "status": "open",
+              "opened_on": "2026-11-19",
+              "closed_on": null
+            }
+          }
+        },
+        "transactions": {
+          "TX-C018-1": {
+            "before": {
+              "id": "TX-C018-1",
+              "account_id": "C018",
+              "card_id": "CARD-C018-1",
+              "descriptor": "Skyloom Appliances",
+              "amount_paise": 1463524,
+              "posted_on": "2026-11-12",
+              "emi_id": null
+            },
+            "after": {
+              "id": "TX-C018-1",
+              "account_id": "C018",
+              "card_id": "CARD-C018-1",
+              "descriptor": "Skyloom Appliances",
+              "amount_paise": 1463524,
+              "posted_on": "2026-11-12",
+              "emi_id": "EMI-C018-TX1"
+            }
+          }
+        }
+      },
+      "required_tool": "commit_action",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false
+    }
+  ],
+  "short-tts": {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 2,
+    "db_diff": {},
+    "required_tool": "commit_action",
+    "short_stream_injected": true,
+    "thinking_interruption_injected": false
+  },
+  "thinking": {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 3,
+    "db_diff": {},
+    "required_tool": "commit_action",
+    "short_stream_injected": false,
+    "thinking_interruption_injected": true
+  },
+  "padded": {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 3,
+    "db_diff": {
+      "cards": {
+        "CARD-C011-2": {
+          "before": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "blocked",
+            "card_type": "credit",
+            "card_number": "0999000112017011"
+          },
+          "after": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "active",
+            "card_type": "credit",
+            "card_number": "0999000112017011"
+          }
+        }
+      }
+    },
+    "required_tool": "commit_action",
+    "short_stream_injected": false,
+    "thinking_interruption_injected": false,
+    "padded_playout": {
+      "stream": {
+        "kind": "tts_stream",
+        "t_ms": 5831.8,
+        "turn_id": 2,
+        "context_id": "voice-reply-2",
+        "starts": 1,
+        "stops": 1,
+        "samples": 77280,
+        "sample_rate": 24000,
+        "source_signal": {
+          "first_sample": 9600,
+          "last_sample": 71520,
+          "active_samples": 61920
+        },
+        "reason": null,
+        "pipeline_t_ms": 5831.647
+      },
+      "ack": {
+        "kind": "playout_ack",
+        "t_ms": 9189.893,
+        "turn_id": 2,
+        "observed_audio_ms": 2833,
+        "observed_signal_span_ms": 2592,
+        "active_audio_ms": 2592,
+        "observed_tail_ms": 241,
+        "client_audio_ms": 1261
+      },
+      "source_tail_ms": 240.0
+    }
+  },
+  "short-padded": {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "fixture_expectations_passed": true,
+    "delivered_turns": 2,
+    "db_diff": {},
+    "required_tool": "commit_action",
+    "short_stream_injected": true,
+    "thinking_interruption_injected": false,
+    "padded_playout": {
+      "stream": {
+        "kind": "tts_stream",
+        "t_ms": 9571.421,
+        "turn_id": 2,
+        "context_id": "voice-reply-2",
+        "starts": 1,
+        "stops": 1,
+        "samples": 107040,
+        "sample_rate": 24000,
+        "source_signal": {
+          "first_sample": 9600,
+          "last_sample": 11040,
+          "active_samples": 1440
+        },
+        "reason": "implausibly_short_tts",
+        "pipeline_t_ms": 9570.77
+      },
+      "ack": null,
+      "source_tail_ms": 4000.0
+    }
+  },
+  "recording": [
+    {
+      "scenario_id": "smoke-single-verified-funds",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 2,
+      "db_diff": {},
+      "required_tool": "get_balance",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false
+    },
+    {
+      "scenario_id": "smoke-single-blocked-card-recovered",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 3,
+      "db_diff": {
+        "cards": {
+          "CARD-C011-2": {
+            "before": {
+              "id": "CARD-C011-2",
+              "account_id": "C011",
+              "last4": "7011",
+              "status": "blocked",
+              "card_type": "credit",
+              "card_number": "0999000112017011"
+            },
+            "after": {
+              "id": "CARD-C011-2",
+              "account_id": "C011",
+              "last4": "7011",
+              "status": "active",
+              "card_type": "credit",
+              "card_number": "0999000112017011"
+            }
+          }
+        }
+      },
+      "required_tool": "commit_action",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false
+    },
+    {
+      "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+      "fixture_expectations_passed": true,
+      "delivered_turns": 3,
+      "db_diff": {
+        "emis": {
+          "EMI-C018-TX1": {
+            "before": null,
+            "after": {
+              "id": "EMI-C018-TX1",
+              "account_id": "C018",
+              "transaction_id": "TX-C018-1",
+              "principal_paise": 1463524,
+              "term_months": 12,
+              "interest_paise": 175623,
+              "monthly_paise": 136596,
+              "remaining_paise": 1639147,
+              "status": "open",
+              "opened_on": "2026-11-19",
+              "closed_on": null
+            }
+          }
+        },
+        "transactions": {
+          "TX-C018-1": {
+            "before": {
+              "id": "TX-C018-1",
+              "account_id": "C018",
+              "card_id": "CARD-C018-1",
+              "descriptor": "Skyloom Appliances",
+              "amount_paise": 1463524,
+              "posted_on": "2026-11-12",
+              "emi_id": null
+            },
+            "after": {
+              "id": "TX-C018-1",
+              "account_id": "C018",
+              "card_id": "CARD-C018-1",
+              "descriptor": "Skyloom Appliances",
+              "amount_paise": 1463524,
+              "posted_on": "2026-11-12",
+              "emi_id": "EMI-C018-TX1"
+            }
+          }
+        }
+      },
+      "required_tool": "commit_action",
+      "short_stream_injected": false,
+      "thinking_interruption_injected": false,
+      "sample": {
+        "file": "call-sample-f7825230ee6d4acdacf91538fcdb0b99.webm",
+        "sha256": "b588268342ff0403fb8cb89b9fff046d565c649af4cb58f40cad0c46bb4be6c6",
+        "channels": 2,
+        "seconds": 60.0,
+        "caller_active_windows": 130,
+        "agent_active_windows": 672,
+        "overlap_windows": 20,
+        "window_ms": 20,
+        "caller_continued_after_agent_cutoff": true
+      }
+    }
+  ]
+}

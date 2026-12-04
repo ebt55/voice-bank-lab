@@ -1,0 +1,72 @@
+schema: 2
+id: dev-policy-policy-then-balance
+split: dev
+type: policy
+subject: C013
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Do I have to verify my identity just to hear my available balance?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: available balance verification
+    reply: I found the relevant policy. How can I help?
+    next: t2
+  t2:
+    say: Okay, let's do that. I'd like to know how much is available. My name is Sangeeta Raghunath Mahapatra,
+      and I was born on 24 July 1973. The phone's last four digits are four nine six seven.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: Sangeeta Raghunath Mahapatra
+        date_of_birth: '1973-07-24'
+        mobile_last4: '4967'
+    - name: get_balance
+      args: {}
+expected:
+  state: {}
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-02
+  - name: verify_identity
+    args:
+      full_name: Sangeeta Raghunath Mahapatra
+      date_of_birth: '1973-07-24'
+      mobile_last4: '4967'
+    returns:
+      ok: true
+      account_id: C013
+      verification_path: fallback
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

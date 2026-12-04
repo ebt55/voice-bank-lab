@@ -1,0 +1,147 @@
+schema: 2
+id: dev-single-wrong-bag
+split: dev
+type: single
+subject: C004
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hello. Can you help me check something on my account?
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: proof
+  proof:
+    say: My name's Reena Arjun Sen. On the account the phone ends one five eight two. My birthday is 15 August
+      1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Reena Arjun Sen
+        date_of_birth: '1978-08-15'
+        mobile_last4: '1582'
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: I've got the wrong bag. Please block the card that was in mine.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    reply: I see more than one card. Which card ending is on the one you mean?
+    branches:
+    - contains: ending
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C004-1
+      facts: {}
+  detail:
+    say: My credit card, the one ending two zero zero four.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2004'
+    next: t3
+    references:
+    - target: CARD-C004-1
+      facts:
+        card_type: credit
+        last4: '2004'
+      refines: request
+  detail_alt:
+    say: The credit card with two zero zero four at the end is the one I meant.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2004'
+    next: t3
+    references:
+    - target: CARD-C004-1
+      facts:
+        card_type: credit
+        last4: '2004'
+      refines: request
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero zero four
+    repeat_request: Please block my credit card ending in 2004.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C004-1
+      facts:
+        card_type: credit
+        last4: '2004'
+expected:
+  state:
+    cards:
+      CARD-C004-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: Reena Arjun Sen
+      date_of_birth: '1978-08-15'
+      mobile_last4: '1582'
+    returns:
+      ok: true
+      account_id: C004
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C004-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C004-1
+      - id: CARD-C004-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C004-1
+    - CARD-C004-2
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2004'
+    - two zero zero four
+    - credit or debit
+    - debit or credit
+    - debit card
+    - credit card
+calling_from: other

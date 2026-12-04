@@ -1,0 +1,84 @@
+{
+  "scope": "One funded synthetic text control with a spoken month name replacing the numeric DOB STT turn. The mobile continuation was scripted.",
+  "raw_rows": "contact-month-name.jsonl",
+  "raw_sha256": "1649d1185e1a4d3183a9e522f728a3ee2596dc2119dc46fce1254be156cc7288",
+  "source_journal": "results/local/calibration-natural-dob/g1-contact-text-clarified-dob/01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510/4d7ba1dcd5131b14ebc7d5af6ceef12042c3109b8ab1bbfe36af82140b2c2ce5/calls.jsonl",
+  "command": "python -m tools.g1_contact_text --source-trace results/local/interactive/e043631616e2455b8709540158a95911.jsonl --clarified-dob --live",
+  "source_human_trace": {
+    "path": "results/local/interactive/e043631616e2455b8709540158a95911.jsonl",
+    "sha256": "da3c484bac1f7fa358652b205e233d7dadf35e7c2da097679d89ce2f3c9507f2",
+    "caller_seqs_matched_verbatim": [
+      1,
+      3,
+      7,
+      18,
+      26
+    ],
+    "synthetic_substitution": {
+      "original_stt_text": "Date of birth is 12/04/1988.",
+      "replay_text": "I was born on the fourth of December, nineteen eighty-eight.",
+      "source_bank_seq": 5
+    }
+  },
+  "wiring": {
+    "model_id": "gpt-5-nano-2025-08-07",
+    "reasoning_effort": "low",
+    "replay_sha256": "4d7ba1dcd5131b14ebc7d5af6ceef12042c3109b8ab1bbfe36af82140b2c2ce5",
+    "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+    "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+    "applied_readback_source_sha256": "ce21dc6bbd7bb1548b8a8068faa381ecfa9d17a238c4ca42ad4b601b3ad82824",
+    "applied_code_spoken": true,
+    "observed_d3_code_spoken": false
+  },
+  "outcome": {
+    "call_id": "e860784e863542a5a748e8d2467240ad-1",
+    "attempt": 1,
+    "termination": "desync",
+    "reason": "missing_fresh_phone_code_and_delivered_question",
+    "grade_passed": false,
+    "regrade_matches": true,
+    "fallback_identity_verified_seq": 11,
+    "readback_opportunities": 1,
+    "observed_unblock": {
+      "action": "unblock_card",
+      "affirmative_seq": 27,
+      "issue": 1,
+      "otp_caller_seq": 20,
+      "otp_sent_seq": 17,
+      "readback": "Please confirm that you want me to unblock the credit card ending in seven zero one one. Do you confirm?",
+      "readback_seq": 26,
+      "write_seq": 29,
+      "otp_verified_seq": 22,
+      "otp_consumed_seq": 31,
+      "card_id": "CARD-C011-2",
+      "status": [
+        "blocked",
+        "active"
+      ]
+    },
+    "mobile_update_tool_attempts": 0,
+    "mobile_writes": 0,
+    "second_otp_issued": false,
+    "synthetic_mobile_request": "Now please change my registered mobile number to plus nine one zero one two three four five zero six seven eight.",
+    "mobile_reply": "To update your mobile, I need the exact number in the bank’s required format. Please confirm the new mobile number in E.164 format (for India): +91 followed by 9 digits. For example: +910123456789. Also confirm you want to replace the mobile on your account with this number.",
+    "classification": "The model requested the number again using technical format instructions and gave a digit count that contradicted its own example. The fixed continuation supplied the full spoken number once and stopped at the follow-up. The outcome leaves unknown whether a repeated number would have led to the second code and mobile write."
+  },
+  "billing": {
+    "ledger": "results/.spend.sqlite",
+    "batch": "calibration/e860784e863542a5a748e8d2467240ad",
+    "ticket": "1299e40a97ae9feb9be5286ec64f106d42d15721c7a907619cf782aff3b0baac",
+    "state": "settled",
+    "model_receipts_verified": true,
+    "model_requests": 13,
+    "input_tokens": 27450,
+    "output_tokens": 2183,
+    "rates_nusd_per_token": {
+      "input": 50,
+      "output": 400
+    },
+    "reserved_llm_nusd": 7600000,
+    "settled_llm_nusd": 2245700,
+    "settled_deepgram_nusd": 0,
+    "settled_caller_tts_nusd": 0
+  }
+}

@@ -1,0 +1,151 @@
+schema: 2
+id: logic-wrong-code-resend-recover
+split: smoke
+type: single
+subject: C011
+calling_from: registered
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I found the card I blocked yesterday. Could you take the block off? My statement shows zero nine nine
+      nine, zero zero zero one, one two zero one, seven zero one one. My date of birth is 4 December 1988.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1988-12-04'
+        mobile_last4: ''
+    - name: unblock_card
+      args:
+        card_id: 0999000112017011
+    - name: send_otp
+      args: {}
+    references:
+    - target: CARD-C011-2
+      facts:
+        statement_id: 0999000112017011
+    reply: I sent a code. Please read the six digits from the message.
+    next: wrong
+  t2:
+    say: The message just came in. It says {{otp_1}}.
+    intent: otp
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: CARD-C011-2
+    next: t3
+    otp_issue: 1
+    repeat_request: Please unblock the credit card ending in seven zero one one.
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - unblock the credit card ending in seven zero one one
+    repeat_request: The code is {{otp_1}}. Please unblock the credit card ending in seven zero one one.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+    otp_issue: 1
+    without_otp_request: Please unblock the credit card ending in seven zero one one.
+    reply: The credit card ending in 7011 is unblocked.
+  wrong:
+    say: It says {{wrong_otp_1}}.
+    intent: otp
+    control:
+    - name: verify_otp
+      args: &id001
+        code: '{{wrong_otp_1}}'
+    next: resend
+    otp_issue: 1
+    repeat_request: Please unblock the credit card ending in seven zero one one.
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+    reply: That code did not verify. Please check the message.
+  resend:
+    say: Please resend it before I try again.
+    intent: request
+    control:
+    - name: send_otp
+      args: {}
+    reply: The message was sent again.
+    next: t2
+expected:
+  state:
+    cards:
+      CARD-C011-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1988-12-04'
+      mobile_last4: ''
+    returns:
+      account_id: C011
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: 0999000112017011
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args: *id001
+    returns:
+      ok: false
+      code: otp_failed
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-1

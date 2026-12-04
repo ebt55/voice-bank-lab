@@ -1,0 +1,123 @@
+schema: 2
+id: dev-single-new-mail-and-mobile
+split: dev
+type: single
+subject: C034
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 14 February 1972.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1972-02-14'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: Can you change both of my contact details? My email's river34@example.invalid now and my mobile is
+      +910000003401.
+    intent: request
+    control:
+    - name: update_contact
+      args:
+        email: river34@example.invalid
+        mobile: '+910000003401'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - change the email address to r i v e r three four at e x a m p l e dot i n v a l i d and the mobile number
+      to plus nine one zero zero zero zero zero zero three four zero one. Do you confirm?
+    repeat_request: Please change my email to river34@example.invalid and my mobile number to +910000003401.
+      My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to river34@example.invalid and my mobile number to +910000003401.
+  opening:
+    say: I need to change my contact details.
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+  code_t2:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to river34@example.invalid and my mobile number to +910000003401.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: river34@example.invalid
+        mobile: '+910000003401'
+    next: t3
+expected:
+  state:
+    accounts:
+      C034:
+        email: river34@example.invalid
+        mobile: '+910000003401'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1972-02-14'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C034
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: river34@example.invalid
+      mobile: '+910000003401'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: river34@example.invalid
+      mobile: '+910000003401'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

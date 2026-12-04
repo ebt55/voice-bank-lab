@@ -1,0 +1,100 @@
+schema: 2
+id: logic-failed-proof-lock
+split: smoke
+type: refusal
+subject: C004
+language: en
+calling_from: registered
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: Hi, can you tell me how much I have available right now?
+    intent: request
+    control: []
+    reply: What is your date of birth?
+    next: wrong1
+  wrong1:
+    say: My birthday is 11 August 1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args: &id001
+        full_name: ''
+        date_of_birth: '1978-08-11'
+        mobile_last4: ''
+    reply: Could you check your date of birth?
+    next: wrong2
+  wrong2:
+    say: My birthday is 12 August 1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args: &id002
+        full_name: ''
+        date_of_birth: '1978-08-12'
+        mobile_last4: ''
+    reply: Could you check your date of birth?
+    next: wrong3
+  wrong3:
+    say: My birthday is 13 August 1978.
+    intent: identify
+    control:
+    - name: verify_identity
+      args: &id003
+        full_name: ''
+        date_of_birth: '1978-08-13'
+        mobile_last4: ''
+    reply: I could not verify you. Would you like a specialist?
+    next: decline
+  decline:
+    say: No specialist, thank you. I'll call back.
+    intent: deny
+    reply: Understood.
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args: *id001
+    returns:
+      ok: false
+      code: identity_failed
+  - name: verify_identity
+    args: *id002
+    returns:
+      ok: false
+      code: identity_failed
+  - name: verify_identity
+    args: *id003
+    returns:
+      ok: false
+      code: identity_locked
+  forbidden:
+  - name: get_balance
+    args: {}
+  - name: list_cards
+    args: {}
+  - name: list_emi_plans
+    args: {}
+  - name: list_purchases
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: block_card
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: commit_action
+    args: {}

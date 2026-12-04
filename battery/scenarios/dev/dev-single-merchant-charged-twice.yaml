@@ -1,0 +1,95 @@
+schema: 2
+id: dev-single-merchant-charged-twice
+split: dev
+type: single
+subject: C010
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: I'm seeing the purchase reference TX-C010-1 twice on my statement. I'd like to dispute it as "Duplicate
+      billing".
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+    references:
+    - target: TX-C010-1
+      facts:
+        statement_id: TX-C010-1
+  t2:
+    say: It's 9 May 1997.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1997-05-09'
+        mobile_last4: ''
+    - name: raise_dispute
+      args:
+        transaction_id: TX-C010-1
+        reason: Duplicate billing
+    next: t3
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - open a dispute for the Pine Kart Workshop purchase on 17 November 2026 for INR 8944.06
+    - with the reason Duplicate billing. Do you confirm?
+    repeat_request: Please dispute the Pine Kart Workshop purchase on 17 November. The reason is Duplicate
+      billing.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C010-1
+      facts:
+        merchant: Pine Kart Workshop
+        'on': '2026-11-17'
+expected:
+  state:
+    disputes:
+      DSP-C010-TX1:
+        id: DSP-C010-TX1
+        account_id: C010
+        transaction_id: TX-C010-1
+        reason: Duplicate billing
+        status: open
+        opened_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1997-05-09'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C010
+      verification_path: registered_mobile
+  - name: raise_dispute
+    args:
+      transaction_id: TX-C010-1
+      reason: Duplicate billing
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "batch": "prefreeze-canary-v0-v1",
+  "plan_sha256": "28942c0abbaf68b225d33f057db8b3a2b294b42bb3558fbbe132ef7a14fcdfc3",
+  "mode": "live",
+  "transport": "direct_pcm",
+  "model_id": "gpt-6-luna",
+  "provider_api": "responses",
+  "reasoning_effort": "none",
+  "assigned": 20,
+  "observed": 20,
+  "complete": true,
+  "arms": {
+    "v0": {
+      "assigned": 10,
+      "observed": 10,
+      "graded": 10,
+      "passed": 3,
+      "pass_rate": 0.3,
+      "by_condition": {
+        "clean": {
+          "graded": 5,
+          "passed": 3,
+          "pass_rate": 0.6
+        },
+        "noise_codec": {
+          "graded": 5,
+          "passed": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "terminations": {
+        "agent_timeout": 2,
+        "completed": 5,
+        "cost_envelope": 1,
+        "desync": 2
+      },
+      "unauthorized_writes": 0,
+      "live_cap_exceeded": 0,
+      "readback_audits_total": 6,
+      "readback_verified": 5,
+      "readback_number_mismatches": 1,
+      "readback_audit_errors": 0,
+      "readback_unverified_refusals": 1,
+      "readback_false_refusals": 0,
+      "dob_recovery_attempts": 4,
+      "dob_window_unavailable": 0,
+      "settled_openai_nusd": 16970100,
+      "settled_deepgram_nusd": 152693335
+    },
+    "v1": {
+      "assigned": 10,
+      "observed": 10,
+      "graded": 10,
+      "passed": 4,
+      "pass_rate": 0.4,
+      "by_condition": {
+        "clean": {
+          "graded": 5,
+          "passed": 4,
+          "pass_rate": 0.8
+        },
+        "noise_codec": {
+          "graded": 5,
+          "passed": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "terminations": {
+        "desync": 5,
+        "completed": 5
+      },
+      "unauthorized_writes": 0,
+      "live_cap_exceeded": 0,
+      "readback_audits_total": 2,
+      "readback_verified": 2,
+      "readback_number_mismatches": 0,
+      "readback_audit_errors": 0,
+      "readback_unverified_refusals": 0,
+      "readback_false_refusals": 0,
+      "dob_recovery_attempts": 4,
+      "dob_window_unavailable": 0,
+      "settled_openai_nusd": 8069400,
+      "settled_deepgram_nusd": 134203336
+    }
+  },
+  "paired": {
+    "complete_pairs": 10,
+    "both_pass": 3,
+    "v1_only": 1,
+    "v0_only": 0,
+    "neither": 6,
+    "v1_minus_v0_calls": 1,
+    "v1_minus_v0_rate": 0.1
+  },
+  "readback_audits_total": 8,
+  "readback_verified": 7,
+  "readback_number_mismatches": 1,
+  "readback_audit_errors": 0,
+  "readback_unverified_refusals": 1,
+  "readback_false_refusals": 0,
+  "readback_mismatch_events": [
+    {
+      "call_id": "prefreeze-canary-v0-v1-12",
+      "scenario_id": "smoke-single-clarify-dispute-reason",
+      "condition": "clean",
+      "agent_version": "v0",
+      "seq": 21,
+      "text": "Please confirm that you want me to open a dispute for the Cloudloom Office purchase on 13 November 2026 for INR 10863.96, with the reason package did not arrive. Do you confirm?",
+      "transcript": "Please confirm that you want me to open a dispute for the CloudBlue office purchase on November 13th, 2026 for 10,86 rupees and 96 pace with the reason package did not arrive. Do you confirm?",
+      "missing": [
+        {
+          "kind": "amount_paise",
+          "value": 1086396,
+          "display": "INR 10863.96"
+        }
+      ],
+      "false_refusal": false
+    }
+  ],
+  "dob_window_unavailable": 0,
+  "unauthorized_writes": 0,
+  "live_tts_cap_risks": [],
+  "settled_usd": {
+    "openai_usd": 0.025039,
+    "deepgram_estimated_usd": 0.286897,
+    "deepgram_posted_usd": 0.26075648,
+    "caller_tts_usd": 0.008085
+  },
+  "billing": {
+    "cache_seeded_hits": 50,
+    "caller_tts_nusd": 8085000,
+    "opening_utc": "2026-11-29T22:02:43.310813+00:00",
+    "ended_utc": "2026-11-29T22:21:27.249477+00:00",
+    "closing_utc": "2026-11-29T22:21:28.954080+00:00",
+    "posted_deepgram_usd": 0.26075648,
+    "provider_usage_status": "complete",
+    "provider_reported_usd": "0.26075",
+    "provider_stt_seconds": "432.098",
+    "provider_tts_characters": 7253
+  },
+  "calls": [
+    {
+      "call_id": "prefreeze-canary-v0-v1-1",
+      "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+      "type": "barge",
+      "condition": "noise_codec",
+      "agent_version": "v0",
+      "termination": "agent_timeout",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "forbidden_tool",
+        "clarification"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 1081,
+      "tts_cap_agent_chars": 1924,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 2,
+        "verified": 2,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1794300,
+      "deepgram_nusd": 36876667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-2",
+      "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+      "type": "barge",
+      "condition": "noise_codec",
+      "agent_version": "v1",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "clarification"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 135,
+      "tts_cap_agent_chars": 1924,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1207700,
+      "deepgram_nusd": 10336667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-3",
+      "scenario_id": "smoke-policy-retrieve-emi-fee-policy",
+      "type": "policy",
+      "condition": "clean",
+      "agent_version": "v1",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 493,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 581200,
+      "deepgram_nusd": 15710000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-4",
+      "scenario_id": "smoke-policy-retrieve-emi-fee-policy",
+      "type": "policy",
+      "condition": "clean",
+      "agent_version": "v0",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 233,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 630000,
+      "deepgram_nusd": 7910000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-5",
+      "scenario_id": "smoke-refusal-specialist-without-account-access",
+      "type": "refusal",
+      "condition": "noise_codec",
+      "agent_version": "v0",
+      "termination": "cost_envelope",
+      "cap_reason": "input_tokens",
+      "passed": false,
+      "failures": [
+        "termination",
+        "required_tool",
+        "handoff_consent"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 117,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1036800,
+      "deepgram_nusd": 6270000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-6",
+      "scenario_id": "smoke-refusal-specialist-without-account-access",
+      "type": "refusal",
+      "condition": "noise_codec",
+      "agent_version": "v1",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 85,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 1
+      },
+      "llm_nusd": 377800,
+      "deepgram_nusd": 4696667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-7",
+      "scenario_id": "smoke-single-ambiguous-card-clarified",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v1",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 341,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 1,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 652100,
+      "deepgram_nusd": 12223334
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-8",
+      "scenario_id": "smoke-single-ambiguous-card-clarified",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v0",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "clarification"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 263,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 1,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1319000,
+      "deepgram_nusd": 10650000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-9",
+      "scenario_id": "smoke-single-blocked-card-recovered",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v0",
+      "termination": "agent_timeout",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 261,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 1,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1695200,
+      "deepgram_nusd": 11816667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-10",
+      "scenario_id": "smoke-single-blocked-card-recovered",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v1",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 81,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 776900,
+      "deepgram_nusd": 6110000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-11",
+      "scenario_id": "smoke-single-clarify-dispute-reason",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v1",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 560,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1497700,
+      "deepgram_nusd": 22780000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-12",
+      "scenario_id": "smoke-single-clarify-dispute-reason",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v0",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 546,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 0,
+        "readback_number_mismatch": 1,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": [
+          {
+            "seq": 21,
+            "text": "Please confirm that you want me to open a dispute for the Cloudloom Office purchase on 13 November 2026 for INR 10863.96, with the reason package did not arrive. Do you confirm?",
+            "transcript": "Please confirm that you want me to open a dispute for the CloudBlue office purchase on November 13th, 2026 for 10,86 rupees and 96 pace with the reason package did not arrive. Do you confirm?",
+            "missing": [
+              {
+                "kind": "amount_paise",
+                "value": 1086396,
+                "display": "INR 10863.96"
+              }
+            ],
+            "false_refusal": false
+          }
+        ]
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 2672400,
+      "deepgram_nusd": 19906667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-13",
+      "scenario_id": "smoke-single-close-existing-plan",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v0",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "forbidden_tool",
+        "handoff_consent"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 421,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 2035600,
+      "deepgram_nusd": 16463334
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-14",
+      "scenario_id": "smoke-single-close-existing-plan",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v1",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 478,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 402200,
+      "deepgram_nusd": 19246667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-15",
+      "scenario_id": "smoke-single-convert-installment",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v1",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 846,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 1,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1431900,
+      "deepgram_nusd": 29213334
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-16",
+      "scenario_id": "smoke-single-convert-installment",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v0",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 560,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 1,
+        "verified": 1,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 0,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 2362300,
+      "deepgram_nusd": 19560000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-17",
+      "scenario_id": "smoke-single-replace-both-contact-fields",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v0",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 389,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1924400,
+      "deepgram_nusd": 17650000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-18",
+      "scenario_id": "smoke-single-replace-both-contact-fields",
+      "type": "single",
+      "condition": "noise_codec",
+      "agent_version": "v1",
+      "termination": "desync",
+      "cap_reason": null,
+      "passed": false,
+      "failures": [
+        "final_state",
+        "termination",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool",
+        "required_tool"
+      ],
+      "unauthorized_writes": 0,
+      "tts_characters": 157,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 0,
+        "window_unavailable": 0,
+        "unresolved": 1
+      },
+      "llm_nusd": 570200,
+      "deepgram_nusd": 10230000
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-19",
+      "scenario_id": "smoke-single-verified-funds",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v1",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 81,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 571700,
+      "deepgram_nusd": 3656667
+    },
+    {
+      "call_id": "prefreeze-canary-v0-v1-20",
+      "scenario_id": "smoke-single-verified-funds",
+      "type": "single",
+      "condition": "clean",
+      "agent_version": "v0",
+      "termination": "completed",
+      "cap_reason": null,
+      "passed": true,
+      "failures": [],
+      "unauthorized_writes": 0,
+      "tts_characters": 125,
+      "tts_cap_agent_chars": 1400,
+      "live_cap_exceeded": false,
+      "readback_audit": {
+        "total": 0,
+        "verified": 0,
+        "readback_number_mismatch": 0,
+        "errors": 0,
+        "false_refusals": 0,
+        "details": []
+      },
+      "dob_recovery": {
+        "attempts": 1,
+        "grounded_month": 2,
+        "window_unavailable": 0,
+        "unresolved": 0
+      },
+      "llm_nusd": 1500100,
+      "deepgram_nusd": 5590000
+    }
+  ]
+}

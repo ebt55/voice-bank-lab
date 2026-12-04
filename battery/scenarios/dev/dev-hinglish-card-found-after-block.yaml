@@ -1,0 +1,137 @@
+schema: 2
+id: dev-hinglish-card-found-after-block
+split: dev
+type: hinglish
+subject: C036
+language: hi-en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Kal jo card block karwaya tha, woh mil gaya. seven zero three six par end hone wala debit card ko
+      unblock kar denge?
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: verify_t1
+    references:
+    - target: CARD-C036-2
+      facts:
+        card_type: debit
+        last4: '7036'
+  verify_t1:
+    say: Mera naam Yashodhan Devendra Bendre hai. Mobile ke last four six five three one hain.
+    intent: identify
+    reply: And what is your date of birth?
+    next: last_proof_verify_t1
+  t2:
+    say: Ji haan.
+    intent: confirm
+    expects:
+    - to unblock the debit card ending in seven zero three six
+    repeat_request: Please unblock my debit card ending in 7036. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my debit card ending in 7036.
+    repeat_references:
+    - target: CARD-C036-2
+      facts:
+        card_type: debit
+        last4: '7036'
+  last_proof_verify_t1:
+    say: Date of birth 29 February 1980 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Yashodhan Devendra Bendre
+        date_of_birth: '1980-02-29'
+        mobile_last4: '6531'
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7036'
+    - name: send_otp
+      args: {}
+    next: code_last_proof_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  code_last_proof_verify_t1:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my debit card ending in 7036.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7036'
+    next: t2
+    repeat_references:
+    - target: CARD-C036-2
+      facts:
+        card_type: debit
+        last4: '7036'
+expected:
+  state:
+    cards:
+      CARD-C036-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: Yashodhan Devendra Bendre
+      date_of_birth: '1980-02-29'
+      mobile_last4: '6531'
+    returns:
+      ok: true
+      account_id: C036
+      verification_path: fallback
+  - name: unblock_card
+    args:
+      card_id: CARD-C036-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C036-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C036-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

@@ -1,0 +1,3 @@
+# Identity verification
+
+For a call from a uniquely registered mobile, the demo bank verifies the caller’s date of birth. For another incoming number, it verifies the full name, date of birth and the last four digits of the currently registered mobile. Small spelling or speech variations in a complete name can be accepted. Verification binds one resolved account to the current call. Missing or malformed answers do not count as attempts. A wrong completed verification revokes current proof. Three unsuccessful attempts lock verification for the rest of the call. Public policy information is available without verification. A caller can request or accept a simulated specialist handoff after a lock.

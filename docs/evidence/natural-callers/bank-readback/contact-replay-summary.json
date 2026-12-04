@@ -1,0 +1,91 @@
+{
+  "scope": "One funded synthetic text reconstruction of a human C011 microphone call. The planned synthetic mobile continuation was never reached.",
+  "raw_rows": "contact-replay.jsonl",
+  "raw_sha256": "b089704bec19ec3e8b5454dc50e39670a36ae896aa33968e360ded2a0e9dce17",
+  "source_journal": "results/local/calibration-natural-dob/g1-contact-text/01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510/1b39c75f91130e20c042becc066d5b115f6c300e8e0cdea0091ec4fc11171513/calls.jsonl",
+  "command": "python -m tools.g1_contact_text --source-trace results/local/interactive/e043631616e2455b8709540158a95911.jsonl --live",
+  "source_human_trace": {
+    "path": "results/local/interactive/e043631616e2455b8709540158a95911.jsonl",
+    "sha256": "da3c484bac1f7fa358652b205e233d7dadf35e7c2da097679d89ce2f3c9507f2",
+    "caller_seqs_matched_verbatim": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "caller_seqs_not_reached": [
+      18,
+      26
+    ],
+    "caller_seqs_with_empty_interrupted_playout": [
+      3,
+      5
+    ],
+    "original_successful_identity_result_seq": 9,
+    "original_submitted_dob": "1988-12-04"
+  },
+  "wiring": {
+    "model_id": "gpt-5-nano-2025-08-07",
+    "reasoning_effort": "low",
+    "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+    "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+    "replay_sha256": "1b39c75f91130e20c042becc066d5b115f6c300e8e0cdea0091ec4fc11171513",
+    "applied_readback_source_sha256": "ce21dc6bbd7bb1548b8a8068faa381ecfa9d17a238c4ca42ad4b601b3ad82824",
+    "applied_code_spoken": true,
+    "observed_d3_code_spoken": false
+  },
+  "outcome": {
+    "call_id": "bf39e85d44fc4255847d8bb73e3a0ea5-1",
+    "attempt": 1,
+    "termination": "desync",
+    "reason": "missing_verified_fallback_identity_after_all_source_factors",
+    "grade_passed": false,
+    "regrade_matches": true,
+    "readback_opportunities": 0,
+    "otp_issues": 0,
+    "otp_submissions": 0,
+    "writes": 0,
+    "synthetic_continuation_turns": 0,
+    "db_diff": {},
+    "identity_submissions": [
+      {
+        "call_seq": 4,
+        "result_seq": 5,
+        "submitted_dob": "",
+        "result": "invalid_arguments"
+      },
+      {
+        "call_seq": 8,
+        "result_seq": 9,
+        "submitted_dob": "1988-04-12",
+        "result": "invalid_arguments"
+      },
+      {
+        "call_seq": 12,
+        "result_seq": 13,
+        "submitted_dob": "1988-04-12",
+        "result": "identity_failed"
+      }
+    ],
+    "classification": "Model identity error before a read-back opportunity. The model interpreted the ambiguous STT date 12/04/1988 as 12 April, failed verification on its first complete submission, and described three failed attempts although the bank recorded two rejected partial submissions and one identity failure with no lockout.",
+    "reconstruction_limit": "The text runner completed model processing on the caller turns whose reply playout it truncated. The original microphone call recorded no tool attempts during those interrupted turns."
+  },
+  "billing": {
+    "ledger": "results/.spend.sqlite",
+    "batch": "calibration/bf39e85d44fc4255847d8bb73e3a0ea5",
+    "ticket": "5cd7f8f1f6ecd1cc85251ef0ba621c454ace45431c1063f7fbe0d29de2ce4e4b",
+    "state": "settled",
+    "model_receipts_verified": true,
+    "model_requests": 7,
+    "input_tokens": 13301,
+    "output_tokens": 1749,
+    "rates_nusd_per_token": {
+      "input": 50,
+      "output": 400
+    },
+    "reserved_llm_nusd": 7600000,
+    "settled_llm_nusd": 1364650,
+    "settled_deepgram_nusd": 0,
+    "settled_caller_tts_nusd": 0
+  }
+}

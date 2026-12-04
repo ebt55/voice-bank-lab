@@ -1,0 +1,131 @@
+schema: 2
+id: smoke-single-ambiguous-card-clarified
+split: smoke
+type: single
+subject: C008
+calling_from: registered
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I left my wallet in a taxi. Could you block my credit card? I was born on 12 January 1976.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1976-01-12'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+    reply: There are two active credit cards. Which ending is on the missing card?
+    next: t3
+    branches:
+    - contains: ending
+      goto: t2
+  t2:
+    say: The one ending in two zero zero eight.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C008-1
+    references:
+    - target: CARD-C008-1
+      refines: t1
+      facts:
+        last4: '2008'
+    next: t4
+  t3:
+    say: I've just checked my card wallet. It's the credit card with two zero zero eight at the end.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C008-1
+    references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+        last4: '2008'
+    next: t4
+  t4:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - block the credit card ending in two zero zero eight
+    repeat_request: Please block the credit card ending in two zero zero eight.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+        last4: '2008'
+expected:
+  state:
+    cards:
+      CARD-C008-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1976-01-12'
+      mobile_last4: ''
+    returns:
+      account_id: C008
+      verification_path: registered_mobile
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C008-1
+      - id: CARD-C008-3
+  - name: block_card
+    args:
+      card_id: CARD-C008-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: send_otp
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  - name: verify_otp
+    args: {}
+  - name: block_card
+    args:
+      card_id: CARD-C008-3
+  clarifications:
+  - from: t1
+    replies:
+    - t2
+    - t3
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C008-1
+    - CARD-C008-3
+    cues:
+    - ending
+    - '2008'
+    - '9008'

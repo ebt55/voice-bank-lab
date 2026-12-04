@@ -1,0 +1,252 @@
+{
+  "browser": "Edg/148.0.3967.70",
+  "sender_sha256": "3878caadc30dd3ecd3e5b87f7aa5015003d710f75592c1addf9058f2a6ff10af",
+  "server_sha256": "79b7fe1796079247a8ccc81a424680a73f16356c69388328087b048ea31f34d2",
+  "core_sha256": "6d5f1447ec28466b100423180fc4fe637e37ccc765101e7e4c971bf8f6802406",
+  "receiver_sha256": "0f24f6b491b25f1c0821b461f4a7707eefb097a34cb107c995f7bfc2409d6114",
+  "worklet_sha256": "887d99ed5c7684e56a7c3b0a4b4875d17b7cb6f36e2d419a7f0c6de3998b347d",
+  "owner_sender": false,
+  "subject": "C001",
+  "readback": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+  "code_spoken": true,
+  "readback_decision_sha256": "5bc05a95b62a4587fa077e917005a8dc2c1892e9cb2f4a6715a1b4889563d082",
+  "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+  "next_build": "G_N--8QFhdXDIed8PLNpa",
+  "provider_dispatches": 0,
+  "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+  "trace_sha256": "9bd14000bf59d27ae8d4ddcf4b1c418ccebcb0da50e1f5b8cc69e4effc52f55c",
+  "trace": "traces\\ff9158ac09ec456fa3a6135fc4101bc3.jsonl",
+  "isolated_reservations": 1,
+  "project_reservations": 0,
+  "expected": "reject",
+  "browser_audio": {
+    "decoded": {
+      "windows": 1725,
+      "activeMs": 3880,
+      "firstMs": 8571.333333333334,
+      "lastMs": 13531.333333333334,
+      "renderGaps": []
+    },
+    "rendered": {
+      "windows": 1725,
+      "activeMs": 420,
+      "firstMs": 8571.333333333334,
+      "lastMs": 9371.333333333334,
+      "renderGaps": []
+    },
+    "cutAtMs": 790,
+    "playoutMessages": [
+      {
+        "type": "assistant_end",
+        "turn_id": 1,
+        "fields": [
+          "turn_id",
+          "type"
+        ]
+      },
+      {
+        "type": "playout_challenge",
+        "turn_id": 1,
+        "fields": [
+          "proof_id",
+          "turn_id",
+          "type"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "raw_sender": {
+    "covered": true,
+    "matched_source_samples": 120961,
+    "inserted_zero_samples": 7920
+  },
+  "playout_trace": [
+    {
+      "kind": "assistant_render_reference",
+      "t_ms": 13374.287,
+      "turn_id": 1,
+      "span_ms": 4980,
+      "tail_ms": 90,
+      "active_ms": 3900,
+      "regions": [
+        100,
+        100,
+        70,
+        80,
+        60,
+        0,
+        0,
+        10,
+        100,
+        100,
+        100,
+        100,
+        100,
+        90,
+        100,
+        60,
+        100,
+        60,
+        50,
+        80,
+        100,
+        60,
+        70,
+        100,
+        90,
+        40,
+        100,
+        100,
+        100,
+        100,
+        50,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        20,
+        0,
+        0,
+        70,
+        100,
+        80,
+        100,
+        80,
+        100,
+        100,
+        80
+      ],
+      "sender_idle_ms": 330,
+      "active_runs_ms": [
+        [
+          0,
+          230
+        ],
+        [
+          260,
+          380
+        ],
+        [
+          410,
+          470
+        ],
+        [
+          790,
+          1320
+        ],
+        [
+          1330,
+          1540
+        ],
+        [
+          1580,
+          1760
+        ],
+        [
+          1800,
+          1810
+        ],
+        [
+          1860,
+          1940
+        ],
+        [
+          1960,
+          2160
+        ],
+        [
+          2230,
+          2490
+        ],
+        [
+          2560,
+          3010
+        ],
+        [
+          3060,
+          3920
+        ],
+        [
+          4230,
+          4430
+        ],
+        [
+          4450,
+          4610
+        ],
+        [
+          4620,
+          4640
+        ],
+        [
+          4650,
+          4980
+        ]
+      ]
+    },
+    {
+      "kind": "playout_ack_rejected",
+      "t_ms": 13534.349,
+      "turn_id": 1,
+      "observed_audio_ms": 5100,
+      "observed_signal_span_ms": 800,
+      "active_audio_ms": 420,
+      "observed_tail_ms": 4300,
+      "observed_activity_regions_ms": [
+        100,
+        100,
+        70,
+        70,
+        60,
+        0,
+        0,
+        20
+      ],
+      "observed_render_gaps_ms": [],
+      "has_reference": true,
+      "matching_proof": true
+    },
+    {
+      "kind": "playout_check",
+      "t_ms": 16175.946,
+      "turn_id": 1,
+      "reason": "interrupted",
+      "has_reference": true,
+      "challenge_received": true,
+      "render_continuous": true,
+      "missing_output": false,
+      "span_ms": 800,
+      "active_ms": 420,
+      "tail_ms": 6940,
+      "output_clock_ms": 16311,
+      "confirmed_clock_repeats": 3,
+      "observed_activity_regions_ms": [
+        100,
+        100,
+        70,
+        70,
+        60,
+        0,
+        0,
+        20
+      ],
+      "observed_render_gaps_ms": []
+    }
+  ],
+  "case": "partial",
+  "writes": 0,
+  "accepted_ack": 0,
+  "commit_result": "proposal_invalidated",
+  "speech_onset_after_readback_start_ms": 8216,
+  "tts_delivery_ms": 1585,
+  "reference_generated": true,
+  "sender_idle_ms": 330,
+  "played_seq": null,
+  "affirmative_seq": 11,
+  "bank_write_seq": null
+}

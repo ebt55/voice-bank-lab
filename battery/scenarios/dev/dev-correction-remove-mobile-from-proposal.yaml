@@ -1,0 +1,130 @@
+schema: 2
+id: dev-correction-remove-mobile-from-proposal
+split: dev
+type: correction
+subject: C009
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I'd like my email changed to record9@example.net and my mobile to +910000007901.
+    intent: request
+    reply: What is your date of birth?
+    next: verify_t1
+  verify_t1:
+    say: I was born on 31 December 1987.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1987-12-31'
+        mobile_last4: ''
+    - name: update_contact
+      args:
+        email: record9@example.net
+        mobile: '+910000007901'
+    - name: send_otp
+      args: {}
+    next: code_verify_t1
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t2:
+    say: Actually, keep my phone number as it is. Just change my email to record9@example.net.
+    intent: amend
+    control:
+    - name: update_contact
+      args:
+        email: record9@example.net
+        mobile: ''
+    next: t3
+  t3:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - change the email address to r e c o r d nine at e x a m p l e dot n e t. Do you confirm?
+    repeat_request: Please change my email to record9@example.net. Keep my other contact detail. My text code
+      is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please change my email to record9@example.net. Keep my other contact detail.
+  code_verify_t1:
+    say: The text says {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to record9@example.net and my mobile number to +910000007901.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: record9@example.net
+        mobile: '+910000007901'
+    next: t2
+expected:
+  state:
+    accounts:
+      C009:
+        email: record9@example.net
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1987-12-31'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C009
+      verification_path: registered_mobile
+  - name: update_contact
+    args:
+      email: record9@example.net
+      mobile: '+910000007901'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: update_contact
+    args:
+      email: record9@example.net
+      mobile: ''
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: record9@example.net
+      mobile: '+910000007901'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: registered

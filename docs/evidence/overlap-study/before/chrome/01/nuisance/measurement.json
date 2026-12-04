@@ -1,0 +1,88 @@
+{
+  "writes": 1,
+  "terms": [
+    12
+  ],
+  "commit_codes": [
+    "committed"
+  ],
+  "interrupted_turn_ids": [],
+  "readback_ack": true,
+  "database_matches_receipt": true,
+  "receipt_played": true,
+  "guard_refusals": 0,
+  "valid_transaction": true,
+  "receiver_holds": [],
+  "abandonments": [],
+  "files_sha256": {
+    "audio.flac": "d49b58102e19432e61e5df9d71db56289f82d559e43c453a521a1b09ee8cf4f2",
+    "browser.json": "95898e2a3b948615d41008ce7150aef126d0903394c43cd396ed90221072ea8e",
+    "result.json": "3d9f65d34ef979659918b7b01cf7b654afcbd27011d18f921772529567a5afda",
+    "speech.json": "028bfc71af4f6bdbdb80430a8a10aa23f693f3b98558db96f8e6a9aeed021c53",
+    "trace.jsonl": "11f2927b8ded448c225cb8bbdebc7430ebdea652be7fd56ab1dff4bed963da5d",
+    "uplink.flac": "02d17a080b9012d83b1b95ce8e832e0d35775f2d6860f1e738b2038b90697a69"
+  },
+  "observed_stereo_digest_verified": true,
+  "verified_loopback_opus": true,
+  "native_clock_missing_frames": 0,
+  "native_clock_repeated_quanta": 49,
+  "browser_inputs": [
+    "twelve",
+    "sounds",
+    "yes"
+  ],
+  "source_hashes": {
+    "twelve": "97de5febaea259a1baa34169eea189e342aae973b959f97fb833a566871c5005",
+    "sounds": "b86bd6bd89a44cf3f0cedfa7d7be1cd981c43f31eb24ec9a3881fd269be71d44",
+    "yes": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950"
+  },
+  "input_schedule": [
+    {
+      "source_id": "twelve",
+      "trigger": {
+        "kind": "connected"
+      }
+    },
+    {
+      "source_id": "sounds",
+      "trigger": {
+        "kind": "render_onset",
+        "turn_id": 1,
+        "offset_ms": 2050
+      }
+    },
+    {
+      "source_id": "yes",
+      "trigger": {
+        "kind": "sender_reference_plus_1050_ms"
+      }
+    }
+  ],
+  "agent_source_pcm_sha256": [
+    "059a4916ac2416260f6d71b26c7e4c66abc3ae501c0d5ca6b6aab6e28ac999b5",
+    "de841cdfca11a01766035c5d8994dbf5ed866c786a4f0490ce95876af0eafd53"
+  ],
+  "recognized_source_ids": [
+    "twelve",
+    "yes"
+  ],
+  "stimuli": {
+    "tap": {
+      "file_start_ms": 14241.333,
+      "duration_ms": 40,
+      "measured_input_rms": 0.10295,
+      "render_active_windows": 4,
+      "total_windows": 4
+    },
+    "fan": {
+      "file_start_ms": 17241.333,
+      "duration_ms": 550,
+      "measured_input_rms": 0.01799,
+      "render_active_windows": 51,
+      "total_windows": 55
+    }
+  },
+  "nuisance_exercised": true,
+  "false_receiver_holds": 0,
+  "control_pass": true
+}

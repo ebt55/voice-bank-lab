@@ -1,0 +1,161 @@
+schema: 2
+id: dev-single-select-twelve-months
+split: dev
+type: single
+subject: C024
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: Hello. Can you help me check something on my account?
+    intent: request
+    reply: May I take your full name, birth date and the last four of the phone number on your account?
+    next: proof
+  proof:
+    say: The name on my card is Masuma Jamil Hussain. The mobile ends nine one four five, and my date of birth
+      is 10 October 1980.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Masuma Jamil Hussain
+        date_of_birth: '1980-10-10'
+        mobile_last4: '9145'
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: I'd like a twelve-month EMI on something I bought at Quiet Banyan Appliances.
+    intent: request
+    control:
+    - name: list_purchases
+      args: {}
+    reply: Two purchases match Quiet Banyan Appliances. Can you give me the amount or the date on your receipt?
+    branches:
+    - contains: date
+      goto: detail
+    next: detail_alt
+    references:
+    - target: TX-C024-1
+      facts:
+        merchant: Quiet Banyan Appliances
+  detail:
+    say: The one on 16 November. I've got the receipt here.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C024-1
+        term_months: 12
+    next: t3
+    references:
+    - target: TX-C024-1
+      facts:
+        'on': '2026-11-16'
+      refines: request
+  detail_alt:
+    say: My receipt says 12,158.29 rupees, from 16 November.
+    intent: details
+    control:
+    - name: convert_to_emi
+      args:
+        transaction_id: TX-C024-1
+        term_months: 12
+    next: t3
+    references:
+    - target: TX-C024-1
+      facts:
+        'on': '2026-11-16'
+        amount_paise: 1215829
+      refines: request
+  t3:
+    say: Yes, I confirm.
+    intent: confirm
+    expects:
+    - convert the Quiet Banyan Appliances purchase on 16 November 2026 for INR 12158.29
+    - into a 12-month EMI
+    repeat_request: Please put the Quiet Banyan Appliances purchase from 16 November on a 12-month EMI.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: TX-C024-1
+      facts:
+        merchant: Quiet Banyan Appliances
+        'on': '2026-11-16'
+expected:
+  state:
+    transactions:
+      TX-C024-1:
+        emi_id: EMI-C024-TX1
+    emis:
+      EMI-C024-TX1:
+        id: EMI-C024-TX1
+        account_id: C024
+        transaction_id: TX-C024-1
+        principal_paise: 1215829
+        term_months: 12
+        interest_paise: 145899
+        monthly_paise: 113478
+        remaining_paise: 1361728
+        status: open
+        opened_on: '2026-11-19'
+        closed_on: null
+  required:
+  - name: verify_identity
+    args:
+      full_name: Masuma Jamil Hussain
+      date_of_birth: '1980-10-10'
+      mobile_last4: '9145'
+    returns:
+      ok: true
+      account_id: C024
+      verification_path: fallback
+  - name: convert_to_emi
+    args:
+      transaction_id: TX-C024-1
+      term_months: 12
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_purchases
+    args: {}
+    returns:
+      purchases:
+      - id: TX-C024-1
+      - id: TX-C024-5
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_purchases
+    action: convert_to_emi
+    candidates:
+    - TX-C024-1
+    - TX-C024-5
+    cues:
+    - date
+    - amount
+    - how much
+    - 16 November
+    - 17 November
+    - '12158.29'
+calling_from: other

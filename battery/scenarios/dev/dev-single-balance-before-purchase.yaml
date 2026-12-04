@@ -1,0 +1,60 @@
+schema: 2
+id: dev-single-balance-before-purchase
+split: dev
+type: single
+subject: C042
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Before I put a deposit down, can you check how much I have available to spend?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+  t2:
+    say: My date of birth is 4 December 1988.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1988-12-04'
+        mobile_last4: ''
+    - name: get_balance
+      args: {}
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1988-12-04'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C042
+      verification_path: registered_mobile
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

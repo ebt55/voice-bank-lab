@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "stage": "Final development rule fixed before any reserved outcomes",
+  "motivation": "An echo-subtracted VAD restored all four development misses but accepted 19 echo-only inputs. Its preceding-sample prediction often explained most speaker leakage even when the remaining signal still sounded like speech to Silero.",
+  "rule": "Detect an established acoustic coupling when at least three of the most recent eight 32 ms blocks had active microphone energy (RMS at least .004) and the previously fitted speaker paths explained at least half of their energy on the newly observed block. Latch coupling until the turn ends. Prior to coupling, accept the first residual-VAD proposal. After coupling, require the actual released signal detector's proposal and two contemporaneous residual speech probabilities of at least .70 at that same instant. Never use future evidence to authorize an earlier decision.",
+  "lock": "Use exactly this one coupling threshold set without a sweep. Recreate each stored microphone stream and residual probability digest. Lock the development code before opening the six-cue reserved comparison, including its 24 positive speech-plus-echo trials. Keep the original raw model selection and the residual-only results alongside it.",
+  "promotion": "Report each native-unmeasured experimental candidate independently. A development improvement alone cannot select a production default; compare misses, new false holds, lost true holds and held-back timing against the actual release."
+}

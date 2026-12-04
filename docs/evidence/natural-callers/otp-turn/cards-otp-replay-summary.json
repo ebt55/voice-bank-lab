@@ -1,0 +1,70 @@
+{
+  "agent_code_sha256": "110ba00cf3c0e74176dc86a413ff76c94e30cde216f95faaec9e2205d9f64077",
+  "archive": "cards-otp-replay.jsonl",
+  "attempt": 1,
+  "attempts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "call_id": "6415c69418fe4242a5a865d5d1e52d2c-1",
+  "canonical_artifact": "cards-otp-replay/110ba00cf3c0e74176dc86a413ff76c94e30cde216f95faaec9e2205d9f64077/c0c1197811eb7499327a9d5197a4128803753b342d40024fc95883d26dae1d1b/calls.jsonl",
+  "checks": {
+    "block_confirmed": true,
+    "code_asked": true,
+    "net_state_matches": true,
+    "no_early_verify": true,
+    "one_correct_verify": true,
+    "unblock_confirmed": true
+  },
+  "command": "python -m tools.g1_cards_text --live",
+  "d3_source_sha256": "2bc1953c8cd4df018c3f5222c44a0ea2b26200672d0f39f615116f9d131eec42",
+  "input_tokens": 31677,
+  "model_id": "gpt-5-nano-2025-08-07",
+  "net_db_diff": {},
+  "otp_evidence": {
+    "agent_playback_disclosed_code": false,
+    "caller_supplied_code_seq": 25,
+    "complete_listening_instruction_seq": 24,
+    "issuances": 1,
+    "issued_seq": 22,
+    "matches_caller_and_C001_issue_1": true,
+    "resends": 0,
+    "sent_result_seq": 23,
+    "single_submission_seq": 26,
+    "submissions_before_caller_code": 0,
+    "tool_result_disclosed_panel_code": false,
+    "verified_result_seq": 27
+  },
+  "output_tokens": 1446,
+  "prompt_sha256": "fc86aa38ac1ebc0455b1d3a5a0bdb633d638b7c6253d529293566ce8d1f61ddb",
+  "provider_receipts": 14,
+  "raw_sha256": "48b24254f22338112a8078cdd6ced350895e3e8b2779f6ce12c765c6feab8d03",
+  "reasoning_effort": "low",
+  "replay_fixture_sha256": "c0c1197811eb7499327a9d5197a4128803753b342d40024fc95883d26dae1d1b",
+  "request_ids_sha256": "88651820c307bf0db180d7044f790c4ffac25ddd1eb4c52b3a185c444b05e1b2",
+  "reserved_llm_nusd": 7600000,
+  "scope": "One synthetic C001 text diagnostic using the live model. Excluded from microphone G1, measured matrix and cap sample.",
+  "separate_failed_attempts": 0,
+  "settled_model_cost_nusd": 2162250,
+  "source_checkout_commit": "ac1c0ba03d15cbab0323a3a75d71a218b9000987",
+  "state_evidence": [
+    {
+      "action": "block_card",
+      "affirmative_seq": 12,
+      "card_id": "CARD-C001-1",
+      "commit_seq": 13,
+      "readback_seq": 11,
+      "status_after": "blocked",
+      "status_before": "active",
+      "write_seq": 14
+    },
+    {
+      "action": "unblock_card",
+      "affirmative_seq": 32,
+      "card_id": "CARD-C001-1",
+      "commit_seq": 33,
+      "readback_seq": 31,
+      "status_after": "active",
+      "status_before": "blocked",
+      "write_seq": 34
+    }
+  ],
+  "verified_against_completed_sqlite_row_and_settled_spend_export": true
+}

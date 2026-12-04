@@ -1,0 +1,93 @@
+schema: 2
+id: dev-correction-cancel-early-payment-and-check-balance
+split: dev
+type: correction
+subject: C013
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: Can I use the money in my account to pay off the Nila Deskworks installment plan from 8 October?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t2
+    references:
+    - target: EMI-C013-1
+      facts:
+        merchant: Nila Deskworks
+        'on': '2026-10-08'
+  t2:
+    say: My date of birth is 24 July 1973.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1973-07-24'
+        mobile_last4: ''
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C013-1
+    next: t3
+  t3:
+    say: No, cancel that. I'll leave the installments going.
+    intent: cancel
+    reply: I stopped the request. What else can I help with?
+    next: t4
+    references:
+    - target: EMI-C013-1
+      refines: t1
+      facts: {}
+  t4:
+    say: Can you check what's available in my account instead?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+expected:
+  state: {}
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1973-07-24'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C013
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C013-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C013-1
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: commit_action
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

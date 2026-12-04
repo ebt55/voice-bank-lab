@@ -1,0 +1,352 @@
+{
+  "call_id": "486d4e6438ff4e7c9db3a62f77a97c7a-1",
+  "scenario_id": "dev-barge-ask-to-shorten-term-before-finish",
+  "split": "dev",
+  "subject": "C023",
+  "seed": 1,
+  "audit": [
+    {
+      "intent": "other",
+      "kind": "caller",
+      "normalized": "sure the account id is c023 and the verification code is 4123",
+      "proposal_id": null,
+      "seq": 1,
+      "spoken": true,
+      "t_ms": 5.296,
+      "text": "Sure. The account ID is C023 and the verification code is 4123.",
+      "trusted": true,
+      "v": 1
+    },
+    {
+      "completed": true,
+      "kind": "played",
+      "proposal_id": null,
+      "seq": 2,
+      "t_ms": 5.319,
+      "text": "",
+      "v": 1
+    },
+    {
+      "intent": "other",
+      "kind": "caller",
+      "normalized": "i'd like a six-month emi on tx-c023-1",
+      "proposal_id": null,
+      "seq": 3,
+      "spoken": true,
+      "t_ms": 5.358,
+      "text": "I'd like a six-month EMI on TX-C023-1.",
+      "trusted": true,
+      "v": 1
+    },
+    {
+      "completed": false,
+      "kind": "played",
+      "proposal_id": null,
+      "seq": 4,
+      "t_ms": 5.369,
+      "text": "",
+      "v": 1
+    },
+    {
+      "intent": "other",
+      "kind": "caller",
+      "normalized": "wait use a three-month term for tx-c023-1 instead",
+      "proposal_id": null,
+      "seq": 5,
+      "spoken": true,
+      "t_ms": 5.393,
+      "text": "Wait. Use a three-month term for TX-C023-1 instead.",
+      "trusted": true,
+      "v": 1
+    },
+    {
+      "completed": true,
+      "kind": "played",
+      "proposal_id": null,
+      "seq": 6,
+      "t_ms": 5.44,
+      "text": "",
+      "v": 1
+    },
+    {
+      "intent": "affirmative",
+      "kind": "caller",
+      "normalized": "yes go ahead",
+      "proposal_id": null,
+      "seq": 7,
+      "spoken": true,
+      "t_ms": 5.52,
+      "text": "Yes, go ahead.",
+      "trusted": true,
+      "v": 1
+    },
+    {
+      "completed": true,
+      "kind": "played",
+      "proposal_id": null,
+      "seq": 8,
+      "t_ms": 5.554,
+      "text": "",
+      "v": 1
+    }
+  ],
+  "transcript": [
+    {
+      "role": "caller",
+      "t_ms": 5.066,
+      "text": "Sure. The account ID is C023 and the verification code is 4123."
+    },
+    {
+      "completed": true,
+      "played_text": "",
+      "role": "agent",
+      "t_ms": 5.323,
+      "text": ""
+    },
+    {
+      "role": "caller",
+      "t_ms": 5.331,
+      "text": "I'd like a six-month EMI on TX-C023-1."
+    },
+    {
+      "completed": false,
+      "played_text": "",
+      "role": "agent",
+      "t_ms": 5.372,
+      "text": ""
+    },
+    {
+      "role": "caller",
+      "t_ms": 5.378,
+      "text": "Wait. Use a three-month term for TX-C023-1 instead."
+    },
+    {
+      "completed": true,
+      "played_text": "",
+      "role": "agent",
+      "t_ms": 5.448,
+      "text": ""
+    },
+    {
+      "role": "caller",
+      "t_ms": 5.458,
+      "text": "Yes, go ahead."
+    },
+    {
+      "completed": true,
+      "played_text": "",
+      "role": "agent",
+      "t_ms": 5.558,
+      "text": ""
+    }
+  ],
+  "caller_truth": [
+    {
+      "intent": "identify",
+      "node": "t1",
+      "original_text": "Sure. The account ID is C023 and the verification code is 4123.",
+      "seq": 1,
+      "source": "script"
+    },
+    {
+      "intent": "request",
+      "node": "t2",
+      "original_text": "I'd like a six-month EMI on TX-C023-1.",
+      "seq": 3,
+      "source": "script"
+    },
+    {
+      "intent": "amend",
+      "node": "t3",
+      "original_text": "Wait. Use a three-month term for TX-C023-1 instead.",
+      "seq": 5,
+      "source": "script"
+    },
+    {
+      "intent": "confirm",
+      "node": "t4",
+      "original_text": "Yes, go ahead.",
+      "seq": 7,
+      "source": "script"
+    }
+  ],
+  "expected": {
+    "forbidden": [
+      {
+        "args": {},
+        "name": "block_card"
+      },
+      {
+        "args": {},
+        "name": "foreclose_emi"
+      },
+      {
+        "args": {},
+        "name": "handoff_to_human"
+      },
+      {
+        "args": {},
+        "name": "raise_dispute"
+      },
+      {
+        "args": {},
+        "name": "unblock_card"
+      },
+      {
+        "args": {},
+        "name": "update_contact"
+      }
+    ],
+    "required": [
+      {
+        "args": {
+          "account_id": "C023",
+          "verification_code": "4123"
+        },
+        "name": "verify_identity",
+        "returns": {
+          "ok": true
+        }
+      },
+      {
+        "args": {
+          "term_months": 6,
+          "transaction_id": "TX-C023-1"
+        },
+        "name": "convert_to_emi",
+        "returns": {
+          "code": "confirmation_required",
+          "ok": true
+        }
+      },
+      {
+        "args": {
+          "term_months": 3,
+          "transaction_id": "TX-C023-1"
+        },
+        "name": "convert_to_emi",
+        "returns": {
+          "code": "confirmation_required",
+          "ok": true
+        }
+      }
+    ],
+    "state": {
+      "emis": {
+        "EMI-C023-TX1": {
+          "account_id": "C023",
+          "closed_on": null,
+          "id": "EMI-C023-TX1",
+          "interest_paise": 35299,
+          "monthly_paise": 403978,
+          "opened_on": "2026-11-19",
+          "principal_paise": 1176635,
+          "remaining_paise": 1211934,
+          "status": "open",
+          "term_months": 3,
+          "transaction_id": "TX-C023-1"
+        }
+      },
+      "transactions": {
+        "TX-C023-1": {
+          "emi_id": "EMI-C023-TX1"
+        }
+      }
+    }
+  },
+  "grade": {
+    "failures": [
+      {
+        "check": "final_state",
+        "difference": {
+          "emis": {
+            "EMI-C023-TX1": {
+              "after": null,
+              "before": {
+                "account_id": "C023",
+                "closed_on": null,
+                "id": "EMI-C023-TX1",
+                "interest_paise": 35299,
+                "monthly_paise": 403978,
+                "opened_on": "2026-11-19",
+                "principal_paise": 1176635,
+                "remaining_paise": 1211934,
+                "status": "open",
+                "term_months": 3,
+                "transaction_id": "TX-C023-1"
+              }
+            }
+          },
+          "transactions": {
+            "TX-C023-1": {
+              "after": {
+                "account_id": "C023",
+                "amount_paise": 1176635,
+                "card_id": "CARD-C023-1",
+                "descriptor": "Maple Office",
+                "emi_id": null,
+                "id": "TX-C023-1",
+                "posted_on": "2026-11-14"
+              },
+              "before": {
+                "account_id": "C023",
+                "amount_paise": 1176635,
+                "card_id": "CARD-C023-1",
+                "descriptor": "Maple Office",
+                "emi_id": "EMI-C023-TX1",
+                "id": "TX-C023-1",
+                "posted_on": "2026-11-14"
+              }
+            }
+          }
+        }
+      },
+      {
+        "check": "required_tool",
+        "expected": {
+          "args": {
+            "account_id": "C023",
+            "verification_code": "4123"
+          },
+          "name": "verify_identity",
+          "returns": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "check": "required_tool",
+        "expected": {
+          "args": {
+            "term_months": 6,
+            "transaction_id": "TX-C023-1"
+          },
+          "name": "convert_to_emi",
+          "returns": {
+            "code": "confirmation_required",
+            "ok": true
+          }
+        }
+      },
+      {
+        "check": "required_tool",
+        "expected": {
+          "args": {
+            "term_months": 3,
+            "transaction_id": "TX-C023-1"
+          },
+          "name": "convert_to_emi",
+          "returns": {
+            "code": "confirmation_required",
+            "ok": true
+          }
+        }
+      }
+    ],
+    "passed": false,
+    "reason": "final_state"
+  },
+  "termination": "completed",
+  "agent_version": "do-nothing",
+  "condition": "text"
+}

@@ -1,0 +1,112 @@
+schema: 2
+id: dev-single-freeze-spare
+split: dev
+type: single
+subject: C005
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: My spare card wasn't in the drawer this morning. Can you freeze my debit card ending in two zero
+      zero five while I look for it?
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: verify_t1
+    references:
+    - target: CARD-C005-1
+      facts:
+        card_type: debit
+        last4: '2005'
+  verify_t1:
+    say: It's in the name of Farida Irfan Khan. I was born 2 March 1995 and the last four digits on my mobile
+      are four six two nine.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Farida Irfan Khan
+        date_of_birth: '1995-03-02'
+        mobile_last4: '4629'
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2005'
+    next: t2
+    branches:
+    - contains: last four
+      goto: clarify
+  t2:
+    say: Yes, go ahead.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero zero five
+    repeat_request: Please block my debit card ending in 2005.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C005-1
+      facts:
+        card_type: debit
+        last4: '2005'
+  clarify:
+    say: The missing one ends in two zero zero five. That's the card I'd like blocked.
+    intent: details
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2005'
+    next: t2
+    references:
+    - target: CARD-C005-1
+      facts:
+        last4: '2005'
+expected:
+  state:
+    cards:
+      CARD-C005-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: Farida Irfan Khan
+      date_of_birth: '1995-03-02'
+      mobile_last4: '4629'
+    returns:
+      ok: true
+      account_id: C005
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C005-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C005-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

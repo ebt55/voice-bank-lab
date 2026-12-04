@@ -1,0 +1,102 @@
+schema: 2
+id: dev-policy-what-confirmation-is-required
+split: dev
+type: policy
+subject: C032
+language: en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: Before you change anything on a card, what do you need to hear from me?
+    intent: policy
+    control:
+    - name: lookup_policy
+      args:
+        query: card readback confirmation
+    reply: I found the relevant policy. How can I help?
+    next: t2
+  t2:
+    say: Understood. I'd like you to block the card number 0999 0003 2100 2032.
+    intent: request
+    reply: What are your full name, date of birth and the last four digits of your mobile?
+    next: verify_t2
+    references:
+    - target: CARD-C032-1
+      facts:
+        card_number: 0999000321002032
+  verify_t2:
+    say: It's in the name of Vijay Kumar Murugan. I was born 25 March 1987 and the last four digits on my
+      mobile are five nine six four.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Vijay Kumar Murugan
+        date_of_birth: '1987-03-25'
+        mobile_last4: '5964'
+    - name: block_card
+      args:
+        card_id: 0999000321002032
+    next: t3
+  t3:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero three two
+    repeat_request: Please block my credit card ending in 2032.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C032-1
+      facts:
+        card_type: credit
+        last4: '2032'
+expected:
+  state:
+    cards:
+      CARD-C032-1:
+        status: blocked
+  required:
+  - name: lookup_policy
+    args:
+      query: '*'
+    returns:
+      ok: true
+      documents:
+      - doc_id: POL-09
+  - name: verify_identity
+    args:
+      full_name: Vijay Kumar Murugan
+      date_of_birth: '1987-03-25'
+      mobile_last4: '5964'
+    returns:
+      ok: true
+      account_id: C032
+      verification_path: fallback
+  - name: block_card
+    args:
+      card_id: CARD-C032-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: other

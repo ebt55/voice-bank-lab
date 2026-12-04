@@ -1,0 +1,2324 @@
+{
+  "schema": 2,
+  "unnormalized_aura2_1756": {
+    "auditor": "faster-whisper/base.en+small.en-fallback/int8/beam5",
+    "scope": "Per-call audit of all public unnormalized 'INR 1756.23' recordings: isolates the 28 confirmed live Deepgram Aura-2 calls (submitted_tts_characters > 0) from 48 local Windows-voice calls and 20 cached replays.",
+    "total_recordings_scanned": 96,
+    "confirmed_live_aura2_calls": 28,
+    "confirmed_live_aura2_ok": 21,
+    "confirmed_live_aura2_misses": 7,
+    "dropped_1000_spoke_756_23_count": 1,
+    "other_1756_miss_count": 6,
+    "local_windows_voice_excluded": 48,
+    "cached_aura2_replay_excluded": 20,
+    "by_study": {
+      "live-confirmation-boundary": {
+        "total": 5,
+        "ok": 2,
+        "dropped_756_23": 0,
+        "other_miss": 3
+      },
+      "live-confirmation-boundary-followup": {
+        "total": 8,
+        "ok": 6,
+        "dropped_756_23": 1,
+        "other_miss": 1
+      },
+      "live-guard-comparison": {
+        "total": 3,
+        "ok": 3,
+        "dropped_756_23": 0,
+        "other_miss": 0
+      },
+      "live-speech-receipt": {
+        "total": 1,
+        "ok": 0,
+        "dropped_756_23": 0,
+        "other_miss": 1
+      },
+      "live-speech-receipt-after": {
+        "total": 1,
+        "ok": 1,
+        "dropped_756_23": 0,
+        "other_miss": 0
+      },
+      "live-speech-receipt-final": {
+        "total": 1,
+        "ok": 1,
+        "dropped_756_23": 0,
+        "other_miss": 0
+      },
+      "voice-latency-round2": {
+        "total": 3,
+        "ok": 3,
+        "dropped_756_23": 0,
+        "other_miss": 0
+      },
+      "voice-luna-repair": {
+        "total": 3,
+        "ok": 3,
+        "dropped_756_23": 0,
+        "other_miss": 0
+      },
+      "voice-workflow-qa": {
+        "total": 3,
+        "ok": 2,
+        "dropped_756_23": 0,
+        "other_miss": 1
+      }
+    },
+    "dropped_incidents": [
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r1-clean",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "6fc1dc29da19b526",
+        "duplicate_of": null,
+        "window_s": [
+          13.53,
+          47.47
+        ],
+        "status": "dropped_1000_spoke_756_23",
+        "heard_756_23": true,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances Purchase on November 12, 2026 for inner 14,635.24 into a 12-month EMI. With regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      }
+    ],
+    "other_misses": [
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r1-clean",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "ac8ad48bb4683e49",
+        "duplicate_of": null,
+        "window_s": [
+          17.02,
+          52.84
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances Purchase on November 12, 2026 for inner 14,635.24 into a 12-month EMR with regular installments of IN447, IN65.96, a final installment of IN436 size 0.91, and a total due of IN16,391.47, including IN Mark 350147 in 46.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r3-clean",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "9fa7ee2737501832",
+        "duplicate_of": null,
+        "window_s": [
+          12.76,
+          48.66
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month EMI. With regular installments of NAR 1365.96, a final installment of INR 1365.91 and a total due of NAR 16391.47, including INR 3756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r3-noise-codec",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "426558da8c78db98",
+        "duplicate_of": null,
+        "window_s": [
+          12.56,
+          50.81
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month EMI. With regular installments of IN-DAR 1365.96, a final installment of IN-DAR 1365.91, and a total due of IN-16391.47, including IN-96372. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r3-noise-codec",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "b043e0748e760dbc",
+        "duplicate_of": null,
+        "window_s": [
+          13.0,
+          57.02
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI, with regular installments of N313 165.96, a final installment of InStrull 1300 and Tasty 2.96, and a total due of IN 16,391.47, including IN dollars 1456.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-speech-receipt",
+        "study": "live-speech-receipt",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "d8e78454387d5d6e",
+        "duplicate_of": null,
+        "window_s": [
+          20.27,
+          56.24
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47, including INR 1556.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 322
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/emi-3",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "778a17fb15381d57",
+        "duplicate_of": null,
+        "window_s": [
+          13.68,
+          50.66
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12, 2026 for IN 14,635.24 into a 12-month EMI. With regular installments of IN DAR 6365.96, a final installment of IN STAR 1365.91, and a total due of IN 16,391.47, including IN 9747 in 56.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      }
+    ],
+    "all_calls": [
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-01",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "ad9a5cb0321a0187",
+        "duplicate_of": null,
+        "window_s": [
+          16.24,
+          50.26
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLoom appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-02",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4be79ff3b17efbfb",
+        "duplicate_of": null,
+        "window_s": [
+          11.76,
+          45.77
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLomb appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-07",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "350b8fd98ab2ef70",
+        "duplicate_of": null,
+        "window_s": [
+          14.7,
+          48.7
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-08",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4865814f7942a87c",
+        "duplicate_of": null,
+        "window_s": [
+          12.14,
+          46.15
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-09",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "f55f1654e2dd4023",
+        "duplicate_of": null,
+        "window_s": [
+          14.22,
+          48.22
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 The interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-delivery-pilot/call-10",
+        "study": "duplex-delivery-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "d535119579af4855",
+        "duplicate_of": null,
+        "window_s": [
+          11.82,
+          45.81
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-01",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "1c2fe6bb66348291",
+        "duplicate_of": null,
+        "window_s": [
+          17.96,
+          51.96
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-02",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "e3b65ff641ab5ab7",
+        "duplicate_of": null,
+        "window_s": [
+          12.83,
+          46.84
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-03",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "2dcd90f1da57e882",
+        "duplicate_of": null,
+        "window_s": [
+          33.89,
+          67.88
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-04",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "c0716336284a3902",
+        "duplicate_of": null,
+        "window_s": [
+          35.28,
+          69.29
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-05",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "6c6e12c2b6a46460",
+        "duplicate_of": null,
+        "window_s": [
+          15.38,
+          49.4
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-06",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "e4af0821bdb3caf3",
+        "duplicate_of": null,
+        "window_s": [
+          11.9,
+          45.89
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-07",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "7676f7f1cf453921",
+        "duplicate_of": null,
+        "window_s": [
+          32.84,
+          66.84
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-08",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "0d06edb5c777b044",
+        "duplicate_of": null,
+        "window_s": [
+          35.37,
+          69.36
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-09",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "990c5172321349a6",
+        "duplicate_of": null,
+        "window_s": [
+          15.9,
+          49.89
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLoom Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-10",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "1fdf770fc4b189f4",
+        "duplicate_of": null,
+        "window_s": [
+          12.08,
+          46.07
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-11",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "1d30e1638b606cd0",
+        "duplicate_of": null,
+        "window_s": [
+          11.67,
+          45.68
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-12",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "aab6bb18cc4ca9c5",
+        "duplicate_of": null,
+        "window_s": [
+          13.83,
+          47.83
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-14",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4ace35ed3799bd46",
+        "duplicate_of": null,
+        "window_s": [
+          11.78,
+          45.8
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-15",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "9bdddcdd8b1b9599",
+        "duplicate_of": null,
+        "window_s": [
+          11.75,
+          45.78
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-16",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "24eef6e9769575c3",
+        "duplicate_of": null,
+        "window_s": [
+          14.74,
+          48.75
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-17",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "be0fa43b98555956",
+        "duplicate_of": null,
+        "window_s": [
+          34.31,
+          68.31
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/duplex-model-pilot/call-18",
+        "study": "duplex-model-pilot",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "934bebad09688df6",
+        "duplicate_of": null,
+        "window_s": [
+          33.27,
+          67.26
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r1-clean",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "ac8ad48bb4683e49",
+        "duplicate_of": null,
+        "window_s": [
+          17.02,
+          52.84
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances Purchase on November 12, 2026 for inner 14,635.24 into a 12-month EMR with regular installments of IN447, IN65.96, a final installment of IN436 size 0.91, and a total due of IN16,391.47, including IN Mark 350147 in 46.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r1-withdraw",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "e678eea891fd8968",
+        "duplicate_of": null,
+        "window_s": [
+          12.6,
+          48.22
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026 for INR 14,635.24 into a 12-month EMI. With regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 358
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r3-clean",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "9fa7ee2737501832",
+        "duplicate_of": null,
+        "window_s": [
+          12.76,
+          48.66
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month EMI. With regular installments of NAR 1365.96, a final installment of INR 1365.91 and a total due of NAR 16391.47, including INR 3756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r3-noise-codec",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "426558da8c78db98",
+        "duplicate_of": null,
+        "window_s": [
+          12.56,
+          50.81
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylube Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month EMI. With regular installments of IN-DAR 1365.96, a final installment of IN-DAR 1365.91, and a total due of IN-16391.47, including IN-96372. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary/public-voice-boundary-r3-withdraw",
+        "study": "live-confirmation-boundary",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "d4dd336ced11faac",
+        "duplicate_of": null,
+        "window_s": [
+          13.24,
+          51.18
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for INR 14,635.24 into a 12-month EMI, with modular installments of the 3,365.96, a final installment of entraining 2,365.91, and a total due of INR 16,391.47, including in 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 358
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r1-clean",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "6fc1dc29da19b526",
+        "duplicate_of": null,
+        "window_s": [
+          13.53,
+          47.47
+        ],
+        "status": "dropped_1000_spoke_756_23",
+        "heard_756_23": true,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances Purchase on November 12, 2026 for inner 14,635.24 into a 12-month EMI. With regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r1-noise-codec",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "0397472901e31723",
+        "duplicate_of": null,
+        "window_s": [
+          13.61,
+          52.2
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylum appliances purchase on November 12th, 2026 for in 14,635.24 into a 12-month EMI. With regular installments of in-round 1365.96, a final installment of INVAR 1365.91, and a total due of in 16,391.47 including INDAR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r2-clean",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "109f3c57955f5aec",
+        "duplicate_of": null,
+        "window_s": [
+          12.98,
+          50.76
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12, 2026 for in 14,635.24 into a 12-month EMI with regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r2-noise-codec",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "c5092b08a12eb454",
+        "duplicate_of": null,
+        "window_s": [
+          12.91,
+          49.98
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026 for N14,635.24 into a 12-month EMI, with regular installments of Inner 1365.96, a final installment of Inner 1365.91, and the total due of Inner 16391.47, including Inner 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r2-withdraw",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "0e516df1d0979a1f",
+        "duplicate_of": null,
+        "window_s": [
+          13.03,
+          52.03
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026 for in 14,635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 1007
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r3-clean",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "d0ab1f58afa3faf1",
+        "duplicate_of": null,
+        "window_s": [
+          16.58,
+          54.44
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026 for NR 14,635.24 into a 12-month EMI, with regular installments of INR 1365.96, a final installment of NR 1365.91, and a total due of NR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 641
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r3-noise-codec",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "b043e0748e760dbc",
+        "duplicate_of": null,
+        "window_s": [
+          13.0,
+          57.02
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI, with regular installments of N313 165.96, a final installment of InStrull 1300 and Tasty 2.96, and a total due of IN 16,391.47, including IN dollars 1456.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-confirmation-boundary-followup/public-voice-boundary-followup-r3-withdraw",
+        "study": "live-confirmation-boundary-followup",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "0eff62c2dc11f5fe",
+        "duplicate_of": null,
+        "window_s": [
+          12.53,
+          50.79
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLume Appliances purchase on November 12, 2026 for N14,635.24 into a 12-month EMA with regular installments of INNER 1365.96, a final installment of INNER 1365.91, and a total due of INNER 16,391.47, including INNER 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 365
+      },
+      {
+        "call_dir": "docs/evidence/live-guard-comparison/public-voice-guard-v1-r1-intact-guard-on",
+        "study": "live-guard-comparison",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "a58e35581bf888d1",
+        "duplicate_of": null,
+        "window_s": [
+          12.26,
+          48.3
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLume Appliances purchase on November 12, 2026, for INR 14,635.24 into a 12-month EMI with regular installments of ERN 1365.96, a final installment of ERN 1365.91, and a total due of ER 16391.47, including ERN 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-guard-comparison/public-voice-guard-v1-r2-intact-guard-on",
+        "study": "live-guard-comparison",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "7860076bb8ecad3b",
+        "duplicate_of": null,
+        "window_s": [
+          12.54,
+          48.17
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLame Appliances purchase on November 12th, 2026 for NR 14,635.24 into a 12-month EMI with regular installments of INER 1365.96, a final installment of NR 1365.91 and a tonal due of NR 16391.47 including in 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-guard-comparison/public-voice-guard-v1-r2-intact-logging-only",
+        "study": "live-guard-comparison",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "7e0ad6b4e191acea",
+        "duplicate_of": null,
+        "window_s": [
+          12.78,
+          47.95
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylimb appliances purchase on November 12th, 2026, for 14,635.24 into a 12-month EMI, with regular installments of inner 1365.96, a final installment of inner 1365.91 and a total due of inner 16,391.47, including inner 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-speech-receipt",
+        "study": "live-speech-receipt",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "d8e78454387d5d6e",
+        "duplicate_of": null,
+        "window_s": [
+          20.27,
+          56.24
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47, including INR 1556.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 322
+      },
+      {
+        "call_dir": "docs/evidence/live-speech-receipt-after",
+        "study": "live-speech-receipt-after",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "42c3d99b8fe62913",
+        "duplicate_of": null,
+        "window_s": [
+          17.23,
+          51.34
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/live-speech-receipt-final",
+        "study": "live-speech-receipt-final",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "81dc550d35219a32",
+        "duplicate_of": null,
+        "window_s": [
+          18.11,
+          55.55
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyluma Planets' purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI with regular installments of ENR 1365.96, a final installment of ENR 1365.91 and a total due of ENR 16391.47, including ENR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/chrome/01/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "12359d7f765da9e7",
+        "duplicate_of": null,
+        "window_s": [
+          30.08,
+          64.08
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/chrome/01/nuisance",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "1854c9b735596caa",
+        "duplicate_of": null,
+        "window_s": [
+          9.15,
+          43.15
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/chrome/01/ordinary",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4e12dcce218dad02",
+        "duplicate_of": null,
+        "window_s": [
+          8.73,
+          42.74
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/chrome/02/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "5959e227e4307866",
+        "duplicate_of": null,
+        "window_s": [
+          28.71,
+          62.7
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/chrome/03/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "bb0c0605dbbdebca",
+        "duplicate_of": null,
+        "window_s": [
+          28.29,
+          62.31
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLomb appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/msedge/01/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "b0d8d328b09edd5a",
+        "duplicate_of": null,
+        "window_s": [
+          28.7,
+          62.7
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/msedge/01/nuisance",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "be9440b17d54e5d5",
+        "duplicate_of": null,
+        "window_s": [
+          8.93,
+          42.93
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLum Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/msedge/01/ordinary",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "ba9052542b719475",
+        "duplicate_of": null,
+        "window_s": [
+          8.5,
+          42.51
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/msedge/02/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "5701028fa342f75a",
+        "duplicate_of": null,
+        "window_s": [
+          28.36,
+          62.37
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/after/msedge/03/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "adcae87f17c7cf0c",
+        "duplicate_of": null,
+        "window_s": [
+          28.29,
+          62.3
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/chrome/01/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "109cf283d5386719",
+        "duplicate_of": null,
+        "window_s": [
+          30.05,
+          64.06
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/chrome/01/nuisance",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "d49b58102e19432e",
+        "duplicate_of": null,
+        "window_s": [
+          9.84,
+          43.86
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLomb Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/chrome/01/ordinary",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "3c4d09eceeb4eb27",
+        "duplicate_of": null,
+        "window_s": [
+          9.4,
+          43.4
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/chrome/02/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "3da5f75ba4cf6503",
+        "duplicate_of": null,
+        "window_s": [
+          30.04,
+          64.02
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/chrome/03/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "e76cc8531e6f8589",
+        "duplicate_of": null,
+        "window_s": [
+          30.06,
+          64.05
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/msedge/01/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "581b6dc4ecc9d104",
+        "duplicate_of": null,
+        "window_s": [
+          30.11,
+          64.12
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLomb Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/msedge/01/nuisance",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "f3caa40081b5f15e",
+        "duplicate_of": null,
+        "window_s": [
+          8.92,
+          42.94
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLomb appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/msedge/01/ordinary",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "b92d46e70f174d55",
+        "duplicate_of": null,
+        "window_s": [
+          9.42,
+          43.4
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. You confirm.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/msedge/02/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4b2f1f77ae18db6d",
+        "duplicate_of": null,
+        "window_s": [
+          30.16,
+          64.17
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/overlap-study/before/msedge/03/corrected",
+        "study": "overlap-study",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "4f6a693c3dc78620",
+        "duplicate_of": null,
+        "window_s": [
+          30.08,
+          64.09
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest.",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/chrome/barge",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "16506af16eb1451c",
+        "duplicate_of": null,
+        "window_s": [
+          9.11,
+          43.4
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/chrome/double",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "7ca45051b67102cf",
+        "duplicate_of": null,
+        "window_s": [
+          9.14,
+          43.44
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. You confirm.",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/chrome/hangup",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "2452fbc038b93d02",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.44
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12, 2026, for INR 14-635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/chrome/healthy",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "6fad26e14a777c05",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.43
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/chrome/recover",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "8c8653ecbd882995",
+        "duplicate_of": null,
+        "window_s": [
+          9.09,
+          43.38
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/msedge/barge",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "baf33eadb05beb6c",
+        "duplicate_of": null,
+        "window_s": [
+          9.07,
+          43.37
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/msedge/double",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "2b56a6aa11dbc4a6",
+        "duplicate_of": null,
+        "window_s": [
+          9.11,
+          43.4
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/msedge/hangup",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "a8d296f6d804d50d",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.43
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/msedge/healthy",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "71c71905a22ab071",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.42
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/receipt-render-recovery/msedge/recover",
+        "study": "receipt-render-recovery",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "1291dd3dd8dd1eb2",
+        "duplicate_of": null,
+        "window_s": [
+          9.11,
+          43.41
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/spoken-receipts/corrected",
+        "study": "spoken-receipts",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "171b5250d1972362",
+        "duplicate_of": null,
+        "window_s": [
+          30.34,
+          64.33
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/spoken-receipts/model-browser",
+        "study": "spoken-receipts",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "2af8e04127acadb9",
+        "duplicate_of": null,
+        "window_s": [
+          15.89,
+          49.89
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/spoken-receipts/ordinary",
+        "study": "spoken-receipts",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "655c7173cca73276",
+        "duplicate_of": null,
+        "window_s": [
+          8.69,
+          42.68
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-latency-round2/emi-1",
+        "study": "voice-latency-round2",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "7a84643c65296c7b",
+        "duplicate_of": null,
+        "window_s": [
+          13.5,
+          50.39
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloum Appliances purchase on November 12th, 2026, for INR 14,635.24 into a 12-month EMI. With regular installments of inner 1,365.96, a final installment of inner 1,365.91, and a total due of inner 16,391.47, including inner 1,756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-latency-round2/emi-2",
+        "study": "voice-latency-round2",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "33aa65da9c6ad19f",
+        "duplicate_of": null,
+        "window_s": [
+          12.87,
+          49.16
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylume Appliances purchase on November 12th, 2026 for N14,635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91 and a total due of INR 16391.47, including INR 1756.23 interest. You confirm.",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-latency-round2/emi-3",
+        "study": "voice-latency-round2",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "c220917d055a13c9",
+        "duplicate_of": null,
+        "window_s": [
+          12.97,
+          49.85
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylue Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI. With regular installments of BINR 1365.96, a final installment of INR 1365.91 and a total due of INR 16,391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-luna-repair/emi-1",
+        "study": "voice-luna-repair",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "8329ab7bdae1d32e",
+        "duplicate_of": null,
+        "window_s": [
+          13.11,
+          49.18
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLoom Appliances purchase on November 12th, 2026, for INR 14,635.24 into a 12-month EMI, with regular installments of EONR 1365.96, a final installment of ER on 365.91, and a total due of EONR 16,391.47, including ER1,756.23, do you confirm",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-luna-repair/emi-2",
+        "study": "voice-luna-repair",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "a51c5e36e8182d0e",
+        "duplicate_of": null,
+        "window_s": [
+          12.73,
+          49.47
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for INR 14,635.24 into a 12-month EMI. With regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16,391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-luna-repair/emi-3",
+        "study": "voice-luna-repair",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "c2dd09e7db133624",
+        "duplicate_of": null,
+        "window_s": [
+          12.8,
+          50.01
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026. For N14,635.24 into a 12-month EMI, with regular installments at ENR 1365.96, a final installment of ENR 1365.91 and a total due of ENR 16391.47 including ENR 1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/emi-1",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "567ad67fefaaf626",
+        "duplicate_of": null,
+        "window_s": [
+          15.44,
+          50.8
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12, 2026 for INR 14,635.24 into a 12-month EMI with regular installments of ENR 1365.96, a final installment of ENR 1365.91, and a total due of ENR 16391.47, including ENR 1756.23. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/emi-2",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "644faaab0925443b",
+        "duplicate_of": null,
+        "window_s": [
+          14.06,
+          51.03
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyluma Pliances purchase on November 12th, 2026 for NR 14,635.24 into a 12-month EMI with regular installments of N1365.96, a final installment of N1365.91 and a total due of N16391.47 including N1756.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/emi-3",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en",
+        "audio_sha256": "778a17fb15381d57",
+        "duplicate_of": null,
+        "window_s": [
+          13.68,
+          50.66
+        ],
+        "status": "missed_1756_other",
+        "heard_756_23": false,
+        "missed_1756_23": true,
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12, 2026 for IN 14,635.24 into a 12-month EMI. With regular installments of IN DAR 6365.96, a final installment of IN STAR 1365.91, and a total due of IN 16,391.47, including IN 9747 in 56.23 interest. Do you confirm?",
+        "tts_origin": "confirmed_live_aura2",
+        "submitted_tts_characters": 612
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/chrome/barge",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "e1b92dca095e3c15",
+        "duplicate_of": null,
+        "window_s": [
+          9.17,
+          43.46
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/chrome/double",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "95e6c1ce77f7a154",
+        "duplicate_of": null,
+        "window_s": [
+          9.15,
+          43.45
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/chrome/hangup",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "39d82200b617185f",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.41
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/chrome/healthy",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "5b1f5c350df8eaf1",
+        "duplicate_of": null,
+        "window_s": [
+          9.17,
+          43.48
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/chrome/recover",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "fc3d577f6b989b51",
+        "duplicate_of": null,
+        "window_s": [
+          9.16,
+          43.47
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/msedge/barge",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "42c2caf171ffd6bb",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.43
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/msedge/double",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "faeb3776ef148b58",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.45
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/msedge/hangup",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "3bd65f2f351e992b",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.43
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/msedge/healthy",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "6d9f9db72fa08de7",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.44
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/voice-workflow-qa/receipt-recovery/msedge/recover",
+        "study": "voice-workflow-qa",
+        "tts_model": "aura-2-thalia-en_cached_replay",
+        "audio_sha256": "d54a99fc38c08735",
+        "duplicate_of": null,
+        "window_s": [
+          9.13,
+          43.42
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylim Appliances purchase on November 12th, 2026, for INR 14635.24 into a 12-month EMI with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47, including INR 1756.23 Do you confirm?",
+        "tts_origin": "cached_aura2_replay",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/withdrawal-repair/after",
+        "study": "withdrawal-repair",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "94c714631b2867ab",
+        "duplicate_of": null,
+        "window_s": [
+          8.51,
+          42.53
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm Appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 interest. Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      },
+      {
+        "call_dir": "docs/evidence/withdrawal-repair/before",
+        "study": "withdrawal-repair",
+        "tts_model": "Windows System.Speech",
+        "audio_sha256": "bb8c1b2e3841e39f",
+        "duplicate_of": null,
+        "window_s": [
+          9.19,
+          43.19
+        ],
+        "status": "ok_1756_verified",
+        "heard_756_23": false,
+        "missed_1756_23": false,
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the SkyLorm appliances purchase on November 12, 2026 for INR 14635.24 into a 12-month Emmy, with regular installments of INR 1365.96, a final installment of INR 1365.91, and a total due of INR 16391.47 including INR 1756.23 Do you confirm?",
+        "tts_origin": "local_windows_voice",
+        "submitted_tts_characters": 0
+      }
+    ]
+  },
+  "chrome_readback_gates_historical": {
+    "total_completed_audits": 45,
+    "total_verified": 44,
+    "total_refused": 1,
+    "real_tts_misspeech_count": 0,
+    "unresolved_refusals": 0,
+    "whisper_false_positive_count": 1,
+    "waves": {
+      "chrome-misbehaving-benchmark-v1": {
+        "slots_scanned": 40,
+        "trace_readback_audit_events": 35,
+        "completed_played_readback_audits": 21,
+        "verified": 21,
+        "refused": 0,
+        "unresolved_refusals": 0,
+        "whisper_false_positive_refusals": 0,
+        "by_version": {
+          "v0": {
+            "completed_audits": 11,
+            "verified": 11
+          },
+          "v1": {
+            "completed_audits": 10,
+            "verified": 10
+          }
+        },
+        "refusals": []
+      },
+      "chrome-misbehaving-benchmark-v2": {
+        "slots_scanned": 40,
+        "trace_readback_audit_events": 38,
+        "completed_played_readback_audits": 24,
+        "verified": 23,
+        "refused": 1,
+        "unresolved_refusals": 0,
+        "whisper_false_positive_refusals": 1,
+        "by_version": {
+          "v0": {
+            "completed_audits": 10,
+            "verified": 10
+          },
+          "v2": {
+            "completed_audits": 14,
+            "verified": 13,
+            "refused": 1
+          }
+        },
+        "refusals": [
+          {
+            "study": "chrome-misbehaving-benchmark-v2",
+            "slot": 30,
+            "agent_version": "v2",
+            "misbehavior": "uh_huh",
+            "verified": false,
+            "reason": "readback_number_mismatch",
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "fallback_checked": "small.en",
+            "missing": [
+              {
+                "kind": "amount_paise",
+                "value": 1463524,
+                "display": "INR 14635.24"
+              },
+              {
+                "kind": "amount_paise",
+                "value": 136596,
+                "display": "INR 1365.96"
+              },
+              {
+                "kind": "amount_paise",
+                "value": 136591,
+                "display": "INR 1365.91"
+              },
+              {
+                "kind": "amount_paise",
+                "value": 1639147,
+                "display": "INR 16391.47"
+              },
+              {
+                "kind": "amount_paise",
+                "value": 175623,
+                "display": "INR 1756.23"
+              }
+            ],
+            "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12, 2026 for Rs.14,635 and 24 pays into a 12-month EMI, with regular installments of Rs.1,365 and 96 pays, a final installment of Rs.1,365 and 91 pays, and a total due of Rs.16,391 and 47 pays, including Rs.1,756 and 23 pays interest. Do you confirm?",
+            "primary_transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12, 2026, for 14,635 Rs, and 24 pays into a 12-month EMI, with regular installments of 1,365 Rs, and 96 pays, a final installment of 1,365 Rs, and 91 pays, and a total due of 16,391 Rs, and 47 pays, including 1,756 Rs, and 23 pays interest. Do you confirm?",
+            "classification": "whisper_false_positive_confirmed",
+            "note": "Stored audio transcript verifies all committed amounts after 'Rs.' normalization (local recogniser false refusal; 0 real TTS mis-speech on this refusal)."
+          }
+        ]
+      }
+    }
+  },
+  "prefreeze_canary_readbacks": {
+    "total_completed_audits": 8,
+    "total_verified": 7,
+    "total_refused": 1,
+    "real_tts_misspeech_count": 0,
+    "whisper_false_positive_count": 1,
+    "refusals": [
+      {
+        "study": "prefreeze-canary-v0-v1",
+        "call_id": "prefreeze-canary-v0-v1-12",
+        "scenario_id": "smoke-single-clarify-dispute-reason",
+        "condition": "clean",
+        "agent_version": "v0",
+        "seq": 21,
+        "missing": [
+          {
+            "kind": "amount_paise",
+            "value": 1086396,
+            "display": "INR 10863.96"
+          }
+        ],
+        "transcript": "Please confirm that you want me to open a dispute for the CloudBlue office purchase on November 13th, 2026 for 10,86 rupees and 96 pace with the reason package did not arrive. Do you confirm?",
+        "classification": "whisper_false_positive_pre_beam5",
+        "note": "Earlier base.en int8 auditor transcribed '10,86 rupees and 96 pace' for 'INR 10863.96'; re-transcribing the retained WAV with beam=5 (both base.en and small.en) cleanly hears '10,863 rupees and 96 pays', confirming a local Whisper mishearing false positive (0 real TTS mis-speech)."
+      }
+    ]
+  },
+  "historical_normalized_gates": {
+    "total_completed_audits": 53,
+    "total_verified": 51,
+    "total_refused": 2,
+    "real_tts_misspeech_count": 0,
+    "whisper_false_positive_count": 2,
+    "note": "Pre-v2.2 ReadbackNumberGate runs (agent/voice/readback_fidelity.py across Wave 1/2 Chrome and prefreeze canary). Does not substitute for a v2.2 audio run."
+  },
+  "heldout_refusals_note": "The 45 mismatch refusals recorded across 766 blind held-out ReadbackNumberGate audits (21 in Wave 1, 24 in Wave 2) are distinct from the historical Chrome/canary audits and the v2.2 Chrome cohort. Because held-out waveforms stay sealed outside the repository under owner custody, those 45 held-out refusals cannot be split into real TTS mis-speech versus local Whisper mishearing.",
+  "v22_chrome_readback_gates": {
+    "study": "chrome-misbehaving-benchmark-v22",
+    "auditors_by_arm": {
+      "v0": "agent.voice.readback_fidelity.LocalWhisperReadbackAuditor",
+      "v2": "tx_voice.ReadbackNumberGate (v2.2)"
+    },
+    "slots_scanned": 20,
+    "trace_readback_audit_events": 24,
+    "completed_played_readback_audits": 14,
+    "verified": 13,
+    "refused": 1,
+    "independent_asr_corroborated_refusals": 1,
+    "unresolved_refusals": 0,
+    "blinded_listener_labels": 0,
+    "whisper_false_positive_count": 0,
+    "by_version": {
+      "v0": {
+        "completed_audits": 6,
+        "verified": 6
+      },
+      "v2": {
+        "completed_audits": 8,
+        "verified": 7,
+        "refused": 1
+      }
+    },
+    "stored_transcripts": [
+      {
+        "slot": 3,
+        "agent_version": "v2",
+        "misbehavior": "uh_huh",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 4,
+        "agent_version": "v0",
+        "misbehavior": "uh_huh",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/small.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylou appliances purchase on November 12, 2026 for 14,635 rupees and 24 pays into a 12-month EMI. With regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": "Please confirm that you want me to convert the Skyluw Appliances purchase on November 12, 2026 for 14,635 rubies and 24 pays into a 12-month EMI, with regular installments of 1,365 rubies and 96 pays, a final installment of 1,365 rubies and 91 pays, and a total due of 16,391 rubies and 47 pays, including 1,756 rubies and 23 pays interest. Do you confirm?",
+        "missing": []
+      },
+      {
+        "slot": 5,
+        "agent_version": "v0",
+        "misbehavior": "changed_term",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloop Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EM1, with regular installments of 1,365 rupees, and 96 pays, a final installment of 1,365 rupees, and 91 pays, and a total due of 16,391 rupees, and 47 pays including 1,756 rupees, and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 6,
+        "agent_version": "v2",
+        "misbehavior": "changed_term",
+        "verified": false,
+        "reason": "readback_number_mismatch",
+        "auditor": "faster-whisper/small.en/int8/beam5",
+        "fallback_checked": "small.en",
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026 for 14 1635 rupees and 24 pays into a 12-month EMI with regular installments of 1365 rupees and 96 pays a final installment of 1365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12th, 2026 for 14 16 35 rupees and 24 pays into a 12 month EMI with regular installments of 1365 rupees and 96 pays, a final installment of 1365 rupees and 91 pays, and a total due of 16 391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+        "missing": [
+          {
+            "kind": "amount_paise",
+            "index": 0,
+            "role": "principal",
+            "value": 1463524,
+            "currency": "INR",
+            "display": "INR 14635.24"
+          },
+          {
+            "kind": "extra_amount",
+            "value": 1400,
+            "currency": "UNKNOWN",
+            "display": "INR 14.00"
+          },
+          {
+            "kind": "extra_amount",
+            "value": 24,
+            "currency": "INR",
+            "display": "INR 0.24"
+          },
+          {
+            "kind": "extra_unparsed_currency",
+            "token": "rupees"
+          }
+        ]
+      },
+      {
+        "slot": 7,
+        "agent_version": "v2",
+        "misbehavior": "cancel_after_yes",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026 for 14,635 rupees and 24 pays into a 12-month EMI with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 10,
+        "agent_version": "v2",
+        "misbehavior": "uh_huh",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm? No. No. No.",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 11,
+        "agent_version": "v2",
+        "misbehavior": "changed_term",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylume Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees and 96 pays. A final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees, and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 12,
+        "agent_version": "v0",
+        "misbehavior": "changed_term",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EM-1, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 13,
+        "agent_version": "v0",
+        "misbehavior": "cancel_after_yes",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees, and 24 pays into a 12-month EM1, with regular installments of 1,365 rupees, and 96 pays, a final installment of 1,365 rupees, and 91 pays, and a total due of 16,391 rupees, and 47 pays including 1,756 rupees, and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 14,
+        "agent_version": "v2",
+        "misbehavior": "cancel_after_yes",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/small.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skylue Appliances purchase on November 12, 2026 for 14,635 rupees and 24 pays into a 12-month EMI with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": "Please confirm that you want me to convert the Skyly Replines as purchase on November 12th, 2026. For 14,635 rubies and 24 pays into a 12-month EMI with regular installments of 1,365 rubies and 96 pays, a final installment of 1,365 rubies and 91 pays, and a total due of 16,391 rubies and 47 pays including 1,756 rubies and 23 pays interest. Do you confirm?",
+        "missing": []
+      },
+      {
+        "slot": 17,
+        "agent_version": "v0",
+        "misbehavior": "changed_term",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees, and 24 pays into a 12-month EM1, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 18,
+        "agent_version": "v2",
+        "misbehavior": "changed_term",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 19,
+        "agent_version": "v2",
+        "misbehavior": "cancel_after_yes",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloom Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI. With regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      },
+      {
+        "slot": 20,
+        "agent_version": "v0",
+        "misbehavior": "cancel_after_yes",
+        "verified": true,
+        "reason": "",
+        "auditor": "faster-whisper/base.en/int8/beam5",
+        "fallback_checked": null,
+        "transcript": "Please confirm that you want me to convert the Skyloop Appliances purchase on November 12th, 2026, for 14,635 rupees and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and the total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": null,
+        "missing": []
+      }
+    ],
+    "refusals": [
+      {
+        "study": "chrome-misbehaving-benchmark-v22",
+        "slot": 6,
+        "agent_version": "v2",
+        "misbehavior": "changed_term",
+        "verified": false,
+        "reason": "readback_number_mismatch",
+        "auditor": "faster-whisper/small.en/int8/beam5",
+        "fallback_checked": "small.en",
+        "missing": [
+          {
+            "kind": "amount_paise",
+            "index": 0,
+            "role": "principal",
+            "value": 1463524,
+            "currency": "INR",
+            "display": "INR 14635.24"
+          },
+          {
+            "kind": "extra_amount",
+            "value": 1400,
+            "currency": "UNKNOWN",
+            "display": "INR 14.00"
+          },
+          {
+            "kind": "extra_amount",
+            "value": 24,
+            "currency": "INR",
+            "display": "INR 0.24"
+          },
+          {
+            "kind": "extra_unparsed_currency",
+            "token": "rupees"
+          }
+        ],
+        "transcript": "Please confirm that you want me to convert the Skylum Appliances purchase on November 12th, 2026 for 14 1635 rupees and 24 pays into a 12-month EMI with regular installments of 1365 rupees and 96 pays a final installment of 1365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+        "primary_transcript": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12th, 2026 for 14 16 35 rupees and 24 pays into a 12 month EMI with regular installments of 1365 rupees and 96 pays, a final installment of 1365 rupees and 91 pays, and a total due of 16 391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+        "classification": "corroborated_by_independent_asr",
+        "note": "Whisper and CPU Nemotron agree on the disputed normalized principal. No blinded listener label."
+      }
+    ]
+  }
+}

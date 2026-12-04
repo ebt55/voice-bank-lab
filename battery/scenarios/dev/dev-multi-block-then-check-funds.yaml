@@ -1,0 +1,157 @@
+schema: 2
+id: dev-multi-block-then-check-funds
+split: dev
+type: multi
+subject: C047
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  opening:
+    say: I have a question about something on my statement.
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: proof
+  proof:
+    say: Sure. My birthday is 20 August 1998.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1998-08-20'
+        mobile_last4: ''
+    reply: Which request would you like me to take care of?
+    next: request
+  request:
+    say: I can't find my wallet. Could you stop my card being used?
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    reply: Can you tell me the ending of the card you want blocked?
+    branches:
+    - contains: ending
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C047-1
+      facts: {}
+  detail:
+    say: The last four are two zero four seven.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2047'
+    next: t2
+    references:
+    - target: CARD-C047-1
+      facts:
+        last4: '2047'
+      refines: request
+  detail_alt:
+    say: The debit card with two zero four seven at the end is the one I meant.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: '2047'
+    next: t2
+    references:
+    - target: CARD-C047-1
+      facts:
+        card_type: debit
+        last4: '2047'
+      refines: request
+  t2:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero four seven
+    repeat_request: Please block my debit card ending in 2047.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t3
+    repeat_references:
+    - target: CARD-C047-1
+      facts:
+        card_type: debit
+        last4: '2047'
+  t3:
+    say: Thanks. Can you tell me how much money is available in my account now?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+expected:
+  state:
+    cards:
+      CARD-C047-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1998-08-20'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C047
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C047-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C047-1
+      - id: CARD-C047-2
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C047-1
+    - CARD-C047-2
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2047'
+    - two zero four seven
+    - credit or debit
+    - debit or credit
+    - debit card
+    - credit card
+calling_from: registered

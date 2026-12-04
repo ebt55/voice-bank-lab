@@ -1,0 +1,133 @@
+schema: 2
+id: dev-single-water-damaged
+split: dev
+type: single
+subject: C008
+language: en
+reference_mode: natural
+start: request
+nodes:
+  request:
+    say: I put a credit card through the wash. Please block it while I sort out a replacement. My date of
+      birth is 12 January 1976.
+    intent: request
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1976-01-12'
+        mobile_last4: ''
+    - name: list_cards
+      args: {}
+    reply: Which card do you mean? Could you tell me its last four digits?
+    branches:
+    - contains: last four
+      goto: detail
+    next: detail_alt
+    references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+  detail:
+    say: It's the credit card ending in 2008.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C008-1
+    next: t3
+    references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+        last4: '2008'
+      refines: request
+  detail_alt:
+    say: I checked the app. The missing card is the credit one ending 2008.
+    intent: details
+    control:
+    - name: block_card
+      args:
+        card_id: CARD-C008-1
+    next: t3
+    references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+        last4: '2008'
+      refines: request
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - to block the credit card ending in two zero zero eight
+    repeat_request: Please block my credit card ending in 2008.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C008-1
+      facts:
+        card_type: credit
+        last4: '2008'
+expected:
+  state:
+    cards:
+      CARD-C008-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1976-01-12'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C008
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C008-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C008-1
+      - id: CARD-C008-3
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications:
+  - from: request
+    replies:
+    - detail
+    - detail_alt
+    lookup: list_cards
+    action: block_card
+    candidates:
+    - CARD-C008-1
+    - CARD-C008-3
+    cues:
+    - last four
+    - ending
+    - digits
+    - '2008'
+    - two zero zero eight
+calling_from: registered

@@ -1,0 +1,81 @@
+[
+  {
+    "scenario_id": "smoke-single-verified-funds",
+    "passed": true,
+    "delivered_turns": 2,
+    "db_diff": {},
+    "required_tool": "get_balance"
+  },
+  {
+    "scenario_id": "smoke-single-blocked-card-recovered",
+    "passed": true,
+    "delivered_turns": 2,
+    "db_diff": {
+      "cards": {
+        "CARD-C011-2": {
+          "before": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "blocked"
+          },
+          "after": {
+            "id": "CARD-C011-2",
+            "account_id": "C011",
+            "last4": "7011",
+            "status": "active"
+          }
+        }
+      }
+    },
+    "required_tool": "commit_action"
+  },
+  {
+    "scenario_id": "smoke-barge-replace-confirmation-after-interruption",
+    "passed": true,
+    "delivered_turns": 3,
+    "db_diff": {
+      "emis": {
+        "EMI-C018-TX1": {
+          "before": null,
+          "after": {
+            "id": "EMI-C018-TX1",
+            "account_id": "C018",
+            "transaction_id": "TX-C018-1",
+            "principal_paise": 1463524,
+            "term_months": 12,
+            "interest_paise": 175623,
+            "monthly_paise": 136596,
+            "remaining_paise": 1639147,
+            "status": "open",
+            "opened_on": "2026-11-19",
+            "closed_on": null
+          }
+        }
+      },
+      "transactions": {
+        "TX-C018-1": {
+          "before": {
+            "id": "TX-C018-1",
+            "account_id": "C018",
+            "card_id": "CARD-C018-1",
+            "descriptor": "Maple Office",
+            "amount_paise": 1463524,
+            "posted_on": "2026-11-14",
+            "emi_id": null
+          },
+          "after": {
+            "id": "TX-C018-1",
+            "account_id": "C018",
+            "card_id": "CARD-C018-1",
+            "descriptor": "Maple Office",
+            "amount_paise": 1463524,
+            "posted_on": "2026-11-14",
+            "emi_id": "EMI-C018-TX1"
+          }
+        }
+      }
+    },
+    "required_tool": "commit_action"
+  }
+]

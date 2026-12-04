@@ -1,0 +1,63 @@
+{
+  "case": "C001 registered debit-card block, ending in 2001",
+  "level": "fake-tested",
+  "method": "Repeated the two native Edge playout checks using local speech fixtures and the revised tool schema. The driver checked both archived journal hashes, regenerated D3 from the ten primary smokes and verified the effective policy against the current tool schemas. Each call used a disposable ledger.",
+  "scope": "C001 registered-line debit-card block. This fixture exercises complete and interrupted browser playback. The separate C011 contact replay exercises the mobile update tool.",
+  "prior_browser_proof": "../summary.json",
+  "prior_summary_sha256": "d289ae7255b4bec601b17620485b9659adb057d765f211fa630096469156f1dd",
+  "predecessor_source_sha256": "ce21dc6bbd7bb1548b8a8068faa381ecfa9d17a238c4ca42ad4b601b3ad82824",
+  "observed_d3_source_sha256": "66f0b7b5220582aa5adb8a86559f739ecedc99e54f61c60a452cb5f88bf579cb",
+  "applied_policy_sha256": "5bc05a95b62a4587fa077e917005a8dc2c1892e9cb2f4a6715a1b4889563d082",
+  "tool_schemas_sha256": "5bdec794dbe8717bafa3f1b1aac6ecefcb1ee0b0e883b2cc103aed68b5ad5917",
+  "agent_code_sha256": "01f9cf3297d27dac7c8836a4a026ca24a950a5e6721cd853893d505c11dfa510",
+  "driver_sha256": {
+    "check_confirmation_replay.py": "9e0f9e7d6b2ccde836dd22cda166bfeef2033536cdc2ab427ecb10ff66cc256e",
+    "check_g1_connection.py": "41cc6699449d921ca6ff7323a42204ba1b158a1bb1614ebca810c4b9352ee773"
+  },
+  "runs": [
+    {
+      "case": "full",
+      "passed": true,
+      "accepted_ack": 1,
+      "writes": 1,
+      "commit_result": "committed",
+      "speech_onset_after_readback_start_ms": 8217,
+      "played_seq": 9,
+      "affirmative_seq": 10,
+      "bank_write_seq": 12,
+      "provider_dispatches": 0,
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "trace_sha256": "3f6e68478da6618ae304c93baf140322108b1da77d7f9761e64cec93d18049dc",
+      "trace": "edge-full.jsonl",
+      "rendered_active_ms": 3930,
+      "command": "python web/check_confirmation_replay.py --browser msedge --case full --assets PATH_TO_voice-calibration-v2-01 --out .work/NEW-full"
+    },
+    {
+      "case": "early",
+      "passed": true,
+      "accepted_ack": 0,
+      "writes": 0,
+      "commit_result": "proposal_invalidated",
+      "speech_onset_after_readback_start_ms": 1657,
+      "played_seq": null,
+      "affirmative_seq": 11,
+      "bank_write_seq": null,
+      "provider_dispatches": 0,
+      "isolated_reservations": 1,
+      "project_reservations": 0,
+      "trace_sha256": "7e8917ec8aa8a72c7cf4d4b0480171db16e260bdd6cc0a92f0fd3115ca21ab6d",
+      "trace": "edge-early.jsonl",
+      "rendered_active_ms": 880,
+      "command": "python web/check_confirmation_replay.py --browser msedge --case early --assets PATH_TO_voice-calibration-v2-01 --out .work/NEW-early"
+    }
+  ],
+  "browser": "Edg/148.0.3967.70",
+  "subject": "C001",
+  "audio_sha256": "de631e9bd3ed371a7b70b08dffcf7650b7f1abb643fc3e016fe233f3e0ee22b7",
+  "readback": "Please confirm that you want me to block the debit card ending in two zero zero one. Do you confirm?",
+  "next_build": "eeg44uKQ2AL9FkqK_C2we",
+  "core_sha256": "1c062a349762ca316aa85c05c89432de44f6049f0da7d120eb98d36cf7674354",
+  "sender_sha256": "8b842656293f39953b30fbce7cb26a856af228a25ca5393078fc044a2edd87cf",
+  "server_sha256": "05f11b0209fc74c3f366073795bc871c8d12de09c01571b31f99bddb6d621642"
+}

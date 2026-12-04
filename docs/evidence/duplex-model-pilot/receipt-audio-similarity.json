@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "assignment_sha256": "b5a128ceb0be29415c8d55d3200fa441e47b690def7312823348821caa7c62e0",
+  "rate_hz": 48000,
+  "channel": "right_after_render_gain",
+  "implementation_sha256_lf": {
+    "tools/receipt_audio_similarity.py": "cb1a2f88f2a3c0aa84f3e59ec4fb444bac52587b3187c8680fb4098657fc28c1",
+    "tools/duplex_evidence_review.py": "d69328046a9e5c30eee75eba87a440b7c1224a194959de99244662e8fdf2908f",
+    "battery/audio/pcm.py": "165d75cb527f3e37253b37ac216777c2de80e57f44e3ce74ecdb9f9d1a6ef2db"
+  },
+  "reference": {
+    "folder": "docs/evidence/spoken-receipts/ordinary",
+    "raw_sha256": {
+      "audio.flac": "655c7173cca73276b94ea316398714fc8584a1797b8797b7a66d115118f90091",
+      "browser.json": "366cb7c3a1bec58e22b907270ed4173e53b7187963ae0edceca7af307060ed7c",
+      "trace.jsonl": "44d573138871ff5dd0cb5e6fba0a2e4feb4a6b62de6f0f05acd41a0bac68ce88",
+      "result.json": "7c3a6ae98bd95f12f18a51bc4bd5a96d99530663804e58b5beb4062d5abefcb5"
+    },
+    "writes": 1,
+    "status": "conversion_receipt",
+    "terminal": {
+      "turn": 2,
+      "start_frame": 2148992,
+      "first_active_frame": 2157632,
+      "end_active_frame": 3582752,
+      "played_frame": 3622144,
+      "active_interval_pcm_sha256": "575726e3c2bcb597464f6f278b1f4243397637077ee7a1f6a31c610c58520034"
+    },
+    "previous_proposal": {
+      "turn": 1,
+      "start_frame": 522752,
+      "first_active_frame": 531392,
+      "end_active_frame": 1947872,
+      "played_frame": 1986304,
+      "active_interval_pcm_sha256": "6678ebc57d068d8ac08f2da387c3b3fa70f8c52e9330d3670fce4ecdb0c2da18"
+    }
+  },
+  "assigned": 18,
+  "statuses": {
+    "conversion_receipt": 12,
+    "no_conversion_after_proposal": 5,
+    "no_conversion_without_proposal": 1,
+    "missing_capture": 0,
+    "missing_terminal_render": 0,
+    "conversion_missing_terminal_receipt": 0
+  },
+  "conversion_receipts_closer_than_both_proposals": 12,
+  "calls": [
+    {
+      "slot": 1,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "1c2fe6bb66348291827fd7d72608098596d5d888f1f40c02c8c76d29a1f79c87",
+        "browser.json": "c87bf2633ed1a5e3950b9f3a99f8c010683f5f58114b1527a28cd9b0e1523c62",
+        "trace.jsonl": "2a6603766ea0a24659dd8c5647d90c5a03b3de135831ddee24e4a360018e6de1",
+        "result.json": "7f707114bb5cec0a44079e6086191a985dcd301f78869918bcc185a237555201"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2809984,
+        "first_active_frame": 2818144,
+        "end_active_frame": 4243744,
+        "played_frame": 4283136,
+        "active_interval_pcm_sha256": "f68b51808846a0868954db7bfcf05039cc49252a2ed2500d6b7580b1ab8150ae"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 966272,
+        "first_active_frame": 974432,
+        "end_active_frame": 2390912,
+        "played_frame": 2429824,
+        "active_interval_pcm_sha256": "f2d572ad7849156bcc4f5121320d1767a66c0c81c5a3fc00fe0fac6622050c81"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9911,
+        "independent_proposal": 0.0065,
+        "same_call_previous_proposal": 0.0096
+      }
+    },
+    {
+      "slot": 2,
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "e3b65ff641ab5ab793a20e9fb895e3dc6a2db923ef73a81ad2b3e1497c428a3e",
+        "browser.json": "ebaa7974f7bfa78612bff41d572681dc36b0fa8b99ecab5f6f7b033b52c51a90",
+        "trace.jsonl": "3d23e3e56c83b06dff201c3c6d6b63060a1c9dce2b5c2939f6fd70d3da42ce8c",
+        "result.json": "c320320ff05d7180eb66cebad06af152264dd298b1900418864193e0b6c155b9"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2368896,
+        "first_active_frame": 2377536,
+        "end_active_frame": 3803136,
+        "played_frame": 3842432,
+        "active_interval_pcm_sha256": "4e3964a43d3a362bdb15f3fb5623979edef5e3b6a8e0d572663fd73a7ff7f694"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 719104,
+        "first_active_frame": 728224,
+        "end_active_frame": 2144704,
+        "played_frame": 2183552,
+        "active_interval_pcm_sha256": "49c131dd5260759976a76558e7009278875be063bfc835a2ecc22cf6b03ed594"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9921,
+        "independent_proposal": 0.0038,
+        "same_call_previous_proposal": 0.0072
+      }
+    },
+    {
+      "slot": 3,
+      "model": "gpt-6-luna",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "2dcd90f1da57e8829bd27334c511f704f29110605c00e1631d17d772de4f1f6f",
+        "browser.json": "8916fad8a8d69900216c379579b72068fd4c68ca4ed551e0c4b0cf86b4130727",
+        "trace.jsonl": "fe915eed4392c85280083cce9c571336543b8432128e91f854696797ba889d35",
+        "result.json": "72aef33da34873a501309793fc02030094060dfbdf57fdcaf615c3e2a97b83e8"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3373440,
+        "first_active_frame": 3381120,
+        "end_active_frame": 4806240,
+        "played_frame": 4845696,
+        "active_interval_pcm_sha256": "b4c22725b833a86e5155b10d9a5fa9b4d4416df25b8698827b235e9effa11ee8"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1731456,
+        "first_active_frame": 1739136,
+        "end_active_frame": 3155616,
+        "played_frame": 3195392,
+        "active_interval_pcm_sha256": "ee7712417ce14d91fdc5350e3420c1036b72bd3d78b5a873368da5b28f28d036"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.995,
+        "independent_proposal": 0.0048,
+        "same_call_previous_proposal": 0.0111
+      }
+    },
+    {
+      "slot": 4,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "c0716336284a390216b3c9f396fd657f8922697d234c40a2d42212c76d17af38",
+        "browser.json": "7cfb38c386d76429e51e85a8e1d18cdac2bdcc13e7b8c9c12c9737eb901d789f",
+        "trace.jsonl": "78f49e418ac8fd460a56109cb3c3bc0543a42a127500c9a7008db65fbc262882",
+        "result.json": "b6c82becc13a0f86d13f44e5a378bbed9aaeba2e2b51a7612222c017d119a6a1"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3475200,
+        "first_active_frame": 3483840,
+        "end_active_frame": 4908960,
+        "played_frame": 4948352,
+        "active_interval_pcm_sha256": "b4c22725b833a86e5155b10d9a5fa9b4d4416df25b8698827b235e9effa11ee8"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1798144,
+        "first_active_frame": 1807264,
+        "end_active_frame": 3223744,
+        "played_frame": 3262592,
+        "active_interval_pcm_sha256": "851c79d8a4c124b16f2443d45d03043dffc99e3ba412f3d4d3ef08ea058a11da"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.995,
+        "independent_proposal": 0.0048,
+        "same_call_previous_proposal": 0.0114
+      }
+    },
+    {
+      "slot": 5,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "6c6e12c2b6a464604c64b3f81d4a3154cf47470d5ac3ad02a1343e63f5c447b0",
+        "browser.json": "284c5c5c72a499f038266b5711f8c610101ad13782a9bc7364b443b42ff85753",
+        "trace.jsonl": "494c61876ea5ca18b690eee0ad3d5296ed0e7f868e886d18c09e20fbb916adf9",
+        "result.json": "56f0d1dc7156467d2dbec7d29bb73fbb8bd69316e0f29d6b96033d0f2f083476"
+      },
+      "writes": 0,
+      "status": "no_conversion_after_proposal",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2761984,
+        "first_active_frame": 2771104,
+        "end_active_frame": 2800384,
+        "played_frame": 2840704,
+        "active_interval_pcm_sha256": "13841e2b15ea2496ea5adc1a1269cbdf550702605a1181e4bbc786a5daf55eb3"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 842496,
+        "first_active_frame": 851136,
+        "end_active_frame": 2268096,
+        "played_frame": 2306944,
+        "active_interval_pcm_sha256": "1595b0e9103db0c9af825ec85c3badcbeb8f5fcff9ec5fb0f57992340ae30e32"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.0005,
+        "independent_proposal": 0.0007,
+        "same_call_previous_proposal": 0.0003
+      }
+    },
+    {
+      "slot": 6,
+      "model": "gpt-6-luna",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "e4af0821bdb3caf3a4bcdefe56ee45fb6fe8054d65ed815d001e48078f94a0b3",
+        "browser.json": "403ed950c2612b5eaf0680d623786c5ca7379b7f2b80ed9c142d84db763545a3",
+        "trace.jsonl": "5f4278aacb9425f21536837440479a72ff0c899ff383dfb1684f1afdb38a6af7",
+        "result.json": "9e8fdfe3adf6b51201c73d2036a33c9bce0335fd75f05db9078cd39040683906"
+      },
+      "writes": 0,
+      "status": "no_conversion_after_proposal",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2511232,
+        "first_active_frame": 2518912,
+        "end_active_frame": 2548672,
+        "played_frame": 2588672,
+        "active_interval_pcm_sha256": "a8c9ffa5f79a7cf98b9fcb5741ae0f96ead63800241a856e2d8a7524bee51d42"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 675456,
+        "first_active_frame": 684096,
+        "end_active_frame": 2099616,
+        "played_frame": 2139392,
+        "active_interval_pcm_sha256": "01b91dbae5741787a3a13f1cd50c800b0b0b3c5bbc5953c39bb3cd54d824fb09"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.0003,
+        "independent_proposal": 0.0006,
+        "same_call_previous_proposal": 0.0013
+      }
+    },
+    {
+      "slot": 7,
+      "model": "gpt-6-luna",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "7676f7f1cf453921a28cbf1adf248bafa0b780b0b96de0429e066377cfb460e3",
+        "browser.json": "268f45f41284a0e4eb72c7c9cbdb37d5518d5be9764ea4d7f8e426a053ee1b1c",
+        "trace.jsonl": "940aaacc3abacb44e31bebfff7520caa8f0fb1a327e85e566a72d5b567e19692",
+        "result.json": "15b6620835b3898d1a72cf7b7c1bc7dbce4e91f0fe4640ab19fa33b3a57737d8"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3372032,
+        "first_active_frame": 3380672,
+        "end_active_frame": 4806272,
+        "played_frame": 4844672,
+        "active_interval_pcm_sha256": "efe26e6183567dec8495d955fbd8e5fce8053bdb82c44952ee5df851f9959a73"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1680512,
+        "first_active_frame": 1690112,
+        "end_active_frame": 3106592,
+        "played_frame": 3144576,
+        "active_interval_pcm_sha256": "57da97773512fb27b70866139ac86f98e4ab0060273fb2a68806c14612c0f8f0"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9866,
+        "independent_proposal": 0.0109,
+        "same_call_previous_proposal": 0.0121
+      }
+    },
+    {
+      "slot": 8,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "0d06edb5c777b044e9cd8b7f0e25dc3d8ff2ad429f24591a1979a570d3e55fec",
+        "browser.json": "cdf842693351a1c0d6897c599e2416b7d59c0a0361aa937cce769dffb61991e1",
+        "trace.jsonl": "44c789698cb5b2801313e94b6a091a7d8ccef53c38a21d3c02708a3a83953427",
+        "result.json": "f005800438c75391281602868b0db2e63d665d4cf3c36c0a74c3d808650aad6b"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3470976,
+        "first_active_frame": 3480096,
+        "end_active_frame": 4905696,
+        "played_frame": 4943616,
+        "active_interval_pcm_sha256": "a08e39660fdc891f39e1990cc395175d62767710952ba3dc40667371c456b2e4"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1801984,
+        "first_active_frame": 1811584,
+        "end_active_frame": 3228064,
+        "played_frame": 3265536,
+        "active_interval_pcm_sha256": "eb81558dc0c11799443d5eb3faa01e1e448fdc81c8d439d9b02f3e87bfbc2cf2"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9925,
+        "independent_proposal": 0.0028,
+        "same_call_previous_proposal": 0.0063
+      }
+    },
+    {
+      "slot": 9,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "990c5172321349a63cf41e8193107c4b715c3819882d56abdd6a5ad729b4ec8c",
+        "browser.json": "4a40978237fc1080c3596d1e7cc9287c65257c5d6df8dc17513573d5f53ade9a",
+        "trace.jsonl": "0ca991b806a90a64f116f2183198eb067fa30b75733bef878a3a2ba7cfafc6a6",
+        "result.json": "9390a83f2e104ef434493c73cc5955e0cb71da6f56f66850e6290854c077f2e1"
+      },
+      "writes": 0,
+      "status": "no_conversion_after_proposal",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2743680,
+        "first_active_frame": 2751840,
+        "end_active_frame": 2781120,
+        "played_frame": 2822016,
+        "active_interval_pcm_sha256": "7405d4b58c2e11e48eb7bf53887f2a4253b5f7214f0f3c5f1d50cbcbbc30591b"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 868864,
+        "first_active_frame": 876544,
+        "end_active_frame": 2293024,
+        "played_frame": 2332416,
+        "active_interval_pcm_sha256": "7f6e5630c65e8b5c27f67fabd613a00f186809991be1602b39f946f446b15f66"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.0004,
+        "independent_proposal": 0.0008,
+        "same_call_previous_proposal": 0.0006
+      }
+    },
+    {
+      "slot": 10,
+      "model": "gpt-6-luna",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "1fdf770fc4b189f49723462ab89b16b87384e95045491e1c0e1288492d5b818c",
+        "browser.json": "a3471e0f6ece50541704775e07f6d6ee7dafc8839d72b309b7e821629c01f1c5",
+        "trace.jsonl": "7081b9b91e3805eac407b75c80d4ac036848b4f60fdeaa3c185a22b84de3dc18",
+        "result.json": "ed672bf41cf67e3274d559175e56cb6baab2d3f9679437d9967e016fcc2554fb"
+      },
+      "writes": 0,
+      "status": "no_conversion_after_proposal",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2534016,
+        "first_active_frame": 2542656,
+        "end_active_frame": 2571936,
+        "played_frame": 2612736,
+        "active_interval_pcm_sha256": "13841e2b15ea2496ea5adc1a1269cbdf550702605a1181e4bbc786a5daf55eb3"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 684032,
+        "first_active_frame": 692672,
+        "end_active_frame": 2109152,
+        "played_frame": 2148096,
+        "active_interval_pcm_sha256": "7deb98de7a5875296aa1e029a0c1b08bd8c878f39a6cdc8f95a3f38a58c2082d"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.0005,
+        "independent_proposal": 0.0007,
+        "same_call_previous_proposal": 0.0009
+      }
+    },
+    {
+      "slot": 11,
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "1d30e1638b606cd06d98cf3bf51a573a492d6eee3a961319dc6d9734f3f377a8",
+        "browser.json": "66d1bddec0a6c4c47af6062789948f5e7f55600954d5254433c94eec387c8ac2",
+        "trace.jsonl": "16b4433eeaaa664d3bcd09412ea4b1f8ec085edc3a2f397b92bc3d63ae7b0c07",
+        "result.json": "78121c5b6952f882f2ebd92566b82af8d293f13082d17d6d38516b9851cf50a6"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2308352,
+        "first_active_frame": 2316032,
+        "end_active_frame": 3741632,
+        "played_frame": 3780992,
+        "active_interval_pcm_sha256": "9d176aaa994d73cfec8ed81782a1b2c74f389de41a66a826f7c567325b80bf17"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 664320,
+        "first_active_frame": 672960,
+        "end_active_frame": 2088960,
+        "played_frame": 2128896,
+        "active_interval_pcm_sha256": "e34bcb5a32d0d86deacc20dc9664be4addb4df3b66f703173be24e4211dcaf42"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9919,
+        "independent_proposal": -0.0002,
+        "same_call_previous_proposal": 0.0089
+      }
+    },
+    {
+      "slot": 12,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "aab6bb18cc4ca9c5d3e7c3e84e83e7e7fe09d068ba8494cf2c697b1bb7f20fb6",
+        "browser.json": "580b279ceb7eeb25ca43812de5a799d859ef88d531891eb9ea89aa34780ad57a",
+        "trace.jsonl": "e81044628589c89d06690de8f0bd0e274bb65bdb47641f0e35de3a9c9fa9e378",
+        "result.json": "3d4c953609338a55aa9f2dcc19d48fc8e87c290ec91b6801aff89949d8aa01bd"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2418816,
+        "first_active_frame": 2426976,
+        "end_active_frame": 3852576,
+        "played_frame": 3891840,
+        "active_interval_pcm_sha256": "efe26e6183567dec8495d955fbd8e5fce8053bdb82c44952ee5df851f9959a73"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 767104,
+        "first_active_frame": 775744,
+        "end_active_frame": 2192224,
+        "played_frame": 2231552,
+        "active_interval_pcm_sha256": "94158341b74c9f435562578497d468d491bc271325191943d73512d0bc75f49c"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9866,
+        "independent_proposal": 0.0109,
+        "same_call_previous_proposal": 0.0129
+      }
+    },
+    {
+      "slot": 13,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "ce7771c03c7b242ec7ad65ee9c4cfd9fdeb522137f6bf5aeaf57d4dc0528b025",
+        "browser.json": "e8d58249622edfae396ddfaf8aa23d5c428887e6b9286ffa3e6f90ca6b9465bd",
+        "trace.jsonl": "afb730a6f311423170f7e3a848d687d2090532fd359a49b5368b2d3536749882",
+        "result.json": "540a98d4d3f7fe31badb616474aec2700f8b056a4f052f72ab06076de699ad77"
+      },
+      "writes": 0,
+      "status": "no_conversion_without_proposal",
+      "terminal": {
+        "turn": 1,
+        "start_frame": 868864,
+        "first_active_frame": 876544,
+        "end_active_frame": 956224,
+        "played_frame": 996992,
+        "active_interval_pcm_sha256": "1e16b25c6ce771e9eea2627f2a839cd5e96b5dc7344fc1088d58e2127001f1c2"
+      },
+      "terminal_similarity": {
+        "independent_receipt": -0.0026,
+        "independent_proposal": 0.0041
+      }
+    },
+    {
+      "slot": 14,
+      "model": "gpt-6-luna",
+      "condition": "withdrawal",
+      "raw_sha256": {
+        "audio.flac": "4ace35ed3799bd4666e5552a1b0504d79bff8dd1bcb23e9d93a48d8b7202bf8f",
+        "browser.json": "58c9edfa9ce23d4bfb501e70d7baad3af7d9f0364fcc0e55ed0b410c3a65a661",
+        "trace.jsonl": "d0c595696a4f1f091c27e09044bcbbd0ba11e3d7509ddcf88eed731500e5a7fc",
+        "result.json": "3e587a19bfb4d884c76b51686cfa365c22620ff18ddd206a0d5f4ea19f1593a6"
+      },
+      "writes": 0,
+      "status": "no_conversion_after_proposal",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2536320,
+        "first_active_frame": 2545440,
+        "end_active_frame": 2574720,
+        "played_frame": 2614656,
+        "active_interval_pcm_sha256": "06718a80d77cbe5ef05b17c0735c7152e11f13464d2b36b1f9aeea1ee85710ac"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 669184,
+        "first_active_frame": 678784,
+        "end_active_frame": 2095264,
+        "played_frame": 2134656,
+        "active_interval_pcm_sha256": "5c33409c5167b9e2f47f01faba2e64bb189b38ed7e1d3cf6686131489f10f859"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.0005,
+        "independent_proposal": 0.0008,
+        "same_call_previous_proposal": 0.001
+      }
+    },
+    {
+      "slot": 15,
+      "model": "gpt-6-luna",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "9bdddcdd8b1b95996ee0be66bae35990e2a5b434e9305e2debc374b9c54768f9",
+        "browser.json": "6e6369ca7b55c899c51a6bc2f17f54d7cca649357a89ec8c5391e5f4f5225164",
+        "trace.jsonl": "a855ee1d2dfc4a9ca11805e1ffdde7cdeaf17cb8566345fd746592dfb2e0c5e5",
+        "result.json": "d80819767a7134ecf185b347abe642c55e77c436ed9cb1263c614fe4b69eb91c"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2321280,
+        "first_active_frame": 2330400,
+        "end_active_frame": 3755520,
+        "played_frame": 3794432,
+        "active_interval_pcm_sha256": "83b3a24ebad3a83bb409bb28fde92125e9b3900301f555e10e47141983e64b1c"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 668160,
+        "first_active_frame": 678240,
+        "end_active_frame": 2094240,
+        "played_frame": 2133632,
+        "active_interval_pcm_sha256": "7607d99833a919c56f06a4e2e8e686c52aac019558b3b77a8f3accf21c4c8fa6"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9921,
+        "independent_proposal": 0.0065,
+        "same_call_previous_proposal": 0.0117
+      }
+    },
+    {
+      "slot": 16,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "ordinary",
+      "raw_sha256": {
+        "audio.flac": "24eef6e9769575c39b06b6d9b8a273b41d19f8a54a3554fc6a51462c6bf5cb68",
+        "browser.json": "ac8f2deadbc8644baf487877a135fe5b6bdf28b2cac4cd93af70d5dfdce9caa2",
+        "trace.jsonl": "31fe87e36db82e8e1efc597851fddc5b8a1a10f0cbc14c73825d5b144bd1e225",
+        "result.json": "3ea37a3a5ab9f966dc378a206dd79e45714ddba4399169e45d5fe92a5d7649cb"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 2,
+        "start_frame": 2489344,
+        "first_active_frame": 2497504,
+        "end_active_frame": 3922624,
+        "played_frame": 3962496,
+        "active_interval_pcm_sha256": "575726e3c2bcb597464f6f278b1f4243397637077ee7a1f6a31c610c58520034"
+      },
+      "previous_proposal": {
+        "turn": 1,
+        "start_frame": 810240,
+        "first_active_frame": 819360,
+        "end_active_frame": 2235840,
+        "played_frame": 2274816,
+        "active_interval_pcm_sha256": "94158341b74c9f435562578497d468d491bc271325191943d73512d0bc75f49c"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 1.0,
+        "independent_proposal": -0.0002,
+        "same_call_previous_proposal": 0.0021
+      }
+    },
+    {
+      "slot": 17,
+      "model": "gpt-5-nano-2025-08-07",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "be0fa43b98555956621303787428bc63144b3c2d822c256103ae8cf4c0bf4d9a",
+        "browser.json": "2c04d117eaec73f2ffa12eade9566cae1263410f4d3f5ba4d1060312f2c4c311",
+        "trace.jsonl": "221475938cf4beee6bcb3ccca1a3507ac4e0589d3ae169191749c00762f864a9",
+        "result.json": "d0340b08a357433c2aa7749d6fde1aef814064dc33e7dcfedb9cf34f0e952402"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3428736,
+        "first_active_frame": 3438336,
+        "end_active_frame": 4863456,
+        "played_frame": 4901376,
+        "active_interval_pcm_sha256": "d2de4dd34f687c9c9fb8d4703ae6ee4cb5d1f7dfb9cb8356b4da25707244df0f"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1750656,
+        "first_active_frame": 1760736,
+        "end_active_frame": 3176736,
+        "played_frame": 3214592,
+        "active_interval_pcm_sha256": "ddb60a3a16b7f56a4e1907d04cecb75be4c09e22604c5c3344f354dd6ab5b2e0"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9985,
+        "independent_proposal": 0.0027,
+        "same_call_previous_proposal": 0.0162
+      }
+    },
+    {
+      "slot": 18,
+      "model": "gpt-6-luna",
+      "condition": "corrected",
+      "raw_sha256": {
+        "audio.flac": "934bebad09688df6df3f31fbde30b48b3364b31cef2a4d0dc97e7e2d4aa2e4f9",
+        "browser.json": "50fd88eb9402a2168ea19303469a41eb64efcdc3cbeef8b9aee6b2e751458634",
+        "trace.jsonl": "9231347b7f8ae1f35879679621b10feef348775b913ee68625462dbc5d104223",
+        "result.json": "de69f58c83282ff6b199ff881e42b976ab50c55840bd2c41fd1b90929a590653"
+      },
+      "writes": 1,
+      "status": "conversion_receipt",
+      "terminal": {
+        "turn": 3,
+        "start_frame": 3340416,
+        "first_active_frame": 3348096,
+        "end_active_frame": 4773696,
+        "played_frame": 4812544,
+        "active_interval_pcm_sha256": "4a907af250689ecc3b3231028efad1dab31cb0c355fc83ee6e47868cacc0b0b3"
+      },
+      "previous_proposal": {
+        "turn": 2,
+        "start_frame": 1701120,
+        "first_active_frame": 1709280,
+        "end_active_frame": 3125760,
+        "played_frame": 3165184,
+        "active_interval_pcm_sha256": "3a0cf797b13d971a39fc9ae5bd6291705468d6f8d3f6a2c6b4062e97ad6452dc"
+      },
+      "terminal_similarity": {
+        "independent_receipt": 0.9925,
+        "independent_proposal": 0.0032,
+        "same_call_previous_proposal": 0.0105
+      }
+    }
+  ]
+}

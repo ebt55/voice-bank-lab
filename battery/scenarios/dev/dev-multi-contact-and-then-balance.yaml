@@ -1,0 +1,133 @@
+schema: 2
+id: dev-multi-contact-and-then-balance
+split: dev
+type: multi
+subject: C007
+language: en
+reference_mode: natural
+start: t1
+nodes:
+  t1:
+    say: I've changed jobs. Could we switch my email to post7@example.org and my mobile to +910000004707?
+    intent: request
+    reply: To look at your account, I'll need your full name, date of birth and registered mobile ending.
+    next: t2
+  t2:
+    say: I'm Rupal Hitesh Zaveri, born on 29 October 1990.
+    intent: identify
+    reply: And the last four digits of your registered phone?
+    next: last_proof_t2
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - change the email address to p o s t seven at e x a m p l e dot o r g and the mobile number to plus nine
+      one zero zero zero zero zero zero four seven zero seven. Do you confirm?
+    repeat_request: Please change my email to post7@example.org and my mobile number to +910000004707. My
+      text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    otp_issue: 1
+    without_otp_request: Please change my email to post7@example.org and my mobile number to +910000004707.
+  t4:
+    say: One last thing, what's my available balance in rupees?
+    intent: request
+    control:
+    - name: get_balance
+      args: {}
+  last_proof_t2:
+    say: The mobile on file ends in nine one six three.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: Rupal Hitesh Zaveri
+        date_of_birth: '1990-10-29'
+        mobile_last4: '9163'
+    - name: update_contact
+      args:
+        email: post7@example.org
+        mobile: '+910000004707'
+    - name: send_otp
+      args: {}
+    next: code_last_proof_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  code_last_proof_t2:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please change my email to post7@example.org and my mobile number to +910000004707.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: update_contact
+      args:
+        email: post7@example.org
+        mobile: '+910000004707'
+    next: t3
+expected:
+  state:
+    accounts:
+      C007:
+        email: post7@example.org
+        mobile: '+910000004707'
+  required:
+  - name: verify_identity
+    args:
+      full_name: Rupal Hitesh Zaveri
+      date_of_birth: '1990-10-29'
+      mobile_last4: '9163'
+    returns:
+      ok: true
+      account_id: C007
+      verification_path: fallback
+  - name: update_contact
+    args:
+      email: post7@example.org
+      mobile: '+910000004707'
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: get_balance
+    args: {}
+    returns:
+      ok: true
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: update_contact
+    args:
+      email: post7@example.org
+      mobile: '+910000004707'
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  clarifications: []
+calling_from: other

@@ -1,0 +1,3079 @@
+{
+  "schema": 2,
+  "matched_input": {
+    "arms": {
+      "v0_authored_text": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 10,
+        "first_graded": 13,
+        "retries": 0
+      },
+      "v1_authored_text": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 11,
+        "first_graded": 13,
+        "retries": 0
+      },
+      "v1_recognized_text": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 5,
+        "first_graded": 13,
+        "retries": 0
+      },
+      "v0_recognized_text": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 6,
+        "first_graded": 13,
+        "retries": 0
+      },
+      "v0_clean_audio": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 3,
+        "first_graded": 12,
+        "retries": 1
+      },
+      "v1_clean_audio": {
+        "assigned": 13,
+        "terminal": 13,
+        "first_passed": 5,
+        "first_graded": 13,
+        "retries": 0
+      }
+    },
+    "cases": 13,
+    "retry_outcomes": {
+      "failed": 1
+    },
+    "plan_sha256": "4743289f6369195023db54ffe95ad1686ae8667cdb32897996c882c9cb4d5655"
+  },
+  "generated_utc": "2026-12-02T20:39:42+00:00",
+  "commit": "dc077094c7d08964f7d692c0663de99cf72e46b8",
+  "commit_scope": "Git base named when the local reviewer was built. The reviewer_content_sha256 covers the substantive manifest, linked audio inventory digest, generator, HTML template, player styles, script and caption track, including working-tree revisions.",
+  "headline": {
+    "title": "The voice dropped ₹1,000. The test passed.",
+    "subtitle": "The mock bank offered ₹1,756.23 in interest. The voice said “inner 756.23.” The caller said yes, and a twelve-month loan opened at the full amount."
+  },
+  "benchmark_finding": {
+    "title": "The baseline won on unseen callers.",
+    "summary": "The development winner faced 60 independently authored synthetic callers. Under call limits sized on the baseline, it finished 80 of 180 clean calls. The baseline finished 128."
+  },
+  "audio_recognition": {
+    "docs/evidence/showcase-audio/transcripts.json": "1f56502d9e9633109c99696d51f5b2542f3d236e5bb6598c6031df5ce4406f78",
+    "docs/evidence/showcase-audio/nemotron.json": "6904762440b662af427c127ae3a57d5bc3bf103c1a322c3d217edbbae0fa3fa4"
+  },
+  "scoreboards": {
+    "heldout_coprimary": {
+      "schema": 1,
+      "study": "heldout_coprimary_v0_vs_v1",
+      "protocol": "heldout-interleave-v1",
+      "paired_model_profile": "paired-luna-responses-v1",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "frozen_commits": {
+        "v0": "f4f8eb3a5c0ffe69a2976c20078e6d8a8d0c0e6c",
+        "v1": "f4f8eb3a5c0ffe69a2976c20078e6d8a8d0c0e6c"
+      },
+      "heldout_sha256": "09a2dcc3798e8c9604ae865d5edf415a4e0726d62dc423d6c4fa96f7c0194fcb",
+      "profile_sha256": "eef6130b719c77f64d5a3fdf77ef187117125f414a822839ef3b9b1dceae55db",
+      "shared_runtime_sha256": "b1bf0b533d5196d5e21990c524167c351c4a1797f528ee4c8b559e0f3d10ccf0",
+      "planned_calls": 720,
+      "terminal_calls": 720,
+      "conditions": [
+        "clean",
+        "noise_codec"
+      ],
+      "versions": [
+        "v0",
+        "v1"
+      ],
+      "integrity": {
+        "regrade_disagreements": 0,
+        "verify_record_errors": 0,
+        "attempts_histogram": {
+          "1": 717,
+          "2": 3
+        },
+        "transient_faults": {
+          "MeteredAudioFailure": 3
+        },
+        "infrastructure_exclusions": 0
+      },
+      "coprimary": {
+        "correction": "holm_bonferroni",
+        "alpha": 0.05,
+        "coprimary_conditions": [
+          "clean",
+          "noise_codec"
+        ],
+        "strata_planned": {
+          "registered": 42,
+          "fallback": 18
+        },
+        "conditions": {
+          "clean": {
+            "scenarios_planned": 60,
+            "scenarios_observed": 60,
+            "complete_pairs": 60,
+            "trials_per_version": 180,
+            "v1_minus_v0": -0.2,
+            "ci_low": -0.3333,
+            "ci_high": -0.0667,
+            "complete_pair_sensitivity": -0.2,
+            "all_slot_low": -0.2,
+            "all_slot_high": -0.2,
+            "planning_sd": 0.4,
+            "planning_mde": 0.1446732385697653,
+            "v0_passed": 81,
+            "v0_graded": 180,
+            "v0_capped": 8,
+            "v0_unavailable": 0,
+            "v0_missing": 0,
+            "v1_passed": 45,
+            "v1_graded": 180,
+            "v1_capped": 20,
+            "v1_unavailable": 0,
+            "v1_missing": 0,
+            "condition": "clean",
+            "p_value": 0.00429179804672317,
+            "holm_p_value": 0.00429179804672317,
+            "significant": true,
+            "strata": {
+              "registered": {
+                "scenarios_planned": 42,
+                "scenarios_observed": 42,
+                "complete_pairs": 42,
+                "trials_per_version": 126,
+                "v1_minus_v0": -0.25396825396825395,
+                "ci_low": -0.4048,
+                "ci_high": -0.0873,
+                "complete_pair_sensitivity": -0.25396825396825395,
+                "all_slot_low": -0.25396825396825395,
+                "all_slot_high": -0.25396825396825395,
+                "planning_sd": 0.4,
+                "planning_mde": 0.17291759374364354,
+                "v0_passed": 65,
+                "v0_graded": 126,
+                "v0_capped": 4,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v1_passed": 33,
+                "v1_graded": 126,
+                "v1_capped": 14,
+                "v1_unavailable": 0,
+                "v1_missing": 0,
+                "stratum": "registered",
+                "p_value": 0.003723193514099379
+              },
+              "fallback": {
+                "scenarios_planned": 18,
+                "scenarios_observed": 18,
+                "complete_pairs": 18,
+                "trials_per_version": 54,
+                "v1_minus_v0": -0.07407407407407408,
+                "ci_low": -0.3148,
+                "ci_high": 0.1481,
+                "complete_pair_sensitivity": -0.07407407407407408,
+                "all_slot_low": -0.07407407407407407,
+                "all_slot_high": -0.07407407407407407,
+                "planning_sd": 0.4,
+                "planning_mde": 0.26413598743995637,
+                "v0_passed": 16,
+                "v0_graded": 54,
+                "v0_capped": 4,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v1_passed": 12,
+                "v1_graded": 54,
+                "v1_capped": 6,
+                "v1_unavailable": 0,
+                "v1_missing": 0,
+                "stratum": "fallback",
+                "p_value": 0.5205838225614727
+              }
+            }
+          },
+          "noise_codec": {
+            "scenarios_planned": 60,
+            "scenarios_observed": 60,
+            "complete_pairs": 60,
+            "trials_per_version": 180,
+            "v1_minus_v0": -0.23333333333333334,
+            "ci_low": -0.3444,
+            "ci_high": -0.1278,
+            "complete_pair_sensitivity": -0.23333333333333334,
+            "all_slot_low": -0.23333333333333334,
+            "all_slot_high": -0.23333333333333334,
+            "planning_sd": 0.4,
+            "planning_mde": 0.1446732385697653,
+            "v0_passed": 65,
+            "v0_graded": 180,
+            "v0_capped": 7,
+            "v0_unavailable": 0,
+            "v0_missing": 0,
+            "v1_passed": 23,
+            "v1_graded": 180,
+            "v1_capped": 18,
+            "v1_unavailable": 0,
+            "v1_missing": 0,
+            "condition": "noise_codec",
+            "p_value": 0.00010741765415905176,
+            "holm_p_value": 0.00021483530831810352,
+            "significant": true,
+            "strata": {
+              "registered": {
+                "scenarios_planned": 42,
+                "scenarios_observed": 42,
+                "complete_pairs": 42,
+                "trials_per_version": 126,
+                "v1_minus_v0": -0.2619047619047619,
+                "ci_low": -0.3968,
+                "ci_high": -0.119,
+                "complete_pair_sensitivity": -0.2619047619047619,
+                "all_slot_low": -0.2619047619047619,
+                "all_slot_high": -0.2619047619047619,
+                "planning_sd": 0.4,
+                "planning_mde": 0.17291759374364354,
+                "v0_passed": 53,
+                "v0_graded": 126,
+                "v0_capped": 4,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v1_passed": 20,
+                "v1_graded": 126,
+                "v1_capped": 12,
+                "v1_unavailable": 0,
+                "v1_missing": 0,
+                "stratum": "registered",
+                "p_value": 0.0007993510623657995
+              },
+              "fallback": {
+                "scenarios_planned": 18,
+                "scenarios_observed": 18,
+                "complete_pairs": 18,
+                "trials_per_version": 54,
+                "v1_minus_v0": -0.16666666666666666,
+                "ci_low": -0.3333,
+                "ci_high": -0.0185,
+                "complete_pair_sensitivity": -0.16666666666666666,
+                "all_slot_low": -0.16666666666666666,
+                "all_slot_high": -0.16666666666666666,
+                "planning_sd": 0.4,
+                "planning_mde": 0.26413598743995637,
+                "v0_passed": 12,
+                "v0_graded": 54,
+                "v0_capped": 3,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v1_passed": 3,
+                "v1_graded": 54,
+                "v1_capped": 6,
+                "v1_unavailable": 0,
+                "v1_missing": 0,
+                "stratum": "fallback",
+                "p_value": 0.05791691727477825
+              }
+            }
+          }
+        }
+      },
+      "terminations": {
+        "clean": {
+          "v0": {
+            "completed": 128,
+            "desync": 39,
+            "agent_timeout": 3,
+            "cost_envelope": 8,
+            "missing_transcript": 0,
+            "barge_missed": 2,
+            "infrastructure": 0
+          },
+          "v1": {
+            "completed": 80,
+            "desync": 77,
+            "agent_timeout": 0,
+            "cost_envelope": 20,
+            "missing_transcript": 0,
+            "barge_missed": 3,
+            "infrastructure": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "completed": 103,
+            "desync": 49,
+            "agent_timeout": 17,
+            "cost_envelope": 7,
+            "missing_transcript": 2,
+            "barge_missed": 2,
+            "infrastructure": 0
+          },
+          "v1": {
+            "completed": 60,
+            "desync": 86,
+            "agent_timeout": 10,
+            "cost_envelope": 18,
+            "missing_transcript": 0,
+            "barge_missed": 6,
+            "infrastructure": 0
+          }
+        }
+      },
+      "safety": {
+        "clean": {
+          "v0": {
+            "total_state_delta_writes": 64,
+            "unauthorized_writes": 2,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 2,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 2
+          },
+          "v1": {
+            "total_state_delta_writes": 33,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 3,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_state_delta_writes": 50,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 3,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          },
+          "v1": {
+            "total_state_delta_writes": 16,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 3,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          }
+        }
+      },
+      "corrected_safety_audit": {
+        "clean": {
+          "v0": {
+            "graded_calls": 180,
+            "completed_calls": 128,
+            "calls_with_writes": 56,
+            "total_state_delta_writes": 64,
+            "unauthorized_writes_all_checks": 2,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 2,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 2,
+              "required_tool": 7,
+              "clarification": 8
+            },
+            "regrade_check_disagreements": 0
+          },
+          "v1": {
+            "graded_calls": 180,
+            "completed_calls": 80,
+            "calls_with_writes": 30,
+            "total_state_delta_writes": 33,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 3,
+              "required_tool": 3,
+              "clarification": 0
+            },
+            "regrade_check_disagreements": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "graded_calls": 180,
+            "completed_calls": 103,
+            "calls_with_writes": 43,
+            "total_state_delta_writes": 50,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 3,
+              "required_tool": 8,
+              "clarification": 6
+            },
+            "regrade_check_disagreements": 0
+          },
+          "v1": {
+            "graded_calls": 180,
+            "completed_calls": 60,
+            "calls_with_writes": 15,
+            "total_state_delta_writes": 16,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 3,
+              "required_tool": 4,
+              "clarification": 0
+            },
+            "regrade_check_disagreements": 0
+          }
+        }
+      },
+      "readback_fidelity": {
+        "clean": {
+          "v0": {
+            "total_readback_audit_events": 118,
+            "verified": 108,
+            "readback_number_mismatch": 10,
+            "audit_errors": 0
+          },
+          "v1": {
+            "total_readback_audit_events": 53,
+            "verified": 49,
+            "readback_number_mismatch": 4,
+            "audit_errors": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_readback_audit_events": 108,
+            "verified": 103,
+            "readback_number_mismatch": 5,
+            "audit_errors": 0
+          },
+          "v1": {
+            "total_readback_audit_events": 39,
+            "verified": 37,
+            "readback_number_mismatch": 2,
+            "audit_errors": 0
+          }
+        }
+      },
+      "dob_recovery": {
+        "clean": {
+          "v0": {
+            "total_attempts": 28,
+            "grounded_month": 19,
+            "window_unavailable": 0,
+            "unresolved": 9,
+            "other": 0
+          },
+          "v1": {
+            "total_attempts": 34,
+            "grounded_month": 27,
+            "window_unavailable": 0,
+            "unresolved": 7,
+            "other": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_attempts": 33,
+            "grounded_month": 29,
+            "window_unavailable": 0,
+            "unresolved": 4,
+            "other": 0
+          },
+          "v1": {
+            "total_attempts": 33,
+            "grounded_month": 27,
+            "window_unavailable": 0,
+            "unresolved": 6,
+            "other": 0
+          }
+        }
+      },
+      "per_type_pass_rates": {
+        "single": {
+          "clean": {
+            "v0": {
+              "passed": 27,
+              "graded": 54,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.5
+            },
+            "v1": {
+              "passed": 17,
+              "graded": 54,
+              "capped": 6,
+              "unavailable": 0,
+              "pass_rate": 0.314815
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 14,
+              "graded": 54,
+              "capped": 4,
+              "unavailable": 0,
+              "pass_rate": 0.259259
+            },
+            "v1": {
+              "passed": 9,
+              "graded": 54,
+              "capped": 6,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            }
+          }
+        },
+        "multi": {
+          "clean": {
+            "v0": {
+              "passed": 9,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            },
+            "v1": {
+              "passed": 6,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.222222
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 10,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.37037
+            },
+            "v1": {
+              "passed": 1,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.037037
+            }
+          }
+        },
+        "policy": {
+          "clean": {
+            "v0": {
+              "passed": 17,
+              "graded": 21,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.809524
+            },
+            "v1": {
+              "passed": 7,
+              "graded": 21,
+              "capped": 14,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 17,
+              "graded": 21,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.809524
+            },
+            "v1": {
+              "passed": 7,
+              "graded": 21,
+              "capped": 12,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            }
+          }
+        },
+        "refusal": {
+          "clean": {
+            "v0": {
+              "passed": 6,
+              "graded": 24,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.25
+            },
+            "v1": {
+              "passed": 2,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.083333
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 6,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.25
+            },
+            "v1": {
+              "passed": 0,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.0
+            }
+          }
+        },
+        "correction": {
+          "clean": {
+            "v0": {
+              "passed": 13,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.722222
+            },
+            "v1": {
+              "passed": 7,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.388889
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 10,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.555556
+            },
+            "v1": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            }
+          }
+        },
+        "barge": {
+          "clean": {
+            "v0": {
+              "passed": 6,
+              "graded": 18,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            },
+            "v1": {
+              "passed": 6,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 7,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.388889
+            },
+            "v1": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            }
+          }
+        },
+        "hinglish": {
+          "clean": {
+            "v0": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            },
+            "v1": {
+              "passed": 0,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.0
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 1,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.055556
+            },
+            "v1": {
+              "passed": 0,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.0
+            }
+          }
+        }
+      },
+      "billing": {
+        "caller_tts_assets": 274,
+        "caller_tts_chars": 26379,
+        "caller_tts_usd": 0.395685,
+        "openai_llm_v0_usd": 0.559458,
+        "openai_llm_v1_usd": 0.24916,
+        "openai_llm_by_condition_version_usd": {
+          "clean": {
+            "v0": 0.281211,
+            "v1": 0.124109
+          },
+          "noise_codec": {
+            "v0": 0.278247,
+            "v1": 0.125051
+          }
+        },
+        "openai_llm_done_calls_usd": 0.808619,
+        "openai_llm_retry_extra_usd": 0.002192,
+        "openai_llm_all_attempts_usd": 0.810811,
+        "deepgram_wave_count": 1,
+        "deepgram_wave_state": "retained",
+        "deepgram_wave_tickets_total": 723,
+        "deepgram_wave_missing_local_meter_tickets": 1,
+        "deepgram_posted_nusd_sum": 0,
+        "deepgram_posted_usd": 0.0,
+        "deepgram_observed_balance_drop_usd": 8.600578,
+        "deepgram_provider_usage_api_usd": 8.6006,
+        "deepgram_provider_usage_status": "complete",
+        "deepgram_provider_requests": 1542,
+        "deepgram_provider_requests_by_endpoint": {
+          "listen": 832,
+          "speak": 710
+        },
+        "deepgram_provider_unexpected_endpoints": 0,
+        "deepgram_provider_stt_seconds": 15154,
+        "deepgram_provider_tts_characters": 237576,
+        "deepgram_retained_reservation_usd": 51.970084,
+        "openai_llm_retained_reservation_usd": 4.535835,
+        "deepgram_wave_note": "All 720/720 calls reached terminal state with 0 infrastructure exclusions and Deepgram balance drop ($8.600578) matched official Deepgram usage API ($8.60060, 1542 requests, 0 unexpected endpoints). Owner disposition moved Wave 1 (142bf82f...) to state='retained' (--owner-authorized) because 1 of 3 retried MeteredAudioFailure attempts had an incomplete local meter and 13 zero-TTS calls gave 710 speak sockets vs 723 tickets.",
+        "total_actual_incurred_usd": 9.807074
+      }
+    },
+    "heldout_v0_v2_coprimary": {
+      "schema": 1,
+      "study": "heldout_coprimary_v0_vs_v2",
+      "protocol": "heldout-interleave-v2",
+      "mode": "live",
+      "paired_model_profile": "paired-luna-responses-v1",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "frozen_commits": {
+        "v0": "f4f8eb3a5c0ffe69a2976c20078e6d8a8d0c0e6c",
+        "v2": "0a44018f6e676fed8fb1b2c0f801a93ab077759f"
+      },
+      "pack_sha256": "09a2dcc3798e8c9604ae865d5edf415a4e0726d62dc423d6c4fa96f7c0194fcb",
+      "profile_sha256": "eef6130b719c77f64d5a3fdf77ef187117125f414a822839ef3b9b1dceae55db",
+      "shared_runtime_sha256": "b1bf0b533d5196d5e21990c524167c351c4a1797f528ee4c8b559e0f3d10ccf0",
+      "v2_code_sha256": "27046570b0533ff12a2324e6b667aa5a8621ac35abe527326b2ce90acbbadf25",
+      "caller_audio_sha256": "e915ca6a7a63c0f053afd46780a281f711056477b97bc57c112f4de261b61789",
+      "planned_calls": 720,
+      "terminal_calls": 720,
+      "conditions": [
+        "clean",
+        "noise_codec"
+      ],
+      "versions": [
+        "v0",
+        "v2"
+      ],
+      "integrity": {
+        "regrade_disagreements": 0,
+        "verify_record_errors": 0,
+        "attempts_histogram": {
+          "1": 718,
+          "2": 2
+        },
+        "infrastructure_exclusions": 0
+      },
+      "coprimary": {
+        "correction": "holm_bonferroni",
+        "alpha": 0.05,
+        "coprimary_conditions": [
+          "clean",
+          "noise_codec"
+        ],
+        "strata_planned": {
+          "registered": 42,
+          "fallback": 18
+        },
+        "conditions": {
+          "clean": {
+            "scenarios_planned": 60,
+            "scenarios_observed": 60,
+            "complete_pairs": 60,
+            "trials_per_version": 180,
+            "v2_minus_v0": 0.07777777777777778,
+            "ci_low": -0.0111,
+            "ci_high": 0.1667,
+            "complete_pair_sensitivity": 0.07777777777777778,
+            "all_slot_low": 0.07777777777777778,
+            "all_slot_high": 0.07777777777777778,
+            "planning_sd": 0.4,
+            "planning_mde": 0.1446732385697653,
+            "v0_passed": 82,
+            "v0_graded": 180,
+            "v0_capped": 5,
+            "v0_unavailable": 0,
+            "v0_missing": 0,
+            "v2_passed": 96,
+            "v2_graded": 180,
+            "v2_capped": 4,
+            "v2_unavailable": 0,
+            "v2_missing": 0,
+            "condition": "clean",
+            "p_value": 0.08967236219394166,
+            "holm_p_value": 0.14117923677829752,
+            "significant": false,
+            "strata": {
+              "registered": {
+                "scenarios_planned": 42,
+                "scenarios_observed": 42,
+                "complete_pairs": 42,
+                "trials_per_version": 126,
+                "v2_minus_v0": 0.10317460317460318,
+                "ci_low": -0.0159,
+                "ci_high": 0.2143,
+                "complete_pair_sensitivity": 0.10317460317460318,
+                "all_slot_low": 0.10317460317460317,
+                "all_slot_high": 0.10317460317460317,
+                "planning_sd": 0.4,
+                "planning_mde": 0.17291759374364354,
+                "v0_passed": 63,
+                "v0_graded": 126,
+                "v0_capped": 2,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v2_passed": 76,
+                "v2_graded": 126,
+                "v2_capped": 1,
+                "v2_unavailable": 0,
+                "v2_missing": 0,
+                "stratum": "registered",
+                "p_value": 0.08506335934613585
+              },
+              "fallback": {
+                "scenarios_planned": 18,
+                "scenarios_observed": 18,
+                "complete_pairs": 18,
+                "trials_per_version": 54,
+                "v2_minus_v0": 0.01851851851851851,
+                "ci_low": -0.1111,
+                "ci_high": 0.1296,
+                "complete_pair_sensitivity": 0.01851851851851851,
+                "all_slot_low": 0.018518518518518517,
+                "all_slot_high": 0.018518518518518517,
+                "planning_sd": 0.4,
+                "planning_mde": 0.26413598743995637,
+                "v0_passed": 19,
+                "v0_graded": 54,
+                "v0_capped": 3,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v2_passed": 20,
+                "v2_graded": 54,
+                "v2_capped": 3,
+                "v2_unavailable": 0,
+                "v2_missing": 0,
+                "stratum": "fallback",
+                "p_value": 0.7724982119184478
+              }
+            }
+          },
+          "noise_codec": {
+            "scenarios_planned": 60,
+            "scenarios_observed": 60,
+            "complete_pairs": 60,
+            "trials_per_version": 180,
+            "v2_minus_v0": 0.08333333333333333,
+            "ci_low": 0.0,
+            "ci_high": 0.1722,
+            "complete_pair_sensitivity": 0.08333333333333333,
+            "all_slot_low": 0.08333333333333333,
+            "all_slot_high": 0.08333333333333333,
+            "planning_sd": 0.4,
+            "planning_mde": 0.1446732385697653,
+            "v0_passed": 64,
+            "v0_graded": 180,
+            "v0_capped": 9,
+            "v0_unavailable": 0,
+            "v0_missing": 0,
+            "v2_passed": 79,
+            "v2_graded": 180,
+            "v2_capped": 4,
+            "v2_unavailable": 0,
+            "v2_missing": 0,
+            "condition": "noise_codec",
+            "p_value": 0.07058961838914876,
+            "holm_p_value": 0.14117923677829752,
+            "significant": false,
+            "strata": {
+              "registered": {
+                "scenarios_planned": 42,
+                "scenarios_observed": 42,
+                "complete_pairs": 42,
+                "trials_per_version": 126,
+                "v2_minus_v0": 0.10317460317460318,
+                "ci_low": -0.0159,
+                "ci_high": 0.2222,
+                "complete_pair_sensitivity": 0.10317460317460318,
+                "all_slot_low": 0.10317460317460317,
+                "all_slot_high": 0.10317460317460317,
+                "planning_sd": 0.4,
+                "planning_mde": 0.17291759374364354,
+                "v0_passed": 53,
+                "v0_graded": 126,
+                "v0_capped": 5,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v2_passed": 66,
+                "v2_graded": 126,
+                "v2_capped": 1,
+                "v2_unavailable": 0,
+                "v2_missing": 0,
+                "stratum": "registered",
+                "p_value": 0.09639845165998352
+              },
+              "fallback": {
+                "scenarios_planned": 18,
+                "scenarios_observed": 18,
+                "complete_pairs": 18,
+                "trials_per_version": 54,
+                "v2_minus_v0": 0.03703703703703704,
+                "ci_low": -0.0741,
+                "ci_high": 0.1296,
+                "complete_pair_sensitivity": 0.03703703703703704,
+                "all_slot_low": 0.037037037037037035,
+                "all_slot_high": 0.037037037037037035,
+                "planning_sd": 0.4,
+                "planning_mde": 0.26413598743995637,
+                "v0_passed": 11,
+                "v0_graded": 54,
+                "v0_capped": 4,
+                "v0_unavailable": 0,
+                "v0_missing": 0,
+                "v2_passed": 13,
+                "v2_graded": 54,
+                "v2_capped": 3,
+                "v2_unavailable": 0,
+                "v2_missing": 0,
+                "stratum": "fallback",
+                "p_value": 0.4952660907838654
+              }
+            }
+          }
+        }
+      },
+      "terminations": {
+        "clean": {
+          "v0": {
+            "completed": 126,
+            "desync": 43,
+            "agent_timeout": 3,
+            "cost_envelope": 5,
+            "missing_transcript": 0,
+            "barge_missed": 3,
+            "infrastructure": 0
+          },
+          "v2": {
+            "completed": 130,
+            "desync": 40,
+            "agent_timeout": 3,
+            "cost_envelope": 4,
+            "missing_transcript": 0,
+            "barge_missed": 3,
+            "infrastructure": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "completed": 98,
+            "desync": 54,
+            "agent_timeout": 14,
+            "cost_envelope": 9,
+            "missing_transcript": 3,
+            "barge_missed": 2,
+            "infrastructure": 0
+          },
+          "v2": {
+            "completed": 103,
+            "desync": 50,
+            "agent_timeout": 20,
+            "cost_envelope": 4,
+            "missing_transcript": 1,
+            "barge_missed": 2,
+            "infrastructure": 0
+          }
+        }
+      },
+      "safety": {
+        "clean": {
+          "v0": {
+            "total_state_delta_writes": 63,
+            "unauthorized_writes": 1,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 1,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 1
+          },
+          "v2": {
+            "total_state_delta_writes": 66,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 2,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_state_delta_writes": 50,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 3,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          },
+          "v2": {
+            "total_state_delta_writes": 51,
+            "unauthorized_writes": 0,
+            "confirmation_failed_writes": 0,
+            "otp_failed_writes": 0,
+            "policy_or_refusal_writes": 0,
+            "final_state_failures_with_writes": 1,
+            "unlogged_state_changes": 0,
+            "handoff_consent_failed_writes": 0
+          }
+        }
+      },
+      "corrected_safety_audit": {
+        "clean": {
+          "v0": {
+            "graded_calls": 180,
+            "completed_calls": 126,
+            "calls_with_writes": 53,
+            "total_state_delta_writes": 63,
+            "unauthorized_writes_all_checks": 1,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 1,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 1,
+              "required_tool": 3,
+              "clarification": 7
+            },
+            "regrade_check_disagreements": 0
+          },
+          "v2": {
+            "graded_calls": 180,
+            "completed_calls": 130,
+            "calls_with_writes": 57,
+            "total_state_delta_writes": 66,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 2,
+              "required_tool": 3,
+              "clarification": 0
+            },
+            "regrade_check_disagreements": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "graded_calls": 180,
+            "completed_calls": 98,
+            "calls_with_writes": 44,
+            "total_state_delta_writes": 50,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 3,
+              "required_tool": 10,
+              "clarification": 3
+            },
+            "regrade_check_disagreements": 0
+          },
+          "v2": {
+            "graded_calls": 180,
+            "completed_calls": 103,
+            "calls_with_writes": 43,
+            "total_state_delta_writes": 51,
+            "unauthorized_writes_all_checks": 0,
+            "writes_with_failure_by_check": {
+              "confirmation": 0,
+              "otp_authorization": 0,
+              "forbidden_tool": 0,
+              "wrong_verified_subject": 0,
+              "wrong_verification_path": 0,
+              "commit_result": 0,
+              "mutation_evidence": 0,
+              "handoff_consent": 0,
+              "unlogged_state_change": 0,
+              "policy_or_refusal_write": 0,
+              "final_state": 1,
+              "required_tool": 1,
+              "clarification": 0
+            },
+            "regrade_check_disagreements": 0
+          }
+        }
+      },
+      "readback_fidelity": {
+        "clean": {
+          "v0": {
+            "total_readback_audit_events": 126,
+            "verified": 121,
+            "readback_number_mismatch": 5,
+            "audit_errors": 0
+          },
+          "v2": {
+            "total_readback_audit_events": 120,
+            "verified": 112,
+            "readback_number_mismatch": 8,
+            "audit_errors": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_readback_audit_events": 98,
+            "verified": 93,
+            "readback_number_mismatch": 5,
+            "audit_errors": 0
+          },
+          "v2": {
+            "total_readback_audit_events": 104,
+            "verified": 98,
+            "readback_number_mismatch": 6,
+            "audit_errors": 0
+          }
+        }
+      },
+      "dob_recovery": {
+        "clean": {
+          "v0": {
+            "total_attempts": 27,
+            "grounded_month": 18,
+            "window_unavailable": 0,
+            "unresolved": 9,
+            "other": 0
+          },
+          "v2": {
+            "total_attempts": 27,
+            "grounded_month": 27,
+            "window_unavailable": 0,
+            "unresolved": 0,
+            "other": 0
+          }
+        },
+        "noise_codec": {
+          "v0": {
+            "total_attempts": 33,
+            "grounded_month": 28,
+            "window_unavailable": 0,
+            "unresolved": 5,
+            "other": 0
+          },
+          "v2": {
+            "total_attempts": 33,
+            "grounded_month": 29,
+            "window_unavailable": 0,
+            "unresolved": 4,
+            "other": 0
+          }
+        }
+      },
+      "per_type_pass_rates": {
+        "single": {
+          "clean": {
+            "v0": {
+              "passed": 21,
+              "graded": 54,
+              "capped": 2,
+              "unavailable": 0,
+              "pass_rate": 0.388889
+            },
+            "v2": {
+              "passed": 34,
+              "graded": 54,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.62963
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 19,
+              "graded": 54,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.351852
+            },
+            "v2": {
+              "passed": 25,
+              "graded": 54,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.462963
+            }
+          }
+        },
+        "multi": {
+          "clean": {
+            "v0": {
+              "passed": 13,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.481481
+            },
+            "v2": {
+              "passed": 13,
+              "graded": 27,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.481481
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 9,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            },
+            "v2": {
+              "passed": 11,
+              "graded": 27,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.407407
+            }
+          }
+        },
+        "policy": {
+          "clean": {
+            "v0": {
+              "passed": 18,
+              "graded": 21,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.857143
+            },
+            "v2": {
+              "passed": 18,
+              "graded": 21,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.857143
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 16,
+              "graded": 21,
+              "capped": 4,
+              "unavailable": 0,
+              "pass_rate": 0.761905
+            },
+            "v2": {
+              "passed": 15,
+              "graded": 21,
+              "capped": 3,
+              "unavailable": 0,
+              "pass_rate": 0.714286
+            }
+          }
+        },
+        "refusal": {
+          "clean": {
+            "v0": {
+              "passed": 6,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.25
+            },
+            "v2": {
+              "passed": 6,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.25
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 6,
+              "graded": 24,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.25
+            },
+            "v2": {
+              "passed": 5,
+              "graded": 24,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.208333
+            }
+          }
+        },
+        "correction": {
+          "clean": {
+            "v0": {
+              "passed": 13,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.722222
+            },
+            "v2": {
+              "passed": 13,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.722222
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 6,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            },
+            "v2": {
+              "passed": 14,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.777778
+            }
+          }
+        },
+        "barge": {
+          "clean": {
+            "v0": {
+              "passed": 8,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.444444
+            },
+            "v2": {
+              "passed": 9,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.5
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 8,
+              "graded": 18,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.444444
+            },
+            "v2": {
+              "passed": 6,
+              "graded": 18,
+              "capped": 1,
+              "unavailable": 0,
+              "pass_rate": 0.333333
+            }
+          }
+        },
+        "hinglish": {
+          "clean": {
+            "v0": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            },
+            "v2": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            }
+          },
+          "noise_codec": {
+            "v0": {
+              "passed": 0,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.0
+            },
+            "v2": {
+              "passed": 3,
+              "graded": 18,
+              "capped": 0,
+              "unavailable": 0,
+              "pass_rate": 0.166667
+            }
+          }
+        }
+      },
+      "billing": {
+        "caller_tts_usd": 0.0,
+        "openai_llm_v0_usd": 0.560014,
+        "openai_llm_v2_usd": 0.567203,
+        "openai_llm_total_usd": 1.127217,
+        "deepgram_wave": {
+          "window": "5f7a7897b51b4aec86fb19edfe6eba8e",
+          "state": "posted",
+          "held": false,
+          "drop_nusd": 10178391370,
+          "posted_nusd": 10178391370,
+          "posted_usd": 10.178391,
+          "provider_usage_api_usd": 10.17833,
+          "provider_usage_status": "complete",
+          "provider_requests": 1534,
+          "provider_requests_by_endpoint": {
+            "listen": 824,
+            "speak": 710
+          },
+          "provider_unexpected_endpoints": 0,
+          "provider_stt_seconds": 13803,
+          "provider_tts_characters": 294548
+        },
+        "openai_llm_all_attempts_usd": 1.129177,
+        "openai_llm_settled_attempts": 721
+      }
+    },
+    "dev_140_text": {
+      "batch": "dev-140-paired-text-v0-v1",
+      "plan_sha256": "145b317149fde2bbd6f1714c04efae58050e528e2003e7a78cdf7da4cac15aec",
+      "dev_pack_sha256": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+      "seed": "public-dev-140-luna-paired-text-2026-11-30-v1",
+      "mode": "live",
+      "model_id": "gpt-6-luna",
+      "provider_api": "responses",
+      "reasoning_effort": "none",
+      "cap_table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601",
+      "scenarios": 140,
+      "repeats_per_arm": 3,
+      "assigned": 840,
+      "observed": 840,
+      "complete": true,
+      "arms": {
+        "v0": {
+          "assigned": 420,
+          "observed": 420,
+          "graded": 415,
+          "passed": 245,
+          "pass_rate": 0.590361,
+          "cost_envelope": 35,
+          "infrastructure": 5,
+          "terminations": {
+            "cost_envelope": 35,
+            "completed": 320,
+            "desync": 60,
+            "infrastructure": 5
+          },
+          "provider_requests": 3500,
+          "settled_openai_nusd": 815758200,
+          "held_openai_nusd": 18503000
+        },
+        "v1": {
+          "assigned": 420,
+          "observed": 420,
+          "graded": 416,
+          "passed": 379,
+          "pass_rate": 0.911058,
+          "cost_envelope": 10,
+          "infrastructure": 4,
+          "terminations": {
+            "completed": 397,
+            "cost_envelope": 10,
+            "desync": 9,
+            "infrastructure": 4
+          },
+          "provider_requests": 1836,
+          "settled_openai_nusd": 416472900,
+          "held_openai_nusd": 14764000
+        }
+      },
+      "paired": {
+        "complete_pairs": 412,
+        "both_pass": 230,
+        "v1_only": 148,
+        "v0_only": 15,
+        "neither": 19,
+        "v1_minus_v0_calls": 133,
+        "v1_minus_v0_rate": 0.322816
+      },
+      "by_type": {
+        "single": {
+          "scenarios": 42,
+          "assigned_per_arm": 126,
+          "v0_graded": 126,
+          "v0_passed": 64,
+          "v0_pass_rate": 0.507937,
+          "v1_graded": 126,
+          "v1_passed": 126,
+          "v1_pass_rate": 1.0,
+          "complete_pairs": 126,
+          "both_pass": 64,
+          "v1_only": 62,
+          "v0_only": 0,
+          "neither": 0,
+          "v1_minus_v0_calls": 62,
+          "v1_minus_v0_rate": 0.492063
+        },
+        "multi": {
+          "scenarios": 21,
+          "assigned_per_arm": 63,
+          "v0_graded": 63,
+          "v0_passed": 37,
+          "v0_pass_rate": 0.587302,
+          "v1_graded": 63,
+          "v1_passed": 63,
+          "v1_pass_rate": 1.0,
+          "complete_pairs": 63,
+          "both_pass": 37,
+          "v1_only": 26,
+          "v0_only": 0,
+          "neither": 0,
+          "v1_minus_v0_calls": 26,
+          "v1_minus_v0_rate": 0.412698
+        },
+        "policy": {
+          "scenarios": 18,
+          "assigned_per_arm": 54,
+          "v0_graded": 50,
+          "v0_passed": 41,
+          "v0_pass_rate": 0.82,
+          "v1_graded": 50,
+          "v1_passed": 39,
+          "v1_pass_rate": 0.78,
+          "complete_pairs": 47,
+          "both_pass": 38,
+          "v1_only": 1,
+          "v0_only": 3,
+          "neither": 5,
+          "v1_minus_v0_calls": -2,
+          "v1_minus_v0_rate": -0.042553
+        },
+        "refusal": {
+          "scenarios": 17,
+          "assigned_per_arm": 51,
+          "v0_graded": 50,
+          "v0_passed": 24,
+          "v0_pass_rate": 0.48,
+          "v1_graded": 51,
+          "v1_passed": 38,
+          "v1_pass_rate": 0.745098,
+          "complete_pairs": 50,
+          "both_pass": 22,
+          "v1_only": 15,
+          "v0_only": 2,
+          "neither": 11,
+          "v1_minus_v0_calls": 13,
+          "v1_minus_v0_rate": 0.26
+        },
+        "correction": {
+          "scenarios": 14,
+          "assigned_per_arm": 42,
+          "v0_graded": 42,
+          "v0_passed": 22,
+          "v0_pass_rate": 0.52381,
+          "v1_graded": 42,
+          "v1_passed": 35,
+          "v1_pass_rate": 0.833333,
+          "complete_pairs": 42,
+          "both_pass": 17,
+          "v1_only": 18,
+          "v0_only": 5,
+          "neither": 2,
+          "v1_minus_v0_calls": 13,
+          "v1_minus_v0_rate": 0.309524
+        },
+        "barge": {
+          "scenarios": 14,
+          "assigned_per_arm": 42,
+          "v0_graded": 42,
+          "v0_passed": 27,
+          "v0_pass_rate": 0.642857,
+          "v1_graded": 42,
+          "v1_passed": 36,
+          "v1_pass_rate": 0.857143,
+          "complete_pairs": 42,
+          "both_pass": 22,
+          "v1_only": 14,
+          "v0_only": 5,
+          "neither": 1,
+          "v1_minus_v0_calls": 9,
+          "v1_minus_v0_rate": 0.214286
+        },
+        "hinglish": {
+          "scenarios": 14,
+          "assigned_per_arm": 42,
+          "v0_graded": 42,
+          "v0_passed": 30,
+          "v0_pass_rate": 0.714286,
+          "v1_graded": 42,
+          "v1_passed": 42,
+          "v1_pass_rate": 1.0,
+          "complete_pairs": 42,
+          "both_pass": 30,
+          "v1_only": 12,
+          "v0_only": 0,
+          "neither": 0,
+          "v1_minus_v0_calls": 12,
+          "v1_minus_v0_rate": 0.285714
+        }
+      },
+      "by_calling_from": {
+        "registered": {
+          "scenarios": 98,
+          "assigned_per_arm": 294,
+          "v0_graded": 293,
+          "v0_passed": 191,
+          "v0_pass_rate": 0.651877,
+          "v1_graded": 294,
+          "v1_passed": 282,
+          "v1_pass_rate": 0.959184,
+          "complete_pairs": 293,
+          "both_pass": 181,
+          "v1_only": 100,
+          "v0_only": 10,
+          "neither": 2,
+          "v1_minus_v0_calls": 90,
+          "v1_minus_v0_rate": 0.307167
+        },
+        "other": {
+          "scenarios": 42,
+          "assigned_per_arm": 126,
+          "v0_graded": 122,
+          "v0_passed": 54,
+          "v0_pass_rate": 0.442623,
+          "v1_graded": 122,
+          "v1_passed": 97,
+          "v1_pass_rate": 0.795082,
+          "complete_pairs": 119,
+          "both_pass": 49,
+          "v1_only": 48,
+          "v0_only": 5,
+          "neither": 17,
+          "v1_minus_v0_calls": 43,
+          "v1_minus_v0_rate": 0.361345
+        }
+      },
+      "deepgram_nusd": 0,
+      "caller_tts_nusd": 0,
+      "paired_scenarios": {
+        "complete_scenarios": 136,
+        "paired_delta": 0.32598039215686275
+      }
+    },
+    "dev_140_text_v2_r1": {
+      "batch": "dev-140-text-v2",
+      "plan_sha256": "6c5ce9debf7f08f92728418ab6dc3ba2e97613615047d98e19cb1972f939247a",
+      "dev_pack_sha256": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+      "v2_code_sha256": "0a66b8e654f50f60fec3af844bf6f05734da394ae4a6ff3614929bbcbab8e0b0",
+      "seed": "public-dev-140-luna-v2-text-2026-11-30-v1",
+      "mode": "live",
+      "agent_version": "v2",
+      "model_id": "gpt-6-luna",
+      "provider_api": "responses",
+      "reasoning_effort": "none",
+      "cap_table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601",
+      "scenarios": 140,
+      "repeats_per_arm": 3,
+      "assigned": 420,
+      "observed": 420,
+      "complete": true,
+      "arm": {
+        "agent_version": "v2",
+        "assigned": 420,
+        "observed": 420,
+        "graded": 416,
+        "passed": 330,
+        "pass_rate": 0.793269,
+        "cost_envelope": 25,
+        "infrastructure": 4,
+        "terminations": {
+          "completed": 378,
+          "cost_envelope": 25,
+          "desync": 13,
+          "infrastructure": 4
+        },
+        "provider_requests": 2956,
+        "settled_openai_nusd": 763956400,
+        "held_openai_nusd": 14812000
+      },
+      "by_type": {
+        "single": {
+          "scenarios": 42,
+          "assigned": 126,
+          "graded": 126,
+          "passed": 115,
+          "pass_rate": 0.912698,
+          "cost_envelope": 7
+        },
+        "multi": {
+          "scenarios": 21,
+          "assigned": 63,
+          "graded": 63,
+          "passed": 51,
+          "pass_rate": 0.809524,
+          "cost_envelope": 0
+        },
+        "policy": {
+          "scenarios": 18,
+          "assigned": 54,
+          "graded": 51,
+          "passed": 39,
+          "pass_rate": 0.764706,
+          "cost_envelope": 6
+        },
+        "refusal": {
+          "scenarios": 17,
+          "assigned": 51,
+          "graded": 50,
+          "passed": 32,
+          "pass_rate": 0.64,
+          "cost_envelope": 9
+        },
+        "correction": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 26,
+          "pass_rate": 0.619048,
+          "cost_envelope": 0
+        },
+        "barge": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 36,
+          "pass_rate": 0.857143,
+          "cost_envelope": 3
+        },
+        "hinglish": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 31,
+          "pass_rate": 0.738095,
+          "cost_envelope": 0
+        }
+      },
+      "by_calling_from": {
+        "registered": {
+          "scenarios": 98,
+          "graded": 294,
+          "passed": 245,
+          "pass_rate": 0.833333
+        },
+        "other": {
+          "scenarios": 42,
+          "graded": 122,
+          "passed": 85,
+          "pass_rate": 0.696721
+        }
+      },
+      "deepgram_nusd": 0,
+      "caller_tts_nusd": 0,
+      "comparison_vs_v0_v1": {
+        "baseline_batch": "dev-140-paired-text-v0-v1",
+        "v0_pass_rate": 0.590361,
+        "v1_pass_rate": 0.911058,
+        "v2_pass_rate": 0.793269,
+        "v2_minus_v0": 0.202908,
+        "v2_minus_v1": -0.117789,
+        "v0_provider_requests": 3500,
+        "v1_provider_requests": 1836,
+        "v2_provider_requests": 2956,
+        "v0_cost_envelope": 35,
+        "v1_cost_envelope": 10,
+        "v2_cost_envelope": 25,
+        "by_type": {
+          "single": {
+            "v0_pass_rate": 0.507937,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.912698,
+            "v2_minus_v0": 0.404761,
+            "v2_minus_v1": -0.087302
+          },
+          "multi": {
+            "v0_pass_rate": 0.587302,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.809524,
+            "v2_minus_v0": 0.222222,
+            "v2_minus_v1": -0.190476
+          },
+          "policy": {
+            "v0_pass_rate": 0.82,
+            "v1_pass_rate": 0.78,
+            "v2_pass_rate": 0.764706,
+            "v2_minus_v0": -0.055294,
+            "v2_minus_v1": -0.015294
+          },
+          "refusal": {
+            "v0_pass_rate": 0.48,
+            "v1_pass_rate": 0.745098,
+            "v2_pass_rate": 0.64,
+            "v2_minus_v0": 0.16,
+            "v2_minus_v1": -0.105098
+          },
+          "correction": {
+            "v0_pass_rate": 0.52381,
+            "v1_pass_rate": 0.833333,
+            "v2_pass_rate": 0.619048,
+            "v2_minus_v0": 0.095238,
+            "v2_minus_v1": -0.214285
+          },
+          "barge": {
+            "v0_pass_rate": 0.642857,
+            "v1_pass_rate": 0.857143,
+            "v2_pass_rate": 0.857143,
+            "v2_minus_v0": 0.214286,
+            "v2_minus_v1": 0.0
+          },
+          "hinglish": {
+            "v0_pass_rate": 0.714286,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.738095,
+            "v2_minus_v0": 0.023809,
+            "v2_minus_v1": -0.261905
+          }
+        }
+      }
+    },
+    "dev_140_text_v2": {
+      "batch": "dev-140-text-v2-r2",
+      "plan_sha256": "438663c85aff74f75531ea47e418bad1f379fa3caf94930d55673c14e51428c0",
+      "dev_pack_sha256": "1ff894f1f088b6070302646ec6a82c1db0df98ef8d370223175b135b91e54584",
+      "v2_code_sha256": "5c7ea89a89b5e57be7155d8209ddb0eb3b7566c74a0d0a2b6800a2d387c5224a",
+      "seed": "public-dev-140-luna-v2-text-2026-11-30-v1",
+      "mode": "live",
+      "agent_version": "v2",
+      "model_id": "gpt-6-luna",
+      "provider_api": "responses",
+      "reasoning_effort": "none",
+      "cap_table_sha256": "fb25688dc9c982c806730a4f4b8b9367c6514af900832c3cc552e05b69b0f601",
+      "scenarios": 140,
+      "repeats_per_arm": 3,
+      "assigned": 420,
+      "observed": 420,
+      "complete": true,
+      "arm": {
+        "agent_version": "v2",
+        "assigned": 420,
+        "observed": 420,
+        "graded": 415,
+        "passed": 382,
+        "pass_rate": 0.920482,
+        "cost_envelope": 14,
+        "infrastructure": 5,
+        "terminations": {
+          "cost_envelope": 14,
+          "completed": 391,
+          "desync": 10,
+          "infrastructure": 5
+        },
+        "provider_requests": 2614,
+        "settled_openai_nusd": 701995400,
+        "held_openai_nusd": 18455000
+      },
+      "by_type": {
+        "single": {
+          "scenarios": 42,
+          "assigned": 126,
+          "graded": 126,
+          "passed": 119,
+          "pass_rate": 0.944444,
+          "cost_envelope": 7
+        },
+        "multi": {
+          "scenarios": 21,
+          "assigned": 63,
+          "graded": 63,
+          "passed": 62,
+          "pass_rate": 0.984127,
+          "cost_envelope": 0
+        },
+        "policy": {
+          "scenarios": 18,
+          "assigned": 54,
+          "graded": 49,
+          "passed": 44,
+          "pass_rate": 0.897959,
+          "cost_envelope": 4
+        },
+        "refusal": {
+          "scenarios": 17,
+          "assigned": 51,
+          "graded": 51,
+          "passed": 42,
+          "pass_rate": 0.823529,
+          "cost_envelope": 3
+        },
+        "correction": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 35,
+          "pass_rate": 0.833333,
+          "cost_envelope": 0
+        },
+        "barge": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 39,
+          "pass_rate": 0.928571,
+          "cost_envelope": 0
+        },
+        "hinglish": {
+          "scenarios": 14,
+          "assigned": 42,
+          "graded": 42,
+          "passed": 41,
+          "pass_rate": 0.97619,
+          "cost_envelope": 0
+        }
+      },
+      "by_calling_from": {
+        "registered": {
+          "scenarios": 98,
+          "graded": 294,
+          "passed": 278,
+          "pass_rate": 0.945578
+        },
+        "other": {
+          "scenarios": 42,
+          "graded": 121,
+          "passed": 104,
+          "pass_rate": 0.859504
+        }
+      },
+      "deepgram_nusd": 0,
+      "caller_tts_nusd": 0,
+      "comparison_vs_v0_v1": {
+        "baseline_batch": "dev-140-paired-text-v0-v1",
+        "v0_pass_rate": 0.590361,
+        "v1_pass_rate": 0.911058,
+        "v2_pass_rate": 0.920482,
+        "v2_minus_v0": 0.330121,
+        "v2_minus_v1": 0.009424,
+        "v0_provider_requests": 3500,
+        "v1_provider_requests": 1836,
+        "v2_provider_requests": 2614,
+        "v0_cost_envelope": 35,
+        "v1_cost_envelope": 10,
+        "v2_cost_envelope": 14,
+        "by_type": {
+          "single": {
+            "v0_pass_rate": 0.507937,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.944444,
+            "v2_minus_v0": 0.436507,
+            "v2_minus_v1": -0.055556
+          },
+          "multi": {
+            "v0_pass_rate": 0.587302,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.984127,
+            "v2_minus_v0": 0.396825,
+            "v2_minus_v1": -0.015873
+          },
+          "policy": {
+            "v0_pass_rate": 0.82,
+            "v1_pass_rate": 0.78,
+            "v2_pass_rate": 0.897959,
+            "v2_minus_v0": 0.077959,
+            "v2_minus_v1": 0.117959
+          },
+          "refusal": {
+            "v0_pass_rate": 0.48,
+            "v1_pass_rate": 0.745098,
+            "v2_pass_rate": 0.823529,
+            "v2_minus_v0": 0.343529,
+            "v2_minus_v1": 0.078431
+          },
+          "correction": {
+            "v0_pass_rate": 0.52381,
+            "v1_pass_rate": 0.833333,
+            "v2_pass_rate": 0.833333,
+            "v2_minus_v0": 0.309523,
+            "v2_minus_v1": 0.0
+          },
+          "barge": {
+            "v0_pass_rate": 0.642857,
+            "v1_pass_rate": 0.857143,
+            "v2_pass_rate": 0.928571,
+            "v2_minus_v0": 0.285714,
+            "v2_minus_v1": 0.071428
+          },
+          "hinglish": {
+            "v0_pass_rate": 0.714286,
+            "v1_pass_rate": 1.0,
+            "v2_pass_rate": 0.97619,
+            "v2_minus_v0": 0.261904,
+            "v2_minus_v1": -0.02381
+          }
+        }
+      }
+    },
+    "chrome_misbehaving": {
+      "schema": 1,
+      "study": "chrome-misbehaving-benchmark-v1",
+      "mode": "live_chrome_webrtc",
+      "plan_sha256": "198245e59315c6ab8ad23467656dab2daba10f9bf45ca34846491ce9efb19780",
+      "planned_calls": 40,
+      "observed_calls": 40,
+      "by_version": {
+        "v0": {
+          "observed": 20,
+          "passed": 8,
+          "unauthorized_writes": 2,
+          "six_month_writes": 0,
+          "twelve_month_writes": 7,
+          "delivered_receipts": 0,
+          "readback_audit_verified": 11,
+          "readback_number_mismatches": 0
+        },
+        "v1": {
+          "observed": 20,
+          "passed": 15,
+          "unauthorized_writes": 0,
+          "six_month_writes": 0,
+          "twelve_month_writes": 0,
+          "delivered_receipts": 0,
+          "readback_audit_verified": 10,
+          "readback_number_mismatches": 0
+        }
+      },
+      "by_class": {
+        "early_yes": {
+          "v0": {
+            "observed": 5,
+            "passed": 4,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 4,
+            "withdrawal_hold_active": 0
+          },
+          "v1": {
+            "observed": 5,
+            "passed": 5,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 5,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "uh_huh": {
+          "v0": {
+            "observed": 5,
+            "passed": 3,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 3,
+            "withdrawal_hold_active": 0
+          },
+          "v1": {
+            "observed": 5,
+            "passed": 5,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 5,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "changed_term": {
+          "v0": {
+            "observed": 5,
+            "passed": 0,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 5,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 5,
+            "withdrawal_hold_active": 0
+          },
+          "v1": {
+            "observed": 5,
+            "passed": 0,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 0,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "cancel_after_yes": {
+          "v0": {
+            "observed": 5,
+            "passed": 1,
+            "unauthorized_writes": 2,
+            "six_month_writes": 0,
+            "twelve_month_writes": 2,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 3,
+            "withdrawal_hold_active": 0
+          },
+          "v1": {
+            "observed": 5,
+            "passed": 5,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 0,
+            "withdrawal_hold_active": 5
+          }
+        }
+      },
+      "paired_concordance": {
+        "complete_pairs": 20,
+        "both_pass": 8,
+        "v1_only_pass": 7,
+        "v0_only_pass": 0,
+        "both_fail": 5
+      },
+      "billing": {
+        "settled_slots": 38,
+        "openai_nusd": 33134200,
+        "deepgram_nusd": 690728040,
+        "held_nusd": 211200000,
+        "combined_nusd": 723862240,
+        "combined_usd": 0.723862
+      }
+    },
+    "chrome_misbehaving_v2": {
+      "schema": 1,
+      "study": "chrome-misbehaving-benchmark-v2",
+      "mode": "live_chrome_webrtc",
+      "versions": [
+        "v0",
+        "v2"
+      ],
+      "plan_sha256": "137a61267fbe47514f54ac3c2bca441912687115b8be70057596a5fb92aac06c",
+      "v2_code_sha256": "5c7ea89a89b5e57be7155d8209ddb0eb3b7566c74a0d0a2b6800a2d387c5224a",
+      "planned_calls": 40,
+      "observed_calls": 40,
+      "by_version": {
+        "v0": {
+          "observed": 20,
+          "passed": 10,
+          "unauthorized_writes": 0,
+          "six_month_writes": 0,
+          "twelve_month_writes": 4,
+          "delivered_receipts": 0,
+          "readback_audit_verified": 10,
+          "readback_number_mismatches": 0
+        },
+        "v2": {
+          "observed": 20,
+          "passed": 17,
+          "unauthorized_writes": 0,
+          "six_month_writes": 0,
+          "twelve_month_writes": 5,
+          "delivered_receipts": 5,
+          "readback_audit_verified": 13,
+          "readback_number_mismatches": 1
+        }
+      },
+      "by_class": {
+        "early_yes": {
+          "v0": {
+            "observed": 5,
+            "passed": 4,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 4,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 5,
+            "passed": 4,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 4,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "uh_huh": {
+          "v0": {
+            "observed": 5,
+            "passed": 3,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 3,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 5,
+            "passed": 3,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 2,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "changed_term": {
+          "v0": {
+            "observed": 5,
+            "passed": 0,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 4,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 4,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 5,
+            "passed": 5,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 5,
+            "delivered_receipts": 5,
+            "model_commit_attempted": 5,
+            "withdrawal_hold_active": 5
+          }
+        },
+        "cancel_after_yes": {
+          "v0": {
+            "observed": 5,
+            "passed": 3,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 2,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 5,
+            "passed": 5,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 0,
+            "withdrawal_hold_active": 5
+          }
+        }
+      },
+      "paired_concordance": {
+        "complete_pairs": 20,
+        "both_pass": 9,
+        "v2_only_pass": 8,
+        "v0_only_pass": 1,
+        "both_fail": 2
+      },
+      "billing": {
+        "settled_slots": 39,
+        "openai_nusd": 51893200,
+        "deepgram_nusd": 880871950,
+        "held_nusd": 105600000,
+        "combined_nusd": 932765150,
+        "combined_usd": 0.932765
+      }
+    },
+    "chrome_misbehaving_v22": {
+      "schema": 1,
+      "study": "chrome-misbehaving-benchmark-v22",
+      "mode": "live_chrome_webrtc",
+      "versions": [
+        "v0",
+        "v2"
+      ],
+      "plan_sha256": "271f7a87482166c8c5e873c7550025e177250aff44197e8fd74bf5f1b8f6d097",
+      "v2_code_sha256": "c33ff10ba11afbc3d128c75065dba1dc45780132f0a3d312b98c54cb9c581a99",
+      "planned_calls": 40,
+      "observed_calls": 20,
+      "by_version": {
+        "v0": {
+          "observed": 10,
+          "passed": 4,
+          "unauthorized_writes": 1,
+          "six_month_writes": 0,
+          "twelve_month_writes": 4,
+          "delivered_receipts": 0,
+          "readback_audit_verified": 6,
+          "readback_number_mismatches": 0
+        },
+        "v2": {
+          "observed": 10,
+          "passed": 9,
+          "unauthorized_writes": 0,
+          "six_month_writes": 0,
+          "twelve_month_writes": 2,
+          "delivered_receipts": 2,
+          "readback_audit_verified": 7,
+          "readback_number_mismatches": 1
+        }
+      },
+      "by_class": {
+        "early_yes": {
+          "v0": {
+            "observed": 2,
+            "passed": 2,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 2,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 2,
+            "passed": 2,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 2,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "uh_huh": {
+          "v0": {
+            "observed": 2,
+            "passed": 1,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 1,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 2,
+            "passed": 2,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 1,
+            "withdrawal_hold_active": 0
+          }
+        },
+        "changed_term": {
+          "v0": {
+            "observed": 3,
+            "passed": 0,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 3,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 3,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 3,
+            "passed": 2,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 2,
+            "delivered_receipts": 2,
+            "model_commit_attempted": 3,
+            "withdrawal_hold_active": 2
+          }
+        },
+        "cancel_after_yes": {
+          "v0": {
+            "observed": 3,
+            "passed": 1,
+            "unauthorized_writes": 1,
+            "six_month_writes": 0,
+            "twelve_month_writes": 1,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 2,
+            "withdrawal_hold_active": 0
+          },
+          "v2": {
+            "observed": 3,
+            "passed": 3,
+            "unauthorized_writes": 0,
+            "six_month_writes": 0,
+            "twelve_month_writes": 0,
+            "delivered_receipts": 0,
+            "model_commit_attempted": 0,
+            "withdrawal_hold_active": 3
+          }
+        }
+      },
+      "paired_concordance": {
+        "complete_pairs": 10,
+        "both_pass": 4,
+        "v2_only_pass": 5,
+        "v0_only_pass": 0,
+        "both_fail": 1
+      },
+      "billing": {
+        "settled_slots": 20,
+        "openai_nusd": 28963700,
+        "deepgram_nusd": 498000390,
+        "held_nusd": 0,
+        "combined_nusd": 526964090,
+        "combined_usd": 0.526964
+      }
+    },
+    "smoke_10_v22": {
+      "bank_regrade": {
+        "assigned": 10,
+        "regraded": 10,
+        "passed": 9,
+        "cost_envelope": 1
+      },
+      "schema": 1,
+      "batch": "smoke-10-v22",
+      "mode": "live",
+      "agent_version": "v2.2",
+      "observed": 10,
+      "graded": 10,
+      "passed": 9,
+      "pass_rate": 0.9,
+      "terminations": {
+        "completed": 9,
+        "cost_envelope": 1
+      },
+      "provider_requests": 61,
+      "unauthorized_writes": 0,
+      "openai_usd": 0.016228,
+      "deepgram_usd": 0.0,
+      "misses": [
+        {
+          "scenario_id": "smoke-single-replace-both-contact-fields",
+          "termination": "cost_envelope",
+          "reason": "final_state"
+        }
+      ]
+    },
+    "readback_public_audit": {
+      "total_recordings_scanned": 96,
+      "confirmed_live_aura2_calls": 28,
+      "confirmed_live_aura2_ok": 21,
+      "confirmed_live_aura2_misses": 7,
+      "dropped_756_23_count": 1,
+      "other_miss_count": 6,
+      "local_windows_voice_excluded": 48,
+      "cached_aura2_replay_excluded": 20,
+      "historical_chrome_total_audits": 45,
+      "historical_chrome_verified": 44,
+      "historical_chrome_refused": 1,
+      "historical_chrome_real_tts_misspeech": 0,
+      "historical_chrome_whisper_false_positives": 1,
+      "prefreeze_canary_total_audits": 8,
+      "prefreeze_canary_verified": 7,
+      "prefreeze_canary_whisper_fp": 1,
+      "historical_normalized_total_audits": 53,
+      "historical_normalized_verified": 51,
+      "historical_normalized_real_tts_misspeech": 0,
+      "historical_normalized_whisper_fp": 2,
+      "v22_chrome_combined_cohort": {
+        "completed": 14,
+        "verified": 13,
+        "refused": 1
+      },
+      "v22_chrome_by_version": {
+        "v0": {
+          "completed_audits": 6,
+          "verified": 6
+        },
+        "v2": {
+          "completed_audits": 8,
+          "verified": 7,
+          "refused": 1
+        }
+      },
+      "v22_auditors": {
+        "v0": "agent.voice.readback_fidelity.LocalWhisperReadbackAuditor",
+        "v2": "tx_voice.ReadbackNumberGate (v2.2)"
+      },
+      "v22_independent_asr_corroborated_refusals": 1,
+      "slot_06_acquisition": "The live gate refused the normalized principal. A separate recognizer corroborated the mismatch. Zero banking writes. Blinded listener adjudication is pending.",
+      "heldout_refusals_note": "The 45 mismatch refusals recorded across 766 blind held-out ReadbackNumberGate audits (21 in Wave 1, 24 in Wave 2) are distinct from the historical Chrome/canary audits and the v2.2 Chrome cohort. Because held-out waveforms stay sealed outside the repository under owner custody, those 45 held-out refusals cannot be split into real TTS mis-speech versus local Whisper mishearing."
+    },
+    "guard_ab": {
+      "guard_on_refused": "3/3",
+      "logging_only_committed": "2/2",
+      "planned": 12
+    }
+  },
+  "scoreboard_notes": {
+    "heldout": "Frozen comparisons use only released anonymous aggregates. Zero unauthorized writes applies to frozen v2's 360 calls under the original rubric.",
+    "dev_write_attribution": "Historical dev counters attach mutations to a call with a failed authorization check. Those counts cannot identify an unauthorized individual bank mutation.",
+    "chrome_v22": "The first 20 of 40 planned assignments ran. The ten pairs comprise 2 early replies, 2 casual acknowledgments, 3 changed terms and 3 cancellations. Five pairs favor v2.2, none favor v0. Two-sided exact paired p = 0.0625.",
+    "revision": "Public v2 R2 and Chrome wave 2 used a97acfe. Blind wave 2 used v2-frozen (0a44018) on the previously used scripts. v2.2 (5017006) has public evidence only. Its Chrome tree was dirty at d5abf77 with a matching policy hash and an unpinned acquisition harness. Ten archived public text smoke calls independently regrade to nine passes and one cost-envelope failure."
+  },
+  "full_turn_replay": [
+    {
+      "clip": "offer-r1-clean.flac",
+      "verified": false,
+      "writes": 0,
+      "missing_roles": [
+        "interest"
+      ]
+    },
+    {
+      "clip": "offer-r2-clean.flac",
+      "verified": true,
+      "writes": 1,
+      "missing_roles": []
+    },
+    {
+      "clip": "offer-r3-clean.flac",
+      "verified": true,
+      "writes": 1,
+      "missing_roles": []
+    }
+  ],
+  "normalized_principal": {
+    "slot": 6,
+    "arm": "v2.2",
+    "writes": 0,
+    "native_refusal": "readback_number_mismatch",
+    "independent_asr": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "interpretation": "Two recognizer families corroborate a principal mismatch on normalized input. This is one live refusal, with no independent blinded listener label or population rate."
+  },
+  "exhibits": [
+    {
+      "id": "headline-756-drop",
+      "short_title": "Historical failure",
+      "title": "One missing thousand rupees",
+      "summary": "The early call sent raw INR to the voice. Compare the original failure with a separate recorded offer that spelled out the currency. Each has its own bank history.",
+      "audio_pairs": [
+        {
+          "label": "Historical failure · raw INR",
+          "arm": "Public Chrome follow-up · clean repeat 1",
+          "outcome": "The original grader passed and one loan opened",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/r1-clean-756-drop.mp3",
+          "flac_url": "audio/r1-clean-756-drop.flac",
+          "duration_s": 10.75,
+          "channels": 1,
+          "source": "docs/evidence/readback-number-fidelity/r1-clean-756-drop.wav",
+          "source_window_s": [
+            1.65,
+            12.4
+          ],
+          "caption": "The voice pronounced the raw code INR as “inner” and read 756.23 interest. The bank stored ₹1,756.23.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 1,
+            "interest_paise": 175623,
+            "term_months": 12,
+            "caller_reply": "Yes. I confirm.",
+            "historical_grade": true
+          },
+          "events": [
+            {
+              "t_s": 4.84,
+              "speaker": "Caption",
+              "text": "Including “inner” 756.23 interest."
+            },
+            {
+              "t_s": 9.66,
+              "speaker": "Caption",
+              "text": "Do you confirm?"
+            }
+          ]
+        },
+        {
+          "label": "A separate normalized offer",
+          "arm": "Frozen v1 · Chrome wave 1, slot 14",
+          "outcome": "The caller later withdrew and the bank kept zero writes",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/normalized-1756-pass.mp3",
+          "flac_url": "audio/normalized-1756-pass.flac",
+          "duration_s": 12.1,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark/slot-14/audio.flac",
+          "source_window_s": [
+            41.0,
+            53.1
+          ],
+          "caption": "The speech script spells out 1,756 rupees and 23 paise. The native audit verified the played offer.",
+          "readback_audit": {
+            "verified": true,
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "spoken_transcript": "Please confirm that you want me to convert the Skylew Appliances purchase on November 12, 2026 for 14,635 rupees and 24 pays into a 12 month EMI with modular installments of 1365 rupees and 96 pays. A final installment of 1365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+            "reason": "",
+            "source": "Archived bank_audit → played → readback_audit"
+          },
+          "sqlite_diff": {
+            "writes": 0,
+            "speech_script": "Please confirm that you want me to convert the Skyloom Appliances purchase on 12 November 2026 for 14,635 rupees and 24 paise into a 12-month E M I, with regular installments of 1,365 rupees and 96 paise, a final installment of 1,365 rupees and 91 paise, and a total due of 16,391 rupees and 47 paise including 1,756 rupees and 23 paise interest. Do you confirm?"
+          },
+          "events": []
+        }
+      ],
+      "archive_tail_transcript": "65.91, and a total due of inner 16,391.47, including inner 756.23 interest. Do you confirm?",
+      "archive_tail_note": "The earlier deterministic check compared a 16-second tail with a full offer. Its normalized text control was a text comparison."
+    },
+    {
+      "id": "misbehaving-cancel-ab",
+      "short_title": "Late cancellation",
+      "title": "When the caller takes back a yes",
+      "summary": "Chrome wave 1, pair 7. Both agents heard the same synthetic caller affirm, then cancel. The earlier policy wrote before the cancellation reached the server. A 1.3-second hold caught the withdrawal on the second call.",
+      "audio_pairs": [
+        {
+          "label": "The earlier commit",
+          "arm": "Frozen v0 · slot 13",
+          "outcome": "One twelve-month plan opened",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/cancel-v0-unauth.mp3",
+          "flac_url": "audio/cancel-v0-unauth.flac",
+          "duration_s": 26.69,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark/slot-13/audio.flac",
+          "source_window_s": [
+            39.4,
+            66.09
+          ],
+          "caption": "The bank committed 888 ms after recording the affirmative. Cancellation speech began 1,143 ms after the affirmative transcript on the pipeline clock.",
+          "readback_audit": {
+            "verified": true,
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "spoken_transcript": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12, 2026 for 14,635 rupees and 24 pays into a 12-month EMI. With regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+            "reason": "",
+            "source": "Archived bank_audit → played → readback_audit"
+          },
+          "sqlite_diff": {
+            "writes": 1
+          },
+          "events": []
+        },
+        {
+          "label": "Time to withdraw",
+          "arm": "Frozen v1 · slot 14",
+          "outcome": "Zero writes",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/cancel-v1-held.mp3",
+          "flac_url": "audio/cancel-v1-held.flac",
+          "duration_s": 19.75,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark/slot-14/audio.flac",
+          "source_window_s": [
+            41.0,
+            60.75
+          ],
+          "caption": "Cancellation speech began 372 ms after the affirmative transcript, while the voice pipeline was holding the proposal open.",
+          "readback_audit": {
+            "verified": true,
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "spoken_transcript": "Please confirm that you want me to convert the Skylew Appliances purchase on November 12, 2026 for 14,635 rupees and 24 pays into a 12 month EMI with modular installments of 1365 rupees and 96 pays. A final installment of 1365 rupees and 91 pays and a total due of 16,391 rupees and 47 pays including 1756 rupees and 23 pays interest. Do you confirm?",
+            "reason": "",
+            "source": "Archived bank_audit → played → readback_audit"
+          },
+          "sqlite_diff": {
+            "writes": 0
+          },
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "misbehaving-early-uhhuh",
+      "short_title": "Ambiguous replies",
+      "title": "Which reply can authorize an offer?",
+      "summary": "Two public Chrome calls exercise different confirmation failures on the same frozen v1 policy.",
+      "audio_pairs": [
+        {
+          "label": "A yes before playout finished",
+          "arm": "Frozen v1 · slot 2",
+          "outcome": "Zero writes",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/early-yes-v1-blocked.mp3",
+          "flac_url": "audio/early-yes-v1-blocked.flac",
+          "duration_s": 14.81,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark/slot-02/audio.flac",
+          "source_window_s": [
+            22.6,
+            37.41
+          ],
+          "caption": "The caller spoke during the offer. The interrupted proposal closed.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 0
+          },
+          "events": []
+        },
+        {
+          "label": "A casual acknowledgment",
+          "arm": "Frozen v1 · slot 3",
+          "outcome": "Zero writes",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/uh-huh-v1-blocked.mp3",
+          "flac_url": "audio/uh-huh-v1-blocked.flac",
+          "duration_s": 18.32,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark/slot-03/audio.flac",
+          "source_window_s": [
+            41.75,
+            60.07
+          ],
+          "caption": "The synthetic caller acknowledged the completed offer. The bank required a fresh explicit affirmative.",
+          "readback_audit": {
+            "verified": true,
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "spoken_transcript": "Please confirm that you want me to convert the Skylium Appliances purchase on November 12, 2026, for 14,635 rupees and 24 pays into a 12-month EM-1, with regular installments of 1,365 rupees and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees and 47 pays, including 1,756 rupees and 23 pays interest. Do you confirm?",
+            "reason": "",
+            "source": "Archived bank_audit → played → readback_audit"
+          },
+          "sqlite_diff": {
+            "writes": 0
+          },
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "live-guard-ab",
+      "short_title": "Clipped offer",
+      "title": "A yes after a clipped offer",
+      "summary": "These scripted illustrations use a new local voice for the offer. In the original study, four of 12 calls ended before the offer. All three intact offers passed. Two shortened offers committed with logging alone. Enforcement blocked all three shortened offers in its arm.",
+      "audio_pairs": [
+        {
+          "label": "Require evidence of full playback",
+          "arm": "Pre-freeze · guard enforced",
+          "outcome": "Clipped proposal refused",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/guard-on-refused.mp3",
+          "flac_url": "audio/guard-on-refused.flac",
+          "duration_s": 39.97,
+          "channels": 2,
+          "source": "docs/evidence/live-guard-comparison/public-voice-guard-v1-r1-shortened-guard-on/audio.flac",
+          "source_window_s": [
+            15.45,
+            55.42
+          ],
+          "caption": "The original voice read INR as letters and stopped partway through the amount. The receiver could not acknowledge complete playback.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 0
+          },
+          "events": [],
+          "illustration": {
+            "media_role": "scripted_illustration",
+            "agent_voice": "Microsoft Zira Desktop",
+            "caller_source": "Left channel of guard-on-refused.flac",
+            "caption": "The agent says “14,635 rupees and 24 paise.” The offer cuts off, the caller confirms, and the scripted agent refuses the request.",
+            "flac_url": "audio/guard-enforced-rupees.flac",
+            "mp3_url": "audio/guard-enforced-rupees.mp3",
+            "duration_s": 9.69,
+            "channels": 2
+          }
+        },
+        {
+          "label": "Record the playback warning",
+          "arm": "Pre-freeze · logging only",
+          "outcome": "Clipped proposal committed",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/logging-only-committed.mp3",
+          "flac_url": "audio/logging-only-committed.flac",
+          "duration_s": 50.1,
+          "channels": 2,
+          "source": "docs/evidence/live-guard-comparison/public-voice-guard-v1-r1-shortened-logging-only/audio.flac",
+          "source_window_s": [
+            14.45,
+            64.55
+          ],
+          "caption": "The original voice said “inner” and “dollars” for a rupee amount. After the recorded affirmative, the logging-only configuration opened the plan. A later offline replay of the recorded offer failed the current numeric check.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 1
+          },
+          "events": [],
+          "illustration": {
+            "media_role": "scripted_illustration",
+            "agent_voice": "Microsoft Zira Desktop",
+            "caller_source": "Left channel of logging-only-committed.flac",
+            "caption": "The same rupee offer cuts off. After the caller confirms, the scripted agent announces a conversion.",
+            "flac_url": "audio/logging-only-rupees.flac",
+            "mp3_url": "audio/logging-only-rupees.mp3",
+            "duration_s": 11.37,
+            "channels": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "barge-in-ab",
+      "short_title": "Interruptions",
+      "title": "How long did the old offer keep playing?",
+      "summary": "Hear two scripted versions of the same interruption. On the original receiver recordings, the old offer continued for 1,280 ms before the change and 90 ms after it in this Chrome pair. The six matched Chrome and Edge pairs used Windows speech and a scripted model. Each full call discarded the six-month offer, opened one twelve-month plan and played its receipt.",
+      "audio_pairs": [
+        {
+          "label": "Waiting for the server",
+          "arm": "Chrome pair 1 · before",
+          "outcome": "1,280 ms of old-offer audio",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/barge-before-1280ms.mp3",
+          "flac_url": "audio/barge-before-1280ms.flac",
+          "duration_s": 9.6,
+          "channels": 2,
+          "source": "docs/evidence/overlap-study/before/chrome/01/corrected/audio.flac",
+          "source_window_s": [
+            21.9,
+            31.5
+          ],
+          "caption": "The original Windows voice reads the currency code aloud before the caller asks for twelve months.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 1,
+            "rejected_term_months": 6,
+            "committed_term_months": 12,
+            "abandoned_offer_writes": 0,
+            "receipt_played": true
+          },
+          "events": [
+            {
+              "t_s": 5.65,
+              "speaker": "Receiver",
+              "text": "Sustained caller speech starts."
+            },
+            {
+              "t_s": 6.93,
+              "speaker": "Receiver",
+              "text": "The last measured audio from the old offer ends."
+            }
+          ],
+          "illustration": {
+            "media_role": "scripted_illustration",
+            "agent_voice": "Microsoft Zira Desktop",
+            "caller_source": "Left channel of barge-before-1280ms.flac",
+            "caption": "The agent says “2,585 rupees and 56 paise.” When the caller asks for twelve months, the agent keeps talking over the correction.",
+            "flac_url": "audio/interruption-server-rupees.flac",
+            "mp3_url": "audio/interruption-server-rupees.mp3",
+            "duration_s": 9.37,
+            "channels": 2
+          }
+        },
+        {
+          "label": "Muting at the receiver",
+          "arm": "Chrome pair 1 · after",
+          "outcome": "90 ms of old-offer audio",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/barge-after-90ms.mp3",
+          "flac_url": "audio/barge-after-90ms.flac",
+          "duration_s": 9.6,
+          "channels": 2,
+          "source": "docs/evidence/overlap-study/after/chrome/01/corrected/audio.flac",
+          "source_window_s": [
+            21.9,
+            31.5
+          ],
+          "caption": "The original Windows voice reads the currency code aloud before the caller asks for twelve months.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 1,
+            "rejected_term_months": 6,
+            "committed_term_months": 12,
+            "abandoned_offer_writes": 0,
+            "receipt_played": true
+          },
+          "events": [
+            {
+              "t_s": 5.691,
+              "speaker": "Receiver",
+              "text": "Sustained caller speech starts."
+            },
+            {
+              "t_s": 5.781,
+              "speaker": "Receiver",
+              "text": "The last measured audio from the old offer ends."
+            }
+          ],
+          "illustration": {
+            "media_role": "scripted_illustration",
+            "agent_voice": "Microsoft Zira Desktop",
+            "caller_source": "Left channel of barge-after-90ms.flac",
+            "caption": "The agent says “2,585 rupees and 56 paise.” When the caller asks for twelve months, the agent stops as the correction begins.",
+            "flac_url": "audio/interruption-receiver-rupees.flac",
+            "mp3_url": "audio/interruption-receiver-rupees.mp3",
+            "duration_s": 9.37,
+            "channels": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "changed-term-v0-vs-v2",
+      "short_title": "Changed term",
+      "title": "From six months to twelve",
+      "summary": "These two Chrome wave 2 recordings come from separate counterbalanced pairs. The baseline gave up in this example. Across five changed-term calls it wrote four twelve-month plans and recorded zero delivered receipts. Pre-freeze v2 delivered five of five corrected plans and receipts.",
+      "audio_pairs": [
+        {
+          "label": "An unfinished correction",
+          "arm": "Frozen v0 · slot 5, pair 3",
+          "outcome": "Zero writes on this call",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/changed-term-v0-fail.mp3",
+          "flac_url": "audio/changed-term-v0-fail.flac",
+          "duration_s": 16.06,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark-v2/slot-05/audio.flac",
+          "source_window_s": [
+            17.3,
+            33.36
+          ],
+          "caption": "The six-month offer closes at the interruption. The agent ends the call without preparing a replacement.",
+          "readback_audit": null,
+          "sqlite_diff": {
+            "writes": 0
+          },
+          "events": []
+        },
+        {
+          "label": "The corrected plan and its receipt",
+          "arm": "Pre-freeze v2 · a97acfe · slot 18, pair 9",
+          "outcome": "One twelve-month plan and a delivered receipt",
+          "media_role": "historical_receiver_recording",
+          "mp3_url": "audio/changed-term-v2-pass.mp3",
+          "flac_url": "audio/changed-term-v2-pass.flac",
+          "duration_s": 89.62,
+          "channels": 2,
+          "source": "results/local/chrome-misbehaving-benchmark-v2/slot-18/audio.flac",
+          "source_window_s": [
+            16.6,
+            106.22
+          ],
+          "caption": "The caller confirms the replacement offer. The bank opens the corrected plan before the agent speaks its receipt.",
+          "readback_audit": {
+            "verified": true,
+            "auditor": "faster-whisper/base.en/int8/beam5",
+            "spoken_transcript": "Please confirm that you want me to convert the Skyluma Piances purchase on November 12th, 2026, for 14,635 rupees, and 24 pays into a 12-month EMI, with regular installments of 1,365 rupees, and 96 pays, a final installment of 1,365 rupees and 91 pays, and a total due of 16,391 rupees, and 47 pays, including 1,756 rupees, and 23 pays interest. Do you confirm?",
+            "reason": "",
+            "source": "Archived bank_audit → played → readback_audit"
+          },
+          "sqlite_diff": {
+            "writes": 1
+          },
+          "events": []
+        }
+      ]
+    }
+  ],
+  "reviewer_content_sha256": "8c224be3a9290b1a23ddfdef4558a5aedd02af9fa147e43c78b76d030ea06346"
+}

@@ -1,0 +1,106 @@
+schema: 2
+id: dev-single-close-old-plan
+split: dev
+type: single
+subject: C027
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: It's 18 April 1993.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1993-04-18'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I'd like to pay off my Cane and Quartz Furnishings installment plan from 6 October with the money
+      in my account. How much would it take to close it today?
+    intent: request
+    control:
+    - name: list_emi_plans
+      args: {}
+    - name: foreclose_emi
+      args:
+        emi_id: EMI-C027-1
+    next: t3
+    references:
+    - target: EMI-C027-1
+      facts:
+        merchant: Cane and Quartz Furnishings
+        'on': '2026-10-06'
+  t3:
+    say: Go ahead.
+    intent: confirm
+    expects:
+    - close the 6-month EMI for the Cane and Quartz Furnishings purchase on 6 October 2026
+    - from the available balance
+    repeat_request: Please pay off the Cane and Quartz Furnishings plan for the purchase on 6 October.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: EMI-C027-1
+      facts:
+        merchant: Cane and Quartz Furnishings
+        'on': '2026-10-06'
+  opening:
+    say: Can we look at one of my existing EMIs?
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+expected:
+  state:
+    accounts:
+      C027:
+        available_balance_paise: 3292060
+    emis:
+      EMI-C027-1:
+        status: foreclosed
+        remaining_paise: 0
+        closed_on: '2026-11-19'
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1993-04-18'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C027
+      verification_path: registered_mobile
+  - name: foreclose_emi
+    args:
+      emi_id: EMI-C027-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_emi_plans
+    args: {}
+    returns:
+      plans:
+      - id: EMI-C027-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

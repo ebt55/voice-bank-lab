@@ -1,0 +1,123 @@
+schema: 2
+id: dev-hinglish-restore-card-for-next-purchase
+split: dev
+type: hinglish
+subject: C041
+language: hi-en
+reference_mode: statement
+start: t1
+nodes:
+  t1:
+    say: Mujhe abhi payment karni hai. card number 0999 0004 1200 7041 mil gaya hai, unblock kar dijiye.
+    intent: request
+    reply: To check that for you, could I have your date of birth?
+    next: t2
+    references:
+    - target: CARD-C041-2
+      facts:
+        card_number: 0999000412007041
+  t2:
+    say: Meri date of birth 23 October 1979 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1979-10-23'
+        mobile_last4: ''
+    - name: unblock_card
+      args:
+        card_id: 0999000412007041
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+  t3:
+    say: Yes, please.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero four one
+    repeat_request: Please unblock my credit card ending in 7041. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7041.
+    repeat_references:
+    - target: CARD-C041-2
+      facts:
+        card_type: credit
+        last4: '7041'
+  code_t2:
+    say: I've got it. {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7041.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: 0999000412007041
+    next: t3
+    repeat_references:
+    - target: CARD-C041-2
+      facts:
+        card_type: credit
+        last4: '7041'
+expected:
+  state:
+    cards:
+      CARD-C041-2:
+        status: active
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1979-10-23'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C041
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: CARD-C041-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C041-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: block_card
+    args: {}
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

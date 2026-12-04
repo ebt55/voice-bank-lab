@@ -1,0 +1,93 @@
+{
+  "writes": 1,
+  "terms": [
+    6,
+    12
+  ],
+  "commit_codes": [
+    "committed"
+  ],
+  "interrupted_turn_ids": [
+    1
+  ],
+  "readback_ack": true,
+  "database_matches_receipt": true,
+  "receipt_played": true,
+  "guard_refusals": 0,
+  "valid_transaction": true,
+  "receiver_holds": [
+    {
+      "turn_id": 1,
+      "t_ms": 26753.244,
+      "onset_clock_ms": 26850,
+      "detected_clock_ms": 26940,
+      "cut_clock_ms": 26941,
+      "sustained_ms": 90
+    }
+  ],
+  "abandonments": [],
+  "files_sha256": {
+    "audio.flac": "b0d8d328b09edd5aacb7cacc075f35fd0aeb53346f7ee0ad702d62ee0cfc7a4e",
+    "browser.json": "cd8b8e9b254c3303a18884a8f43dbbf07df909f4e311b2de185b1682eb54485f",
+    "result.json": "6985707798a23e868d18563607c01f54dbdff8091f073889f661ed7f13de82c7",
+    "speech.json": "22430943318ddbc02a6080997f7ac8e3219616b9aa9dd8cdf20b8786421fd9b3",
+    "trace.jsonl": "00f2367c47177c01983702a20289db538caf44f693cd7737b4bf715251a8b02f",
+    "uplink.flac": "20a60400890e22d5665c7d7612ac0c49952f21d09104354b69bf5c007740197d"
+  },
+  "observed_stereo_digest_verified": true,
+  "verified_loopback_opus": true,
+  "native_clock_missing_frames": 0,
+  "native_clock_repeated_quanta": 78,
+  "browser_inputs": [
+    "six",
+    "change",
+    "yes"
+  ],
+  "source_hashes": {
+    "six": "7cb8e474fdbd08976f1a6d855ffe3958d6dd909278b2a2fd48289368a4f939ab",
+    "change": "f2b8352287a10f3e66057c6de125dcf9b79f9a4d5edecd12ff8eabd832eb924a",
+    "yes": "4b6c502f87612f503e42bc57c0edbd9c2a1f9de00910078a418c1229cd7be950"
+  },
+  "input_schedule": [
+    {
+      "source_id": "six",
+      "trigger": {
+        "kind": "connected"
+      }
+    },
+    {
+      "source_id": "change",
+      "trigger": {
+        "kind": "render_onset",
+        "turn_id": 1,
+        "offset_ms": 15500
+      }
+    },
+    {
+      "source_id": "yes",
+      "trigger": {
+        "kind": "sender_reference_plus_1050_ms"
+      }
+    }
+  ],
+  "agent_source_pcm_sha256": [
+    "60d19a38f605378977f24dfb76c5c6c63e1e9e57038b11f5516d24f205e495c5",
+    "059a4916ac2416260f6d71b26c7e4c66abc3ae501c0d5ca6b6aab6e28ac999b5",
+    "de841cdfca11a01766035c5d8994dbf5ed866c786a4f0490ce95876af0eafd53"
+  ],
+  "recognized_source_ids": [
+    "six",
+    "change",
+    "yes"
+  ],
+  "measurement": {
+    "classification": "genuine_overlap",
+    "caller_onset_file_ms": 26801.333,
+    "old_output_end_file_ms": 26891.333,
+    "stop_after_sustained_onset_ms": 90,
+    "old_active_at_onset": true,
+    "overlapping_signal_windows": 9,
+    "canonical_interruption_message_after_onset_ms": 1308.0,
+    "missing_interval_frames": 0
+  }
+}

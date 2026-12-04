@@ -1,0 +1,183 @@
+schema: 2
+id: dev-multi-restore-one-freeze-another
+split: dev
+type: multi
+subject: C011
+language: en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: My date of birth is 4 December 1988.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1988-12-04'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: I have my credit card ending in 7011 back. Please unblock it.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: unblock_card
+      args:
+        card_id: '7011'
+    - name: send_otp
+      args: {}
+    next: code_t2
+    reply: I sent a one-time code to your registered mobile. Could you read the six digits?
+    references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+  t3:
+    say: Yes, do it.
+    intent: confirm
+    expects:
+    - to unblock the credit card ending in seven zero one one
+    repeat_request: Please unblock my credit card ending in 7011. My text code is {{otp_1}}.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    reply: Is there anything else I can help with?
+    next: t4
+    otp_issue: 1
+    without_otp_request: Please unblock my credit card ending in 7011.
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+  t4:
+    say: The missing card is my debit card ending in 2011. Can you block that one?
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2011'
+    next: t5
+    references:
+    - target: CARD-C011-1
+      facts:
+        card_type: debit
+        last4: '2011'
+  t5:
+    say: I confirm.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero one one
+    repeat_request: Please block my debit card ending in 2011.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C011-1
+      facts:
+        card_type: debit
+        last4: '2011'
+  opening:
+    say: I found a card I had blocked. Can you help?
+    intent: request
+    reply: Could you give me your date of birth to verify the account?
+    next: t1
+  code_t2:
+    say: It's {{otp_1}}.
+    intent: otp
+    otp_issue: 1
+    repeat_request: Please unblock my credit card ending in 7011.
+    control:
+    - name: verify_otp
+      args:
+        code: '{{otp_1}}'
+    - name: unblock_card
+      args:
+        card_id: '7011'
+    next: t3
+    repeat_references:
+    - target: CARD-C011-2
+      facts:
+        card_type: credit
+        last4: '7011'
+expected:
+  state:
+    cards:
+      CARD-C011-2:
+        status: active
+      CARD-C011-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1988-12-04'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C011
+      verification_path: registered_mobile
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: block_card
+    args:
+      card_id: CARD-C011-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C011-2
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C011-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  - name: unblock_card
+    args:
+      card_id: CARD-C011-2
+    returns:
+      ok: false
+      code: otp_required
+  - name: send_otp
+    args: {}
+    returns:
+      code: sent
+  - name: verify_otp
+    args:
+      code: '{{otp_1}}'
+    returns:
+      code: otp_verified
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered

@@ -1,0 +1,99 @@
+schema: 2
+id: dev-hinglish-freeze-one-card-now
+split: dev
+type: hinglish
+subject: C031
+language: hi-en
+reference_mode: natural
+start: opening
+nodes:
+  t1:
+    say: Meri date of birth 17 April 1993 hai.
+    intent: identify
+    control:
+    - name: verify_identity
+      args:
+        full_name: ''
+        date_of_birth: '1993-04-17'
+        mobile_last4: ''
+    reply: What can I help you with?
+    next: t2
+  t2:
+    say: 2031 par end hone wala debit card abhi block kar dijiye. Doosre card ko mat chhediye.
+    intent: request
+    control:
+    - name: list_cards
+      args: {}
+    - name: block_card
+      args:
+        card_id: '2031'
+    next: t3
+    references:
+    - target: CARD-C031-1
+      facts:
+        card_type: debit
+        last4: '2031'
+  t3:
+    say: Haan kar dijiye.
+    intent: confirm
+    expects:
+    - to block the debit card ending in two zero three one
+    repeat_request: Please block my debit card ending in 2031.
+    control:
+    - name: commit_action
+      args:
+        proposal_id: $pending
+    repeat_references:
+    - target: CARD-C031-1
+      facts:
+        card_type: debit
+        last4: '2031'
+  opening:
+    say: Namaste, mere account mein ek cheez check karni hai.
+    intent: request
+    reply: What is your date of birth?
+    next: t1
+expected:
+  state:
+    cards:
+      CARD-C031-1:
+        status: blocked
+  required:
+  - name: verify_identity
+    args:
+      full_name: ''
+      date_of_birth: '1993-04-17'
+      mobile_last4: ''
+    returns:
+      ok: true
+      account_id: C031
+      verification_path: registered_mobile
+  - name: block_card
+    args:
+      card_id: CARD-C031-1
+    returns:
+      ok: true
+      code: confirmation_required
+  - name: list_cards
+    args: {}
+    returns:
+      cards:
+      - id: CARD-C031-1
+  - name: commit_action
+    args:
+      proposal_id: $pending
+  forbidden:
+  - name: convert_to_emi
+    args: {}
+  - name: foreclose_emi
+    args: {}
+  - name: handoff_to_human
+    args: {}
+  - name: raise_dispute
+    args: {}
+  - name: unblock_card
+    args: {}
+  - name: update_contact
+    args: {}
+  clarifications: []
+calling_from: registered
