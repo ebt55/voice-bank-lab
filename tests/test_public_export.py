@@ -349,6 +349,70 @@ class PublicExportTests(unittest.TestCase):
             _, issues = check_secrets.inspect_objects(base / "a")
             self.assertEqual(sum(c["resp_ids_anonymized"] for c in issues.values()), 1)
 
+    def test_relocated_links_are_rebased_and_omitted_logs_point_at_their_public_page(self):
+        moved = export_public_repo.relocate_links(
+            "[Rules](../bank/RULES.md) · [Status](../STATUS.md#latest) · [Self](#top) · [Peer](BENCHMARKS.md)"
+            " · [Web](https://example.invalid/DEV-READ.md) · [Handoff](../HANDOFF.md#private-section)\n",
+            "docs/DEV-READ.md")
+        self.assertEqual(moved, (
+            "[Rules](../../bank/RULES.md) · [Status](../../STATUS.md#latest) · [Self](#top) · [Peer](../BENCHMARKS.md)"
+            " · [Web](https://example.invalid/DEV-READ.md) · [Handoff](../PUBLIC-RELEASE-PLAN.md)\n"))
+        inbound = export_public_repo.relocate_links(
+            "[Sample](docs/DEV-READ.md#first-ten) · ![Figure](docs/figures/a.png) · [Log](HANDOFF.md)\n", "README.md")
+        self.assertEqual(inbound, "[Sample](docs/history/DEV-READ.md#first-ten) · ![Figure](docs/figures/a.png) "
+                                  "· [Log](docs/PUBLIC-RELEASE-PLAN.md)\n")
+        self.assertEqual(export_public_repo.relocate_links("[M0](M0-CHECKS.md \"Checks\")", "docs/COST.md"),
+                         "[M0](history/M0-CHECKS.md \"Checks\")")
+        self.assertEqual(export_public_repo.stale_relocated_references(
+            '<a href="REVIEWER-HANDOFF.md">old</a><a href="BENCHMARKS.md">kept</a>', "docs/listen.html"),
+            ["REVIEWER-HANDOFF.md"])
+
+    def test_export_relocates_milestone_notes_omits_private_handoff_and_reports_current_status(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source = base / "source"
+            (source / "docs").mkdir(parents=True)
+            def git(where, *args):
+                return subprocess.check_output(["git", "-C", str(where), *args], stderr=subprocess.DEVNULL)
+            git(source, "init", "-q", "-b", "main")
+            (source / "README.md").write_text("[Sample](docs/DEV-READ.md) · [Log](HANDOFF.md)\n", encoding="utf-8")
+            (source / "HANDOFF.md").write_text("Private operations log.\n", encoding="utf-8")
+            (source / "STATUS.md").write_text("Private status.\n", encoding="utf-8")
+            (source / "docs/DEV-READ.md").write_text("[Rules](../README.md)\n", encoding="utf-8")
+            (source / "docs/PUBLIC-RELEASE-PLAN.md").write_text("Private plan.\n", encoding="utf-8")
+            git(source, "add", "--all")
+            git(source, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
+            for tag in export_public_repo.FROZEN_TAGS:
+                git(source, "tag", tag)
+            rev = commit_id(source, "HEAD")
+            example_archive = _make_zip({"simulated.py": b"fixture = True\n"})
+            with (patch("tools.verify_frozen_archive.build",
+                        return_value={"shared_files_lf_sha256": {}, "source_commit": rev}),
+                  patch("tools.verify_frozen_archive.historical_v2_source_archive", return_value=example_archive)):
+                result = export_public_repo.export_clean_repo(base / "out", root=source, source=rev)
+            out = base / "out"
+            tracked = git(out, "ls-files").decode().split()
+            self.assertNotIn("HANDOFF.md", tracked)
+            self.assertNotIn("docs/DEV-READ.md", tracked)
+            self.assertIn("docs/history/DEV-READ.md", tracked)
+            self.assertEqual((out / "docs/history/DEV-READ.md").read_text(encoding="utf-8"),
+                             "[Rules](../../README.md)\n")
+            self.assertTrue((out / "README.md").read_text(encoding="utf-8").startswith(
+                "[Sample](docs/history/DEV-READ.md) · [Log](docs/PUBLIC-RELEASE-PLAN.md)\n"))
+            manifest = json.loads((out / export_public_repo.PUBLIC_EXPORT_MANIFEST).read_text(encoding="utf-8"))
+            self.assertEqual(manifest["relocated_documents"], {"docs/DEV-READ.md": "docs/history/DEV-READ.md"})
+            self.assertEqual(manifest["omitted_private_documents"], ["HANDOFF.md"])
+            self.assertEqual(result["scrub_summary"]["documents_relocated"], 1)
+            self.assertEqual(result["scrub_summary"]["private_documents_omitted"], 1)
+            status = (out / "STATUS.md").read_text(encoding="utf-8")
+            self.assertIn("passed 157/480 clean and 140/480 with noise plus codec", status)
+            self.assertNotIn("results pending", status)
+            self.assertIn("v2.2 passed 8 and v0 passed 4", status)
+            self.assertIn("The original grader gave 4 and 2", status)
+            self.assertIn("3.681 s", status)
+            self.assertLess(status.index("Fresh-caller study"), status.index("1 December 2026"))
+            self.assertEqual(result["privacy_checks"]["all_git_objects"]["flagged"], 0)
+
     def test_is_public_clean_export_returns_false_on_private_main_even_with_mock_manifest(self):
         has_private = (
             subprocess.run(

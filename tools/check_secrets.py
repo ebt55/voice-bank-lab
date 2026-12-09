@@ -18,6 +18,8 @@ ENFORCED_PREFIXES = (
     "web/public/", "docs/evidence/heldout-", "docs/evidence/dev-140-",
     "docs/evidence/chrome-misbehaving-benchmark", "docs/evidence/readback-number-fidelity/",
     "docs/evidence/smoke-10-v22/", "docs/evidence/prefreeze-canary/",
+    # Public exports relocate milestone notes here. They keep the strict document checks.
+    "docs/history/",
 )
 ENFORCED_DOCS = {
     "docs/BENCHMARKS.md", "docs/VERIFICATION.md", "docs/REVIEWER-HANDOFF.md",

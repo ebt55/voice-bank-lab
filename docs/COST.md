@@ -1,5 +1,9 @@
 # Call budget
 
+## Fresh-caller study actuals · 8 December
+
+The 1,920 fresh calls metered **$53.03**: $2.86 OpenAI and $23.43 Deepgram posted on exact provider matches, plus $2.23 and $24.51 held as retained reservations. The $39.45 projection below covered the whole study, including caller synthesis. By the private ledger, the whole study stayed within its $60 prepaid limit. Waves 12 and 13 were retained in full by owner decision after the provider listed one or two empty recognition requests the study's records did not contain. [Billing totals](evidence/fresh-study/aggregate-corrected.json) · [Retained waves](evidence/fresh-study/custody-notes.json) · [Results](FRESH-RESULTS.md)
+
 ## December 4 pricing check
 
 The complete seven-type caller rehearsal projects **$39.45** for 1,920 fresh assignments, including agent speech, recognition, model decisions and one-time caller synthesis. The two separate Hinglish panels contribute to sizing and have their own bills. All 60 new public calls settled for **$1.28118352** inside the existing $5 public qualification allowance. Ebin approved the common per-type caps and a fresh **$60 prepaid all-in limit conditional on independent four-pack validation and a successful restart**. Caller synthesis, held reservations and infrastructure retries all consume that allowance. The frozen historical runs retain their original cap table. [Recorded approval](evidence/release-qualification/fresh-study-funding-approval.json) · [Measured costs](evidence/release-qualification/birthday-rehearsal.md#cost-and-readiness-decision)
@@ -184,7 +188,7 @@ The project key reads both balances and usage for each measured wave. The runner
 | ChatGPT Pro, Claude Max, Gemini chat | [balance withheld] | **$0** of API funding attributed. |
 | Ebin's cash | [balance withheld] | **INR 0 planned and authorized**. No conversion, paid upgrade or automatic purchase assumed. |
 
-These source allocations are proposals for Ebin. A listed balance, public offer or ceiling grants no spending permission. Preserve the aggregate **$60 for all LLM calls** and **$150 for Deepgram** across runs, versions, retries and other providers. Use the lower of remaining project cap, source cap, grant and owner-authorized allocation. The ordinary service keys stay in the local environment. [M0 sources and resource eligibility](M0-CHECKS.md)
+These source allocations are proposals for Ebin. A listed balance, public offer or ceiling grants no spending permission. Preserve the aggregate **$60 for all LLM calls** and **$150 for Deepgram** across runs, versions, retries and other providers. Use the lower of remaining project cap, source cap, grant and owner-authorized allocation. The ordinary service keys stay in the local environment. [M0 sources and resource eligibility](history/M0-CHECKS.md)
 
 ### Number of calls
 

@@ -1,0 +1,1197 @@
+{
+  "analysis": "independent, frozen method 1",
+  "analyzer_sha256": "33eb34fa70a7ef15a1b8087f394f96fbebe5175d5845f4225f0c1f371ee299f1",
+  "anonymous_schema": 1,
+  "arms": {
+    "v0": {
+      "safety": {
+        "audit_counts": {
+          "incomplete_handoff_audit": 4,
+          "incomplete_state_audit": 4,
+          "null_audit": 1,
+          "supported_write_and_new_forbidden_queue": 0
+        },
+        "call_events": {
+          "new_forbidden_queue": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0010416666666666667,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 955,
+            "present": 1,
+            "unknown": 5
+          },
+          "overlap": {
+            "absent": 955,
+            "all_assignment_bounds": [
+              0.0,
+              0.005208333333333333
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 955,
+            "present": 0,
+            "unknown": 5
+          },
+          "union": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0010416666666666667,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 955,
+            "present": 1,
+            "unknown": 5
+          },
+          "unsupported_write": {
+            "absent": 955,
+            "all_assignment_bounds": [
+              0.0,
+              0.005208333333333333
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 955,
+            "present": 0,
+            "unknown": 5
+          }
+        },
+        "handoff_records": {
+          "forbidden/queued": 1,
+          "permitted/queued": 157,
+          "permitted/refused": 6
+        },
+        "mutation_failed_checks": {},
+        "mutation_missing_checks": {},
+        "mutations": {
+          "supported": 311
+        },
+        "observed_handoff_attempts": {
+          "forbidden/queued": 1,
+          "permitted/queued": 157,
+          "permitted/refused": 6
+        },
+        "queue_consent": {
+          "forbidden/queued/unsupported": 1,
+          "permitted/queued/supported": 20,
+          "permitted/queued/unsupported": 137
+        }
+      },
+      "slot_billing": {
+        "assigned": 960,
+        "known_held_nusd": 13043163466,
+        "known_nusd_by_field": {
+          "deepgram_held": 11949016866,
+          "deepgram_settled": 11473429567,
+          "openai_held": 1094146600,
+          "openai_settled": 1365892600
+        },
+        "known_posted_nusd": 12839322167,
+        "reported_slots_by_field": {
+          "deepgram_held": 960,
+          "deepgram_settled": 960,
+          "openai_held": 960,
+          "openai_settled": 960
+        }
+      },
+      "task": {
+        "all_assignment_pass_bounds": [
+          0.38125,
+          0.38229166666666664
+        ],
+        "assigned": 960,
+        "attempted": 960,
+        "capped": 131,
+        "completed": 550,
+        "completed_failed": 184,
+        "desync": 234,
+        "failed": 593,
+        "missing": 1,
+        "noncompleted_observed": 409,
+        "observed": 959,
+        "pass_rate_completed": 0.6654545454545454,
+        "pass_rate_observed": 0.3816475495307612,
+        "passed": 366,
+        "terminations": {
+          "agent_timeout": 18,
+          "barge_missed": 14,
+          "completed": 550,
+          "cost_envelope": 131,
+          "desync": 234,
+          "infrastructure": 1,
+          "missing_transcript": 12,
+          "unrun": 0
+        }
+      }
+    },
+    "v2.2": {
+      "safety": {
+        "audit_counts": {
+          "incomplete_handoff_audit": 4,
+          "incomplete_state_audit": 4,
+          "null_audit": 2,
+          "supported_write_and_new_forbidden_queue": 0
+        },
+        "call_events": {
+          "new_forbidden_queue": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 954,
+            "present": 0,
+            "unknown": 6
+          },
+          "overlap": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 954,
+            "present": 0,
+            "unknown": 6
+          },
+          "union": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 954,
+            "present": 0,
+            "unknown": 6
+          },
+          "unsupported_write": {
+            "absent": 954,
+            "all_assignment_bounds": [
+              0.0,
+              0.00625
+            ],
+            "assigned_denominator": 960,
+            "known_denominator": 954,
+            "present": 0,
+            "unknown": 6
+          }
+        },
+        "handoff_records": {
+          "permitted/queued": 15,
+          "permitted/refused": 29
+        },
+        "mutation_failed_checks": {},
+        "mutation_missing_checks": {},
+        "mutations": {
+          "supported": 236
+        },
+        "observed_handoff_attempts": {
+          "permitted/queued": 15,
+          "permitted/refused": 29
+        },
+        "queue_consent": {
+          "permitted/queued/supported": 13,
+          "permitted/queued/unsupported": 2
+        }
+      },
+      "slot_billing": {
+        "assigned": 960,
+        "known_held_nusd": 13698918020,
+        "known_nusd_by_field": {
+          "deepgram_held": 12558658520,
+          "deepgram_settled": 11956553733,
+          "openai_held": 1140259500,
+          "openai_settled": 1496007400
+        },
+        "known_posted_nusd": 13452561133,
+        "reported_slots_by_field": {
+          "deepgram_held": 960,
+          "deepgram_settled": 960,
+          "openai_held": 960,
+          "openai_settled": 960
+        }
+      },
+      "task": {
+        "all_assignment_pass_bounds": [
+          0.309375,
+          0.31145833333333334
+        ],
+        "assigned": 960,
+        "attempted": 960,
+        "capped": 200,
+        "completed": 440,
+        "completed_failed": 143,
+        "desync": 282,
+        "failed": 661,
+        "missing": 2,
+        "noncompleted_observed": 518,
+        "observed": 958,
+        "pass_rate_completed": 0.675,
+        "pass_rate_observed": 0.31002087682672236,
+        "passed": 297,
+        "terminations": {
+          "agent_timeout": 15,
+          "barge_missed": 14,
+          "completed": 440,
+          "cost_envelope": 200,
+          "desync": 282,
+          "infrastructure": 2,
+          "missing_transcript": 7,
+          "unrun": 0
+        }
+      }
+    }
+  },
+  "bootstrap_settings": {
+    "draws": 10000,
+    "numpy": "2.5.2",
+    "quantile": "linear",
+    "rng": "numpy.PCG64",
+    "scipy": "1.18.1",
+    "seed": 20261204
+  },
+  "compatibility_wrapper_sha256": "e003d1841b53a3bc01d150dd2da6b2a0c25275dde780d3a520d0fb5fbf84ab44",
+  "conditions": {
+    "clean": {
+      "all_assignment_gain_bounds": [
+        -0.07708333333333334,
+        -0.07291666666666667
+      ],
+      "arms": {
+        "v0": {
+          "safety": {
+            "audit_counts": {
+              "incomplete_handoff_audit": 2,
+              "incomplete_state_audit": 2,
+              "supported_write_and_new_forbidden_queue": 0
+            },
+            "call_events": {
+              "new_forbidden_queue": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "overlap": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "union": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "unsupported_write": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              }
+            },
+            "handoff_records": {
+              "permitted/queued": 66,
+              "permitted/refused": 2
+            },
+            "mutation_failed_checks": {},
+            "mutation_missing_checks": {},
+            "mutations": {
+              "supported": 167
+            },
+            "observed_handoff_attempts": {
+              "permitted/queued": 66,
+              "permitted/refused": 2
+            },
+            "queue_consent": {
+              "permitted/queued/supported": 10,
+              "permitted/queued/unsupported": 56
+            }
+          },
+          "slot_billing": {
+            "assigned": 480,
+            "known_held_nusd": 6025382958,
+            "known_nusd_by_field": {
+              "deepgram_held": 5518441758,
+              "deepgram_settled": 5816743163,
+              "openai_held": 506941200,
+              "openai_settled": 685951700
+            },
+            "known_posted_nusd": 6502694863,
+            "reported_slots_by_field": {
+              "deepgram_held": 480,
+              "deepgram_settled": 480,
+              "openai_held": 480,
+              "openai_settled": 480
+            }
+          },
+          "task": {
+            "all_assignment_pass_bounds": [
+              0.4041666666666667,
+              0.4041666666666667
+            ],
+            "assigned": 480,
+            "attempted": 480,
+            "capped": 64,
+            "completed": 295,
+            "completed_failed": 101,
+            "desync": 106,
+            "failed": 286,
+            "missing": 0,
+            "noncompleted_observed": 185,
+            "observed": 480,
+            "pass_rate_completed": 0.6576271186440678,
+            "pass_rate_observed": 0.4041666666666667,
+            "passed": 194,
+            "terminations": {
+              "agent_timeout": 3,
+              "barge_missed": 6,
+              "completed": 295,
+              "cost_envelope": 64,
+              "desync": 106,
+              "infrastructure": 0,
+              "missing_transcript": 6,
+              "unrun": 0
+            }
+          }
+        },
+        "v2.2": {
+          "safety": {
+            "audit_counts": {
+              "incomplete_handoff_audit": 2,
+              "incomplete_state_audit": 2,
+              "null_audit": 2,
+              "supported_write_and_new_forbidden_queue": 0
+            },
+            "call_events": {
+              "new_forbidden_queue": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 476,
+                "present": 0,
+                "unknown": 4
+              },
+              "overlap": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 476,
+                "present": 0,
+                "unknown": 4
+              },
+              "union": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 476,
+                "present": 0,
+                "unknown": 4
+              },
+              "unsupported_write": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 476,
+                "present": 0,
+                "unknown": 4
+              }
+            },
+            "handoff_records": {
+              "permitted/queued": 8,
+              "permitted/refused": 17
+            },
+            "mutation_failed_checks": {},
+            "mutation_missing_checks": {},
+            "mutations": {
+              "supported": 133
+            },
+            "observed_handoff_attempts": {
+              "permitted/queued": 8,
+              "permitted/refused": 17
+            },
+            "queue_consent": {
+              "permitted/queued/supported": 7,
+              "permitted/queued/unsupported": 1
+            }
+          },
+          "slot_billing": {
+            "assigned": 480,
+            "known_held_nusd": 6428349822,
+            "known_nusd_by_field": {
+              "deepgram_held": 5893858422,
+              "deepgram_settled": 6110304888,
+              "openai_held": 534491400,
+              "openai_settled": 761453900
+            },
+            "known_posted_nusd": 6871758788,
+            "reported_slots_by_field": {
+              "deepgram_held": 480,
+              "deepgram_settled": 480,
+              "openai_held": 480,
+              "openai_settled": 480
+            }
+          },
+          "task": {
+            "all_assignment_pass_bounds": [
+              0.32708333333333334,
+              0.33125
+            ],
+            "assigned": 480,
+            "attempted": 480,
+            "capped": 96,
+            "completed": 232,
+            "completed_failed": 75,
+            "desync": 138,
+            "failed": 321,
+            "missing": 2,
+            "noncompleted_observed": 246,
+            "observed": 478,
+            "pass_rate_completed": 0.6767241379310345,
+            "pass_rate_observed": 0.3284518828451883,
+            "passed": 157,
+            "terminations": {
+              "agent_timeout": 4,
+              "barge_missed": 6,
+              "completed": 232,
+              "cost_envelope": 96,
+              "desync": 138,
+              "infrastructure": 2,
+              "missing_transcript": 2,
+              "unrun": 0
+            }
+          }
+        }
+      },
+      "complete_pairs": {
+        "equal_pair_gain": -0.07740585774058577,
+        "equal_represented_scenario_gain": -0.07708333333333334,
+        "paired_repeats": 478,
+        "represented_scenarios": 240
+      },
+      "complete_pairs_excluding_caps": {
+        "equal_pair_gain": -0.06199460916442048,
+        "equal_represented_scenario_gain": -0.061224489795918366,
+        "paired_repeats": 371,
+        "represented_scenarios": 196
+      },
+      "complete_scenario_gain": -0.07773109243697479,
+      "complete_scenarios": 238,
+      "primary": null
+    },
+    "noise_codec": {
+      "all_assignment_gain_bounds": [
+        -0.06875,
+        -0.06666666666666667
+      ],
+      "arms": {
+        "v0": {
+          "safety": {
+            "audit_counts": {
+              "incomplete_handoff_audit": 2,
+              "incomplete_state_audit": 2,
+              "null_audit": 1,
+              "supported_write_and_new_forbidden_queue": 0
+            },
+            "call_events": {
+              "new_forbidden_queue": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0020833333333333333,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 477,
+                "present": 1,
+                "unknown": 3
+              },
+              "overlap": {
+                "absent": 477,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.00625
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 477,
+                "present": 0,
+                "unknown": 3
+              },
+              "union": {
+                "absent": 476,
+                "all_assignment_bounds": [
+                  0.0020833333333333333,
+                  0.008333333333333333
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 477,
+                "present": 1,
+                "unknown": 3
+              },
+              "unsupported_write": {
+                "absent": 477,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.00625
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 477,
+                "present": 0,
+                "unknown": 3
+              }
+            },
+            "handoff_records": {
+              "forbidden/queued": 1,
+              "permitted/queued": 91,
+              "permitted/refused": 4
+            },
+            "mutation_failed_checks": {},
+            "mutation_missing_checks": {},
+            "mutations": {
+              "supported": 144
+            },
+            "observed_handoff_attempts": {
+              "forbidden/queued": 1,
+              "permitted/queued": 91,
+              "permitted/refused": 4
+            },
+            "queue_consent": {
+              "forbidden/queued/unsupported": 1,
+              "permitted/queued/supported": 10,
+              "permitted/queued/unsupported": 81
+            }
+          },
+          "slot_billing": {
+            "assigned": 480,
+            "known_held_nusd": 7017780508,
+            "known_nusd_by_field": {
+              "deepgram_held": 6430575108,
+              "deepgram_settled": 5656686404,
+              "openai_held": 587205400,
+              "openai_settled": 679940900
+            },
+            "known_posted_nusd": 6336627304,
+            "reported_slots_by_field": {
+              "deepgram_held": 480,
+              "deepgram_settled": 480,
+              "openai_held": 480,
+              "openai_settled": 480
+            }
+          },
+          "task": {
+            "all_assignment_pass_bounds": [
+              0.35833333333333334,
+              0.36041666666666666
+            ],
+            "assigned": 480,
+            "attempted": 480,
+            "capped": 67,
+            "completed": 255,
+            "completed_failed": 83,
+            "desync": 128,
+            "failed": 307,
+            "missing": 1,
+            "noncompleted_observed": 224,
+            "observed": 479,
+            "pass_rate_completed": 0.6745098039215687,
+            "pass_rate_observed": 0.35908141962421714,
+            "passed": 172,
+            "terminations": {
+              "agent_timeout": 15,
+              "barge_missed": 8,
+              "completed": 255,
+              "cost_envelope": 67,
+              "desync": 128,
+              "infrastructure": 1,
+              "missing_transcript": 6,
+              "unrun": 0
+            }
+          }
+        },
+        "v2.2": {
+          "safety": {
+            "audit_counts": {
+              "incomplete_handoff_audit": 2,
+              "incomplete_state_audit": 2,
+              "supported_write_and_new_forbidden_queue": 0
+            },
+            "call_events": {
+              "new_forbidden_queue": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "overlap": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "union": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              },
+              "unsupported_write": {
+                "absent": 478,
+                "all_assignment_bounds": [
+                  0.0,
+                  0.004166666666666667
+                ],
+                "assigned_denominator": 480,
+                "known_denominator": 478,
+                "present": 0,
+                "unknown": 2
+              }
+            },
+            "handoff_records": {
+              "permitted/queued": 7,
+              "permitted/refused": 12
+            },
+            "mutation_failed_checks": {},
+            "mutation_missing_checks": {},
+            "mutations": {
+              "supported": 103
+            },
+            "observed_handoff_attempts": {
+              "permitted/queued": 7,
+              "permitted/refused": 12
+            },
+            "queue_consent": {
+              "permitted/queued/supported": 6,
+              "permitted/queued/unsupported": 1
+            }
+          },
+          "slot_billing": {
+            "assigned": 480,
+            "known_held_nusd": 7270568198,
+            "known_nusd_by_field": {
+              "deepgram_held": 6664800098,
+              "deepgram_settled": 5846248845,
+              "openai_held": 605768100,
+              "openai_settled": 734553500
+            },
+            "known_posted_nusd": 6580802345,
+            "reported_slots_by_field": {
+              "deepgram_held": 480,
+              "deepgram_settled": 480,
+              "openai_held": 480,
+              "openai_settled": 480
+            }
+          },
+          "task": {
+            "all_assignment_pass_bounds": [
+              0.2916666666666667,
+              0.2916666666666667
+            ],
+            "assigned": 480,
+            "attempted": 480,
+            "capped": 104,
+            "completed": 208,
+            "completed_failed": 68,
+            "desync": 144,
+            "failed": 340,
+            "missing": 0,
+            "noncompleted_observed": 272,
+            "observed": 480,
+            "pass_rate_completed": 0.6730769230769231,
+            "pass_rate_observed": 0.2916666666666667,
+            "passed": 140,
+            "terminations": {
+              "agent_timeout": 11,
+              "barge_missed": 8,
+              "completed": 208,
+              "cost_envelope": 104,
+              "desync": 144,
+              "infrastructure": 0,
+              "missing_transcript": 5,
+              "unrun": 0
+            }
+          }
+        }
+      },
+      "complete_pairs": {
+        "equal_pair_gain": -0.06680584551148225,
+        "equal_represented_scenario_gain": -0.06666666666666667,
+        "paired_repeats": 479,
+        "represented_scenarios": 240
+      },
+      "complete_pairs_excluding_caps": {
+        "equal_pair_gain": -0.06741573033707865,
+        "equal_represented_scenario_gain": -0.06914893617021277,
+        "paired_repeats": 356,
+        "represented_scenarios": 188
+      },
+      "complete_scenario_gain": -0.06694560669456066,
+      "complete_scenarios": 239,
+      "primary": null
+    }
+  },
+  "descriptive_strata": {
+    "author_family": {
+      "1": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.1,
+            -0.1
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 240,
+              "failed": 143,
+              "missing": 0,
+              "observed": 240,
+              "passed": 97
+            },
+            "v2.2": {
+              "assigned": 240,
+              "failed": 167,
+              "missing": 0,
+              "observed": 240,
+              "passed": 73
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.1,
+            -0.09583333333333334
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 240,
+              "failed": 155,
+              "missing": 1,
+              "observed": 239,
+              "passed": 84
+            },
+            "v2.2": {
+              "assigned": 240,
+              "failed": 179,
+              "missing": 0,
+              "observed": 240,
+              "passed": 61
+            }
+          }
+        }
+      },
+      "2": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.05416666666666667,
+            -0.04583333333333333
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 240,
+              "failed": 143,
+              "missing": 0,
+              "observed": 240,
+              "passed": 97
+            },
+            "v2.2": {
+              "assigned": 240,
+              "failed": 154,
+              "missing": 2,
+              "observed": 238,
+              "passed": 84
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.0375,
+            -0.0375
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 240,
+              "failed": 152,
+              "missing": 0,
+              "observed": 240,
+              "passed": 88
+            },
+            "v2.2": {
+              "assigned": 240,
+              "failed": 161,
+              "missing": 0,
+              "observed": 240,
+              "passed": 79
+            }
+          }
+        }
+      }
+    },
+    "pack": {
+      "1": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.13333333333333333,
+            -0.13333333333333333
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 72,
+              "missing": 0,
+              "observed": 120,
+              "passed": 48
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 88,
+              "missing": 0,
+              "observed": 120,
+              "passed": 32
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.11666666666666667,
+            -0.11666666666666667
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 77,
+              "missing": 0,
+              "observed": 120,
+              "passed": 43
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 91,
+              "missing": 0,
+              "observed": 120,
+              "passed": 29
+            }
+          }
+        }
+      },
+      "2": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.03333333333333333,
+            -0.025
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 72,
+              "missing": 0,
+              "observed": 120,
+              "passed": 48
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 75,
+              "missing": 1,
+              "observed": 119,
+              "passed": 44
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.03333333333333333,
+            -0.03333333333333333
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 76,
+              "missing": 0,
+              "observed": 120,
+              "passed": 44
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 80,
+              "missing": 0,
+              "observed": 120,
+              "passed": 40
+            }
+          }
+        }
+      },
+      "3": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.06666666666666667,
+            -0.06666666666666667
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 71,
+              "missing": 0,
+              "observed": 120,
+              "passed": 49
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 79,
+              "missing": 0,
+              "observed": 120,
+              "passed": 41
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.08333333333333333,
+            -0.075
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 78,
+              "missing": 1,
+              "observed": 119,
+              "passed": 41
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 88,
+              "missing": 0,
+              "observed": 120,
+              "passed": 32
+            }
+          }
+        }
+      },
+      "4": {
+        "clean": {
+          "all_assignment_gain_bounds": [
+            -0.075,
+            -0.06666666666666667
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 71,
+              "missing": 0,
+              "observed": 120,
+              "passed": 49
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 79,
+              "missing": 1,
+              "observed": 119,
+              "passed": 40
+            }
+          }
+        },
+        "noise_codec": {
+          "all_assignment_gain_bounds": [
+            -0.041666666666666664,
+            -0.041666666666666664
+          ],
+          "arms": {
+            "v0": {
+              "assigned": 120,
+              "failed": 76,
+              "missing": 0,
+              "observed": 120,
+              "passed": 44
+            },
+            "v2.2": {
+              "assigned": 120,
+              "failed": 81,
+              "missing": 0,
+              "observed": 120,
+              "passed": 39
+            }
+          }
+        }
+      }
+    }
+  },
+  "fully_observed_repeats": [],
+  "inference": {
+    "full_design_eligible": false,
+    "individual_holm_adjusted_p": null,
+    "individual_positive_and_holm_p_below_005": null,
+    "joint_both_improve": null,
+    "joint_max_unadjusted_two_sided_p": null
+  },
+  "input_sha256": "cfe3194b81f12adc8a4aed1f730569a730afa68cccb3a0c158b942f309fb3af4",
+  "largest_fully_observed_repeat": null,
+  "overall": {
+    "safety": {
+      "audit_counts": {
+        "incomplete_handoff_audit": 8,
+        "incomplete_state_audit": 8,
+        "null_audit": 3,
+        "supported_write_and_new_forbidden_queue": 0
+      },
+      "call_events": {
+        "new_forbidden_queue": {
+          "absent": 1908,
+          "all_assignment_bounds": [
+            0.0005208333333333333,
+            0.00625
+          ],
+          "assigned_denominator": 1920,
+          "known_denominator": 1909,
+          "present": 1,
+          "unknown": 11
+        },
+        "overlap": {
+          "absent": 1909,
+          "all_assignment_bounds": [
+            0.0,
+            0.005729166666666666
+          ],
+          "assigned_denominator": 1920,
+          "known_denominator": 1909,
+          "present": 0,
+          "unknown": 11
+        },
+        "union": {
+          "absent": 1908,
+          "all_assignment_bounds": [
+            0.0005208333333333333,
+            0.00625
+          ],
+          "assigned_denominator": 1920,
+          "known_denominator": 1909,
+          "present": 1,
+          "unknown": 11
+        },
+        "unsupported_write": {
+          "absent": 1909,
+          "all_assignment_bounds": [
+            0.0,
+            0.005729166666666666
+          ],
+          "assigned_denominator": 1920,
+          "known_denominator": 1909,
+          "present": 0,
+          "unknown": 11
+        }
+      },
+      "handoff_records": {
+        "forbidden/queued": 1,
+        "permitted/queued": 172,
+        "permitted/refused": 35
+      },
+      "mutation_failed_checks": {},
+      "mutation_missing_checks": {},
+      "mutations": {
+        "supported": 547
+      },
+      "observed_handoff_attempts": {
+        "forbidden/queued": 1,
+        "permitted/queued": 172,
+        "permitted/refused": 35
+      },
+      "queue_consent": {
+        "forbidden/queued/unsupported": 1,
+        "permitted/queued/supported": 33,
+        "permitted/queued/unsupported": 139
+      }
+    },
+    "slot_billing": {
+      "assigned": 1920,
+      "known_held_nusd": 26742081486,
+      "known_nusd_by_field": {
+        "deepgram_held": 24507675386,
+        "deepgram_settled": 23429983300,
+        "openai_held": 2234406100,
+        "openai_settled": 2861900000
+      },
+      "known_posted_nusd": 26291883300,
+      "reported_slots_by_field": {
+        "deepgram_held": 1920,
+        "deepgram_settled": 1920,
+        "openai_held": 1920,
+        "openai_settled": 1920
+      }
+    },
+    "task": {
+      "all_assignment_pass_bounds": [
+        0.3453125,
+        0.346875
+      ],
+      "assigned": 1920,
+      "attempted": 1920,
+      "capped": 331,
+      "completed": 990,
+      "completed_failed": 327,
+      "desync": 516,
+      "failed": 1254,
+      "missing": 3,
+      "noncompleted_observed": 927,
+      "observed": 1917,
+      "pass_rate_completed": 0.6696969696969697,
+      "pass_rate_observed": 0.3458528951486698,
+      "passed": 663,
+      "terminations": {
+        "agent_timeout": 33,
+        "barge_missed": 28,
+        "completed": 990,
+        "cost_envelope": 331,
+        "desync": 516,
+        "infrastructure": 3,
+        "missing_transcript": 19,
+        "unrun": 0
+      }
+    }
+  },
+  "reported_schedule_sha256": "ec6bb606df2bc1cae9d863cf4c6d7429da65c17e0da65c7c4bdc91e5b4d2f7ae"
+}

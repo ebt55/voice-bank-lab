@@ -1,5 +1,7 @@
 # Running the independent caller comparison
 
+**Status.** Complete on 8 December 2026. All 1,920 assignments were attempted once with zero retries, and three infrastructure outcomes stay ungraded. v2.2 passed fewer whole tasks than frozen v0 in both conditions. The measured waves used the enrolled worker, which carries the released v2.2 code (`503ee5aa…`). This guide describes the procedure. [Results](FRESH-RESULTS.md) · [Evidence](evidence/fresh-study/README.md) · [Worker enrollment](evidence/release-qualification/fresh-worker-enrollment.json)
+
 This is the custodian’s guide for testing the baseline and v2.2 on **240 independently written banking scenarios**. Each agent gets the same caller recordings twice in clean audio and twice with background noise and an 8 kHz codec. The 1,920 assignments run in 14 fixed waves. The private operator preserves each call’s actual bank changes, dialogue, outcome and bill. The build team receives anonymous results. [Study design and schedule](../tools/fresh_study_design.py) · [Public rehearsal](evidence/release-qualification/birthday-rehearsal.md)
 
 ## 1. Collect and validate the four packs

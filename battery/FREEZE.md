@@ -56,7 +56,7 @@ All evaluated differences between `v0` (`agent/v0.py`) and `v1` (`agent/v1.py`, 
 
 ### Independent pack v2 spec clearance · 20–22 November 2026
 
-The independent specification review cleared `0a9f2a8` on 20 November 2026 with a replacement schema-2 authoring prompt for Gemini. Section 9 of the review recorded three disposable scenarios passing the perfect control and zero passing the do-nothing control. On 22 November the builder verified that the reviewed spec blob and the distributed file shared SHA-256 `30ce473393c2d9c14418dbf52ad837777f86de02b9844dfdad5d0f0a3800f4f0`. Both digests were subsequently registered on 30 November above. [Dev reading sample](../docs/DEV-READ.md)
+The independent specification review cleared `0a9f2a8` on 20 November 2026 with a replacement schema-2 authoring prompt for Gemini. Section 9 of the review recorded three disposable scenarios passing the perfect control and zero passing the do-nothing control. On 22 November the builder verified that the reviewed spec blob and the distributed file shared SHA-256 `30ce473393c2d9c14418dbf52ad837777f86de02b9844dfdad5d0f0a3800f4f0`. Both digests were subsequently registered on 30 November above. [Dev reading sample](../docs/history/DEV-READ.md)
 
 ### Authoring errata recorded 20 November 2026
 

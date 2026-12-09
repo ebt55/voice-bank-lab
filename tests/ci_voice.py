@@ -77,6 +77,7 @@ if __name__ == "__main__":
         print("Notice: Option B clean-history export detected; excluding private-archive sizing/seal tests.", file=sys.stderr)
         excluded.update(PRIVATE_ARCHIVE_ONLY_TEST_MODULES)
     if excluded:
+        print(f"Notice: {len(excluded)} test modules excluded: {', '.join(sorted(excluded))}", file=sys.stderr)
         suite = _filter_suite(suite, frozenset(excluded))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if result.skipped and not allow_voice_skips:

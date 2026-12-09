@@ -21,7 +21,7 @@ from tools.export_public_repo import (
     snapshot_commit_id,
     verify_clean_export,
 )
-from tools.promote_public_export import promote, verify_promotion
+from tools.promote_public_export import GITHUB_API, main as promote_main, promote, verify_promotion, verify_retired_commits
 from tools.release_git import commit_id, git
 
 
@@ -248,6 +248,103 @@ class PublicPromotionTests(unittest.TestCase):
         with (patch("tools.export_public_repo.PUBLIC_CLEAN_ROOT", self.base_commit),
               self.assertRaisesRegex(ValueError, "Invoking public verifier found private material")):
             verify_clean_export(self.out)
+
+
+class FakeHost:
+    """An invented public host: commit lookups by hash and a paged force-push activity feed."""
+
+    def __init__(self, repository, commits, force_pushes=(), activity_status=200):
+        self.repository = repository
+        self.commits = dict(commits)
+        self.force_pushes = list(force_pushes)
+        self.activity_status = activity_status
+        self.requests = []
+
+    def __call__(self, url):
+        self.requests.append(url)
+        prefix = f"{GITHUB_API}/repos/{self.repository}/"
+        if not url.startswith(prefix):
+            return 404, b'{"message":"Not Found"}'
+        rest = url[len(prefix):]
+        if rest.startswith("activity?"):
+            page = int(rest.rsplit("page=", 1)[1])
+            rows = [{"activity_type": "force_push", "before": before, "after": "f" * 40}
+                    for before in self.force_pushes]
+            rows.append({"activity_type": "branch_creation", "before": "0" * 40, "after": "e" * 40})
+            return self.activity_status, json.dumps(rows[(page - 1) * 100:page * 100]).encode()
+        sha = rest.removeprefix("commits/")
+        return self.commits.get(sha, 422), b"{}"
+
+
+class RetiredCommitCheckTests(unittest.TestCase):
+    repository = "example-owner/voice-bank-lab"
+
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.checkout = Path(scratch.name) / "delivered"
+        make_export(self.checkout, new=False)
+        self.tip = commit_id(self.checkout, "HEAD")
+        self.replaced = sha256(b"invented commit replaced by a force push").hexdigest()[:40]
+
+    def check(self, host, **options):
+        return verify_retired_commits(self.checkout, repository=self.repository, fetch=host, **options)
+
+    def test_passes_when_the_tip_is_served_and_replaced_commits_are_gone(self):
+        for gone in (404, 422):
+            with self.subTest(status=gone):
+                host = FakeHost(self.repository, {self.tip: 200, self.replaced: gone}, [self.replaced])
+                result = self.check(host)
+                self.assertEqual(result["delivered_tip"], self.tip)
+                self.assertEqual(result["retired_commit_statuses"], {self.replaced: gone})
+                self.assertTrue(all(url.startswith(GITHUB_API) for url in host.requests))
+
+    def test_refuses_while_the_host_still_serves_a_force_pushed_away_commit(self):
+        host = FakeHost(self.repository, {self.tip: 200, self.replaced: 200}, [self.replaced])
+        with self.assertRaisesRegex(ValueError, "still serves replaced commits: " + self.replaced):
+            self.check(host)
+
+    def test_explicit_retired_commit_is_checked_even_without_activity(self):
+        host = FakeHost(self.repository, {self.tip: 200, self.replaced: 200})
+        with self.assertRaisesRegex(ValueError, "still serves replaced commits"):
+            self.check(host, retired=[self.replaced.upper()])
+        with self.assertRaisesRegex(ValueError, "full hexadecimal hashes"):
+            self.check(host, retired=[self.replaced[:7]])
+
+    def test_tip_is_a_positive_control_so_a_wrong_repository_cannot_pass(self):
+        host = FakeHost("someone-else/voice-bank-lab", {self.tip: 200}, [self.replaced])
+        with self.assertRaisesRegex(ValueError, "delivered tip returned HTTP 404"):
+            self.check(host)
+
+    def test_rate_limits_and_server_errors_are_inconclusive_not_a_pass(self):
+        host = FakeHost(self.repository, {self.tip: 200}, [self.replaced], activity_status=403)
+        with self.assertRaisesRegex(ValueError, "activity feed returned HTTP 403"):
+            self.check(host)
+        host = FakeHost(self.repository, {self.tip: 200, self.replaced: 500}, [self.replaced])
+        with self.assertRaisesRegex(ValueError, "inconclusive"):
+            self.check(host)
+
+    def test_delivered_history_cannot_be_listed_as_retired(self):
+        host = FakeHost(self.repository, {self.tip: 200})
+        with self.assertRaisesRegex(ValueError, "part of the delivered history"):
+            self.check(host, retired=[self.tip])
+
+    def test_nothing_to_check_is_inconclusive_until_old_commits_are_named(self):
+        host = FakeHost(self.repository, {self.tip: 200, self.replaced: 404})
+        with self.assertRaisesRegex(ValueError, "lists no replaced commits"):
+            self.check(host)
+        self.assertEqual(self.check(host, retired=[self.replaced])["retired_commit_statuses"], {self.replaced: 404})
+
+    def test_activity_feed_pages_until_a_short_page(self):
+        replaced = [sha256(str(i).encode()).hexdigest()[:40] for i in range(150)]
+        host = FakeHost(self.repository, {self.tip: 200, **{sha: 404 for sha in replaced}}, replaced)
+        result = self.check(host)
+        self.assertEqual(result["retired_commits_checked"], 150)
+        self.assertEqual(sum("activity?" in url for url in host.requests), 2)
+
+    def test_command_line_promotion_still_requires_all_inputs(self):
+        with patch("sys.stderr"), self.assertRaises(SystemExit):
+            promote_main(["--base", str(self.checkout)])
 
 
 if __name__ == "__main__":

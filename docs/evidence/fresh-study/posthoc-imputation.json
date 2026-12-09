@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "label": "POST-HOC sensitivity, not pre-registered. The unchanged tools.fresh_study_report.build_report is rerun with every ungraded slot imputed as completed, best and worst case for v2.2. The pre-registered primary stays void, so the study's results remain descriptive.",
+  "results": {
+    "corrected": {
+      "imputed_slots": [
+        {
+          "arm": "v2.2",
+          "condition": "clean",
+          "termination": "infrastructure"
+        },
+        {
+          "arm": "v0",
+          "condition": "noise_codec",
+          "termination": "infrastructure"
+        },
+        {
+          "arm": "v2.2",
+          "condition": "clean",
+          "termination": "infrastructure"
+        }
+      ],
+      "v2.2_best_case": {
+        "clean": {
+          "candidate_minus_baseline": -0.07291666666666667,
+          "pack_stratified_ci95": [
+            -0.1229,
+            -0.0208
+          ],
+          "paired_t_p": 0.005572330390527017,
+          "exact_sign_flip_p": 0.006878344685508465,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.07291666666666667,
+            "ci95": [
+              -0.1307,
+              -0.0156
+            ]
+          }
+        },
+        "noise_codec": {
+          "candidate_minus_baseline": -0.06666666666666667,
+          "pack_stratified_ci95": [
+            -0.1208,
+            -0.0125
+          ],
+          "paired_t_p": 0.014959667058373188,
+          "exact_sign_flip_p": 0.018173667275474325,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.06666666666666667,
+            "ci95": [
+              -0.1179,
+              -0.0178
+            ]
+          }
+        },
+        "claims": {
+          "full_design_complete": true,
+          "improved_in_both": false,
+          "individual_holm": {
+            "clean": {
+              "adjusted_p": 0.011144660781054035,
+              "result": "worse"
+            },
+            "noise_codec": {
+              "adjusted_p": 0.014959667058373188,
+              "result": "worse"
+            }
+          }
+        }
+      },
+      "v2.2_worst_case": {
+        "clean": {
+          "candidate_minus_baseline": -0.07708333333333334,
+          "pack_stratified_ci95": [
+            -0.1271,
+            -0.0271
+          ],
+          "paired_t_p": 0.003158490279567209,
+          "exact_sign_flip_p": 0.003908336732496807,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.07708333333333334,
+            "ci95": [
+              -0.1341,
+              -0.0206
+            ]
+          }
+        },
+        "noise_codec": {
+          "candidate_minus_baseline": -0.06875,
+          "pack_stratified_ci95": [
+            -0.1229,
+            -0.0146
+          ],
+          "paired_t_p": 0.012310511132880642,
+          "exact_sign_flip_p": 0.014995993060719926,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.06875,
+            "ci95": [
+              -0.1192,
+              -0.0197
+            ]
+          }
+        },
+        "claims": {
+          "full_design_complete": true,
+          "improved_in_both": false,
+          "individual_holm": {
+            "clean": {
+              "adjusted_p": 0.006316980559134418,
+              "result": "worse"
+            },
+            "noise_codec": {
+              "adjusted_p": 0.012310511132880642,
+              "result": "worse"
+            }
+          }
+        }
+      }
+    },
+    "original": {
+      "imputed_slots": [
+        {
+          "arm": "v2.2",
+          "condition": "clean",
+          "termination": "infrastructure"
+        },
+        {
+          "arm": "v0",
+          "condition": "noise_codec",
+          "termination": "infrastructure"
+        },
+        {
+          "arm": "v2.2",
+          "condition": "clean",
+          "termination": "infrastructure"
+        }
+      ],
+      "v2.2_best_case": {
+        "clean": {
+          "candidate_minus_baseline": -0.07708333333333334,
+          "pack_stratified_ci95": [
+            -0.1271,
+            -0.0271
+          ],
+          "paired_t_p": 0.0029686168806468956,
+          "exact_sign_flip_p": 0.0036799778156901097,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.07708333333333334,
+            "ci95": [
+              -0.1344,
+              -0.0215
+            ]
+          }
+        },
+        "noise_codec": {
+          "candidate_minus_baseline": -0.06875,
+          "pack_stratified_ci95": [
+            -0.1229,
+            -0.0146
+          ],
+          "paired_t_p": 0.011811165987872529,
+          "exact_sign_flip_p": 0.014403887833710886,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.06875,
+            "ci95": [
+              -0.1208,
+              -0.0196
+            ]
+          }
+        },
+        "claims": {
+          "full_design_complete": true,
+          "improved_in_both": false,
+          "individual_holm": {
+            "clean": {
+              "adjusted_p": 0.005937233761293791,
+              "result": "worse"
+            },
+            "noise_codec": {
+              "adjusted_p": 0.011811165987872529,
+              "result": "worse"
+            }
+          }
+        }
+      },
+      "v2.2_worst_case": {
+        "clean": {
+          "candidate_minus_baseline": -0.08125,
+          "pack_stratified_ci95": [
+            -0.1313,
+            -0.0312
+          ],
+          "paired_t_p": 0.0016027114607325128,
+          "exact_sign_flip_p": 0.0019836152297406334,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.08125,
+            "ci95": [
+              -0.1373,
+              -0.0265
+            ]
+          }
+        },
+        "noise_codec": {
+          "candidate_minus_baseline": -0.07083333333333333,
+          "pack_stratified_ci95": [
+            -0.125,
+            -0.0167
+          ],
+          "paired_t_p": 0.009666711250789722,
+          "exact_sign_flip_p": 0.011818318845965528,
+          "customer_cluster_sensitivity": {
+            "clusters": 50,
+            "candidate_minus_baseline": -0.07083333333333333,
+            "ci95": [
+              -0.122,
+              -0.0216
+            ]
+          }
+        },
+        "claims": {
+          "full_design_complete": true,
+          "improved_in_both": false,
+          "individual_holm": {
+            "clean": {
+              "adjusted_p": 0.0032054229214650257,
+              "result": "worse"
+            },
+            "noise_codec": {
+              "adjusted_p": 0.009666711250789722,
+              "result": "worse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

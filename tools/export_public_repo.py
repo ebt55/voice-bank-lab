@@ -47,9 +47,63 @@ FROZEN_TAGS = (*frozen.FROZEN_COMMITS, "v2.1", "v2.2")
 RELEASE_TOOLS = ("tools/export_public_repo.py", "tools/public_privacy.py", "tools/check_secrets.py",
                  "tools/release_git.py", "tools/package_evidence_release.py", "tools/verify_frozen_archive.py")
 MARKDOWN_LINK = re.compile(r"!?\[([^\]\n]+)\]\(([^)\n]+)\)")
+HTML_REFERENCE = re.compile(r"""(?:href|src)=["']([^"']+)["']""")
 PRIVATE_HISTORY_LINK = re.compile(
     r"https://github\.com/[^/]+/voice-agent-battery/(?:actions/runs|blob/[0-9a-f]{7,40}/)",
 )
+# Milestone notes stay public but move out of the reviewer's first view of docs/.
+PUBLIC_RELOCATIONS = {
+    "docs/DEV-READ.md": "docs/history/DEV-READ.md",
+    "docs/M0-CHECKS.md": "docs/history/M0-CHECKS.md",
+    "docs/REVIEWER-HANDOFF.md": "docs/history/REVIEWER-HANDOFF.md",
+}
+# Private operations logs left out of the public root. Links to them point at the named public page.
+PUBLIC_OMISSIONS = {"HANDOFF.md": "docs/PUBLIC-RELEASE-PLAN.md"}
+LINK_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+
+
+def public_path(path: str) -> str:
+    return PUBLIC_RELOCATIONS.get(path, path)
+
+
+def _exported_target(path: str, target: str) -> str | None:
+    """Return the rewritten relative target, or None when the link needs no change."""
+    url, space, title = target.strip().partition(" ")
+    if not url or url.startswith(("#", "/", "$", "{", "<")) or LINK_SCHEME.match(url):
+        return None
+    local, hash_mark, fragment = url.partition("#")
+    if not local:
+        return None
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(local)))
+    omitted = PUBLIC_OMISSIONS.get(resolved)
+    destination = omitted or public_path(resolved)
+    here = posixpath.dirname(public_path(path))
+    if destination == resolved and here == posixpath.dirname(path):
+        return None
+    rewritten = posixpath.relpath(destination, here or ".")
+    if local.endswith("/") and not rewritten.endswith("/"):
+        rewritten += "/"
+    if hash_mark and not omitted:
+        rewritten += "#" + fragment
+    return rewritten + (space + title if space else "")
+
+
+def relocate_links(text: str, path: str) -> str:
+    """Point relative Markdown links at their exported locations after relocations and omissions."""
+    def rewrite(match):
+        target = _exported_target(path, match[2])
+        if target is None:
+            return match[0]
+        start = match.start(2) - match.start(0)
+        return match[0][:start] + target + ")"
+    return MARKDOWN_LINK.sub(rewrite, text)
+
+
+def stale_relocated_references(text: str, path: str) -> list[str]:
+    """List HTML references that would point at a relocated or omitted document."""
+    return [ref for ref in HTML_REFERENCE.findall(text) if _exported_target(path, ref) is not None
+            and posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(ref.partition("#")[0])))
+            in PUBLIC_RELOCATIONS.keys() | PUBLIC_OMISSIONS.keys()]
 
 
 def is_public_clean_export(root: Path = ROOT) -> bool:
@@ -192,6 +246,25 @@ def public_document(path, raw, private):
             "The [release manifest](docs/evidence/public-export-manifest.json) identifies this source "
             "revision. The [benchmark register](docs/BENCHMARKS.md) ties the measured cohorts to their "
             "own revisions. The [verification guide](docs/VERIFICATION.md) gives the commands and prerequisites.\n\n"
+            "## 8 December 2026 · Fresh-caller study\n\n"
+            "On 1,920 calls with independently written, synthesized callers, the released v2.2 "
+            "(\x60503ee5aa…\x60) passed 157/480 clean and 140/480 with noise plus codec. Frozen v0 passed "
+            "194 and 172. Every assignment was attempted once. Three infrastructure faults stay ungraded, so "
+            "the pre-registered endpoint is void and the counts are descriptive. An independent "
+            "implementation matched the official report on 225/225 checks per scorer. "
+            "[Results](docs/FRESH-RESULTS.md) "
+            "· [Evidence](docs/evidence/fresh-study/README.md) "
+            "· [Study guide](docs/FRESH-STUDY.md)\n\n"
+            "## 4 December 2026 · Eight-workflow Chrome panel and response time\n\n"
+            "Forty-eight serial Chrome calls ran v2.2 at \x60503ee5aa…\x60 and frozen v0 on eight public "
+            "workflows. In 16 matched trials per arm v2.2 passed 8 and v0 passed 4 after a documented "
+            "caller-label correction. The original grader gave 4 and 2. The graders flagged 0 of 24 assessed "
+            "writes. v2.2 began its first audible reply after a median 3.681 s and a nearest-rank p95 of "
+            "5.561 s on 32/32 openings. v0 took 4.670 s and 9.120 s on 15/16. Ten live text scripts on the "
+            "same code passed 9/10. "
+            "[Panel](docs/evidence/release-qualification/README.md#the-eight-workflow-browser-panel) "
+            "· [Timing](docs/BENCHMARKS.md#time-to-first-audible-reply) "
+            "· [Text calls](docs/evidence/release-qualification/corrected-text.json)\n\n"
             "## 4 December 2026 · Amount checks and export privacy\n\n"
             "Offline regressions exercise malformed comma grouping in bank-authored offers and fees. "
             "The exporter covers balance ranges with an already withheld endpoint. Its privacy checks "
@@ -287,6 +360,11 @@ def assemble(staged, root, source):
     ):
         raise ValueError("A release reference has moved")
     frozen_manifest = frozen.build(root, rev, frozen_tags)
+    moved = PUBLIC_RELOCATIONS.keys() | PUBLIC_OMISSIONS.keys()
+    if moved & frozen_manifest["shared_files_lf_sha256"].keys():
+        raise ValueError("Frozen shared files keep their published paths")
+    if set(PUBLIC_RELOCATIONS.values()) & {e.path for e in kept}:
+        raise ValueError("A relocated public document would replace a source file")
     when = int(git(root, "show", "-s", "--format=%ct", rev).decode().strip())
     with objects(root) as read:
         payloads = {e.path: read(e.oid)[1] for e in kept}
@@ -298,9 +376,14 @@ def assemble(staged, root, source):
     failed = Counter()
     for entry in kept:
         path = entry.path
+        if path in PUBLIC_OMISSIONS:
+            counts["private_documents_omitted"] += 1
+            continue
         raw = payloads[path]
         if path.endswith(".md"):
-            raw = public_document(path, raw, private)
+            raw = relocate_links(public_document(path, raw, private).decode("utf-8"), path).encode()
+        elif path.endswith(".html") and stale_relocated_references(raw.decode("utf-8", "replace"), path):
+            raise ValueError("Update the HTML link to a relocated document at " + path)
         changes = Counter()
         try:
             cleaned = public_privacy.clean_payload(path, raw, changes, known)
@@ -312,9 +395,11 @@ def assemble(staged, root, source):
         counts.update(changes)
         if cleaned != payloads[path]:
             counts["files_scrubbed"] += 1
-        _write(staged, path, cleaned)
+        if path in PUBLIC_RELOCATIONS:
+            counts["documents_relocated"] += 1
+        _write(staged, public_path(path), cleaned)
         if entry.mode == "100755":
-            (staged / path).chmod(0o755)
+            (staged / public_path(path)).chmod(0o755)
     if failed:
         raise ValueError("Source contains unclassifiable records: " + str(dict(failed)))
     generated = {frozen.MANIFEST, frozen.V2_SOURCE_ARCHIVE, PUBLIC_EXPORT_MANIFEST.as_posix()}
@@ -333,13 +418,16 @@ def assemble(staged, root, source):
         "frozen_source_manifest": frozen.MANIFEST,
         "frozen_relative_folder_label": {"file": public_privacy.FROZEN_RELATIVE_PATH,
             "lf_sha256": public_privacy.FROZEN_RELATIVE_PATH_FILE, "allowance": "one home-relative directory label, no account name or absolute path"},
+        "relocated_documents": {source: target for source, target in sorted(PUBLIC_RELOCATIONS.items())
+                                if source in payloads},
+        "omitted_private_documents": sorted(source for source in PUBLIC_OMISSIONS if source in payloads),
         "historical_bulk": {"visibility": "private_archive_only", "files": plan["private_bulk_files"],
                             "bytes": plan["private_bulk_bytes"], "inventory_sha256": plan["private_inventory_sha256"],
                             "hash_rule": plan["private_inventory_hash_rule"]},
         "scrub_summary": dict(sorted((+counts).items())),
     }
     _write(staged, PUBLIC_EXPORT_MANIFEST, _json(manifest))
-    expected_files = sorted({e.path for e in kept} | generated)
+    expected_files = sorted({public_path(e.path) for e in kept if e.path not in PUBLIC_OMISSIONS} | generated)
     findings = {"tracked_worktree": check_secrets.report(
         *check_secrets.inspect_tree(staged, True, expected_files, known=known))}
     if findings["tracked_worktree"]["flagged"]:
@@ -347,8 +435,8 @@ def assemble(staged, root, source):
     git(staged, "init", "-q", "-b", "main")
     git(staged, "-c", "core.autocrlf=false", "add", "--force", "--all")
     for entry in kept:
-        if entry.mode == "100755":
-            git(staged, "update-index", "--chmod=+x", "--", entry.path)
+        if entry.mode == "100755" and entry.path not in PUBLIC_OMISSIONS:
+            git(staged, "update-index", "--chmod=+x", "--", public_path(entry.path))
     date = str(when) + " +0000"
     env = dict(os.environ, GIT_AUTHOR_NAME=PUBLIC_RELEASE_AUTHOR, GIT_COMMITTER_NAME=PUBLIC_RELEASE_AUTHOR,
                GIT_AUTHOR_EMAIL=PUBLIC_SNAPSHOT_EMAIL, GIT_COMMITTER_EMAIL=PUBLIC_SNAPSHOT_EMAIL,

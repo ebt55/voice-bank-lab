@@ -2,6 +2,14 @@
 
 The [release manifest](docs/evidence/public-export-manifest.json) identifies this source revision. The [benchmark register](docs/BENCHMARKS.md) ties the measured cohorts to their own revisions. The [verification guide](docs/VERIFICATION.md) gives the commands and prerequisites.
 
+## 8 December 2026 · Fresh-caller study
+
+On 1,920 calls with independently written, synthesized callers, the released v2.2 (`503ee5aa…`) passed 157/480 clean and 140/480 with noise plus codec. Frozen v0 passed 194 and 172. Every assignment was attempted once. Three infrastructure faults stay ungraded, so the pre-registered endpoint is void and the counts are descriptive. An independent implementation matched the official report on 225/225 checks per scorer. [Results](docs/FRESH-RESULTS.md) · [Evidence](docs/evidence/fresh-study/README.md) · [Study guide](docs/FRESH-STUDY.md)
+
+## 4 December 2026 · Eight-workflow Chrome panel and response time
+
+Forty-eight serial Chrome calls ran v2.2 at `503ee5aa…` and frozen v0 on eight public workflows. In 16 matched trials per arm v2.2 passed 8 and v0 passed 4 after a documented caller-label correction. The original grader gave 4 and 2. The graders flagged 0 of 24 assessed writes. v2.2 began its first audible reply after a median 3.681 s and a nearest-rank p95 of 5.561 s on 32/32 openings. v0 took 4.670 s and 9.120 s on 15/16. Ten live text scripts on the same code passed 9/10. [Panel](docs/evidence/release-qualification/README.md#the-eight-workflow-browser-panel) · [Timing](docs/BENCHMARKS.md#time-to-first-audible-reply) · [Text calls](docs/evidence/release-qualification/corrected-text.json)
+
 ## 4 December 2026 · Amount checks and export privacy
 
 Offline regressions exercise malformed comma grouping in bank-authored offers and fees. The exporter covers balance ranges with an already withheld endpoint. Its privacy checks scan tracked files and the Git object store, including embedded archives. [Read-back tests](tests/test_currency_speech.py) · [Export tests](tests/test_public_export.py)

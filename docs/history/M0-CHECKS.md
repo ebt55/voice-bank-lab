@@ -1,6 +1,6 @@
 # M0 evidence and decisions
 
-Public sources checked on 19 November 2026 IST. These are documentation checks. No vendor account, credential, dashboard or inference service was used. Runtime evidence belongs in [STATUS.md](../STATUS.md). Quantities, funding decisions and the dated run plan are in [COST.md](COST.md).
+Public sources checked on 19 November 2026 IST. These are documentation checks. No vendor account, credential, dashboard or inference service was used. Runtime evidence belongs in [STATUS.md](../../STATUS.md). Quantities, funding decisions and the dated run plan are in [COST.md](../COST.md).
 
 ## Prior art and the decision to proceed
 
@@ -16,7 +16,7 @@ Sierra publishes the repository under MIT. Its task structure can inform our ind
 
 ## Voice stack and Pipecat Evals
 
-Native Windows passed the 30-second Edge-to-SmallWebRTC media test on this PC. The probe used the existing Python, uv and Edge installations and CPU-only synthetic audio. [Setup and raw measurements](WEBRTC-PROBE.md)
+Native Windows passed the 30-second Edge-to-SmallWebRTC media test on this PC. The probe used the existing Python, uv and Edge installations and CPU-only synthetic audio. [Setup and raw measurements](../WEBRTC-PROBE.md)
 
 PyPI lists `pipecat-ai==1.16.0`, released 12 November 2026. Its WebRTC extra uses aiortc and OpenCV. The Python wheel is platform-independent. That packaging does not settle transitive native libraries, audio devices or ICE on this PC. SmallWebRTC provides direct browser-to-agent media without a hosted room. The target is a Windows browser on the same machine as the Python server. Test native Windows on loopback, with WSL2 available as the alternate runtime. A signalled connection alone cannot establish that bidirectional audio works. Microsoft documents different localhost behavior under WSL NAT and mirrored networking. Record the actual OS, dependency set, ICE/media and interruption results before asking for an install or choosing the final runtime. [Pinned release](https://pypi.org/project/pipecat-ai/1.16.0/) · [dependency declarations](https://raw.githubusercontent.com/pipecat-ai/pipecat/v1.16.0/pyproject.toml) · [transport comparison](https://docs.pipecat.ai/client/concepts/choosing-a-transport) · [WSL networking](https://learn.microsoft.com/en-us/windows/wsl/networking)
 
@@ -53,4 +53,4 @@ For M2 the planned keys are `OPENAI_API_KEY` and `DEEPGRAM_API_KEY`, stored only
 
 Google Cloud Welcome credit excludes Gemini API/AI Studio for trials beginning under the March 2026 change. Google also excludes Gemini platform (formerly Vertex AI) from the $300 Welcome credit for trials started or upgraded on or after **16 November 2026**. Eligibility for Ebin's INR-denominated balance, including its grant type, dates, SKUs and Cloud speech coverage, is unverified. Other credit programs can have different terms. Google AI Studio lists active limits per project. None of these programs funds the November plan. [Cloud trial terms](https://docs.cloud.google.com/free/docs/free-cloud-features) · [Gemini billing](https://ai.google.dev/gemini-api/docs/billing) · [Gemini limits](https://ai.google.dev/gemini-api/docs/rate-limits)
 
-AssemblyAI's public FAQ describes a $50 audio allowance. Azure lists monthly F0 allowances of 5 hours of standard streaming recognition and 0.5 million neural synthesis characters. These descriptions establish neither an existing grant nor personal access. Anthropic, OpenRouter, xAI and DeepSeek balances and expiration dates require account evidence. The owner-supplied inventory is distinguished from available funds in [COST.md](COST.md). [AssemblyAI FAQ](https://support.assemblyai.com/articles/5370767329-can-i-sign-up-for-free) · [Azure speech pricing](https://azure.microsoft.com/en-in/pricing/details/speech/)
+AssemblyAI's public FAQ describes a $50 audio allowance. Azure lists monthly F0 allowances of 5 hours of standard streaming recognition and 0.5 million neural synthesis characters. These descriptions establish neither an existing grant nor personal access. Anthropic, OpenRouter, xAI and DeepSeek balances and expiration dates require account evidence. The owner-supplied inventory is distinguished from available funds in [COST.md](../COST.md). [AssemblyAI FAQ](https://support.assemblyai.com/articles/5370767329-can-i-sign-up-for-free) · [Azure speech pricing](https://azure.microsoft.com/en-in/pricing/details/speech/)

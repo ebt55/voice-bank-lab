@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "source": "Transcribed by the custodian from the private custody record (operator logs, load disclosures and wave closing reports). The underlying journals, receipts and provider listings stay private.",
+  "waves": [
+    {
+      "wave": 1,
+      "first_slot": 1,
+      "last_slot": 148
+    },
+    {
+      "wave": 2,
+      "first_slot": 149,
+      "last_slot": 296
+    },
+    {
+      "wave": 3,
+      "first_slot": 297,
+      "last_slot": 444
+    },
+    {
+      "wave": 4,
+      "first_slot": 445,
+      "last_slot": 592
+    },
+    {
+      "wave": 5,
+      "first_slot": 593,
+      "last_slot": 740
+    },
+    {
+      "wave": 6,
+      "first_slot": 741,
+      "last_slot": 888
+    },
+    {
+      "wave": 7,
+      "first_slot": 889,
+      "last_slot": 960
+    },
+    {
+      "wave": 8,
+      "first_slot": 961,
+      "last_slot": 1108
+    },
+    {
+      "wave": 9,
+      "first_slot": 1109,
+      "last_slot": 1256
+    },
+    {
+      "wave": 10,
+      "first_slot": 1257,
+      "last_slot": 1404
+    },
+    {
+      "wave": 11,
+      "first_slot": 1405,
+      "last_slot": 1552
+    },
+    {
+      "wave": 12,
+      "first_slot": 1553,
+      "last_slot": 1700
+    },
+    {
+      "wave": 13,
+      "first_slot": 1701,
+      "last_slot": 1848
+    },
+    {
+      "wave": 14,
+      "first_slot": 1849,
+      "last_slot": 1920
+    }
+  ],
+  "infrastructure_faults": {
+    "slots": [
+      451,
+      545,
+      1112
+    ],
+    "wave_4": "Slots 451 and 545. Two interruptions: one saved record established no provider reason, and the other run included an OpenAI HTTP 400.",
+    "wave_9": "Slot 1112. The direct-audio runner did not acknowledge the end of playback.",
+    "retry": "None. The protocol permits a retry only after a witnessed transient provider failure, and none of the three showed one."
+  },
+  "load_windows_ist": [
+    {
+      "start": "2026-12-08T10:52:48+05:30",
+      "end": "2026-12-08T10:53:09+05:30",
+      "source": "Operator video re-encode (ffmpeg two-pass) for README media"
+    },
+    {
+      "start": "2026-12-08T11:16:00+05:30",
+      "end": "2026-12-08T11:37:59+05:30",
+      "source": "Release subagent: full offline test suite, public export build and offline controls"
+    },
+    {
+      "start": "2026-12-08T11:46:00+05:30",
+      "end": "2026-12-08T11:51:59+05:30",
+      "source": "Release subagent: second public export build"
+    },
+    {
+      "start": "2026-12-08T11:53:00+05:30",
+      "end": "2026-12-08T11:55:59+05:30",
+      "source": "Technical review subagent: archive extraction into a scratch folder"
+    },
+    {
+      "start": "2026-12-08T11:56:00+05:30",
+      "end": "2026-12-08T12:09:59+05:30",
+      "source": "Technical review subagent: small offline statistics scripts"
+    },
+    {
+      "start": "2026-12-08T12:12:00+05:30",
+      "end": "2026-12-08T12:20:59+05:30",
+      "source": "Technical review subagent: short searches and single-process repros"
+    }
+  ],
+  "load_disclosure_timing": "The windows above and the exclusion sensitivity were recorded before any wave 11-14 comparative result was viewed. A later addendum covering waves 13 and 14 added no windows and was written after unblinding.",
+  "unblinding_utc": "2026-12-08T10:14:32Z (approximate): the operator first viewed comparative wave 11-14 results.",
+  "retained_waves": {
+    "12": "The provider listed two speech-recognition requests with 0.0 s processed that the study's records did not contain. The owner retained the wave's full reservation.",
+    "13": "The provider listed one such empty request; 320 of 321 provider requests matched. The owner retained the wave's full reservation.",
+    "14": "157 of 157 provider requests matched, and the wave posted."
+  },
+  "interim_views": "Each wave checkpoint report carried interim totals. No agent, cap, scorer or schedule changed during acquisition."
+}

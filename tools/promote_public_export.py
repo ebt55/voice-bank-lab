@@ -1,4 +1,11 @@
-"""Create a local fast-forward from a verified clean public root to a new clean snapshot."""
+"""Create a local fast-forward from a verified clean public root to a new clean snapshot.
+
+After delivery, `--check-retired` confirms that the public host no longer serves any commit
+that was replaced by a force push. A rewritten branch alone does not remove those commits:
+the host can keep serving them by hash until they are purged. A recreated repository starts
+with an empty activity feed, so the check refuses to pass with nothing to test: name the old
+commits with `--retired`.
+"""
 
 from __future__ import annotations
 
@@ -6,8 +13,11 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from tools import check_secrets
 from tools.export_public_repo import (
@@ -18,6 +28,91 @@ from tools.export_public_repo import (
     validate_public_history,
 )
 from tools.release_git import commit_id, git
+
+
+PUBLIC_REPOSITORY = "ebt55/voice-bank-lab"
+GITHUB_API = "https://api.github.com"
+# The host answers 404 for an unknown commit and 422 when it cannot resolve the hash in this repository.
+RETIRED_COMMIT_STATUSES = frozenset({404, 422})
+ACTIVITY_PAGE_SIZE = 100
+ACTIVITY_PAGE_LIMIT = 20
+SHA = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+REPOSITORY = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
+
+
+def anonymous_fetch(url: str) -> tuple[int, bytes]:
+    """Read a public API URL without credentials, so the result describes what any visitor can see."""
+    request = Request(url, headers={"Accept": "application/vnd.github+json",
+                                    "User-Agent": "voice-bank-lab-release-check"})
+    try:
+        with urlopen(request, timeout=30) as response:
+            return response.status, response.read()
+    except HTTPError as error:
+        return error.code, error.read()
+    except URLError as error:
+        raise ValueError(f"Retired-commit check is inconclusive: the host could not be reached ({error.reason})") from error
+
+
+def force_push_replacements(repository: str, fetch) -> set[str]:
+    """Collect every commit a force push replaced, as listed in the public activity feed."""
+    replaced = set()
+    for page in range(1, ACTIVITY_PAGE_LIMIT + 1):
+        status, body = fetch(f"{GITHUB_API}/repos/{repository}/activity"
+                             f"?activity_type=force_push&per_page={ACTIVITY_PAGE_SIZE}&page={page}")
+        if status != 200:
+            raise ValueError(f"Retired-commit check is inconclusive: the activity feed returned HTTP {status}")
+        rows = json.loads(body or b"[]")
+        if not isinstance(rows, list):
+            raise ValueError("Retired-commit check is inconclusive: unexpected activity feed format")
+        for row in rows:
+            if not isinstance(row, dict) or row.get("activity_type") != "force_push":
+                continue
+            before = row.get("before")
+            if isinstance(before, str) and SHA.fullmatch(before) and before.strip("0"):
+                replaced.add(before)
+        if len(rows) < ACTIVITY_PAGE_SIZE:
+            return replaced
+    raise ValueError("Retired-commit check is inconclusive: the activity feed exceeded the page limit")
+
+
+def verify_retired_commits(checkout: Path, *, repository: str = PUBLIC_REPOSITORY, retired=(),
+                           fetch=anonymous_fetch) -> dict:
+    """Fail unless the delivered tip is served and every replaced public commit is gone.
+
+    The tip is a positive control: a wrong repository name, an undelivered push or a rate limit
+    must not read as a successful purge.
+    """
+    if not REPOSITORY.fullmatch(repository):
+        raise ValueError("Repository must be given as owner/name")
+    explicit = {sha.lower() for sha in retired}
+    if any(not SHA.fullmatch(sha) for sha in explicit):
+        raise ValueError("Retired commits must be full hexadecimal hashes")
+    tip = commit_id(checkout, "HEAD")
+    chain = set(git(checkout, "rev-list", "HEAD").decode().split())
+    reused = sorted(explicit & chain)
+    if reused:
+        raise ValueError("A commit listed as retired is part of the delivered history: " + ", ".join(reused))
+
+    status, _ = fetch(f"{GITHUB_API}/repos/{repository}/commits/{tip}")
+    if status != 200:
+        raise ValueError(f"Retired-commit check is inconclusive: the delivered tip returned HTTP {status}")
+    candidates = (explicit | force_push_replacements(repository, fetch)) - chain
+    if not candidates:
+        raise ValueError("Retired-commit check is inconclusive: the host lists no replaced commits."
+                         " A recreated repository has an empty activity feed; name the old commits with --retired.")
+    statuses = {}
+    for sha in sorted(candidates):
+        statuses[sha], _ = fetch(f"{GITHUB_API}/repos/{repository}/commits/{sha}")
+    unexpected = {sha: code for sha, code in statuses.items()
+                  if code not in RETIRED_COMMIT_STATUSES and code != 200}
+    if unexpected:
+        raise ValueError("Retired-commit check is inconclusive: " + json.dumps(unexpected, sort_keys=True))
+    served = sorted(sha for sha, code in statuses.items() if code == 200)
+    if served:
+        raise ValueError("The public host still serves replaced commits: " + ", ".join(served)
+                         + ". Ask the host to purge them, or recreate the repository from the verified history.")
+    return {"repository": repository, "delivered_tip": tip, "delivered_tip_status": 200,
+            "retired_commits_checked": len(statuses), "retired_commit_statuses": statuses}
 
 
 def privacy_checks(checkout: Path) -> dict:
@@ -117,13 +212,24 @@ def promote(base: Path, snapshot: Path, out: Path, *, expected_base: str) -> dic
     return {**verified, "snapshot_commit": snapshot_head, "input_privacy_checks": run_checks}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", type=Path, required=True, help="Local copy of the current clean public release")
-    parser.add_argument("--base-commit", required=True, help="Exact current public main commit")
-    parser.add_argument("--snapshot", type=Path, required=True, help="New independently checked one-commit export")
-    parser.add_argument("--out", type=Path, required=True, help="New local directory for normal fast-forward delivery")
-    args = parser.parse_args()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--base", type=Path, help="Local copy of the current clean public release")
+    parser.add_argument("--base-commit", help="Exact current public main commit")
+    parser.add_argument("--snapshot", type=Path, help="New independently checked one-commit export")
+    parser.add_argument("--out", type=Path, help="New local directory for normal fast-forward delivery")
+    parser.add_argument("--check-retired", type=Path, metavar="CHECKOUT",
+                        help="After delivery, confirm the host serves this checkout's tip and no force-pushed-away commit")
+    parser.add_argument("--repository", default=PUBLIC_REPOSITORY, help="Public owner/name for --check-retired")
+    parser.add_argument("--retired", action="append", default=[], metavar="SHA",
+                        help="Additional replaced public commit to check; the activity feed supplies force-push replacements")
+    args = parser.parse_args(argv)
+    if args.check_retired is not None:
+        print(json.dumps(verify_retired_commits(args.check_retired, repository=args.repository,
+                                                retired=args.retired), indent=2))
+        return
+    if None in (args.base, args.base_commit, args.snapshot, args.out):
+        parser.error("promotion needs --base, --base-commit, --snapshot and --out")
     print(json.dumps(promote(args.base, args.snapshot, args.out, expected_base=args.base_commit), indent=2))
 
 

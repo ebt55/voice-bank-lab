@@ -1,6 +1,6 @@
 # G1 cards confirmation and STT language
 
-**Keep the closed affirmative matcher. For a caller who explicitly chooses English, compare Nova-3 English to the current multilingual recognizer on the same recordings.** G1 and the battery currently have no language selection. Both use Nova-3 multilingual so callers can switch between English and Hindi. The call metadata identifies a simulated phone line and conveys no language preference. [Study language decision](../../M0-CHECKS.md) · [Bank rules](../../../bank/RULES.md)
+**Keep the closed affirmative matcher. For a caller who explicitly chooses English, compare Nova-3 English to the current multilingual recognizer on the same recordings.** G1 and the battery currently have no language selection. Both use Nova-3 multilingual so callers can switch between English and Hindi. The call metadata identifies a simulated phone line and conveys no language preference. [Study language decision](../../history/M0-CHECKS.md) · [Bank rules](../../../bank/RULES.md)
 
 ## What happened on the cards call
 

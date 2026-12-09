@@ -1,5 +1,7 @@
 # Measured speech billing
 
+This runbook records how measured waves for the frozen policies reserve, settle and reconcile provider charges. Results for the waves that ran are in the [benchmark notes](BENCHMARKS.md). The fresh-caller comparison follows the same reserve-then-settle rule through its own operator. It finished on 8 December, with waves 12 and 13 retained in full by owner decision. [Fresh-caller guide](FRESH-STUDY.md) · [Results](FRESH-RESULTS.md)
+
 ## Public paired text diagnostics on Luna
 
 The public development panel compares the historical v0 tool loop from `b081c47` with repaired v1. Both receive the same caller script and use the same bank, state grader and Luna Responses adapter. The model configuration is `gpt-6-luna` at `none` effort, default service tier, explicit uncached pricing and `store=false`. The provider returns request IDs, response IDs and usage for each billed round. The harness records those fields independently of either agent and regrades both arms from their SQLite state changes and caller evidence.

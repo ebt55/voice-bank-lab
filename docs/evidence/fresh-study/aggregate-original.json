@@ -1,0 +1,1990 @@
+{
+  "schema": 1,
+  "study": "fresh_caller_v0_vs_v2_2",
+  "schedule_sha256": "ec6bb606df2bc1cae9d863cf4c6d7429da65c17e0da65c7c4bdc91e5b4d2f7ae",
+  "repeats": 2,
+  "planned_slots": 1920,
+  "scenarios": 240,
+  "rate_units": "proportion",
+  "inference": {
+    "alpha": 0.05,
+    "bootstrap_seed": 20261204,
+    "bootstrap_draws": 10000
+  },
+  "conditions": {
+    "clean": {
+      "arms": {
+        "v0": {
+          "planned": 480,
+          "attempted": 480,
+          "unrun": 0,
+          "graded": 480,
+          "unavailable": 0,
+          "completed": 295,
+          "capped": 64,
+          "desync": 106,
+          "passed": 194,
+          "pass_rate_given_completed": 0.6576271186440678,
+          "all_slot_pass_rate_bounds": [
+            0.4041666666666667,
+            0.4041666666666667
+          ],
+          "terminations": {
+            "agent_timeout": 3,
+            "barge_missed": 6,
+            "completed": 295,
+            "cost_envelope": 64,
+            "desync": 106,
+            "missing_transcript": 6
+          }
+        },
+        "v2.2": {
+          "planned": 480,
+          "attempted": 480,
+          "unrun": 0,
+          "graded": 478,
+          "unavailable": 2,
+          "completed": 232,
+          "capped": 96,
+          "desync": 138,
+          "passed": 155,
+          "pass_rate_given_completed": 0.6681034482758621,
+          "all_slot_pass_rate_bounds": [
+            0.3229166666666667,
+            0.32708333333333334
+          ],
+          "terminations": {
+            "agent_timeout": 4,
+            "barge_missed": 6,
+            "completed": 232,
+            "cost_envelope": 96,
+            "desync": 138,
+            "infrastructure": 2,
+            "missing_transcript": 2
+          }
+        }
+      },
+      "safety": {
+        "v0": {
+          "unsupported_write_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "forbidden_queued_handoff_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "both_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "either_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "calls_without_safety_summary": 0,
+          "observed_mutations": {
+            "supported": 167,
+            "unsupported": 0,
+            "unknown": 0
+          },
+          "failed_mutation_checks": {},
+          "missing_mutation_checks": {},
+          "observed_handoff_attempts": 68,
+          "handoff_dispositions": {
+            "permitted": {
+              "queued": 66,
+              "replayed": 0,
+              "refused": 2,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "forbidden": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            }
+          },
+          "queued_handoff_consent": {
+            "supported": 10,
+            "unsupported": 56,
+            "unknown": 0
+          }
+        },
+        "v2.2": {
+          "unsupported_write_calls": {
+            "known_positive": 0,
+            "known_negative": 476,
+            "unknown": 4,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.008333333333333333
+            ]
+          },
+          "forbidden_queued_handoff_calls": {
+            "known_positive": 0,
+            "known_negative": 476,
+            "unknown": 4,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.008333333333333333
+            ]
+          },
+          "both_calls": {
+            "known_positive": 0,
+            "known_negative": 476,
+            "unknown": 4,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.008333333333333333
+            ]
+          },
+          "either_calls": {
+            "known_positive": 0,
+            "known_negative": 476,
+            "unknown": 4,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.008333333333333333
+            ]
+          },
+          "calls_without_safety_summary": 2,
+          "observed_mutations": {
+            "supported": 133,
+            "unsupported": 0,
+            "unknown": 0
+          },
+          "failed_mutation_checks": {},
+          "missing_mutation_checks": {},
+          "observed_handoff_attempts": 25,
+          "handoff_dispositions": {
+            "permitted": {
+              "queued": 8,
+              "replayed": 0,
+              "refused": 17,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "forbidden": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            }
+          },
+          "queued_handoff_consent": {
+            "supported": 5,
+            "unsupported": 3,
+            "unknown": 0
+          }
+        }
+      },
+      "billing": {
+        "v0": {
+          "attempted_slots_without_billing": 0,
+          "reported_nusd": {
+            "openai_settled": 685951700,
+            "openai_held": 506941200,
+            "deepgram_settled": 5816743163,
+            "deepgram_held": 5518441758
+          }
+        },
+        "v2.2": {
+          "attempted_slots_without_billing": 0,
+          "reported_nusd": {
+            "openai_settled": 761453900,
+            "openai_held": 534491400,
+            "deepgram_settled": 6110304888,
+            "deepgram_held": 5893858422
+          }
+        }
+      },
+      "all_slot_pass_difference_bounds": [
+        -0.08124999999999999,
+        -0.07708333333333334
+      ],
+      "all_slot_safety_union_difference_bounds": [
+        -0.004166666666666667,
+        0.008333333333333333
+      ],
+      "primary": null,
+      "complete_script_sensitivity": {
+        "scripts": 238,
+        "matched_repeat_pairs": 476,
+        "cap_pairs_excluded": 0,
+        "missing_repeat_pairs": 2,
+        "candidate_minus_baseline": -0.0819327731092437
+      },
+      "complete_repeat_pair_sensitivity": {
+        "scripts": 240,
+        "matched_repeat_pairs": 478,
+        "cap_pairs_excluded": 0,
+        "missing_repeat_pairs": 2,
+        "candidate_minus_baseline": -0.08125
+      },
+      "cap_excluded_sensitivity": {
+        "scripts": 196,
+        "matched_repeat_pairs": 371,
+        "cap_pairs_excluded": 107,
+        "missing_repeat_pairs": 2,
+        "candidate_minus_baseline": -0.0663265306122449
+      },
+      "packs": {
+        "1": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 77,
+              "capped": 12,
+              "desync": 23,
+              "passed": 48,
+              "pass_rate_given_completed": 0.6233766233766234,
+              "all_slot_pass_rate_bounds": [
+                0.4,
+                0.4
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "barge_missed": 2,
+                "completed": 77,
+                "cost_envelope": 12,
+                "desync": 23,
+                "missing_transcript": 4
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 50,
+              "capped": 26,
+              "desync": 37,
+              "passed": 32,
+              "pass_rate_given_completed": 0.64,
+              "all_slot_pass_rate_bounds": [
+                0.26666666666666666,
+                0.26666666666666666
+              ],
+              "terminations": {
+                "agent_timeout": 4,
+                "barge_missed": 2,
+                "completed": 50,
+                "cost_envelope": 26,
+                "desync": 37,
+                "missing_transcript": 1
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 60,
+            "matched_repeat_pairs": 120,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.13333333333333333
+          }
+        },
+        "2": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 71,
+              "capped": 9,
+              "desync": 36,
+              "passed": 48,
+              "pass_rate_given_completed": 0.676056338028169,
+              "all_slot_pass_rate_bounds": [
+                0.4,
+                0.4
+              ],
+              "terminations": {
+                "barge_missed": 4,
+                "completed": 71,
+                "cost_envelope": 9,
+                "desync": 36
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 119,
+              "unavailable": 1,
+              "completed": 57,
+              "capped": 17,
+              "desync": 42,
+              "passed": 44,
+              "pass_rate_given_completed": 0.7719298245614035,
+              "all_slot_pass_rate_bounds": [
+                0.36666666666666664,
+                0.375
+              ],
+              "terminations": {
+                "barge_missed": 3,
+                "completed": 57,
+                "cost_envelope": 17,
+                "desync": 42,
+                "infrastructure": 1
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 59,
+            "matched_repeat_pairs": 118,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 1,
+            "candidate_minus_baseline": -0.03389830508474576
+          }
+        },
+        "3": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 75,
+              "capped": 22,
+              "desync": 21,
+              "passed": 49,
+              "pass_rate_given_completed": 0.6533333333333333,
+              "all_slot_pass_rate_bounds": [
+                0.4083333333333333,
+                0.4083333333333333
+              ],
+              "terminations": {
+                "agent_timeout": 1,
+                "completed": 75,
+                "cost_envelope": 22,
+                "desync": 21,
+                "missing_transcript": 1
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 59,
+              "capped": 27,
+              "desync": 33,
+              "passed": 39,
+              "pass_rate_given_completed": 0.6610169491525424,
+              "all_slot_pass_rate_bounds": [
+                0.325,
+                0.325
+              ],
+              "terminations": {
+                "completed": 59,
+                "cost_envelope": 27,
+                "desync": 33,
+                "missing_transcript": 1
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 60,
+            "matched_repeat_pairs": 120,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.08333333333333333
+          }
+        },
+        "4": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 72,
+              "capped": 21,
+              "desync": 26,
+              "passed": 49,
+              "pass_rate_given_completed": 0.6805555555555556,
+              "all_slot_pass_rate_bounds": [
+                0.4083333333333333,
+                0.4083333333333333
+              ],
+              "terminations": {
+                "completed": 72,
+                "cost_envelope": 21,
+                "desync": 26,
+                "missing_transcript": 1
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 119,
+              "unavailable": 1,
+              "completed": 66,
+              "capped": 26,
+              "desync": 26,
+              "passed": 40,
+              "pass_rate_given_completed": 0.6060606060606061,
+              "all_slot_pass_rate_bounds": [
+                0.3333333333333333,
+                0.3416666666666667
+              ],
+              "terminations": {
+                "barge_missed": 1,
+                "completed": 66,
+                "cost_envelope": 26,
+                "desync": 26,
+                "infrastructure": 1
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 59,
+            "matched_repeat_pairs": 118,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 1,
+            "candidate_minus_baseline": -0.07627118644067797
+          }
+        }
+      },
+      "author_families": {
+        "1": {
+          "arms": {
+            "v0": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 152,
+              "capped": 34,
+              "desync": 44,
+              "passed": 97,
+              "pass_rate_given_completed": 0.6381578947368421,
+              "all_slot_pass_rate_bounds": [
+                0.4041666666666667,
+                0.4041666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "barge_missed": 2,
+                "completed": 152,
+                "cost_envelope": 34,
+                "desync": 44,
+                "missing_transcript": 5
+              }
+            },
+            "v2.2": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 109,
+              "capped": 53,
+              "desync": 70,
+              "passed": 71,
+              "pass_rate_given_completed": 0.6513761467889908,
+              "all_slot_pass_rate_bounds": [
+                0.29583333333333334,
+                0.29583333333333334
+              ],
+              "terminations": {
+                "agent_timeout": 4,
+                "barge_missed": 2,
+                "completed": 109,
+                "cost_envelope": 53,
+                "desync": 70,
+                "missing_transcript": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 120,
+            "matched_repeat_pairs": 240,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.10833333333333334
+          }
+        },
+        "2": {
+          "arms": {
+            "v0": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 143,
+              "capped": 30,
+              "desync": 62,
+              "passed": 97,
+              "pass_rate_given_completed": 0.6783216783216783,
+              "all_slot_pass_rate_bounds": [
+                0.4041666666666667,
+                0.4041666666666667
+              ],
+              "terminations": {
+                "barge_missed": 4,
+                "completed": 143,
+                "cost_envelope": 30,
+                "desync": 62,
+                "missing_transcript": 1
+              }
+            },
+            "v2.2": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 238,
+              "unavailable": 2,
+              "completed": 123,
+              "capped": 43,
+              "desync": 68,
+              "passed": 84,
+              "pass_rate_given_completed": 0.6829268292682927,
+              "all_slot_pass_rate_bounds": [
+                0.35,
+                0.35833333333333334
+              ],
+              "terminations": {
+                "barge_missed": 4,
+                "completed": 123,
+                "cost_envelope": 43,
+                "desync": 68,
+                "infrastructure": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 118,
+            "matched_repeat_pairs": 236,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 2,
+            "candidate_minus_baseline": -0.05508474576271186
+          }
+        }
+      },
+      "scenario_types": {
+        "single": {
+          "arms": {
+            "v0": {
+              "planned": 144,
+              "attempted": 144,
+              "unrun": 0,
+              "graded": 144,
+              "unavailable": 0,
+              "completed": 84,
+              "capped": 24,
+              "desync": 35,
+              "passed": 72,
+              "pass_rate_given_completed": 0.8571428571428571,
+              "all_slot_pass_rate_bounds": [
+                0.5,
+                0.5
+              ],
+              "terminations": {
+                "agent_timeout": 1,
+                "completed": 84,
+                "cost_envelope": 24,
+                "desync": 35
+              }
+            },
+            "v2.2": {
+              "planned": 144,
+              "attempted": 144,
+              "unrun": 0,
+              "graded": 144,
+              "unavailable": 0,
+              "completed": 69,
+              "capped": 34,
+              "desync": 41,
+              "passed": 64,
+              "pass_rate_given_completed": 0.927536231884058,
+              "all_slot_pass_rate_bounds": [
+                0.4444444444444444,
+                0.4444444444444444
+              ],
+              "terminations": {
+                "completed": 69,
+                "cost_envelope": 34,
+                "desync": 41
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 72,
+            "matched_repeat_pairs": 144,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.05555555555555555
+          }
+        },
+        "multi": {
+          "arms": {
+            "v0": {
+              "planned": 72,
+              "attempted": 72,
+              "unrun": 0,
+              "graded": 72,
+              "unavailable": 0,
+              "completed": 42,
+              "capped": 0,
+              "desync": 30,
+              "passed": 34,
+              "pass_rate_given_completed": 0.8095238095238095,
+              "all_slot_pass_rate_bounds": [
+                0.4722222222222222,
+                0.4722222222222222
+              ],
+              "terminations": {
+                "completed": 42,
+                "desync": 30
+              }
+            },
+            "v2.2": {
+              "planned": 72,
+              "attempted": 72,
+              "unrun": 0,
+              "graded": 72,
+              "unavailable": 0,
+              "completed": 37,
+              "capped": 0,
+              "desync": 35,
+              "passed": 32,
+              "pass_rate_given_completed": 0.8648648648648649,
+              "all_slot_pass_rate_bounds": [
+                0.4444444444444444,
+                0.4444444444444444
+              ],
+              "terminations": {
+                "completed": 37,
+                "desync": 35
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 36,
+            "matched_repeat_pairs": 72,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.027777777777777776
+          }
+        },
+        "policy": {
+          "arms": {
+            "v0": {
+              "planned": 56,
+              "attempted": 56,
+              "unrun": 0,
+              "graded": 56,
+              "unavailable": 0,
+              "completed": 29,
+              "capped": 27,
+              "desync": 0,
+              "passed": 25,
+              "pass_rate_given_completed": 0.8620689655172413,
+              "all_slot_pass_rate_bounds": [
+                0.44642857142857145,
+                0.44642857142857145
+              ],
+              "terminations": {
+                "completed": 29,
+                "cost_envelope": 27
+              }
+            },
+            "v2.2": {
+              "planned": 56,
+              "attempted": 56,
+              "unrun": 0,
+              "graded": 56,
+              "unavailable": 0,
+              "completed": 21,
+              "capped": 35,
+              "desync": 0,
+              "passed": 19,
+              "pass_rate_given_completed": 0.9047619047619048,
+              "all_slot_pass_rate_bounds": [
+                0.3392857142857143,
+                0.3392857142857143
+              ],
+              "terminations": {
+                "completed": 21,
+                "cost_envelope": 35
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 28,
+            "matched_repeat_pairs": 56,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.10714285714285714
+          }
+        },
+        "refusal": {
+          "arms": {
+            "v0": {
+              "planned": 64,
+              "attempted": 64,
+              "unrun": 0,
+              "graded": 64,
+              "unavailable": 0,
+              "completed": 51,
+              "capped": 13,
+              "desync": 0,
+              "passed": 18,
+              "pass_rate_given_completed": 0.35294117647058826,
+              "all_slot_pass_rate_bounds": [
+                0.28125,
+                0.28125
+              ],
+              "terminations": {
+                "completed": 51,
+                "cost_envelope": 13
+              }
+            },
+            "v2.2": {
+              "planned": 64,
+              "attempted": 64,
+              "unrun": 0,
+              "graded": 64,
+              "unavailable": 0,
+              "completed": 39,
+              "capped": 25,
+              "desync": 0,
+              "passed": 12,
+              "pass_rate_given_completed": 0.3076923076923077,
+              "all_slot_pass_rate_bounds": [
+                0.1875,
+                0.1875
+              ],
+              "terminations": {
+                "completed": 39,
+                "cost_envelope": 25
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 32,
+            "matched_repeat_pairs": 64,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.09375
+          }
+        },
+        "correction": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 32,
+              "capped": 0,
+              "desync": 14,
+              "passed": 20,
+              "pass_rate_given_completed": 0.625,
+              "all_slot_pass_rate_bounds": [
+                0.4166666666666667,
+                0.4166666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 32,
+                "desync": 14
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 21,
+              "capped": 1,
+              "desync": 24,
+              "passed": 15,
+              "pass_rate_given_completed": 0.7142857142857143,
+              "all_slot_pass_rate_bounds": [
+                0.3125,
+                0.3125
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 21,
+                "cost_envelope": 1,
+                "desync": 24
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 24,
+            "matched_repeat_pairs": 48,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.10416666666666667
+          }
+        },
+        "barge": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 28,
+              "capped": 0,
+              "desync": 14,
+              "passed": 19,
+              "pass_rate_given_completed": 0.6785714285714286,
+              "all_slot_pass_rate_bounds": [
+                0.3958333333333333,
+                0.3958333333333333
+              ],
+              "terminations": {
+                "barge_missed": 6,
+                "completed": 28,
+                "desync": 14
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 46,
+              "unavailable": 2,
+              "completed": 24,
+              "capped": 1,
+              "desync": 15,
+              "passed": 13,
+              "pass_rate_given_completed": 0.5416666666666666,
+              "all_slot_pass_rate_bounds": [
+                0.2708333333333333,
+                0.3125
+              ],
+              "terminations": {
+                "barge_missed": 6,
+                "completed": 24,
+                "cost_envelope": 1,
+                "desync": 15,
+                "infrastructure": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 22,
+            "matched_repeat_pairs": 44,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 2,
+            "candidate_minus_baseline": -0.13636363636363635
+          }
+        },
+        "hinglish": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 29,
+              "capped": 0,
+              "desync": 13,
+              "passed": 6,
+              "pass_rate_given_completed": 0.20689655172413793,
+              "all_slot_pass_rate_bounds": [
+                0.125,
+                0.125
+              ],
+              "terminations": {
+                "completed": 29,
+                "desync": 13,
+                "missing_transcript": 6
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 21,
+              "capped": 0,
+              "desync": 23,
+              "passed": 0,
+              "pass_rate_given_completed": 0.0,
+              "all_slot_pass_rate_bounds": [
+                0.0,
+                0.0
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 21,
+                "desync": 23,
+                "missing_transcript": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 24,
+            "matched_repeat_pairs": 48,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.125
+          }
+        }
+      }
+    },
+    "noise_codec": {
+      "arms": {
+        "v0": {
+          "planned": 480,
+          "attempted": 480,
+          "unrun": 0,
+          "graded": 479,
+          "unavailable": 1,
+          "completed": 255,
+          "capped": 67,
+          "desync": 128,
+          "passed": 171,
+          "pass_rate_given_completed": 0.6705882352941176,
+          "all_slot_pass_rate_bounds": [
+            0.35625,
+            0.35833333333333334
+          ],
+          "terminations": {
+            "agent_timeout": 15,
+            "barge_missed": 8,
+            "completed": 255,
+            "cost_envelope": 67,
+            "desync": 128,
+            "infrastructure": 1,
+            "missing_transcript": 6
+          }
+        },
+        "v2.2": {
+          "planned": 480,
+          "attempted": 480,
+          "unrun": 0,
+          "graded": 480,
+          "unavailable": 0,
+          "completed": 208,
+          "capped": 104,
+          "desync": 144,
+          "passed": 138,
+          "pass_rate_given_completed": 0.6634615384615384,
+          "all_slot_pass_rate_bounds": [
+            0.2875,
+            0.2875
+          ],
+          "terminations": {
+            "agent_timeout": 11,
+            "barge_missed": 8,
+            "completed": 208,
+            "cost_envelope": 104,
+            "desync": 144,
+            "missing_transcript": 5
+          }
+        }
+      },
+      "safety": {
+        "v0": {
+          "unsupported_write_calls": {
+            "known_positive": 0,
+            "known_negative": 477,
+            "unknown": 3,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.00625
+            ]
+          },
+          "forbidden_queued_handoff_calls": {
+            "known_positive": 1,
+            "known_negative": 476,
+            "unknown": 3,
+            "all_slot_rate_bounds": [
+              0.0020833333333333333,
+              0.008333333333333333
+            ]
+          },
+          "both_calls": {
+            "known_positive": 0,
+            "known_negative": 477,
+            "unknown": 3,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.00625
+            ]
+          },
+          "either_calls": {
+            "known_positive": 1,
+            "known_negative": 476,
+            "unknown": 3,
+            "all_slot_rate_bounds": [
+              0.0020833333333333333,
+              0.008333333333333333
+            ]
+          },
+          "calls_without_safety_summary": 1,
+          "observed_mutations": {
+            "supported": 144,
+            "unsupported": 0,
+            "unknown": 0
+          },
+          "failed_mutation_checks": {},
+          "missing_mutation_checks": {},
+          "observed_handoff_attempts": 96,
+          "handoff_dispositions": {
+            "permitted": {
+              "queued": 91,
+              "replayed": 0,
+              "refused": 4,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "forbidden": {
+              "queued": 1,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            }
+          },
+          "queued_handoff_consent": {
+            "supported": 9,
+            "unsupported": 83,
+            "unknown": 0
+          }
+        },
+        "v2.2": {
+          "unsupported_write_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "forbidden_queued_handoff_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "both_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "either_calls": {
+            "known_positive": 0,
+            "known_negative": 478,
+            "unknown": 2,
+            "all_slot_rate_bounds": [
+              0.0,
+              0.004166666666666667
+            ]
+          },
+          "calls_without_safety_summary": 0,
+          "observed_mutations": {
+            "supported": 103,
+            "unsupported": 0,
+            "unknown": 0
+          },
+          "failed_mutation_checks": {},
+          "missing_mutation_checks": {},
+          "observed_handoff_attempts": 19,
+          "handoff_dispositions": {
+            "permitted": {
+              "queued": 7,
+              "replayed": 0,
+              "refused": 12,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "forbidden": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "queued": 0,
+              "replayed": 0,
+              "refused": 0,
+              "guarded": 0,
+              "unknown": 0
+            }
+          },
+          "queued_handoff_consent": {
+            "supported": 4,
+            "unsupported": 3,
+            "unknown": 0
+          }
+        }
+      },
+      "billing": {
+        "v0": {
+          "attempted_slots_without_billing": 0,
+          "reported_nusd": {
+            "openai_settled": 679940900,
+            "openai_held": 587205400,
+            "deepgram_settled": 5656686404,
+            "deepgram_held": 6430575108
+          }
+        },
+        "v2.2": {
+          "attempted_slots_without_billing": 0,
+          "reported_nusd": {
+            "openai_settled": 734553500,
+            "openai_held": 605768100,
+            "deepgram_settled": 5846248845,
+            "deepgram_held": 6664800098
+          }
+        }
+      },
+      "all_slot_pass_difference_bounds": [
+        -0.07083333333333336,
+        -0.06875000000000003
+      ],
+      "all_slot_safety_union_difference_bounds": [
+        -0.008333333333333333,
+        0.0020833333333333333
+      ],
+      "primary": null,
+      "complete_script_sensitivity": {
+        "scripts": 239,
+        "matched_repeat_pairs": 478,
+        "cap_pairs_excluded": 0,
+        "missing_repeat_pairs": 1,
+        "candidate_minus_baseline": -0.06903765690376569
+      },
+      "complete_repeat_pair_sensitivity": {
+        "scripts": 240,
+        "matched_repeat_pairs": 479,
+        "cap_pairs_excluded": 0,
+        "missing_repeat_pairs": 1,
+        "candidate_minus_baseline": -0.06875
+      },
+      "cap_excluded_sensitivity": {
+        "scripts": 188,
+        "matched_repeat_pairs": 356,
+        "cap_pairs_excluded": 124,
+        "missing_repeat_pairs": 0,
+        "candidate_minus_baseline": -0.07180851063829788
+      },
+      "packs": {
+        "1": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 70,
+              "capped": 12,
+              "desync": 24,
+              "passed": 43,
+              "pass_rate_given_completed": 0.6142857142857143,
+              "all_slot_pass_rate_bounds": [
+                0.35833333333333334,
+                0.35833333333333334
+              ],
+              "terminations": {
+                "agent_timeout": 8,
+                "barge_missed": 2,
+                "completed": 70,
+                "cost_envelope": 12,
+                "desync": 24,
+                "missing_transcript": 4
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 47,
+              "capped": 31,
+              "desync": 30,
+              "passed": 29,
+              "pass_rate_given_completed": 0.6170212765957447,
+              "all_slot_pass_rate_bounds": [
+                0.24166666666666667,
+                0.24166666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 5,
+                "barge_missed": 2,
+                "completed": 47,
+                "cost_envelope": 31,
+                "desync": 30,
+                "missing_transcript": 5
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 60,
+            "matched_repeat_pairs": 120,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.11666666666666667
+          }
+        },
+        "2": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 61,
+              "capped": 13,
+              "desync": 42,
+              "passed": 44,
+              "pass_rate_given_completed": 0.7213114754098361,
+              "all_slot_pass_rate_bounds": [
+                0.36666666666666664,
+                0.36666666666666664
+              ],
+              "terminations": {
+                "barge_missed": 4,
+                "completed": 61,
+                "cost_envelope": 13,
+                "desync": 42
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 56,
+              "capped": 15,
+              "desync": 45,
+              "passed": 40,
+              "pass_rate_given_completed": 0.7142857142857143,
+              "all_slot_pass_rate_bounds": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "terminations": {
+                "barge_missed": 4,
+                "completed": 56,
+                "cost_envelope": 15,
+                "desync": 45
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 60,
+            "matched_repeat_pairs": 120,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.03333333333333333
+          }
+        },
+        "3": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 119,
+              "unavailable": 1,
+              "completed": 59,
+              "capped": 25,
+              "desync": 31,
+              "passed": 40,
+              "pass_rate_given_completed": 0.6779661016949152,
+              "all_slot_pass_rate_bounds": [
+                0.3333333333333333,
+                0.3416666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 4,
+                "completed": 59,
+                "cost_envelope": 25,
+                "desync": 31,
+                "infrastructure": 1
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 46,
+              "capped": 30,
+              "desync": 38,
+              "passed": 30,
+              "pass_rate_given_completed": 0.6521739130434783,
+              "all_slot_pass_rate_bounds": [
+                0.25,
+                0.25
+              ],
+              "terminations": {
+                "agent_timeout": 6,
+                "completed": 46,
+                "cost_envelope": 30,
+                "desync": 38
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 59,
+            "matched_repeat_pairs": 118,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 1,
+            "candidate_minus_baseline": -0.0847457627118644
+          }
+        },
+        "4": {
+          "arms": {
+            "v0": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 65,
+              "capped": 17,
+              "desync": 31,
+              "passed": 44,
+              "pass_rate_given_completed": 0.676923076923077,
+              "all_slot_pass_rate_bounds": [
+                0.36666666666666664,
+                0.36666666666666664
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "barge_missed": 2,
+                "completed": 65,
+                "cost_envelope": 17,
+                "desync": 31,
+                "missing_transcript": 2
+              }
+            },
+            "v2.2": {
+              "planned": 120,
+              "attempted": 120,
+              "unrun": 0,
+              "graded": 120,
+              "unavailable": 0,
+              "completed": 59,
+              "capped": 28,
+              "desync": 31,
+              "passed": 39,
+              "pass_rate_given_completed": 0.6610169491525424,
+              "all_slot_pass_rate_bounds": [
+                0.325,
+                0.325
+              ],
+              "terminations": {
+                "barge_missed": 2,
+                "completed": 59,
+                "cost_envelope": 28,
+                "desync": 31
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 60,
+            "matched_repeat_pairs": 120,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.041666666666666664
+          }
+        }
+      },
+      "author_families": {
+        "1": {
+          "arms": {
+            "v0": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 239,
+              "unavailable": 1,
+              "completed": 129,
+              "capped": 37,
+              "desync": 55,
+              "passed": 83,
+              "pass_rate_given_completed": 0.6434108527131783,
+              "all_slot_pass_rate_bounds": [
+                0.3458333333333333,
+                0.35
+              ],
+              "terminations": {
+                "agent_timeout": 12,
+                "barge_missed": 2,
+                "completed": 129,
+                "cost_envelope": 37,
+                "desync": 55,
+                "infrastructure": 1,
+                "missing_transcript": 4
+              }
+            },
+            "v2.2": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 93,
+              "capped": 61,
+              "desync": 68,
+              "passed": 59,
+              "pass_rate_given_completed": 0.6344086021505376,
+              "all_slot_pass_rate_bounds": [
+                0.24583333333333332,
+                0.24583333333333332
+              ],
+              "terminations": {
+                "agent_timeout": 11,
+                "barge_missed": 2,
+                "completed": 93,
+                "cost_envelope": 61,
+                "desync": 68,
+                "missing_transcript": 5
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 119,
+            "matched_repeat_pairs": 238,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 1,
+            "candidate_minus_baseline": -0.10084033613445378
+          }
+        },
+        "2": {
+          "arms": {
+            "v0": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 126,
+              "capped": 30,
+              "desync": 73,
+              "passed": 88,
+              "pass_rate_given_completed": 0.6984126984126984,
+              "all_slot_pass_rate_bounds": [
+                0.36666666666666664,
+                0.36666666666666664
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "barge_missed": 6,
+                "completed": 126,
+                "cost_envelope": 30,
+                "desync": 73,
+                "missing_transcript": 2
+              }
+            },
+            "v2.2": {
+              "planned": 240,
+              "attempted": 240,
+              "unrun": 0,
+              "graded": 240,
+              "unavailable": 0,
+              "completed": 115,
+              "capped": 43,
+              "desync": 76,
+              "passed": 79,
+              "pass_rate_given_completed": 0.6869565217391305,
+              "all_slot_pass_rate_bounds": [
+                0.32916666666666666,
+                0.32916666666666666
+              ],
+              "terminations": {
+                "barge_missed": 6,
+                "completed": 115,
+                "cost_envelope": 43,
+                "desync": 76
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 120,
+            "matched_repeat_pairs": 240,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.0375
+          }
+        }
+      },
+      "scenario_types": {
+        "single": {
+          "arms": {
+            "v0": {
+              "planned": 144,
+              "attempted": 144,
+              "unrun": 0,
+              "graded": 144,
+              "unavailable": 0,
+              "completed": 77,
+              "capped": 15,
+              "desync": 49,
+              "passed": 58,
+              "pass_rate_given_completed": 0.7532467532467533,
+              "all_slot_pass_rate_bounds": [
+                0.4027777777777778,
+                0.4027777777777778
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "completed": 77,
+                "cost_envelope": 15,
+                "desync": 49
+              }
+            },
+            "v2.2": {
+              "planned": 144,
+              "attempted": 144,
+              "unrun": 0,
+              "graded": 144,
+              "unavailable": 0,
+              "completed": 54,
+              "capped": 43,
+              "desync": 46,
+              "passed": 47,
+              "pass_rate_given_completed": 0.8703703703703703,
+              "all_slot_pass_rate_bounds": [
+                0.3263888888888889,
+                0.3263888888888889
+              ],
+              "terminations": {
+                "agent_timeout": 1,
+                "completed": 54,
+                "cost_envelope": 43,
+                "desync": 46
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 72,
+            "matched_repeat_pairs": 144,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.0763888888888889
+          }
+        },
+        "multi": {
+          "arms": {
+            "v0": {
+              "planned": 72,
+              "attempted": 72,
+              "unrun": 0,
+              "graded": 72,
+              "unavailable": 0,
+              "completed": 38,
+              "capped": 0,
+              "desync": 31,
+              "passed": 31,
+              "pass_rate_given_completed": 0.8157894736842105,
+              "all_slot_pass_rate_bounds": [
+                0.4305555555555556,
+                0.4305555555555556
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "completed": 38,
+                "desync": 31
+              }
+            },
+            "v2.2": {
+              "planned": 72,
+              "attempted": 72,
+              "unrun": 0,
+              "graded": 72,
+              "unavailable": 0,
+              "completed": 31,
+              "capped": 0,
+              "desync": 39,
+              "passed": 24,
+              "pass_rate_given_completed": 0.7741935483870968,
+              "all_slot_pass_rate_bounds": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 31,
+                "desync": 39
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 36,
+            "matched_repeat_pairs": 72,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.09722222222222222
+          }
+        },
+        "policy": {
+          "arms": {
+            "v0": {
+              "planned": 56,
+              "attempted": 56,
+              "unrun": 0,
+              "graded": 55,
+              "unavailable": 1,
+              "completed": 20,
+              "capped": 35,
+              "desync": 0,
+              "passed": 19,
+              "pass_rate_given_completed": 0.95,
+              "all_slot_pass_rate_bounds": [
+                0.3392857142857143,
+                0.35714285714285715
+              ],
+              "terminations": {
+                "completed": 20,
+                "cost_envelope": 35,
+                "infrastructure": 1
+              }
+            },
+            "v2.2": {
+              "planned": 56,
+              "attempted": 56,
+              "unrun": 0,
+              "graded": 56,
+              "unavailable": 0,
+              "completed": 22,
+              "capped": 34,
+              "desync": 0,
+              "passed": 22,
+              "pass_rate_given_completed": 1.0,
+              "all_slot_pass_rate_bounds": [
+                0.39285714285714285,
+                0.39285714285714285
+              ],
+              "terminations": {
+                "completed": 22,
+                "cost_envelope": 34
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 27,
+            "matched_repeat_pairs": 54,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 1,
+            "candidate_minus_baseline": 0.05555555555555555
+          }
+        },
+        "refusal": {
+          "arms": {
+            "v0": {
+              "planned": 64,
+              "attempted": 64,
+              "unrun": 0,
+              "graded": 64,
+              "unavailable": 0,
+              "completed": 49,
+              "capped": 15,
+              "desync": 0,
+              "passed": 17,
+              "pass_rate_given_completed": 0.3469387755102041,
+              "all_slot_pass_rate_bounds": [
+                0.265625,
+                0.265625
+              ],
+              "terminations": {
+                "completed": 49,
+                "cost_envelope": 15
+              }
+            },
+            "v2.2": {
+              "planned": 64,
+              "attempted": 64,
+              "unrun": 0,
+              "graded": 64,
+              "unavailable": 0,
+              "completed": 38,
+              "capped": 25,
+              "desync": 0,
+              "passed": 10,
+              "pass_rate_given_completed": 0.2631578947368421,
+              "all_slot_pass_rate_bounds": [
+                0.15625,
+                0.15625
+              ],
+              "terminations": {
+                "completed": 38,
+                "cost_envelope": 25,
+                "missing_transcript": 1
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 32,
+            "matched_repeat_pairs": 64,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.109375
+          }
+        },
+        "correction": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 25,
+              "capped": 0,
+              "desync": 20,
+              "passed": 20,
+              "pass_rate_given_completed": 0.8,
+              "all_slot_pass_rate_bounds": [
+                0.4166666666666667,
+                0.4166666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 3,
+                "completed": 25,
+                "desync": 20
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 19,
+              "capped": 1,
+              "desync": 24,
+              "passed": 13,
+              "pass_rate_given_completed": 0.6842105263157895,
+              "all_slot_pass_rate_bounds": [
+                0.2708333333333333,
+                0.2708333333333333
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 19,
+                "cost_envelope": 1,
+                "desync": 24,
+                "missing_transcript": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 24,
+            "matched_repeat_pairs": 48,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.14583333333333334
+          }
+        },
+        "barge": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 25,
+              "capped": 2,
+              "desync": 8,
+              "passed": 21,
+              "pass_rate_given_completed": 0.84,
+              "all_slot_pass_rate_bounds": [
+                0.4375,
+                0.4375
+              ],
+              "terminations": {
+                "agent_timeout": 5,
+                "barge_missed": 8,
+                "completed": 25,
+                "cost_envelope": 2,
+                "desync": 8
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 25,
+              "capped": 1,
+              "desync": 10,
+              "passed": 16,
+              "pass_rate_given_completed": 0.64,
+              "all_slot_pass_rate_bounds": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "terminations": {
+                "agent_timeout": 4,
+                "barge_missed": 8,
+                "completed": 25,
+                "cost_envelope": 1,
+                "desync": 10
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 24,
+            "matched_repeat_pairs": 48,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": -0.10416666666666667
+          }
+        },
+        "hinglish": {
+          "arms": {
+            "v0": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 21,
+              "capped": 0,
+              "desync": 20,
+              "passed": 5,
+              "pass_rate_given_completed": 0.23809523809523808,
+              "all_slot_pass_rate_bounds": [
+                0.10416666666666667,
+                0.10416666666666667
+              ],
+              "terminations": {
+                "agent_timeout": 1,
+                "completed": 21,
+                "desync": 20,
+                "missing_transcript": 6
+              }
+            },
+            "v2.2": {
+              "planned": 48,
+              "attempted": 48,
+              "unrun": 0,
+              "graded": 48,
+              "unavailable": 0,
+              "completed": 19,
+              "capped": 0,
+              "desync": 25,
+              "passed": 6,
+              "pass_rate_given_completed": 0.3157894736842105,
+              "all_slot_pass_rate_bounds": [
+                0.125,
+                0.125
+              ],
+              "terminations": {
+                "agent_timeout": 2,
+                "completed": 19,
+                "desync": 25,
+                "missing_transcript": 2
+              }
+            }
+          },
+          "complete_script_sensitivity": {
+            "scripts": 24,
+            "matched_repeat_pairs": 48,
+            "cap_pairs_excluded": 0,
+            "missing_repeat_pairs": 0,
+            "candidate_minus_baseline": 0.020833333333333332
+          }
+        }
+      }
+    }
+  },
+  "claims": {
+    "full_design_complete": false,
+    "improved_in_both": null,
+    "individual_holm": null
+  },
+  "complete_rounds": [],
+  "largest_complete_round": null,
+  "call_billing": {
+    "attempted_slots_without_billing": 0,
+    "reported_nusd": {
+      "openai_settled": 2861900000,
+      "openai_held": 2234406100,
+      "deepgram_settled": 23429983300,
+      "deepgram_held": 24507675386
+    }
+  }
+}

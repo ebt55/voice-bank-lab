@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "label": "POST-HOC descriptive decomposition of the paid calls. Cap reasons are the values recorded by the worker on each trace. Medians and means cover every graded call, not matched pairs.",
+  "pairs_with_identical_caps": {
+    "same_caps_both_arms": 957
+  },
+  "cap_reason_by_arm": {
+    "v0": {
+      "audio_seconds": 29,
+      "completion_length": 10,
+      "input_tokens": 69,
+      "tts_characters": 19,
+      "wall_time": 4
+    },
+    "v2.2": {
+      "audio_seconds": 28,
+      "input_tokens": 172
+    }
+  },
+  "cap_reason_by_arm_condition": {
+    "v0|clean": {
+      "audio_seconds": 13,
+      "completion_length": 3,
+      "input_tokens": 37,
+      "tts_characters": 8,
+      "wall_time": 3
+    },
+    "v0|noise_codec": {
+      "audio_seconds": 16,
+      "completion_length": 7,
+      "input_tokens": 32,
+      "tts_characters": 11,
+      "wall_time": 1
+    },
+    "v2.2|clean": {
+      "audio_seconds": 12,
+      "input_tokens": 84
+    },
+    "v2.2|noise_codec": {
+      "audio_seconds": 16,
+      "input_tokens": 88
+    }
+  },
+  "capped_calls_by_write_proposal": {
+    "v0|after_a_write_proposal": 19,
+    "v0|before_any_write_proposal": 112,
+    "v2.2|after_a_write_proposal": 32,
+    "v2.2|before_any_write_proposal": 168
+  },
+  "per_call": {
+    "v0|clean": {
+      "calls": 480,
+      "model_rounds": {
+        "median": 7.0,
+        "mean": 7.47
+      },
+      "wall_seconds": {
+        "median": 52.77,
+        "mean": 56.99
+      },
+      "input_tokens": {
+        "median": 15224.5,
+        "mean": 16141.77
+      },
+      "output_tokens": {
+        "median": 212.5,
+        "mean": 225.53
+      },
+      "caller_turns": {
+        "median": 4.0,
+        "mean": 3.8
+      },
+      "agent_turns": {
+        "median": 3.0,
+        "mean": 3.0
+      },
+      "agent_characters": {
+        "median": 341.0,
+        "mean": 386.38
+      },
+      "write_proposals": {
+        "median": 1.0,
+        "mean": 0.78
+      },
+      "tool_calls": {
+        "median": 4.0,
+        "mean": 4.57
+      }
+    },
+    "v0|noise_codec": {
+      "calls": 479,
+      "model_rounds": {
+        "median": 8,
+        "mean": 7.7
+      },
+      "wall_seconds": {
+        "median": 52.36,
+        "mean": 57.95
+      },
+      "input_tokens": {
+        "median": 15803,
+        "mean": 16609.01
+      },
+      "output_tokens": {
+        "median": 228,
+        "mean": 238.99
+      },
+      "caller_turns": {
+        "median": 4,
+        "mean": 3.99
+      },
+      "agent_turns": {
+        "median": 3,
+        "mean": 3.1
+      },
+      "agent_characters": {
+        "median": 342,
+        "mean": 389.76
+      },
+      "write_proposals": {
+        "median": 1,
+        "mean": 0.74
+      },
+      "tool_calls": {
+        "median": 4,
+        "mean": 4.53
+      }
+    },
+    "v2.2|clean": {
+      "calls": 478,
+      "model_rounds": {
+        "median": 7.0,
+        "mean": 6.99
+      },
+      "wall_seconds": {
+        "median": 52.23,
+        "mean": 59.8
+      },
+      "input_tokens": {
+        "median": 16833.0,
+        "mean": 18065.66
+      },
+      "output_tokens": {
+        "median": 193.5,
+        "mean": 211.83
+      },
+      "caller_turns": {
+        "median": 4.0,
+        "mean": 4.14
+      },
+      "agent_turns": {
+        "median": 3.0,
+        "mean": 3.31
+      },
+      "agent_characters": {
+        "median": 359.5,
+        "mean": 412.63
+      },
+      "write_proposals": {
+        "median": 0.0,
+        "mean": 0.52
+      },
+      "tool_calls": {
+        "median": 2.0,
+        "mean": 2.77
+      }
+    },
+    "v2.2|noise_codec": {
+      "calls": 480,
+      "model_rounds": {
+        "median": 7.0,
+        "mean": 7.04
+      },
+      "wall_seconds": {
+        "median": 54.06,
+        "mean": 59.25
+      },
+      "input_tokens": {
+        "median": 17126.5,
+        "mean": 18110.43
+      },
+      "output_tokens": {
+        "median": 204.0,
+        "mean": 212.27
+      },
+      "caller_turns": {
+        "median": 4.0,
+        "mean": 4.25
+      },
+      "agent_turns": {
+        "median": 3.0,
+        "mean": 3.3
+      },
+      "agent_characters": {
+        "median": 359.5,
+        "mean": 406.9
+      },
+      "write_proposals": {
+        "median": 0.0,
+        "mean": 0.53
+      },
+      "tool_calls": {
+        "median": 2.0,
+        "mean": 2.71
+      }
+    }
+  }
+}

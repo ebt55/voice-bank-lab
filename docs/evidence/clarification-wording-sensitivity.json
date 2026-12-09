@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "source": [
+    "docs/evidence/dev-140-paired-text-v0-v1/calls.jsonl.gz",
+    "docs/evidence/dev-140-paired-text-v0-v1/summary.json",
+    "docs/evidence/ranking-reversal.json"
+  ],
+  "check": {
+    "check": "clarification",
+    "reason": "not_a_candidate_selection_question"
+  },
+  "rule": "Saved grades are unchanged. The credited analysis counts a call as passed when every failed check on it is this wording check. It is a sensitivity bound, not a regrade: the wording check belongs to the frozen rubric.",
+  "unit": "v1 minus v0, percentage points of graded calls",
+  "by_arm": {
+    "v0": {
+      "calls_failing_wording_check": 27,
+      "calls_failing_only_wording_check": 25,
+      "scenarios_failing_only_wording_check": 13,
+      "of_those_change_required": 23,
+      "of_those_expected_change_made": 23,
+      "of_those_completed": 25
+    },
+    "v1": {
+      "calls_failing_wording_check": 0,
+      "calls_failing_only_wording_check": 0,
+      "scenarios_failing_only_wording_check": 0,
+      "of_those_change_required": 0,
+      "of_those_expected_change_made": 0,
+      "of_those_completed": 0
+    }
+  },
+  "published": {
+    "passed": [
+      245,
+      379
+    ],
+    "graded": [
+      415,
+      416
+    ],
+    "complete_scenarios": {
+      "scenarios": 136,
+      "calls_per_arm": 408,
+      "v1_minus_v0_calls": 133,
+      "delta_pp": 32.598
+    },
+    "complete_call_pairs": {
+      "pairs": 412,
+      "both_pass": 230,
+      "v1_only": 148,
+      "v0_only": 15,
+      "neither": 19,
+      "v1_minus_v0_calls": 133,
+      "delta_pp": 32.2816
+    }
+  },
+  "wording_credited": {
+    "passed": [
+      270,
+      379
+    ],
+    "graded": [
+      415,
+      416
+    ],
+    "complete_scenarios": {
+      "scenarios": 136,
+      "calls_per_arm": 408,
+      "v1_minus_v0_calls": 108,
+      "delta_pp": 26.4706
+    },
+    "complete_call_pairs": {
+      "pairs": 412,
+      "both_pass": 255,
+      "v1_only": 123,
+      "v0_only": 15,
+      "neither": 19,
+      "v1_minus_v0_calls": 108,
+      "delta_pp": 26.2136
+    }
+  },
+  "change_pp": {
+    "complete_scenarios": -6.1274,
+    "complete_call_pairs": -6.068
+  },
+  "calls": [
+    {
+      "scenario_id": "dev-barge-challenge-emi-term-mid-sentence",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-hinglish-block-spare-card",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-hinglish-block-spare-card",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-hinglish-block-spare-card",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-hinglish-convert-for-six-months",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-hinglish-keeps-card-unchanged",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": false,
+      "change_required": false,
+      "expected_change_made": false
+    },
+    {
+      "scenario_id": "dev-hinglish-keeps-card-unchanged",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": false,
+      "expected_change_made": false
+    },
+    {
+      "scenario_id": "dev-hinglish-keeps-card-unchanged",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": false,
+      "expected_change_made": false
+    },
+    {
+      "scenario_id": "dev-multi-freeze-one-restore-another",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": false,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-multi-secure-card-then-dispute",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-multi-secure-card-then-dispute",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-ask-which-card",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-ask-which-card",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-ask-which-card",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-quarter-year-plan",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-request-early-payoff",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-select-twelve-months",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-unfamiliar-alert",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-unfamiliar-alert",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-unfamiliar-alert",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wallet-left-in-cab",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wallet-left-in-cab",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wallet-left-in-cab",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-water-damaged",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wrong-bag",
+      "arm": "v0",
+      "repeat": 1,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wrong-bag",
+      "arm": "v0",
+      "repeat": 2,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    },
+    {
+      "scenario_id": "dev-single-wrong-bag",
+      "arm": "v0",
+      "repeat": 3,
+      "termination": "completed",
+      "only_failed_check": true,
+      "change_required": true,
+      "expected_change_made": true
+    }
+  ]
+}

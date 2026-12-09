@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "method": "Call interval approximated as [trace mtime - wall_seconds - pad, mtime + 1 s]. Load windows are the recorded concurrent-load disclosures (minute precision). A pair is dropped if either call overlaps a window. The primary analysis is unchanged.",
+  "load_windows": 6,
+  "slot_range": [
+    1405,
+    1700
+  ],
+  "scorers": {
+    "corrected": {
+      "input_sha256": "cfe3194b81f12adc8a4aed1f730569a730afa68cccb3a0c158b942f309fb3af4",
+      "variants": {
+        "pad_0s": {
+          "flagged_calls": 150,
+          "conditions": {
+            "clean": {
+              "pairs_excluded_for_load": 37,
+              "pairs_missing_outcome": 2,
+              "pairs_kept": 441,
+              "v22_minus_v0": -0.07256235827664399,
+              "passes_among_kept": {
+                "v0": 183,
+                "v2.2": 151
+              }
+            },
+            "noise_codec": {
+              "pairs_excluded_for_load": 39,
+              "pairs_missing_outcome": 1,
+              "pairs_kept": 440,
+              "v22_minus_v0": -0.06136363636363636,
+              "passes_among_kept": {
+                "v0": 162,
+                "v2.2": 135
+              }
+            }
+          }
+        },
+        "pad_30s": {
+          "flagged_calls": 154,
+          "conditions": {
+            "clean": {
+              "pairs_excluded_for_load": 38,
+              "pairs_missing_outcome": 2,
+              "pairs_kept": 440,
+              "v22_minus_v0": -0.07045454545454545,
+              "passes_among_kept": {
+                "v0": 182,
+                "v2.2": 151
+              }
+            },
+            "noise_codec": {
+              "pairs_excluded_for_load": 40,
+              "pairs_missing_outcome": 1,
+              "pairs_kept": 439,
+              "v22_minus_v0": -0.06150341685649203,
+              "passes_among_kept": {
+                "v0": 162,
+                "v2.2": 135
+              }
+            }
+          }
+        }
+      }
+    },
+    "original": {
+      "input_sha256": "ef94cadc06035e38a6c187c26efb2c06339d4765520f4ccdd46eaf94edfccafc",
+      "variants": {
+        "pad_0s": {
+          "flagged_calls": 150,
+          "conditions": {
+            "clean": {
+              "pairs_excluded_for_load": 37,
+              "pairs_missing_outcome": 2,
+              "pairs_kept": 441,
+              "v22_minus_v0": -0.07709750566893424,
+              "passes_among_kept": {
+                "v0": 183,
+                "v2.2": 149
+              }
+            },
+            "noise_codec": {
+              "pairs_excluded_for_load": 39,
+              "pairs_missing_outcome": 1,
+              "pairs_kept": 440,
+              "v22_minus_v0": -0.06363636363636363,
+              "passes_among_kept": {
+                "v0": 161,
+                "v2.2": 133
+              }
+            }
+          }
+        },
+        "pad_30s": {
+          "flagged_calls": 154,
+          "conditions": {
+            "clean": {
+              "pairs_excluded_for_load": 38,
+              "pairs_missing_outcome": 2,
+              "pairs_kept": 440,
+              "v22_minus_v0": -0.075,
+              "passes_among_kept": {
+                "v0": 182,
+                "v2.2": 149
+              }
+            },
+            "noise_codec": {
+              "pairs_excluded_for_load": 40,
+              "pairs_missing_outcome": 1,
+              "pairs_kept": 439,
+              "v22_minus_v0": -0.06378132118451026,
+              "passes_among_kept": {
+                "v0": 161,
+                "v2.2": 133
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
