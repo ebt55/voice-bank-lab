@@ -48,6 +48,7 @@ from tools.chrome_misbehaving_benchmark import (
     CLARIFICATION_KEYS,
     CLASSES,
     EARLY_YES_OFFSET_MS,
+    FIXTURE_CANCEL_DELAY_SECONDS,
     HARD_BATCH_CAP_NUSD,
     MAX_BATCH_COMBINED_NUSD,
     REPEATS_PER_CLASS,
@@ -402,7 +403,7 @@ def _fixture_tx_pipeline(agent, stt, tts, sources, auditor):
 
     pipeline_cls = v2_pipeline_class()
     tx_cfg = TxVoiceConfig(
-        withdrawal_hold=WithdrawalHoldConfig(hold_seconds=0.14, vad_start_seconds=0.04),
+        withdrawal_hold=WithdrawalHoldConfig(vad_start_seconds=0.04),
     )
     return pipeline_cls(
         agent,
@@ -476,19 +477,9 @@ async def run_fixture_slot(
         import tx_voice.pipecat_pipeline as tx_pipe
 
         with (
-            patch.multiple(
-                voice_core,
-                WITHDRAWAL_SECONDS=0.14,
-                VAD_START=0.04,
-                VAD_STOP=0.04,
-                STT_SETTLE_SECONDS=0.02,
-                EMPTY_REPLY_STT_LIMIT=0.12,
-            ),
-            patch.multiple(
-                tx_pipe,
-                VAD_START=0.04,
-                VAD_STOP=0.04,
-            ),
+            # Speech detection is shortened to fit the 80 ms fixture tones (see chrome_misbehaving_benchmark).
+            patch.multiple(voice_core, VAD_START=0.04, VAD_STOP=0.04),
+            patch.multiple(tx_pipe, VAD_START=0.04, VAD_STOP=0.04),
         ):
             if version == "v2":
                 voice = _fixture_tx_pipeline(agent, stt, tts, sources, auditor)
@@ -577,7 +568,7 @@ async def run_fixture_slot(
                     await _ack_complete_fixture_turn(voice, trace, first_end)
                     sent_sources.append("yes")
                     await _feed_fixture_utterance(voice, stt, STIMULUS_TEXT["yes"])
-                    await asyncio.sleep(0.045)
+                    await asyncio.sleep(FIXTURE_CANCEL_DELAY_SECONDS)
                     sent_sources.append("cancel_after_yes")
                     await _feed_fixture_utterance(voice, stt, STIMULUS_TEXT["cancel_after_yes"])
                     cancel_reply = await _drain_until_event(

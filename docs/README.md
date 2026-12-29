@@ -6,7 +6,8 @@ Start with the first table. The other sections are reference material and dated 
 
 | Document | What it answers |
 | --- | --- |
-| [Project overview](../README.md) | What the agent does, current results, what blocks a write, limits and how to run it |
+| [Front page](../README.md) | The short version: one failure anyone can hear, the main result and how to run it |
+| [Results, checks and limits in full](OVERVIEW.md) | Every table and caveat of the study, what blocks a write, the architecture and all limits |
 | [Benchmarks and disclosures](BENCHMARKS.md) | Every measured cohort with its code version, denominator, uncertainty and caveats |
 | [Result register](../CLAIMS.md) | Each featured finding with its population and the artifact a reviewer can check |
 | [Failure evidence](FAILURES.md) | Failure classes from public and development calls, open ones included, and how each is reproduced |
@@ -35,6 +36,7 @@ Start with the first table. The other sections are reference material and dated 
 | [Scenario specification](../battery/SCENARIO-SPEC.md) | How branching caller scripts are written and graded |
 | [Freeze record](../battery/FREEZE.md) | Which policies were frozen, when, and what the builders had seen |
 | [Fresh-caller results](FRESH-RESULTS.md) | v2.2 against frozen v0 on 1,920 fresh calls: the result, where the gap sits and what it does not show |
+| [Rerun with larger caps, stopped](FRESH-RERUN.md) | The plan for rerunning the same 240 scenarios with larger per-call caps, locked privately on 9 December, and where the run stopped |
 | [Fresh-caller evidence](evidence/fresh-study/README.md) | Anonymous slots, both scorers' aggregates, the independent check and the post-hoc files, with commands |
 | [Independent caller comparison](FRESH-STUDY.md) | How the 1,920-assignment fresh-caller study was authored, qualified, run and reported |
 | [Call budget](COST.md) | Funding limits, reservations and settled costs |

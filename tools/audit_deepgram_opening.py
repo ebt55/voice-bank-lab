@@ -207,10 +207,11 @@ class Audit:
 
     def report(self):
         opening,=self.local("natural-acoustic-recheck-window.jsonl")[:1]
-        # The historical report commits the complete opening record without disclosing account readings in code.
+        # The archived report holds this record's digest. The public copy withholds it with the account readings.
+        archived = json.loads((self.root/"docs/evidence/natural-callers/deepgram-lifetime-opening.json").read_bytes())
         opening_digest = digest(json.dumps(opening, sort_keys=True).encode())
         require(opening["edge"] == "start" and opening["utc"] == CUTOFF and
-                opening_digest == "978e457da87324f6e6c15f5aa0272874529e50b1c1cbe5d95d66790fddc5c687", "Unexpected account opening checkpoint")
+                opening_digest == archived["opening_object_sha256"], "Unexpected account opening checkpoint")
         self.digests.pop("results/local/natural-acoustic-recheck-window.jsonl")
         boundary = {"opening": opening, "opening_object_sha256": opening_digest}
         for group in DIAGNOSTICS:

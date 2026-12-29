@@ -31,4 +31,4 @@ The script reads the original synthetic project results, archived evidence and S
 .\.venv\Scripts\python.exe tools/audit_deepgram_opening.py --root .
 ```
 
-The machine-readable report includes each wave, source hashes, and the owner's opening checkpoint. Its SHA-256 is `191b75eb9648e32739cf6a7d77ae2bebfb51717e91b1580c4603dde940c16d60`. [Audit result](deepgram-lifetime-opening.json) · [Read-only audit script](../../../tools/audit_deepgram_opening.py)
+The machine-readable report includes each wave, source hashes, and the owner's opening checkpoint. [Audit result](deepgram-lifetime-opening.json) · [Read-only audit script](../../../tools/audit_deepgram_opening.py)

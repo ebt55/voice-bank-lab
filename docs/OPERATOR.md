@@ -23,7 +23,7 @@ Ordinary live v1 uses GPT-6 Luna through Responses. The reproducible audio quali
 
 ## Sitting 1 · rules, money and G1
 
-Ebin approved the natural-caller prompt at `ff360f3`. The [balance withheld] OpenAI and [balance withheld] Deepgram credits support gross project ceilings of $72 and $190 respectively. The calibration pool is $8. Ordinary calls start with caps of $60 for LLM and $150 for Deepgram. Apply the conditional speech increase below only after completing the forecast.
+Ebin approved the natural-caller prompt at `ff360f3`. The [balance withheld] OpenAI and [balance withheld] Deepgram credits support gross project ceilings of $72 and $190 respectively. The calibration pool is $8. Ordinary calls start with caps of $60 for LLM and $150 for Deepgram; on 9 December 2026 Ebin raised the Deepgram cap to $190. Apply the conditional speech increase below only after completing the forecast.
 
 1. Run the primary and comparison text smokes and the [voice probe](VOICE-SERVER.md#calibration-and-the-prefreeze-microphone-smoke). Record the actual prompt identity, returned model, receipts, grade and D3 decision. If three of the original ten miss verbatim recital, use the code-spoken path and run the ten final-wiring text rechecks before G1.
 2. In the probe, inspect actual Aura leading/trailing silence, the browser’s duration-dependent playout acknowledgement, recognized digits and the bare and recommended affirmative through speech detection and endpointing.

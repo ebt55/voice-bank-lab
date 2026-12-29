@@ -57,8 +57,21 @@ PUBLIC_RELOCATIONS = {
     "docs/M0-CHECKS.md": "docs/history/M0-CHECKS.md",
     "docs/REVIEWER-HANDOFF.md": "docs/history/REVIEWER-HANDOFF.md",
 }
-# Private operations logs left out of the public root. Links to them point at the named public page.
-PUBLIC_OMISSIONS = {"HANDOFF.md": "docs/PUBLIC-RELEASE-PLAN.md"}
+# Private operations logs and billing rule files left out of the public root. Links to them point at the named public page.
+PUBLIC_OMISSIONS = {
+    "HANDOFF.md": "docs/PUBLIC-RELEASE-PLAN.md",
+    "docs/evidence/fresh-rerun/amendment-1.json": "docs/FRESH-RERUN.md",
+    "docs/evidence/fresh-rerun/amendment-2.json": "docs/FRESH-RERUN.md",
+    "docs/evidence/fresh-rerun/amendment-3.json": "docs/FRESH-RERUN.md",
+    "docs/evidence/fresh-rerun/amendment-4.json": "docs/FRESH-RERUN.md",
+    "docs/evidence/fresh-rerun/first-run-settlement.json": "docs/FRESH-RERUN.md",
+}
+# The rerun's spending limits and billing rules. Everything about running, grading and comparing the calls stays in the public plan.
+RERUN_PLAN = "docs/evidence/fresh-rerun/preregistration.json"
+WITHHELD = "Withheld from the public copy. See docs/FRESH-RERUN.md for what this section covers and for the SHA-256 of the complete file."
+# The export removes this record's account readings, and its digest with them.
+ACCOUNT_OPENING = "docs/evidence/natural-callers/deepgram-lifetime-opening.json"
+DIGEST_WITHHELD = "Withheld from the public copy."
 LINK_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
 
 
@@ -232,6 +245,18 @@ def remove_private_exhibit_links(text, path, private):
     return "".join(lines)
 
 
+def public_plan(raw):
+    plan = json.loads(raw)
+    for name in ("money", "settlement"):
+        if name in plan:
+            plan[name] = WITHHELD
+    return (json.dumps(plan, indent=1, ensure_ascii=False) + "\n").encode()
+
+
+def public_opening(raw):
+    return raw.replace(json.loads(raw)["opening_object_sha256"].encode(), DIGEST_WITHHELD.encode())
+
+
 def public_document(path, raw, private):
     text = raw.decode("utf-8")
     if path == "AGENTS.md":
@@ -246,6 +271,25 @@ def public_document(path, raw, private):
             "The [release manifest](docs/evidence/public-export-manifest.json) identifies this source "
             "revision. The [benchmark register](docs/BENCHMARKS.md) ties the measured cohorts to their "
             "own revisions. The [verification guide](docs/VERIFICATION.md) gives the commands and prerequisites.\n\n"
+            "## 29 December 2026 · Correction to the fresh-caller study\n\n"
+            "The per-call input caps in the fresh-caller study were tighter than intended. The README published "
+            "on 9 December gave the 172 v2.2 and 69 v0 input-cap stops, but did not say that, and its heading "
+            "said the hardened release lost. The size of the gap is uncertain because the caps stopped v2.2 "
+            "more often. They do not account for all of it. In the four scenario types where a cap stopped "
+            "only 2 v0 and 4 v2.2 calls, v2.2 passed 119 of 430 graded calls and v0 156 of 432. That split "
+            "was made after the results were seen, and the counts stay descriptive.\n\n"
+            "The billing notes wrongly said that every posted charge was an exact provider match. Only wave 14 "
+            "of 14 was. [Billing note](docs/COST.md)\n\n"
+            "Three pages gave the wrong wave for two of the three calls that could not be graded. "
+            "The pages now also say that both versions checked the spoken numbers. The README also says that GPT "
+            "and Gemini models helped both to build this project and to write or correct the scripts.\n\n"
+            "A rerun with larger caps, whose plan was locked privately on 9 December and is first published "
+            "here, stopped in wave 9 of 14 when a project credential expired. By the private ledger, 1,115 of "
+            "1,920 assignments were attempted. The other 805 were never run or have no usable outcome. No "
+            "comparative result has been read or reported, and whether the partial run will be analysed is "
+            "undecided. "
+            "[How the cap was enforced](docs/FRESH-RESULTS.md#how-the-input-cap-was-enforced) "
+            "· [Where the rerun stopped](docs/FRESH-RERUN.md)\n\n"
             "## 8 December 2026 · Fresh-caller study\n\n"
             "On 1,920 calls with independently written, synthesized callers, the released v2.2 "
             "(\x60503ee5aa…\x60) passed 157/480 clean and 140/480 with noise plus codec. Frozen v0 passed "
@@ -382,6 +426,10 @@ def assemble(staged, root, source):
         raw = payloads[path]
         if path.endswith(".md"):
             raw = relocate_links(public_document(path, raw, private).decode("utf-8"), path).encode()
+        elif path == RERUN_PLAN:
+            raw = public_plan(raw)
+        elif path == ACCOUNT_OPENING:
+            raw = public_opening(raw)
         elif path.endswith(".html") and stale_relocated_references(raw.decode("utf-8", "replace"), path):
             raise ValueError("Update the HTML link to a relocated document at " + path)
         changes = Counter()

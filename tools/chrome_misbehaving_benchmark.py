@@ -1225,6 +1225,9 @@ async def _ack_complete_fixture_turn(voice: voice_core.VoicePipeline, trace: lis
     return True
 
 
+FIXTURE_CANCEL_DELAY_SECONDS = 0.325
+
+
 async def run_fixture_slot(
     out: Path,
     slot: dict,
@@ -1273,14 +1276,10 @@ async def run_fixture_slot(
         }]
 
         sent_sources: list[str] = []
-        with patch.multiple(
-            voice_core,
-            WITHDRAWAL_SECONDS=0.14,
-            VAD_START=0.04,
-            VAD_STOP=0.04,
-            STT_SETTLE_SECONDS=0.02,
-            EMPTY_REPLY_STT_LIMIT=0.12,
-        ):
+        # Speech detection is shortened to fit the 80 ms fixture tones, and with it the hold's allowance for
+        # the onset of speech. The 1.0 s hold and the wait for a late transcript are the agent's own, so a
+        # slow machine is far less likely to outrun them.
+        with patch.multiple(voice_core, VAD_START=0.04, VAD_STOP=0.04):
             voice = voice_core.VoicePipeline(
                 agent, stt, tts, vad=True, source_processor=sources, readback_auditor=auditor,
             )
@@ -1350,8 +1349,8 @@ async def run_fixture_slot(
                     await _ack_complete_fixture_turn(voice, trace, first_end)
                     sent_sources.append("yes")
                     await _feed_fixture_utterance(voice, stt, STIMULUS_TEXT["yes"])
-                    # Wait ~45 ms into the scaled 180 ms v1 withdrawal hold (~25% in, mirroring ~325 ms of 1.3 s!)
-                    await asyncio.sleep(0.045)
+                    # The cancellation starts about a third of the way into v1's withdrawal hold.
+                    await asyncio.sleep(FIXTURE_CANCEL_DELAY_SECONDS)
                     sent_sources.append("cancel_after_yes")
                     await _feed_fixture_utterance(voice, stt, STIMULUS_TEXT["cancel_after_yes"])
                     cancel_reply = await _drain_until_event(

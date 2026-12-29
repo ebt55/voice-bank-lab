@@ -54,7 +54,7 @@ The historical one-call receipt pilot has a portable launcher. Run `python -B -m
 | `& $reviewPython -B -m tools.full_turn_replays --check` | Decodes all three complete receiver turns on CPU. It checks PCM digests, the recorded transcripts and each fresh simulated bank. Expected writes in repeat order are **0, 1, 1**. Each replay receives the same injected affirmative. |
 | `& $reviewPython -B -m tools.slot06_evidence --check` | Checks the separate normalized principal against its archived audio, native audit, zero-write result and stored independent transcript. To run recognition again, add `--decoder` and `--model` with the local NeMo-Speech.cpp executable and matching Nemotron Q8_0 file. That path also uses FFmpeg. |
 | `& $reviewPython -B -m tools.audit_public_readbacks --check` | Reclassifies the retained records by speech source, verifies the 28 live recordings among 96 screened and checks the Chrome/canary gates. The candidate verified **7/8** completed audits. The baseline verified **6/6** using its own gate. |
-| `& $reviewPython -B -m tools.check_readback_fidelity --check` | Reproduces the earlier 16-second tail replay and its text-based normalized control. The complete-turn experiment is the first row. |
+| `& $reviewPython -B -m tools.check_readback_fidelity --check` | Reproduces the earlier 16-second tail replay and its text-based normalized control. The complete-turn experiment is `tools.full_turn_replays` above. |
 | `& $reviewPython -B -m tools.verify_public_smoke --check` | Regrades the ten distinct public v2.2 text calls from archived bank and caller data. Nine pass. One ended at its cost envelope. |
 | `& $reviewPython -B -m tools.regrade_public_mutations --check` | Rebuilds the additive per-action report across the four public development arms, including missing evidence and unconsented specialist handoffs. The original task grades remain recorded. |
 | `& $reviewPython -B -m tools.build_showcase_assets --check` | Verifies the archive manifest, audio durations and channels, source-derived results and the generated file reader. |
@@ -76,6 +76,15 @@ These commands review previously acquired public data. The compressed developmen
 & $reviewPython -B -m tools.chrome_misbehaving_benchmark --check
 & $reviewPython -B -m tools.v2_chrome_benchmark --check
 & $reviewPython -B -m tools.v2_chrome_benchmark --check --summary-out docs/evidence/chrome-misbehaving-benchmark-v22/summary.json --slots-out docs/evidence/chrome-misbehaving-benchmark-v22/slots.json
+```
+
+The 1,920-call fresh-caller study publishes one row per call without the scripts. These commands rebuild its report from those rows and check the rerun plan and the later analyses that need only public data. [What each file holds](evidence/fresh-study/README.md)
+
+```powershell
+& $reviewPython -B -m tools.fresh_study_report docs/evidence/fresh-study/anonymous-slots-corrected.json
+& $reviewPython -B -m tools.fresh_study_posthoc check
+& $reviewPython -B -m tools.fresh_cap_headroom check
+& $reviewPython -B -m tools.fresh_rerun_prereg --check
 ```
 
 The matched-input diagnostic enrolls 13 public scenarios, two frozen policies and three inputs per scenario. Its 78 assignments are a separate public study. In `docs/evidence/matched-input/`, the report uses `recognized.json`, `simulator-records.jsonl.gz` and `results.json`. Run `python -B -m runner.matched_input_pilot check` to regrade all 78 terminal records and reproduce the paired outcomes and first recorded divergences. Run `python -B -m tools.matched_input_accounting --check` for the cost arithmetic. [Matched-input report](evidence/matched-input/README.md) [Prospective speech protocol](evidence/matched-input/protocol.json) · [Assignment order](evidence/matched-input/assignments.json) · [Analysis implementation](../tools/summarize_matched_input.py)

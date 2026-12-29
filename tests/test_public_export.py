@@ -380,6 +380,19 @@ class PublicExportTests(unittest.TestCase):
             (source / "STATUS.md").write_text("Private status.\n", encoding="utf-8")
             (source / "docs/DEV-READ.md").write_text("[Rules](../README.md)\n", encoding="utf-8")
             (source / "docs/PUBLIC-RELEASE-PLAN.md").write_text("Private plan.\n", encoding="utf-8")
+            rules = source / "docs/evidence/fresh-rerun"
+            rules.mkdir(parents=True)
+            private_rules = [*(f"amendment-{n}.json" for n in range(1, 5)), "first-run-settlement.json"]
+            for name in private_rules:
+                (rules / name).write_text("{}\n", encoding="utf-8")
+            plan = {"question": "kept", "money": {"limit_usd": 1}, "settlement": {"rule": "private"}, "operations": ["kept"]}
+            (rules / "preregistration.json").write_text(json.dumps(plan), encoding="utf-8")
+            opening = {"opening": {"utc": "2026-01-01T00:00:00Z"}, "opening_object_sha256": "a" * 64, "total": 1}
+            (source / export_public_repo.ACCOUNT_OPENING).parent.mkdir(parents=True)
+            (source / export_public_repo.ACCOUNT_OPENING).write_text(json.dumps(opening), encoding="utf-8")
+            (source / "docs/FRESH-RERUN.md").write_text(
+                "[Rule](evidence/fresh-rerun/amendment-2.json)\n[Plan](evidence/fresh-rerun/preregistration.json)\n",
+                encoding="utf-8")
             git(source, "add", "--all")
             git(source, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
             for tag in export_public_repo.FROZEN_TAGS:
@@ -401,9 +414,18 @@ class PublicExportTests(unittest.TestCase):
                 "[Sample](docs/history/DEV-READ.md) · [Log](docs/PUBLIC-RELEASE-PLAN.md)\n"))
             manifest = json.loads((out / export_public_repo.PUBLIC_EXPORT_MANIFEST).read_text(encoding="utf-8"))
             self.assertEqual(manifest["relocated_documents"], {"docs/DEV-READ.md": "docs/history/DEV-READ.md"})
-            self.assertEqual(manifest["omitted_private_documents"], ["HANDOFF.md"])
+            self.assertEqual(manifest["omitted_private_documents"], [
+                "HANDOFF.md", *("docs/evidence/fresh-rerun/" + name for name in private_rules)])
+            self.assertEqual([p for p in tracked if p.startswith("docs/evidence/fresh-rerun/")],
+                             ["docs/evidence/fresh-rerun/preregistration.json"])
+            self.assertEqual(json.loads((out / "docs/evidence/fresh-rerun/preregistration.json").read_text(encoding="utf-8")),
+                             {**plan, "money": export_public_repo.WITHHELD, "settlement": export_public_repo.WITHHELD})
+            self.assertEqual(json.loads((out / export_public_repo.ACCOUNT_OPENING).read_text(encoding="utf-8")),
+                             {**opening, "opening_object_sha256": export_public_repo.DIGEST_WITHHELD})
+            self.assertEqual((out / "docs/FRESH-RERUN.md").read_text(encoding="utf-8"),
+                             "[Rule](FRESH-RERUN.md)\n[Plan](evidence/fresh-rerun/preregistration.json)\n")
             self.assertEqual(result["scrub_summary"]["documents_relocated"], 1)
-            self.assertEqual(result["scrub_summary"]["private_documents_omitted"], 1)
+            self.assertEqual(result["scrub_summary"]["private_documents_omitted"], 1 + len(private_rules))
             status = (out / "STATUS.md").read_text(encoding="utf-8")
             self.assertIn("passed 157/480 clean and 140/480 with noise plus codec", status)
             self.assertNotIn("results pending", status)

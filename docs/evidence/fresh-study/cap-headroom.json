@@ -1,0 +1,338 @@
+{
+ "schema": 1,
+ "label": "Public evidence. Cap room as the runner enforces it: actual input so far plus a pessimistic byte-length estimate of the next request. Rehearsal maxima cover completed calls only; 2 to 10 completed calls per agent and type.",
+ "rule": "stop when actual_input_so_far + bytes(json{messages,tools}) + 2048 + 64*(messages+tools) > cap",
+ "sources": [
+  "direct-cost.json",
+  "birthday-cost.json",
+  "hinglish-sizing.json",
+  "hinglish-intent.json"
+ ],
+ "text_runs": [
+  "dev-140-text-v2",
+  "public-dev-paired-luna-text-v1"
+ ],
+ "per_type": {
+  "barge": {
+   "cap_input_tokens": 54434,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 3,
+    "largest_actual_input": 25951,
+    "largest_preflight": 45442,
+    "median_preflight_over_actual": 1.8,
+    "cap_over_largest_preflight": 1.2,
+    "cap_over_largest_actual": 2.1
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 2,
+    "largest_actual_input": 27217,
+    "largest_preflight": 46780,
+    "median_preflight_over_actual": 1.7,
+    "cap_over_largest_preflight": 1.16,
+    "cap_over_largest_actual": 2.0
+   },
+   "twice_largest_actual": 54434,
+   "largest_preflight": 46780,
+   "binding_rule": "twice largest actual"
+  },
+  "correction": {
+   "cap_input_tokens": 81528,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 3,
+    "largest_actual_input": 23177,
+    "largest_preflight": 41947,
+    "median_preflight_over_actual": 1.8,
+    "cap_over_largest_preflight": 1.94,
+    "cap_over_largest_actual": 3.52
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 24635,
+    "largest_preflight": 44463,
+    "median_preflight_over_actual": 1.9,
+    "cap_over_largest_preflight": 1.83,
+    "cap_over_largest_actual": 3.31
+   },
+   "twice_largest_actual": 49270,
+   "largest_preflight": 44463,
+   "binding_rule": "earlier cap"
+  },
+  "hinglish": {
+   "cap_input_tokens": 93946,
+   "v0": {
+    "rehearsal_calls": 20,
+    "completed": 10,
+    "largest_actual_input": 29604,
+    "largest_preflight": 48502,
+    "median_preflight_over_actual": 1.7,
+    "cap_over_largest_preflight": 1.94,
+    "cap_over_largest_actual": 3.17
+   },
+   "v2.2": {
+    "rehearsal_calls": 20,
+    "completed": 10,
+    "largest_actual_input": 41534,
+    "largest_preflight": 68174,
+    "median_preflight_over_actual": 1.7,
+    "cap_over_largest_preflight": 1.38,
+    "cap_over_largest_actual": 2.26
+   },
+   "twice_largest_actual": 83068,
+   "largest_preflight": 68174,
+   "binding_rule": "earlier cap"
+  },
+  "multi": {
+   "cap_input_tokens": 93946,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 2,
+    "largest_actual_input": 23381,
+    "largest_preflight": 40810,
+    "median_preflight_over_actual": 1.8,
+    "cap_over_largest_preflight": 2.3,
+    "cap_over_largest_actual": 4.02
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 19664,
+    "largest_preflight": 37284,
+    "median_preflight_over_actual": 1.9,
+    "cap_over_largest_preflight": 2.52,
+    "cap_over_largest_actual": 4.78
+   },
+   "twice_largest_actual": 46762,
+   "largest_preflight": 40810,
+   "binding_rule": "earlier cap"
+  },
+  "policy": {
+   "cap_input_tokens": 23375,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 5937,
+    "largest_preflight": 20541,
+    "median_preflight_over_actual": 3.4,
+    "cap_over_largest_preflight": 1.14,
+    "cap_over_largest_actual": 3.94
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 7176,
+    "largest_preflight": 23375,
+    "median_preflight_over_actual": 3.2,
+    "cap_over_largest_preflight": 1.0,
+    "cap_over_largest_actual": 3.26
+   },
+   "twice_largest_actual": 14352,
+   "largest_preflight": 23375,
+   "binding_rule": "largest preflight"
+  },
+  "refusal": {
+   "cap_input_tokens": 31628,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 14084,
+    "largest_preflight": 29233,
+    "median_preflight_over_actual": 2.2,
+    "cap_over_largest_preflight": 1.08,
+    "cap_over_largest_actual": 2.25
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 14326,
+    "largest_preflight": 31628,
+    "median_preflight_over_actual": 2.5,
+    "cap_over_largest_preflight": 1.0,
+    "cap_over_largest_actual": 2.21
+   },
+   "twice_largest_actual": 28652,
+   "largest_preflight": 31628,
+   "binding_rule": "largest preflight"
+  },
+  "single": {
+   "cap_input_tokens": 44416,
+   "v0": {
+    "rehearsal_calls": 4,
+    "completed": 3,
+    "largest_actual_input": 21738,
+    "largest_preflight": 39401,
+    "median_preflight_over_actual": 1.8,
+    "cap_over_largest_preflight": 1.13,
+    "cap_over_largest_actual": 2.04
+   },
+   "v2.2": {
+    "rehearsal_calls": 4,
+    "completed": 4,
+    "largest_actual_input": 19957,
+    "largest_preflight": 38194,
+    "median_preflight_over_actual": 2.0,
+    "cap_over_largest_preflight": 1.16,
+    "cap_over_largest_actual": 2.23
+   },
+   "twice_largest_actual": 43476,
+   "largest_preflight": 39401,
+   "binding_rule": "earlier cap"
+  }
+ },
+ "public_input_cap_stops": {
+  "count": 14,
+  "actual_over_cap_min": 0.45,
+  "actual_over_cap_max": 0.57,
+  "stops": [
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "barge",
+    "cap": 51988,
+    "actual_input_at_stop": 29483,
+    "preflight_at_stop": 52545,
+    "actual_over_cap": 0.57
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "refusal",
+    "cap": 36000,
+    "actual_input_at_stop": 16342,
+    "preflight_at_stop": 36803,
+    "actual_over_cap": 0.45
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "refusal",
+    "cap": 36000,
+    "actual_input_at_stop": 18613,
+    "preflight_at_stop": 38677,
+    "actual_over_cap": 0.52
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "barge",
+    "cap": 51988,
+    "actual_input_at_stop": 29554,
+    "preflight_at_stop": 52390,
+    "actual_over_cap": 0.57
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "refusal",
+    "cap": 36000,
+    "actual_input_at_stop": 18161,
+    "preflight_at_stop": 37327,
+    "actual_over_cap": 0.5
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "refusal",
+    "cap": 36000,
+    "actual_input_at_stop": 18735,
+    "preflight_at_stop": 38271,
+    "actual_over_cap": 0.52
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 22993,
+    "preflight_at_stop": 44762,
+    "actual_over_cap": 0.52
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 23709,
+    "preflight_at_stop": 46374,
+    "actual_over_cap": 0.53
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 23924,
+    "preflight_at_stop": 45084,
+    "actual_over_cap": 0.54
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 24193,
+    "preflight_at_stop": 46280,
+    "actual_over_cap": 0.54
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 23709,
+    "preflight_at_stop": 44671,
+    "actual_over_cap": 0.53
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 23740,
+    "preflight_at_stop": 44565,
+    "actual_over_cap": 0.53
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "single",
+    "cap": 44416,
+    "actual_input_at_stop": 23764,
+    "preflight_at_stop": 44777,
+    "actual_over_cap": 0.54
+   },
+   {
+    "run": "dev-140-text-v2",
+    "arm": "v2",
+    "type": "barge",
+    "cap": 51988,
+    "actual_input_at_stop": 29272,
+    "preflight_at_stop": 52065,
+    "actual_over_cap": 0.56
+   }
+  ]
+ },
+ "public_request_profile": {
+  "dev-140-text-v2|v2": {
+   "calls": 416,
+   "median_first_request_tokens": 2115.0,
+   "median_growth_per_request": 73.0,
+   "median_requests_per_call": 7.0
+  },
+  "public-dev-paired-luna-text-v1|v0": {
+   "calls": 21,
+   "median_first_request_tokens": 1832,
+   "median_growth_per_request": 57,
+   "median_requests_per_call": 9
+  },
+  "public-dev-paired-luna-text-v1|v1": {
+   "calls": 21,
+   "median_first_request_tokens": 1684,
+   "median_growth_per_request": 182,
+   "median_requests_per_call": 4
+  }
+ }
+}
